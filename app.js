@@ -2032,11 +2032,54 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!pdfEntry || !container) return;
         const validation = validatePdfSource(pdfEntry, validatedSources);
         let badgeClass = "pdf-badge-rejected", statusText = "Restrito", targetUrl = pdfEntry.fallbackUrl || "#";
-        if (validation.status === "approved_embed")          { badgeClass="pdf-badge-embed";       statusText="Embed/Direct";   targetUrl=pdfEntry.pdfUrl; }
-        else if (validation.status === "approved_external_open") { badgeClass="pdf-badge-open";   statusText="IMSLP/Externo";  targetUrl=pdfEntry.sourcePageUrl; }
-        else if (validation.status === "approved_download_only") { badgeClass="pdf-badge-download";statusText="Download";      targetUrl=pdfEntry.pdfUrl; }
-        else if (validation.status === "conditional")        { badgeClass="pdf-badge-conditional"; statusText="Condicional";   targetUrl=pdfEntry.fallbackUrl; }
-        container.innerHTML = `<a href="${targetUrl}" target="_blank" class="pdf-badge ${badgeClass}" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${statusText}</a>`;
+
+        if (validation.status === "approved_embed") {
+            badgeClass = "pdf-badge-embed";
+            statusText = "Abrir PDF";
+            targetUrl = pdfEntry.pdfUrl;
+            container.innerHTML = `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="pdf-badge ${badgeClass}" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${statusText}</a>`;
+            return;
+        }
+
+        if (validation.status === "approved_external_open") {
+            badgeClass = "pdf-badge-open";
+            statusText = "Abrir partitura";
+            targetUrl = pdfEntry.sourcePageUrl;
+            container.innerHTML = `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="pdf-badge ${badgeClass}" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${statusText}</a>`;
+            return;
+        }
+
+        if (validation.status === "approved_download_only") {
+            // IMSLP/CDNs podem responder PDFs como "attachment". O HERMES não deve
+            // disparar download ao clicar na partitura. Primeiro abre a página da obra;
+            // o download fica explícito e separado para o utilizador decidir.
+            const openUrl = pdfEntry.sourcePageUrl || pdfEntry.fallbackUrl || "#";
+            const downloadUrl = pdfEntry.pdfUrl || "#";
+            container.innerHTML = `
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;">
+                    <a href="${openUrl}" target="_blank" rel="noopener noreferrer"
+                       class="pdf-badge pdf-badge-open"
+                       style="text-decoration:none;"
+                       title="Abrir a página da partitura; o PDF pode ser aberto no navegador sem download automático.">
+                        <i class="fa-solid fa-file-pdf"></i> Abrir partitura
+                    </a>
+                    <a href="${downloadUrl}" download
+                       class="pdf-badge pdf-badge-download"
+                       style="text-decoration:none;"
+                       title="Baixar o PDF somente quando você escolher.">
+                        <i class="fa-solid fa-download"></i> Baixar PDF
+                    </a>
+                </div>`;
+            return;
+        }
+
+        if (validation.status === "conditional") {
+            badgeClass = "pdf-badge-conditional";
+            statusText = "Condicional";
+            targetUrl = pdfEntry.fallbackUrl;
+        }
+
+        container.innerHTML = `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="pdf-badge ${badgeClass}" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${statusText}</a>`;
     }
 
     function renderManualEntryBadge(container) {

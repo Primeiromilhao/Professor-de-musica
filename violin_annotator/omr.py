@@ -671,6 +671,8 @@ def extract_score(pdf_path: str, pages: list[int] | None = None, key_override: i
             warnings.append(f"página {pno + 1}: nenhum pentagrama detectado")
             continue
         sp = float(np.median([s.spacing for s in staves]))
+        if not page.get_text("words") and shutil.which("tesseract"):
+            bw = _mask_ocr_words(gray, bw, staves)
         lt = max(1, int(round(sp * 0.12)))
         nostaff = remove_staff_lines(bw, staves, lt)
         heads = detect_heads(bw, nostaff, staves)
@@ -840,6 +842,39 @@ def _mask_text_layer(page: pymupdf.Page, bw: np.ndarray, scale: float) -> np.nda
         a, b = int(r.x0 * scale) - 2, int(r.y0 * scale) - 2
         c, d = int(r.x1 * scale) + 2, int(r.y1 * scale) + 2
         out[max(0, b):max(0, d), max(0, a):max(0, c)] = 0
+    return out
+
+
+def _mask_ocr_words(gray: np.ndarray, bw: np.ndarray, staves: list[Staff]) -> np.ndarray:
+    """Digitalizações/fotos: apaga palavras reconhecidas com segurança pelo OCR (fora das linhas do pentagrama)."""
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "p.png"
+        cv2.imwrite(str(p), gray)
+        try:
+            tsv = subprocess.run(["tesseract", str(p), "stdout", "--psm", "11", "tsv"], capture_output=True,
+                                 text=True, timeout=120).stdout
+        except Exception:
+            return bw
+    out = bw.copy()
+    for line in tsv.splitlines()[1:]:
+        f = line.split("\t")
+        if len(f) < 12:
+            continue
+        word = f[11].strip()
+        try:
+            conf = float(f[10])
+            x, y, w, h = (int(v) for v in f[6:10])
+        except ValueError:
+            continue
+        if conf < 75 or sum(ch.isalpha() for ch in word) < 3:
+            continue
+        cy = y + h / 2
+        st = min(staves, key=lambda s_: abs((s_.top + s_.bottom) / 2 - cy))
+        if st.top - 0.3 * st.spacing <= cy <= st.bottom + 0.3 * st.spacing:
+            continue  # dentro do pentagrama: nunca apagar
+        if h > 2.2 * st.spacing:
+            continue
+        out[max(0, y - 2):y + h + 2, max(0, x - 2):x + w + 2] = 0
     return out
 
 

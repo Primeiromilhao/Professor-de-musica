@@ -167,6 +167,12 @@ def run(pdf_path: str, out_dir: str, profile: str = "pedagogico", beam: int = DE
         meas_tot[n.measure] += n.duration
     modal = Counter(round(v, 3) for v in meas_tot.values()).most_common(1)[0][0]
     anacrusis = meas_tot[first_measure] < modal - 1e-6 and len(meas_tot) > 2
+    if identified and identified.pairs[0][1] == 0 and identified.ref.notes:
+        # a grelha canónica sabe se a obra começa em anacruse
+        rn = identified.ref.notes
+        first = sum(n.duration for n in rn if n.measure == rn[0].measure)
+        num, den = (identified.ref.meta.get("time") or "4/4").split("/")
+        anacrusis = first < int(num) * 4 / int(den) - 1e-6
     bow_notes = []
     for k, n in enumerate(melody):
         bow_notes.append(BowNote(id=n.id, seconds=n.duration * spq, onset_beats=n.onset,

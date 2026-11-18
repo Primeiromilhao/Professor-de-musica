@@ -19,9 +19,12 @@
 Entrega o PDF de uma partitura de violino e recebe o mesmo PDF anotado com dedilhados,
 cordas, posições, mudanças de posição e arcadas:
 
+Na plataforma: botão **🎻 Fazer dedilhado** no topo — aceita **PDF**, **foto** ou **link** e devolve sempre um PDF.
+
 ```bash
 pip install -r requirements.txt
-python -m violin_annotator partitura.pdf -o saida --perfil pedagogico
+python -m violin_annotator.server                 # plataforma + motor em http://localhost:8000
+python -m violin_annotator partitura.pdf -o saida # ou pela linha de comandos
 ```
 
 Documentação: [`violin_annotator/README.md`](violin_annotator/README.md) · exemplos em [`exemplos/`](exemplos/).

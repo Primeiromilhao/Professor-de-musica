@@ -20,6 +20,34 @@ Saída (pasta `saida/`):
 Opções: `--perfil pedagogico|tecnico|cantabile|concerto`, `--beam 50` (K do Beam Search),
 `--paginas 3,4`, `--armacao 2` (forçar armação), `--tempo 96`.
 
+## Na plataforma: botão «Fazer dedilhado»
+
+No topo da plataforma HERMES (`hermes.html`) há um botão em destaque **🎻 Fazer dedilhado**.
+Abre uma janela com três formas de entregar a partitura — a resposta é sempre um PDF para baixar:
+
+| separador | o que faz |
+|---|---|
+| 📄 **PDF** | envia o PDF da partitura |
+| 📷 **Foto** | uma ou várias fotos (uma por página); a iluminação é corrigida e a página endireitada |
+| 🔗 **Link** | endereço de um PDF, ou de uma página web que o contenha (o sistema procura e descarrega o PDF) |
+
+O motor corre em Python, por isso precisa do servidor ligado:
+
+```bash
+pip install -r requirements.txt            # + tesseract-ocr recomendado
+python -m violin_annotator.server          # abre http://localhost:8000 (plataforma + motor)
+```
+
+No GitHub Pages (site estático) o botão aparece, mas o processamento exige um servidor: indique o
+endereço em «Servidor de dedilhados», dentro da janela. Para alojar online use o `Dockerfile`
+(qualquer serviço que corra contentores: Render, Railway, Fly.io, Cloud Run…).
+
+API: `POST /api/dedilhado` (multipart: `ficheiro`, `url`, `perfil`) → `application/pdf`,
+com o resumo em `X-Resumo` (JSON em base64). Mesmo em erro devolve um PDF que explica o motivo.
+
+No IMSLP o PDF só é entregue depois de aceitar o aviso de direitos de autor no navegador: o
+sistema não aceita esse aviso em nome do utilizador; nesse caso cole o endereço directo do PDF.
+
 ## Leitura das anotações
 
 | visual | significado |
@@ -58,6 +86,9 @@ PDF ─► OMR mínimo (pentagramas, cabeças, hastes, vigas, acidentes, ligadur
 | `explain.py` | explicações geradas **apenas** a partir de custos calculados |
 | `annotate.py` | desenho vectorial das anotações sobre o PDF original |
 | `pipeline.py` | ciclo completo |
+| `inputs.py` | foto → PDF (iluminação/endireitar), link → PDF (página web ou directo) |
+| `service.py` | PDF/foto/link → PDF anotado, sempre um PDF |
+| `server.py` | servidor da plataforma + API |
 
 ## Biblioteca de referências
 
@@ -72,7 +103,7 @@ Formato de transcrição: `NOTA:duração[:fDEDO][:sCORDA][:pPOSIÇÃO][:down|up
 ## Testes
 
 ```bash
-python -m pytest -q          # 30 testes: OMR, identificação, referências, dedo, corda,
-                             # posição, mudança, arco, PDF e preservação visual
+python -m pytest -q          # 40 testes: OMR, identificação, referências, dedo, corda,
+                             # posição, mudança, arco, PDF, preservação visual, foto, link, servidor
 python tests/make_fixtures.py   # regenera os PDFs de teste (requer LilyPond)
 ```

@@ -14,6 +14,18 @@
 - **Exportação WAV + PDF** da pauta
 - **Dashboard de Progresso** — XP, Streak, Rank, Tonalidades dominadas
 
+## 🎯 Assistente de Dedilhados (PDF → PDF anotado)
+
+Entrega o PDF de uma partitura de violino e recebe o mesmo PDF anotado com dedilhados,
+cordas, posições, mudanças de posição e arcadas:
+
+```bash
+pip install -r requirements.txt
+python -m violin_annotator partitura.pdf -o saida --perfil pedagogico
+```
+
+Documentação: [`violin_annotator/README.md`](violin_annotator/README.md) · exemplos em [`exemplos/`](exemplos/).
+
 ## 🚀 Como Usar
 
 Basta abrir o ficheiro `index.html` no browser — funciona 100% offline.

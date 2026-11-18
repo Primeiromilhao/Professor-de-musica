@@ -1,0 +1,8 @@
+# Assistente automático de dedilhados e arcadas (PDF -> PDF anotado)
+pymupdf>=1.24
+numpy>=1.26
+opencv-python-headless>=4.9
+music21>=9.1
+# Opcionais (sistema): tesseract-ocr (texto de digitalizações e dedilhados impressos)
+#                      lilypond (apenas para regenerar os PDFs de teste)
+# Testes: pytest

@@ -14,3 +14,9 @@ Thumbs.db
 # Ficheiros de ambiente local
 *.env
 node_modules/
+
+# Assistente de dedilhados (Python): o código-fonte e os testes SÃO versionados
+!violin_annotator/*.py
+!tests/*.py
+.pytest_cache/
+saida/

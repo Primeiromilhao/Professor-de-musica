@@ -1,0 +1,1164 @@
+{
+ "source_pdf": "tests/fixtures/shifting_passage.pdf",
+ "profile": "tecnico",
+ "beam": 50,
+ "tempo_bpm": 100,
+ "tempo_source": "por omissão",
+ "key_fifths": 3,
+ "key_confidence": 1.0,
+ "identification": {
+  "identified": null,
+  "candidates": [],
+  "canonical_corrections": []
+ },
+ "references": {
+  "consensus": null,
+  "rejected": [],
+  "deviations": [],
+  "agreement": null,
+  "computed_vs_final_agreement": 1.0
+ },
+ "fingering": {
+  "total_cost": 22.85,
+  "component_totals": {
+   "corda_solta": 1.15,
+   "cruzamento": 4.0,
+   "quarto_dedo": 0.6,
+   "mudança": 8.7,
+   "posição_alta": 8.4
+  },
+  "alternatives_total_cost": [
+   23.5,
+   24.561
+  ],
+  "computed_without_references_cost": 22.85
+ },
+ "bowing": {
+  "strokes": [
+   {
+    "notes": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "direction": "down",
+    "x_start": 0.03,
+    "x_end": 0.696,
+    "length": 0.666,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "distribuição": 0.135,
+     "zona_do_arco": 0.041
+    }
+   },
+   {
+    "notes": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "direction": "up",
+    "x_start": 0.696,
+    "x_end": 0.22,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.012
+    }
+   },
+   {
+    "notes": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "direction": "down",
+    "x_start": 0.22,
+    "x_end": 0.696,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.012
+    }
+   },
+   {
+    "notes": [
+     12
+    ],
+    "direction": "up",
+    "x_start": 0.696,
+    "x_end": 0.196,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.016
+    }
+   },
+   {
+    "notes": [
+     13
+    ],
+    "direction": "down",
+    "x_start": 0.196,
+    "x_end": 0.696,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.016
+    }
+   },
+   {
+    "notes": [
+     14,
+     15,
+     16,
+     17
+    ],
+    "direction": "up",
+    "x_start": 0.696,
+    "x_end": 0.22,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.012
+    }
+   },
+   {
+    "notes": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "direction": "down",
+    "x_start": 0.22,
+    "x_end": 0.696,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.012
+    }
+   },
+   {
+    "notes": [
+     22
+    ],
+    "direction": "up",
+    "x_start": 0.696,
+    "x_end": 0.196,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.016
+    }
+   },
+   {
+    "notes": [
+     23
+    ],
+    "direction": "down",
+    "x_start": 0.196,
+    "x_end": 0.696,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.016
+    }
+   },
+   {
+    "notes": [
+     24
+    ],
+    "direction": "up",
+    "x_start": 0.696,
+    "x_end": 0.346,
+    "length": 0.35,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "distribuição": 0.143,
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     25
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.616,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     26
+    ],
+    "direction": "up",
+    "x_start": 0.616,
+    "x_end": 0.346,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     27
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.616,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     28
+    ],
+    "direction": "up",
+    "x_start": 0.616,
+    "x_end": 0.346,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     29
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.616,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     30
+    ],
+    "direction": "up",
+    "x_start": 0.616,
+    "x_end": 0.346,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     31
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.616,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     32
+    ],
+    "direction": "up",
+    "x_start": 0.616,
+    "x_end": 0.346,
+    "length": 0.27,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     33
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.846,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.029
+    }
+   },
+   {
+    "notes": [
+     34
+    ],
+    "direction": "up",
+    "x_start": 0.846,
+    "x_end": 0.346,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.029
+    }
+   },
+   {
+    "notes": [
+     35
+    ],
+    "direction": "down",
+    "x_start": 0.346,
+    "x_end": 0.846,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.029
+    }
+   }
+  ],
+  "log": [],
+  "anacrusis": false
+ },
+ "explanations": [
+  {
+   "note_id": 9,
+   "chosen": "dedo 1 na corda Mi, 5ª posição",
+   "alternative": "dedo 2 na corda Mi, 4ª posição",
+   "total_cost_delta": 0.808,
+   "component_delta": {
+    "posição_alta": -0.9,
+    "mudança": 1.608,
+    "quarto_dedo": 0.1
+   },
+   "count_delta": {
+    "mudança": -1,
+    "quarto_dedo": -1
+   },
+   "text": "Escolhido: dedo 1 na corda Mi, 5ª posição. Melhor alternativa calculada: dedo 2 na corda Mi, 4ª posição (custo total +0.81). A escolha reduz: mudanças de posição (−1.61); uso do 4.º dedo (−0.10). Em troca aceita: uso de posições altas (+0.90). Contagens na peça (escolha − alternativa): mudanças de posição -1, uso do 4.º dedo -1."
+  },
+  {
+   "note_id": 16,
+   "chosen": "dedo 4 na corda Mi, 1ª posição",
+   "alternative": "dedo 3 na corda Mi, 2ª posição",
+   "total_cost_delta": 1.308,
+   "component_delta": {
+    "posição_alta": -0.3,
+    "mudança": 1.608
+   },
+   "count_delta": {
+    "mudança": -1
+   },
+   "text": "Escolhido: dedo 4 na corda Mi, 1ª posição. Melhor alternativa calculada: dedo 3 na corda Mi, 2ª posição (custo total +1.31). A escolha reduz: mudanças de posição (−1.61). Em troca aceita: uso de posições altas (+0.30). Contagens na peça (escolha − alternativa): mudanças de posição -1."
+  },
+  {
+   "note_id": 8,
+   "chosen": "dedo 4 na corda Mi, 1ª posição",
+   "alternative": "dedo 3 na corda Mi, 2ª posição",
+   "total_cost_delta": 1.008,
+   "component_delta": {
+    "posição_alta": -0.6,
+    "mudança": 1.608
+   },
+   "count_delta": {
+    "mudança": -1
+   },
+   "text": "Escolhido: dedo 4 na corda Mi, 1ª posição. Melhor alternativa calculada: dedo 3 na corda Mi, 2ª posição (custo total +1.01). A escolha reduz: mudanças de posição (−1.61). Em troca aceita: uso de posições altas (+0.60). Contagens na peça (escolha − alternativa): mudanças de posição -1."
+  },
+  {
+   "note_id": 12,
+   "chosen": "dedo 4 na corda Mi, 5ª posição",
+   "alternative": "dedo 4 na corda Mi, 6ª posição",
+   "total_cost_delta": 2.506,
+   "component_delta": {
+    "posição_alta": -1.5,
+    "mudança": 3.556,
+    "extensão": 0.25,
+    "quarto_dedo": 0.2
+   },
+   "count_delta": {
+    "mudança": -2,
+    "extensão": -1,
+    "quarto_dedo": -2
+   },
+   "text": "Escolhido: dedo 4 na corda Mi, 5ª posição. Melhor alternativa calculada: dedo 4 na corda Mi, 6ª posição (custo total +2.51). A escolha reduz: mudanças de posição (−3.56); extensões/contracções da mão (−0.25); uso do 4.º dedo (−0.20). Em troca aceita: uso de posições altas (+1.50). Contagens na peça (escolha − alternativa): mudanças de posição -2, extensões/contracções da mão -1, uso do 4.º dedo -2."
+  },
+  {
+   "note_id": 20,
+   "chosen": "dedo 4 na corda Lá, 1ª posição",
+   "alternative": "corda solta Mi",
+   "total_cost_delta": 0.05,
+   "component_delta": {
+    "corda_solta": 0.15,
+    "quarto_dedo": -0.1
+   },
+   "count_delta": {
+    "corda_solta": -1,
+    "quarto_dedo": 1
+   },
+   "text": "Escolhido: dedo 4 na corda Lá, 1ª posição. Melhor alternativa calculada: corda solta Mi (custo total +0.05). A escolha reduz: cordas soltas (−0.15). Em troca aceita: uso do 4.º dedo (+0.10). Contagens na peça (escolha − alternativa): cordas soltas -1, uso do 4.º dedo +1."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": 0,
+   "page": 1,
+   "measure": 1,
+   "pitch": "A4",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 0,
+    "position": null,
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.15
+   }
+  },
+  {
+   "note_id": 1,
+   "page": 1,
+   "measure": 1,
+   "pitch": "B4",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 2,
+   "page": 1,
+   "measure": 1,
+   "pitch": "C#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 3,
+   "page": 1,
+   "measure": 1,
+   "pitch": "D5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 4,
+   "page": 1,
+   "measure": 1,
+   "pitch": "E5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.15,
+    "cruzamento": 0.9
+   }
+  },
+  {
+   "note_id": 5,
+   "page": 1,
+   "measure": 1,
+   "pitch": "F#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 6,
+   "page": 1,
+   "measure": 1,
+   "pitch": "G#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 7,
+   "page": 1,
+   "measure": 1,
+   "pitch": "A5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 8,
+   "page": 1,
+   "measure": 2,
+   "pitch": "B5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 4,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "quarto_dedo": 0.1
+   }
+  },
+  {
+   "note_id": 9,
+   "page": 1,
+   "measure": 2,
+   "pitch": "C#6",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 1,
+    "position": "5ª",
+    "shift": true
+   },
+   "costs": {
+    "mudança": 4.35,
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 10,
+   "page": 1,
+   "measure": 2,
+   "pitch": "D6",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 2,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 11,
+   "page": 1,
+   "measure": 2,
+   "pitch": "E6",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 3,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 12,
+   "page": 1,
+   "measure": 2,
+   "pitch": "F#6",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 4,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2,
+    "quarto_dedo": 0.1
+   }
+  },
+  {
+   "note_id": 13,
+   "page": 1,
+   "measure": 2,
+   "pitch": "E6",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 3,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 14,
+   "page": 1,
+   "measure": 3,
+   "pitch": "D6",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 2,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 15,
+   "page": 1,
+   "measure": 3,
+   "pitch": "C#6",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 1,
+    "position": "5ª",
+    "shift": false
+   },
+   "costs": {
+    "posição_alta": 1.2
+   }
+  },
+  {
+   "note_id": 16,
+   "page": 1,
+   "measure": 3,
+   "pitch": "B5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 4,
+    "position": "1ª",
+    "shift": true
+   },
+   "costs": {
+    "mudança": 4.35,
+    "quarto_dedo": 0.1
+   }
+  },
+  {
+   "note_id": 17,
+   "page": 1,
+   "measure": 3,
+   "pitch": "A5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 18,
+   "page": 1,
+   "measure": 3,
+   "pitch": "G#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 19,
+   "page": 1,
+   "measure": 3,
+   "pitch": "F#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 20,
+   "page": 1,
+   "measure": 3,
+   "pitch": "E5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 4,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "quarto_dedo": 0.1,
+    "cruzamento": 1.3
+   }
+  },
+  {
+   "note_id": 21,
+   "page": 1,
+   "measure": 3,
+   "pitch": "D5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 22,
+   "page": 1,
+   "measure": 4,
+   "pitch": "C#5",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 23,
+   "page": 1,
+   "measure": 4,
+   "pitch": "B4",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 24,
+   "page": 1,
+   "measure": 4,
+   "pitch": "A4",
+   "duration_quarters": 2.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.35
+   }
+  },
+  {
+   "note_id": 25,
+   "page": 1,
+   "measure": 5,
+   "pitch": "A5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.9
+   }
+  },
+  {
+   "note_id": 26,
+   "page": 1,
+   "measure": 5,
+   "pitch": "G#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 27,
+   "page": 1,
+   "measure": 5,
+   "pitch": "F#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 28,
+   "page": 1,
+   "measure": 5,
+   "pitch": "E5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 4,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "quarto_dedo": 0.1,
+    "cruzamento": 0.9
+   }
+  },
+  {
+   "note_id": 29,
+   "page": 1,
+   "measure": 5,
+   "pitch": "D5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 30,
+   "page": 1,
+   "measure": 5,
+   "pitch": "C#5",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 31,
+   "page": 1,
+   "measure": 5,
+   "pitch": "B4",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 32,
+   "page": 1,
+   "measure": 5,
+   "pitch": "A4",
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.15
+   }
+  },
+  {
+   "note_id": 33,
+   "page": 1,
+   "measure": 6,
+   "pitch": "E5",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 4,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "quarto_dedo": 0.1
+   }
+  },
+  {
+   "note_id": 34,
+   "page": 1,
+   "measure": 6,
+   "pitch": "C#5",
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 35,
+   "page": 1,
+   "measure": 6,
+   "pitch": "A4",
+   "duration_quarters": 2.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.35
+   }
+  }
+ ],
+ "omr_warnings": [],
+ "elapsed_seconds": 0.58
+}

@@ -20,5 +20,12 @@ const text=d.methodIndex?.[id]||id;
 const old=p.querySelector(".hm-method-detail");if(old)old.remove();
 const el=document.createElement("div");el.className="hm-method-detail";el.innerHTML='<b>Método selecionado</b><p>'+esc(text)+'</p><p class="hm-note">O HERMES escolhe exercícios concretos deste método conforme a competência e depois devolve o aluno ao trecho musical.</p>';p.querySelector(".hm-lab-methods").appendChild(el);
 }
-window.HERMES_MICRO_LABS={load,open};
+async function openCatalog(){
+const d=await load();let p=document.getElementById("hermes-micro-lab");
+if(!p){p=document.createElement("section");p.id="hermes-micro-lab";p.className="hm-panel";document.body.appendChild(p);}
+const labs=(d&&d.labs)||[];
+p.innerHTML='<div class="hm-head"><div><span class="hm-kicker">LABORATÓRIO</span><h3>Técnicas isoladas</h3></div><button id="hml-close">×</button></div><p class="hm-intro">Escolha uma técnica: conceito → ouvido → gesto → método → aplicação.</p><div class="hm-lab-list">'+(labs.length?labs.map(l=>'<article class="hm-lab-card"><h4>'+esc(l.title)+'</h4><button data-lab="'+esc(l.id)+'">Abrir</button></article>').join(""):'<p class="hm-note">Nenhum laboratório disponível.</p>')+'</div>';
+p.classList.add("open");p.querySelector("#hml-close").onclick=()=>p.classList.remove("open");
+p.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>open(b.dataset.lab));}
+window.HERMES_MICRO_LABS={load,open,openCatalog};
 })();

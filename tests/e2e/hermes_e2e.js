@@ -1,0 +1,180 @@
+/* Teste de ponta a ponta do HERMES no navegador (Playwright + Chromium).
+ *
+ *   node tests/e2e/hermes_e2e.js <URL_COM_MOTOR> <URL_SO_ESTATICO> <PASTA_SAIDA>
+ *
+ * Imprime uma linha JSON por verificação: {"name": ..., "ok": true|false, "detail": ...}
+ * e termina com código 1 se alguma falhar.
+ */
+const { chromium } = require("playwright");
+const path = require("path");
+const fs = require("fs");
+
+const [, , BASE, STATIC_BASE, OUT] = process.argv;
+const ROOT = path.resolve(__dirname, "..", "..");
+const FIX = path.join(ROOT, "tests", "fixtures");
+const results = [];
+function check(name, ok, detail) { results.push({ name, ok: !!ok, detail: detail || "" }); }
+
+async function fresh(ctx, url) {
+  const p = await ctx.newPage();
+  p._errors = [];
+  p._downloads = [];
+  p.on("pageerror", (e) => p._errors.push("pageerror: " + e.message));
+  p.on("response", (r) => { if (r.status() >= 400) p._errors.push("HTTP " + r.status() + " " + r.url()); });
+  p.on("download", (d) => p._downloads.push(d));
+  p.on("dialog", (d) => { p._errors.push("dialog: " + d.message()); d.dismiss(); });
+  await p.goto(url);
+  await p.waitForFunction(() => window.HERMES_TRAINING_UI && window.HERMES_TRAINING_UI.ready && window.HERMES_TRAINING_UI.ready(), null, { timeout: 15000 });
+  return p;
+}
+
+const canvasCount = (p) => p.$$eval("#hsv-body canvas", (c) => c.length);
+// fracção de píxeis escuros na 1.ª página desenhada (detecta páginas "renderizadas" mas vazias)
+const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
+  const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+  let dark = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i] < 128) dark++;
+  return dark / (d.length / 4);
+});
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  try {
+    // 1. Carregamento e navegação principal
+    let p = await fresh(ctx, BASE + "/");
+    check("pagina_carrega_sem_erros", p._errors.length === 0, p._errors.join(" | "));
+    await p.click('.hv-nav button[data-view="plan"]');
+    check("nav_plano_abre", await p.isVisible("#hsp"), "");
+    await p.click("#hsp-close");
+    await p.click('.hv-nav button[data-view="labs"]');
+    await p.waitForTimeout(400);
+    check("nav_laboratorio_abre", await p.$eval("#hermes-micro-lab", (e) => e.classList.contains("open")).catch(() => false), p._errors.join(" | "));
+
+    // 2. Estudos: caderno Ševčík abre DENTRO do HERMES (sem download, sem sair da página)
+    await p.goto(BASE + "/"); await p.waitForTimeout(500);
+    const before = p.url();
+    await p.click('.hv-nav button[data-view="studies"]');
+    await p.click('[data-study-book="HSEV_TERCAS"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.waitForTimeout(800);
+    check("pagina_de_musica_tem_tinta", (await inkRatio(p)) > 0.002, "");
+    check("ver_caderno_no_visualizador", (await canvasCount(p)) > 0 && p.url() === before && p._downloads.length === 0,
+      `url=${p.url()} downloads=${p._downloads.length}`);
+    const [dl1] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
+    check("baixar_pdf_e_accao_separada", dl1.suggestedFilename() === "HERMES_Sevcik_Duplas_Tercas.pdf", dl1.suggestedFilename());
+    await p.screenshot({ path: path.join(OUT, "e2e_caderno.png") });
+    await p.click("#hsv-back");
+    check("voltar_regressa_aos_estudos", await p.isVisible("#ht2") && !(await p.isVisible("#hv-viewer")), "");
+    await p.click("#ht2 .ht2-close");
+
+    // 3. Lição exacta a partir de uma sessão de concerto, na página verificada, e regresso à sessão
+    await p.click('.hv-nav button[data-view="concerts"]');
+    await p.click('[data-concert="RIEDING_OP35"]');
+    await p.click('[data-session="R35-B"]');
+    await p.click('[data-open-lesson="OP2P1_04"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.waitForTimeout(600);
+    const pg = await p.$eval("#hsv-page", (e) => e.value);
+    const total = await p.$eval("#hsv-count", (e) => e.textContent);
+    check("licao_abre_na_pagina_verificada", pg === "5" && total === "26", `página=${pg} total=${total}`);
+    check("licao_mostra_intervalo", (await p.textContent("#hsv-range")).includes("5–6"), await p.textContent("#hsv-range"));
+    await p.click("#hsv-back");
+    check("voltar_regressa_a_sessao", await p.isVisible("#ht2-cycle") && !(await p.isVisible("#hv-viewer")), "");
+
+    // 4. Lição cujo PDF não está publicado: sem link quebrado
+    await p.click('[data-session="R35-A"]');
+    const brokenLinks = await p.$$eval('[data-open-lesson="OP1B1_01"]', (x) => x.length);
+    const warn = await p.textContent("#ht2-session");
+    check("licao_sem_pdf_nao_tem_link_quebrado", brokenLinks === 0 && warn.includes("PDF fora do acervo publicado"), `links=${brokenLinks}`);
+    check("trecho_pendente_mostrado_honestamente", warn.includes("PENDING_SCORE_MAPPING"), "");
+
+    // 5. Partitura da obra: carregar a edição do aluno, ver, fazer dedilhado, original vs anotado
+    await p.click('#ht2-cycle [data-act="score"]');
+    await p.waitForSelector("#hsv-file", { state: "attached" });
+    check("obra_sem_pdf_mostra_estado_vazio", (await p.textContent("#hsv-body")).includes("ainda não está no acervo"), "");
+    await p.setInputFiles("#hsv-file", path.join(FIX, "wohlfahrt_no1_other_edition.pdf"));
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    check("partitura_do_aluno_visualizada", (await canvasCount(p)) > 0, "");
+    await p.click("#hsv-fing");
+    await p.click("#hsv-go");
+    await p.waitForFunction(() => { const t = document.querySelector('.hsv-tabs [data-v="anotado"]'); return t && t.classList.contains("active"); }, null, { timeout: 240000 });
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    const vtxt = await p.textContent("#hsv-valid");
+    check("anotado_mostra_estado_de_validacao", /NÃO VALIDADO|não validado por professor/.test(vtxt) && vtxt.includes("Fonte"), vtxt.slice(0, 160));
+    check("nunca_diz_100_por_cento_correcto", !/100% correct/i.test(vtxt), "");
+    const [dl2] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
+    const annPath = path.join(OUT, "e2e_anotado.pdf");
+    await dl2.saveAs(annPath);
+    check("baixar_pdf_anotado", dl2.suggestedFilename().endsWith("_dedilhado.pdf") && fs.statSync(annPath).size > 10000, dl2.suggestedFilename());
+    await p.click('.hsv-tabs [data-v="original"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    const [dl3] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
+    const origPath = path.join(OUT, "e2e_original.pdf");
+    await dl3.saveAs(origPath);
+    const same = fs.readFileSync(origPath).equals(fs.readFileSync(path.join(FIX, "wohlfahrt_no1_other_edition.pdf")));
+    check("original_preservado_byte_a_byte", same, dl3.suggestedFilename());
+    await p.screenshot({ path: path.join(OUT, "e2e_obra_original.png") });
+    await p.click("#hsv-back");
+
+    // 6. Evidências do aluno (registo, não nota)
+    await p.click('#ht2-cycle [data-act="ev-ex"]');
+    const evtxt = await p.textContent(".ht2-ev");
+    check("evidencia_registada", evtxt.includes("Exercício praticado") && evtxt.includes("Dedilhado gerado"), evtxt.slice(0, 200));
+
+    // 7. Persistência: depois de recarregar, original e anotado continuam separados
+    await p.reload();
+    await p.waitForFunction(() => window.HERMES_TRAINING_UI && window.HERMES_TRAINING_UI.ready(), null, { timeout: 15000 });
+    await p.evaluate(() => window.HERMES_TRAINING_UI.openConcert("RIEDING_OP35"));
+    await p.click("#ht2-view-score");
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    const annEnabled = await p.$eval('.hsv-tabs [data-v="anotado"]', (b) => !b.disabled);
+    check("original_e_anotado_persistem", annEnabled, "");
+    await p.screenshot({ path: path.join(OUT, "e2e_persistencia.png") });
+    await p.close();
+
+    // 8. Janela «Fazer dedilhado» por foto -> Ver no HERMES
+    p = await fresh(ctx, BASE + "/");
+    await p.click("#hd-open");
+    await p.click('.hd-tabs button[data-tab="foto"]');
+    await p.setInputFiles("#hd-file-foto", path.join(FIX, "foto_perspectiva.jpg"));
+    await p.click("#hd-go");
+    await p.waitForSelector("#hd-result:not([hidden])", { timeout: 240000 });
+    check("foto_resultado_com_validacao", (await p.textContent("#hd-result")).includes("Fonte"), "");
+    await p.click(".hd-view");
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    check("resultado_aberto_no_hermes", await p.isVisible("#hv-viewer"), "");
+    await p.close();
+
+    // 9. Sem servidor (como no GitHub Pages): o visualizador funciona e o dedilhado explica o que falta
+    p = await fresh(ctx, STATIC_BASE + "/hermes.html");
+    await p.click('.hv-nav button[data-view="studies"]');
+    await p.click('[data-study-book="HSEV_ARCO_BASE"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    check("visualizador_funciona_sem_servidor", (await canvasCount(p)) > 0, "");
+    await p.click("#hsv-fing");
+    await p.click("#hsv-go");
+    await p.waitForFunction(() => /servidor de dedilhados não está ligado/.test(document.querySelector("#hsv-fstatus").textContent), null, { timeout: 30000 });
+    check("sem_servidor_mensagem_clara", true, await p.textContent("#hsv-fstatus"));
+    await p.close();
+
+    // 10. Telemóvel
+    const m = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    p = await fresh(m, BASE + "/");
+    await p.click('.hv-nav button[data-view="studies"]');
+    await p.click('[data-study-book="HSEV_SEXTAS"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.waitForTimeout(1500);
+    const ink = await inkRatio(p);
+    check("capa_com_fontes_padrao_renderizada", ink > 0.002, "tinta=" + ink.toFixed(4));
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    check("telemovel_sem_scroll_horizontal", sw, "");
+    await p.screenshot({ path: path.join(OUT, "e2e_telemovel.png") });
+    await m.close();
+  } catch (e) {
+    check("excepcao", false, String(e && e.stack || e).slice(0, 600));
+  }
+  await browser.close();
+  for (const r of results) console.log(JSON.stringify(r));
+  process.exit(results.every((r) => r.ok) ? 0 : 1);
+})();

@@ -1,4 +1,31 @@
 {
+ "validation": {
+  "status": "NAO_VALIDADO",
+  "label": "DEDILHADO NÃO VALIDADO",
+  "teacher_validated": false,
+  "identification": {
+   "identified": false,
+   "alignment_score": null,
+   "aligned_notes": 0,
+   "note": "Identificar a obra NÃO valida o dedilhado."
+  },
+  "source": null,
+  "printed_fingerings_in_user_pdf": 0,
+  "total_notes": 30,
+  "referenced_notes": 0,
+  "agreeing_notes": 0,
+  "reference_coverage": 0.0,
+  "computed_without_reference_matches_final": 1.0,
+  "alternative": {
+   "cost_delta": 3.07,
+   "notes_different": 4
+  },
+  "notes_needing_review": 0,
+  "limitations": [
+   "Proposta automática: deve ser revista pelo professor antes de ser considerada validada.",
+   "Sem referência de dedilhado para esta partitura: todas as notas foram calculadas."
+  ]
+ },
  "source_pdf": "tests/fixtures/g_major_scale.pdf",
  "profile": "pedagogico",
  "beam": 50,
@@ -1046,5 +1073,5 @@
   }
  ],
  "omr_warnings": [],
- "elapsed_seconds": 0.33
+ "elapsed_seconds": 0.28
 }

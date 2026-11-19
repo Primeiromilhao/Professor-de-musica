@@ -42,8 +42,39 @@ No GitHub Pages (site estático) o botão aparece, mas o processamento exige um 
 endereço em «Servidor de dedilhados», dentro da janela. Para alojar online use o `Dockerfile`
 (qualquer serviço que corra contentores: Render, Railway, Fly.io, Cloud Run…).
 
-API: `POST /api/dedilhado` (multipart: `ficheiro`, `url`, `perfil`) → `application/pdf`,
-com o resumo em `X-Resumo` (JSON em base64). Mesmo em erro devolve um PDF que explica o motivo.
+API: `POST /api/dedilhado` (multipart: `ficheiro`, `url`, `perfil`, `paginas` ex. `7-14`, `contexto`)
+→ `application/pdf`, com `X-Resumo` (JSON em base64: `resumo` + `validacao`). Mesmo em erro devolve
+um PDF que explica o motivo.
+
+### Validação (identificar a obra ≠ validar o dedilhado)
+
+O resumo começa sempre por `ESTADO DO DEDILHADO:`, que pode ser `DEDILHADO NÃO VALIDADO` ou
+`DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)`. A seguir vêm a fonte,
+a edição, quantas notas têm referência, a alternativa calculada e as limitações. O motor nunca declara
+um dedilhado validado: `teacher_validated` é sempre `false`. A 1.ª página do PDF leva um aviso discreto
+na margem.
+
+### Segurança das entradas
+
+| risco | protecção |
+|---|---|
+| SSRF | só `http(s)`; nomes internos (`localhost`, `*.local`, `*.internal`, sem domínio) e IPs não-globais são recusados; **cada redirecção é validada antes de ligar** (máx. 5) |
+| tamanho | 60 MB por download (Content-Length e leitura), 80 MB por upload, 20 fotos, 60 megapíxeis por imagem (verificado no cabeçalho, antes de descodificar), 60 páginas |
+| tempo | 30 s por operação de rede, 90 s no total por download |
+| tipos | detecção pelos bytes iniciais (PDF/JPEG/PNG/…), não pela extensão |
+| servidor | não serve `/.git`, ficheiros ocultos, `tools/`, `tests/` nem o código-fonte; ficheiros temporários em `TemporaryDirectory` (apagados no fim) |
+| protecções de terceiros | 401/402/403, CAPTCHA, paywalls e avisos legais (IMSLP) **não são contornados**: o utilizador recebe um PDF que explica o que fazer |
+
+Limitação conhecida: um ataque de DNS rebinding entre a validação e a ligação não está totalmente
+excluído (o `urllib` resolve o nome de novo). Para um servidor público, recomenda-se também uma
+regra de saída na rede (egress).
+
+### Fotografias
+
+Por ordem: EXIF (o OpenCV respeita a orientação), perspectiva (4 cantos da folha), rotação de
+90°/180° (pelas linhas do pentagrama e pelo OSD do Tesseract quando há texto), sombras, inclinação.
+A música nunca é binarizada nem apagada para melhorar o OCR; o texto só é mascarado fora das linhas
+do pentagrama e com confiança ≥ 75.
 
 No IMSLP o PDF só é entregue depois de aceitar o aviso de direitos de autor no navegador: o
 sistema não aceita esse aviso em nome do utilizador; nesse caso cole o endereço directo do PDF.
@@ -103,7 +134,7 @@ Formato de transcrição: `NOTA:duração[:fDEDO][:sCORDA][:pPOSIÇÃO][:down|up
 ## Testes
 
 ```bash
-python -m pytest -q          # 40 testes: OMR, identificação, referências, dedo, corda,
+python -m pytest -q          # 83 testes (inclui E2E no navegador): OMR, identificação, referências, dedo, corda,
                              # posição, mudança, arco, PDF, preservação visual, foto, link, servidor
 python tests/make_fixtures.py   # regenera os PDFs de teste (requer LilyPond)
 ```

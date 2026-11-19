@@ -101,7 +101,7 @@ def _bow_symbol(page: pymupdf.Page, box_pt, kind: str, lw: float) -> None:
 
 
 def annotate_pdf(src_pdf: str, out_pdf: str, staves: list[Staff], anns: list[NoteAnnotation],
-                 summary_lines: list[str] | None = None) -> None:
+                 summary_lines: list[str] | None = None, notice: str | None = None) -> None:
     doc = pymupdf.open(src_pdf)
     staff_by_idx = {s.index: s for s in staves}
     pages = sorted({a.note.page for a in anns})
@@ -112,6 +112,8 @@ def annotate_pdf(src_pdf: str, out_pdf: str, staves: list[Staff], anns: list[Not
         to_pt = page.derotation_matrix
         page_anns = sorted([a for a in anns if a.note.page == pno], key=lambda a: (a.note.staff, a.note.x))
         finger_boxes: dict[int, tuple] = {}
+        if notice and pno == pages[0]:
+            _place_notice(page, placer, zoom, notice)
 
         def pt_box(b):
             p0 = pymupdf.Point(b[0] / zoom, b[1] / zoom) * to_pt
@@ -182,6 +184,21 @@ def annotate_pdf(src_pdf: str, out_pdf: str, staves: list[Staff], anns: list[Not
         _append_summary_page(doc, summary_lines)
     doc.save(out_pdf, garbage=3, deflate=True)
     doc.close()
+
+
+def _place_notice(page: pymupdf.Page, placer: "_Placer", zoom: float, text: str) -> None:
+    """Aviso discreto na margem superior (só se houver espaço livre de tinta)."""
+    text = _latin1(text)
+    fs = 6.5
+    w_pt = pymupdf.get_text_length(text, fontname="helv", fontsize=fs) + 4
+    h_pt = fs * 1.5
+    for y_pt in (6, 12, 18):
+        box = (14 * zoom, y_pt * zoom, (14 + w_pt) * zoom, (y_pt + h_pt) * zoom)
+        if placer.free(*box):
+            placer.taken.append(box)
+            page.insert_text(pymupdf.Point(16, y_pt + fs * 1.05) * page.derotation_matrix, text, fontname="helv",
+                             fontsize=fs, color=(0.4, 0.4, 0.4), overlay=True)
+            return
 
 
 def _append_summary_page(doc: pymupdf.Document, lines: list[str]) -> None:

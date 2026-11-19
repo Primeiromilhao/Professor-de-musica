@@ -29,9 +29,18 @@ python -m violin_annotator partitura.pdf -o saida # ou pela linha de comandos
 
 Documentação: [`violin_annotator/README.md`](violin_annotator/README.md) · exemplos em [`exemplos/`](exemplos/).
 
+### Partituras dentro do HERMES
+
+- **Ver partitura / Ver lição:** abre o visualizador interno (PDF.js incluído; funciona no GitHub Pages e no telemóvel).
+- **Baixar PDF:** acção separada.
+- **Original e anotado:** cada obra guarda o *Original* e a versão *Com dedilhado* lado a lado; o original nunca é alterado.
+- **Ciclo de cada sessão de concerto:** trecho → problema → competência → dedilhado → método → exercício → retorno ao trecho.
+
+Arquitectura: [`docs/ARQUITETURA_ESTUDO.md`](docs/ARQUITETURA_ESTUDO.md) · Auditoria: [`docs/AUDITORIA_HERMES_2026-11-19.md`](docs/AUDITORIA_HERMES_2026-11-19.md).
+
 ## 🚀 Como Usar
 
-Basta abrir o ficheiro `index.html` no browser — funciona 100% offline.
+Use o site publicado, ou sirva a pasta localmente: `python -m violin_annotator.server` e abra http://localhost:8000 (inclui o motor de dedilhado). Abrir `index.html` directamente (`file://`) não funciona: o navegador bloqueia a leitura dos ficheiros JSON.
 
 ## 🌐 Acesso Online
 

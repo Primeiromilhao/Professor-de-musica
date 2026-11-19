@@ -67,8 +67,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.end_headers()
 
+    BLOCKED = ("/.", "/tests/", "/tools/", "/violin_annotator/", "/Dockerfile", "/requirements.txt")
+
     def do_GET(self):
-        path = urllib.parse.urlparse(self.path).path
+        path = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
+        if "/." in path or path.startswith(self.BLOCKED):
+            return self._json(404, {"erro": "não encontrado"})
         if path == "/api/saude":
             return self._json(200, {"ok": True, "perfis": {k: p.description for k, p in PROFILES.items()}})
         if path == "/":
@@ -95,9 +99,15 @@ class Handler(SimpleHTTPRequestHandler):
             files, fields = [(q.get("nome", "partitura"), body, ctype)], {}
         profile = fields.get("perfil") or q.get("perfil") or "pedagogico"
         url = fields.get("url", "")
+        pages = fields.get("paginas") or q.get("paginas") or ""
+        context = (fields.get("contexto") or q.get("contexto") or "")[:200]
+        if len(files) > 20:
+            return self._json(400, {"erro": "demasiados ficheiros (máximo 20)"})
         with _SLOTS:
-            res = process(files=files, url=url, profile=profile, allow_private_urls=self.allow_private_urls)
-        resumo = base64.b64encode(json.dumps({"ok": res.ok, "mensagem": res.message, "resumo": res.summary},
+            res = process(files=files, url=url, profile=profile, allow_private_urls=self.allow_private_urls,
+                          pages=pages)
+        resumo = base64.b64encode(json.dumps({"ok": res.ok, "mensagem": res.message, "resumo": res.summary,
+                                              "validacao": res.validation, "contexto": context},
                                              ensure_ascii=False).encode()).decode()
         self.send_response(200)
         self.send_header("Content-Type", "application/pdf")
@@ -122,7 +132,7 @@ class Handler(SimpleHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
-def make_server(host: str = "127.0.0.1", port: int = 8000, allow_private_urls: bool = False) -> ThreadingHTTPServer:
+def make_server(host: str = "127.0.0.1", port: int = 8000, allow_private_urls=False) -> ThreadingHTTPServer:
     handler = type("H", (Handler,), {"allow_private_urls": allow_private_urls})
     return ThreadingHTTPServer((host, port), partial(handler, directory=str(ROOT)))
 

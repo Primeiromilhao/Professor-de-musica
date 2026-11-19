@@ -176,23 +176,21 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  function submit() {
+  /* Pedido programático ao motor (usado pela janela, pelo visualizador e pelas sessões).
+   * opts: { files: [File|Blob], url: "", perfil, paginas: "7-14", contexto: "RIEDING_OP35/R35-A" }
+   * Devolve { blob, name, info } — info.validacao traz o estado do dedilhado. */
+  function request(opts) {
     var fd = new FormData();
-    fd.append("perfil", $("#hd-perfil").value);
-    if (state.tab === "link") {
-      var u = $("#hd-url").value.trim();
-      if (!/^https?:\/\//i.test(u)) { status("Cole um endereço que comece por http:// ou https://", "err"); return; }
-      fd.append("url", u);
-    } else {
-      if (!state.files.length) { status(state.tab === "pdf" ? "Escolha o PDF da partitura." : "Escolha ou tire pelo menos uma foto.", "err"); return; }
-      state.files.forEach(function (f) { fd.append("ficheiro", f, f.name); });
-    }
-    var go = $("#hd-go");
-    go.disabled = true;
-    $("#hd-result").hidden = true;
-    status('<span class="hd-spin"></span> A ler a partitura e a calcular o dedilhado… (normalmente 10–60 segundos)');
-    var ready = state.base ? Promise.resolve(state.base) : checkServer();
-    ready.then(function (base) {
+    fd.append("perfil", opts.perfil || "pedagogico");
+    if (opts.paginas) fd.append("paginas", opts.paginas);
+    if (opts.contexto) fd.append("contexto", opts.contexto);
+    if (opts.url) fd.append("url", opts.url);
+    (opts.files || []).forEach(function (f, i) {
+      fd.append("ficheiro", f, f.name || ("partitura" + (i ? "_" + i : "") + ".pdf"));
+    });
+    var ready = state.base ? Promise.resolve(state.base) : findServer().then(function (b) { state.base = b; return b; })
+      .catch(function () { throw new Error("sem servidor"); });
+    return ready.then(function (base) {
       return fetch(base + "/api/dedilhado", { method: "POST", body: fd });
     }).then(function (r) {
       if (!r.ok) return r.json().then(function (j) { throw new Error(j.erro || ("erro " + r.status)); });
@@ -201,22 +199,65 @@
       var m = /filename="([^"]+)"/.exec(cd);
       var name = m ? m[1] : "partitura_dedilhado.pdf";
       return r.blob().then(function (b) { return { blob: b, info: info, name: name }; });
-    }).then(function (res) {
+    });
+  }
+
+  function validationHtml(info) {
+    var v = info && info.validacao;
+    if (!v || !v.label) return "";
+    var src = v.source ? esc(v.source.work || "") + (v.source.edition ? " — " + esc(v.source.edition) : "") +
+      " [" + esc(v.source.license || "") + "]" : "nenhuma referência encontrada";
+    var lim = (v.limitations || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+    return '<div class="hd-valid ' + (v.status === "NAO_VALIDADO" ? "nv" : "pc") + '"><b>' + esc(v.label) + "</b>" +
+      "<span>Fonte: " + src + "</span>" +
+      (v.referenced_notes ? "<span>Referência em " + v.referenced_notes + " de " + v.total_notes +
+        " notas; coincide em " + v.agreeing_notes + ".</span>" : "<span>Todas as " + v.total_notes + " notas foram calculadas pelo motor.</span>") +
+      (v.alternative ? "<span>Alternativa calculada: " + v.alternative.notes_different + " notas diferentes (custo +" +
+        v.alternative.cost_delta + ").</span>" : "") +
+      (lim ? "<details><summary>Limitações</summary><ul>" + lim + "</ul></details>" : "") + "</div>";
+  }
+
+  function submit() {
+    var opts = { perfil: $("#hd-perfil").value, files: [] };
+    if (state.tab === "link") {
+      var u = $("#hd-url").value.trim();
+      if (!/^https?:\/\//i.test(u)) { status("Cole um endereço que comece por http:// ou https://", "err"); return; }
+      opts.url = u;
+    } else {
+      if (!state.files.length) { status(state.tab === "pdf" ? "Escolha o PDF da partitura." : "Escolha ou tire pelo menos uma foto.", "err"); return; }
+      opts.files = state.files;
+    }
+    var go = $("#hd-go");
+    go.disabled = true;
+    $("#hd-result").hidden = true;
+    status('<span class="hd-spin"></span> A ler a partitura e a calcular o dedilhado… (normalmente 10–60 segundos)');
+    request(opts).then(function (res) {
       if (state.blobUrl) URL.revokeObjectURL(state.blobUrl);
       state.blobUrl = URL.createObjectURL(res.blob);
+      state.last = res;
       var ok = res.info.ok !== false;
-      var lines = (res.info.resumo || []).slice(0, 8).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+      var lines = (res.info.resumo || []).slice(0, 10).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
       var box = $("#hd-result");
-      box.innerHTML = (ok ? '<p class="hd-ok">✓ Pronto! O PDF com o dedilhado está pronto para baixar.</p>'
+      box.innerHTML = (ok ? '<p class="hd-ok">✓ Pronto! O PDF com a proposta de dedilhado está pronto.</p>'
         : '<p class="hd-warn">Não foi possível anotar: ' + esc(res.info.mensagem || "") + '<br>O PDF explica o motivo.</p>') +
+        (ok ? validationHtml(res.info) : "") +
+        '<button type="button" class="hd-big hd-view">👁 Ver no HERMES</button>' +
         '<a class="hd-big hd-download" href="' + state.blobUrl + '" download="' + esc(res.name) + '">⬇ Baixar PDF</a>' +
-        '<a class="hd-small" href="' + state.blobUrl + '" target="_blank" rel="noopener">Abrir numa nova janela</a>' +
         (lines ? '<details><summary>Resumo da análise</summary><ul>' + lines + "</ul></details>" : "");
       box.hidden = false;
+      box.querySelector(".hd-view").addEventListener("click", function () {
+        if (!window.HERMES_VIEWER) return;
+        var orig = (opts.files && opts.files[0] && /pdf$/i.test(opts.files[0].type || opts.files[0].name)) ? opts.files[0] : null;
+        closeModal();
+        window.HERMES_VIEWER.open({ title: "Partitura com dedilhado", subtitle: res.name,
+          original: orig ? { blob: orig, name: orig.name, kind: "pdf" } : null,
+          annotated: { blob: res.blob, name: res.name, info: res.info }, show: "anotado" });
+      });
       status("");
     }).catch(function (e) {
       if (String(e && e.message) === "sem servidor") {
         status("O servidor de dedilhados não está ligado. Veja as instruções em «Servidor de dedilhados» abaixo.", "err");
+        checkServer().catch(function () {});
       } else {
         status("Falhou: " + esc(e && e.message ? e.message : e), "err");
       }
@@ -229,5 +270,6 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.HermesDedilhado = { open: openModal };
+  window.HermesDedilhado = { open: openModal, request: request, findServer: findServer,
+    validationHtml: validationHtml, esc: esc };
 })();

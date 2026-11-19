@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-11-18</encoding-date>
+      <encoding-date>2026-11-19</encoding-date>
       <software>music21 v.10.5.2</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
@@ -22,12 +22,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P74478fd471696216d0487e308a6295cf">
+    <score-part id="P6fa0a30753706849e0103c8f5775ec8e">
       <part-name />
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P74478fd471696216d0487e308a6295cf">
+  <part id="P6fa0a30753706849e0103c8f5775ec8e">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -58,7 +58,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -76,7 +76,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -95,7 +95,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -133,7 +133,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>1</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -171,7 +171,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -230,7 +230,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -247,7 +247,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -264,7 +264,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -281,7 +281,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -301,7 +301,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -339,7 +339,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -356,7 +356,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -373,7 +373,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -389,7 +389,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -407,7 +407,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>1</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -442,7 +442,7 @@
           <technical>
             <fingering alternate="no" substitution="no">0</fingering>
             <string>1</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -480,7 +480,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -498,7 +498,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -531,7 +531,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -548,7 +548,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -564,7 +564,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -587,7 +587,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -659,7 +659,7 @@
           <technical>
             <fingering alternate="no" substitution="no">0</fingering>
             <string>1</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -736,7 +736,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>1</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -752,7 +752,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>1</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -769,7 +769,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -787,7 +787,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -825,7 +825,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -842,7 +842,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>1</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -859,7 +859,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -875,7 +875,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -892,7 +892,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -925,7 +925,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -944,7 +944,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>1</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -991,7 +991,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1046,7 +1046,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1063,7 +1063,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1127,7 +1127,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1200,7 +1200,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1218,7 +1218,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1291,7 +1291,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1309,7 +1309,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1341,7 +1341,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1358,7 +1358,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1375,7 +1375,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1392,7 +1392,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1464,7 +1464,7 @@
           <technical>
             <fingering alternate="no" substitution="no">0</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1481,7 +1481,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1548,7 +1548,7 @@
           <technical>
             <fingering alternate="no" substitution="no">0</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1606,7 +1606,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1623,7 +1623,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1639,7 +1639,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1655,7 +1655,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1672,7 +1672,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1691,7 +1691,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1729,7 +1729,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1746,7 +1746,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1762,7 +1762,7 @@
           <technical>
             <fingering alternate="no" substitution="no">1</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1778,7 +1778,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1795,7 +1795,7 @@
           <technical>
             <fingering alternate="no" substitution="no">3</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>
@@ -1813,7 +1813,7 @@
           <technical>
             <fingering alternate="no" substitution="no">4</fingering>
             <string>2</string>
-            <up-bow />
+            <down-bow />
           </technical>
         </notations>
       </note>
@@ -1863,7 +1863,7 @@
           <technical>
             <fingering alternate="no" substitution="no">2</fingering>
             <string>2</string>
-            <down-bow />
+            <up-bow />
           </technical>
         </notations>
       </note>

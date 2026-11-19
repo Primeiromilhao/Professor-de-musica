@@ -1,4 +1,37 @@
 {
+ "validation": {
+  "status": "PARCIALMENTE_CORROBORADO",
+  "label": "DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+  "teacher_validated": false,
+  "identification": {
+   "identified": true,
+   "alignment_score": 1.0,
+   "aligned_notes": 217,
+   "note": "Identificar a obra NÃO valida o dedilhado."
+  },
+  "source": {
+   "reference_id": "wohlfahrt_op45_no1_schirmer1905",
+   "work": "Franz Wohlfahrt — 60 Studies, Op. 45, Book I No. 1, Allegro moderato",
+   "edition": "G. Schirmer, 1905 (plate 17549)",
+   "license": "PUBLIC_DOMAIN",
+   "category": "PEDAGOGICA"
+  },
+  "printed_fingerings_in_user_pdf": 0,
+  "total_notes": 217,
+  "referenced_notes": 21,
+  "agreeing_notes": 21,
+  "reference_coverage": 0.097,
+  "computed_without_reference_matches_final": 1.0,
+  "alternative": {
+   "cost_delta": 3.562,
+   "notes_different": 3
+  },
+  "notes_needing_review": 0,
+  "limitations": [
+   "Proposta automática: deve ser revista pelo professor antes de ser considerada validada.",
+   "A referência só indica dedilhado em 21 notas; as outras foram calculadas."
+  ]
+ },
  "source_pdf": "tests/fixtures/wohlfahrt_no1_other_edition.pdf",
  "profile": "pedagogico",
  "beam": 50,
@@ -3109,9 +3142,9 @@
    "alternative": "corda solta Mi",
    "total_cost_delta": 6.75,
    "component_delta": {
-    "quarto_dedo": -0.15,
     "desvio_referência": 6.0,
-    "cruzamento": 0.9
+    "cruzamento": 0.9,
+    "quarto_dedo": -0.15
    },
    "count_delta": {
     "cruzamento": -2,
@@ -3125,8 +3158,8 @@
    "alternative": "dedo 4 na corda Mi, ½ posição",
    "total_cost_delta": 7.824,
    "component_delta": {
-    "extensão": 2.25,
-    "mudança": 5.574
+    "mudança": 5.574,
+    "extensão": 2.25
    },
    "count_delta": {
     "mudança": -2,
@@ -3140,9 +3173,9 @@
    "alternative": "corda solta Lá",
    "total_cost_delta": 6.75,
    "component_delta": {
-    "quarto_dedo": -0.15,
     "desvio_referência": 6.0,
-    "cruzamento": 0.9
+    "cruzamento": 0.9,
+    "quarto_dedo": -0.15
    },
    "count_delta": {
     "cruzamento": -2,
@@ -7489,5 +7522,5 @@
   }
  ],
  "omr_warnings": [],
- "elapsed_seconds": 2.12
+ "elapsed_seconds": 1.6
 }

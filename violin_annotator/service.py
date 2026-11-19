@@ -25,6 +25,7 @@ class ServiceResult:
     ok: bool
     summary: list[str] = field(default_factory=list)
     message: str = ""
+    validation: dict = field(default_factory=dict)
 
 
 def _message_pdf(title: str, lines: list[str], base_pdf: Optional[bytes] = None) -> bytes:
@@ -53,8 +54,34 @@ def _wrap(s: str, n: int) -> list[str]:
     return out + [cur]
 
 
+MAX_PDF_PAGES = 60
+
+
+def parse_pages(spec: str, n_pages: int) -> list[int] | None:
+    """'3' | '7-14' | '1,3-5' (1 = primeira) -> índices 0-based. Vazio/'todas' -> None (todas)."""
+    spec = (spec or "").strip().lower()
+    if not spec or spec in ("todas", "all", "*"):
+        return None
+    out: list[int] = []
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-", 1)
+            lo, hi = int(a), int(b)
+        else:
+            lo = hi = int(part)
+        if lo < 1 or hi < lo or hi > n_pages:
+            raise InputError(f"Páginas inválidas: «{spec}» (o PDF tem {n_pages} páginas).")
+        out.extend(range(lo - 1, hi))
+    if not out:
+        return None
+    return sorted(set(out))
+
+
 def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", profile: str = "pedagogico",
-            allow_private_urls: bool = False) -> ServiceResult:
+            allow_private_urls=False, pages: str = "") -> ServiceResult:
     """files: lista de (nome, bytes, content-type). Ou ``url``. Devolve sempre um PDF."""
     files = files or []
     if profile not in PROFILES:
@@ -71,8 +98,10 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
                 if len(files) > 1:
                     notes.append("Foi recebido mais do que um ficheiro: só o primeiro PDF foi analisado.")
             elif all(k == "image" for k in kinds):
-                pdf_bytes = images_to_pdf([d for _, d, _ in files])
-                notes.append(f"{len(files)} fotografia(s) convertida(s) em PDF (iluminação corrigida e página endireitada).")
+                rep: list[str] = []
+                pdf_bytes = images_to_pdf([d for _, d, _ in files], rep)
+                notes.append(f"{len(files)} fotografia(s) convertida(s) em PDF"
+                             + (": " + "; ".join(dict.fromkeys(rep)) if rep else "") + ".")
             else:
                 raise InputError("Formato não reconhecido. Envie um PDF ou fotografias (JPG/PNG).")
         elif url:
@@ -86,20 +115,29 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
             raise InputError("Envie um PDF, uma fotografia ou um endereço.")
 
         try:
-            pymupdf.open(stream=pdf_bytes, filetype="pdf")
+            n_pages = pymupdf.open(stream=pdf_bytes, filetype="pdf").page_count
         except Exception as exc:
             pdf_bytes = None
             raise InputError("O ficheiro recebido não é um PDF válido.") from exc
+        page_list = parse_pages(pages, n_pages)
+        if (len(page_list) if page_list else n_pages) > MAX_PDF_PAGES:
+            raise InputError(f"Demasiadas páginas para analisar de uma vez (máximo {MAX_PDF_PAGES}). "
+                             "Indique as páginas do trecho.")
+        if page_list:
+            notes.append("Páginas analisadas: " + ", ".join(str(i + 1) for i in page_list))
 
         with tempfile.TemporaryDirectory() as td:
             src = Path(td) / f"{name}.pdf"
             src.write_bytes(pdf_bytes)
-            res = run(str(src), str(Path(td) / "saida"), profile=profile)
+            res = run(str(src), str(Path(td) / "saida"), profile=profile, pages=page_list)
             out = Path(res.annotated_pdf).read_bytes()
         summary = notes + res.summary
-        return ServiceResult(pdf=out, filename=f"{name}_dedilhado.pdf", ok=True, summary=summary)
+        return ServiceResult(pdf=out, filename=f"{name}_dedilhado.pdf", ok=True, summary=summary,
+                             validation=res.validation)
     except InputError as exc:
         msg = str(exc)
+    except ValueError as exc:
+        msg = f"Pedido inválido: {exc}"
     except RuntimeError as exc:
         msg = f"Não foi possível ler música nesta partitura: {exc}"
     except Exception as exc:  # nunca deixar o utilizador sem PDF

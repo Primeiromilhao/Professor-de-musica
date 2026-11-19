@@ -1,0 +1,1373 @@
+{
+ "schemaVersion": "1.0",
+ "principle": "PROBLEMA → MESTRE → MÉTODO → EXERCÍCIO → APLICAÇÃO. Não é uma pasta de PDFs: cada exercício aponta para a página verificada e para as sessões onde se aplica.",
+ "generatedBy": "tools/build_masters_library.py",
+ "problems": [
+  {
+   "id": "problema_afinação",
+   "label": "Afinação instável",
+   "cvc": [
+    "CVC_AFINACAO",
+    "CVC_ESCALAS"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_01",
+      "OP1B4_10"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_04",
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_shift",
+   "label": "Mudança de posição insegura",
+   "cvc": [
+    "CVC_MUDANCA_POSICAO",
+    "CVC_AFINACAO"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_01",
+      "OP1B4_10"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_04",
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_arco",
+   "label": "Arco inconsistente",
+   "cvc": [
+    "CVC_ARCO",
+    "CVC_COORDENACAO"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_01",
+      "OP1B4_10"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_04",
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_rapidez",
+   "label": "Passagem rápida não estabiliza",
+   "cvc": [
+    "CVC_VELOCIDADE",
+    "CVC_COORDENACAO"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_duplas",
+   "label": "Cordas duplas/acordes instáveis",
+   "cvc": [
+    "CVC_CORDAS_DUPLAS",
+    "CVC_EXTENSOES"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_01",
+      "OP1B4_19",
+      "OP1B4_21"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_coordenacao",
+   "label": "Mãos não sincronizam",
+   "cvc": [
+    "CVC_COORDENACAO",
+    "CVC_INDEPENDENCIA"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_21"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  },
+  {
+   "id": "problema_musical",
+   "label": "Técnica funciona mas a frase não comunica",
+   "cvc": [
+    "CVC_MUSICALIDADE",
+    "CVC_ARCO"
+   ],
+   "curatedRoutes": [],
+   "observedInSessions": [
+    {
+     "method": "SEVCIK_OP1_B1",
+     "exercises": [
+      "OP1B1_01"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP1_B4",
+     "exercises": [
+      "OP1B4_01",
+      "OP1B4_10",
+      "OP1B4_19"
+     ]
+    },
+    {
+     "method": "SEVCIK_OP2_P1",
+     "exercises": [
+      "OP2P1_04",
+      "OP2P1_05",
+      "OP2P1_06"
+     ]
+    }
+   ],
+   "observedBasis": "co-ocorrência: exercícios citados em sessões cujas competências coincidem com este problema. NÃO é uma rota validada; as rotas curadas pelo professor vão em curatedRoutes."
+  }
+ ],
+ "masters": [
+  {
+   "id": "SEVCIK",
+   "name": "Otakar Ševčík",
+   "type": "autor_de_metodo",
+   "role": "primeira rota de apoio técnico",
+   "methods": [
+    "SEVCIK_OP1_B1",
+    "SEVCIK_OP1_B2",
+    "SEVCIK_OP1_B3",
+    "SEVCIK_OP1_B4",
+    "SEVCIK_OP2_P1",
+    "SEVCIK_OP2_P2"
+   ]
+  },
+  {
+   "id": "WOHLFAHRT",
+   "name": "Franz Wohlfahrt",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares (iniciação)",
+   "methods": [
+    "WOHLFAHRT_OP45_B1"
+   ]
+  },
+  {
+   "id": "KAYSER",
+   "name": "Heinrich Ernst Kayser",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares",
+   "methods": [
+    "KAYSER_OP20"
+   ]
+  },
+  {
+   "id": "KREUTZER",
+   "name": "Rodolphe Kreutzer",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares",
+   "methods": [
+    "KREUTZER_42"
+   ]
+  },
+  {
+   "id": "MAZAS",
+   "name": "Jacques Féréol Mazas",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares",
+   "methods": [
+    "MAZAS_OP36"
+   ]
+  },
+  {
+   "id": "FIORILLO",
+   "name": "Federigo Fiorillo",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares",
+   "methods": [
+    "FIORILLO_36"
+   ]
+  },
+  {
+   "id": "DONT",
+   "name": "Jakob Dont",
+   "type": "autor_de_metodo",
+   "role": "estudos complementares",
+   "methods": [
+    "DONT_OP35"
+   ]
+  },
+  {
+   "id": "FLESCH",
+   "name": "Carl Flesch",
+   "type": "autor_de_metodo",
+   "role": "escalas",
+   "methods": [
+    "FLESCH_SCALE"
+   ]
+  },
+  {
+   "id": "GALAMIAN",
+   "name": "Ivan Galamian",
+   "type": "autor_de_metodo",
+   "role": "pedagogia (referência bibliográfica)",
+   "methods": [],
+   "licenseNote": "obra protegida por direitos de autor: apenas metadados"
+  },
+  {
+   "id": "PROF_PAULO_BOSÍSIO",
+   "name": "Paulo Bosísio",
+   "type": "professor_referencia",
+   "priority": 1,
+   "registryNote": "referência principal para fundamentos e construção técnica",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_EMMANUELE_BALDINI",
+   "name": "Emmanuele Baldini",
+   "type": "professor_referencia",
+   "priority": 2,
+   "registryNote": "referência principal para técnica e repertório",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_CLAUDIO_MICHELETTI",
+   "name": "Cláudio Micheletti",
+   "type": "professor_referencia",
+   "priority": 3,
+   "registryNote": "referência principal para técnica, repertório e preparação",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_CARMELO_DE_LOS_SANTOS",
+   "name": "Cármelo de los Santos",
+   "type": "professor_referencia",
+   "priority": 4,
+   "registryNote": "referência para conteúdos avançados quando a competência exigir",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_DAVI_GRATON",
+   "name": "Davi Graton",
+   "type": "professor_referencia",
+   "priority": 5,
+   "registryNote": "professor e violinista; usar quando houver material diretamente útil",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_CLAUDIO_CRUZ",
+   "name": "Cláudio Cruz",
+   "type": "professor_referencia",
+   "priority": 6,
+   "registryNote": "conteúdo avançado; não prioritário para fundamentos",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_ELISA_FUKUDA",
+   "name": "Elisa Fukuda",
+   "type": "professor_referencia",
+   "priority": 7,
+   "registryNote": "conteúdo avançado; usar conforme a competência",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_DANIEL_GUEDES",
+   "name": "Daniel Guedes",
+   "type": "professor_referencia",
+   "priority": 8,
+   "registryNote": "conteúdo técnico avançado; usar quando pertinente",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  },
+  {
+   "id": "PROF_BERNARDO_BESSLER",
+   "name": "Bernardo Bessler",
+   "type": "professor_referencia",
+   "priority": 9,
+   "registryNote": "conteúdo gratuito; usar conforme a lição",
+   "status": "PENDENTE_CURADORIA",
+   "materials": [],
+   "rule": "Só entram vídeos/textos verificados (idioma, lição, acesso gratuito)."
+  }
+ ],
+ "methods": [
+  {
+   "id": "SEVCIK_OP1_B1",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.1 — Livro 1",
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": [
+    {
+     "lessonId": "OP1B1_01",
+     "exercise": "Exercício 1",
+     "pdfPage": 1,
+     "pageEnd": null,
+     "verification": "FILE_NOT_IN_REPOSITORY",
+     "applications": [
+      {
+       "concertId": "RIEDING_OP35",
+       "sessionId": "R35-A",
+       "concert": "Rieding Op.35 — Concerto nº 2 em Si menor",
+       "session": "I — Entrada e tema",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "arco",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "RIEDING_OP34",
+       "sessionId": "R34-A",
+       "concert": "Rieding — Concerto em Sol maior Op.34",
+       "session": "I — Allegro moderato",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "arco",
+        "coordenacao"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP1B1_02",
+     "exercise": "Exercício 2",
+     "pdfPage": 2,
+     "pageEnd": null,
+     "verification": "FILE_NOT_IN_REPOSITORY",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B1_03",
+     "exercise": "Exercício 3",
+     "pdfPage": 3,
+     "pageEnd": null,
+     "verification": "FILE_NOT_IN_REPOSITORY",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B1_04",
+     "exercise": "Exercício 4",
+     "pdfPage": 4,
+     "pageEnd": null,
+     "verification": "FILE_NOT_IN_REPOSITORY",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B1_05",
+     "exercise": "Exercício 5",
+     "pdfPage": 5,
+     "pageEnd": null,
+     "verification": "FILE_NOT_IN_REPOSITORY",
+     "applications": []
+    }
+   ]
+  },
+  {
+   "id": "SEVCIK_OP1_B2",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.1 — Livro 2",
+   "levels": [
+    "L3",
+    "L4"
+   ],
+   "localPdf": "methods/Sevcik_Op1_Book2.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "SEVCIK_OP1_B3",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.1 — Livro 3",
+   "levels": [
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "localPdf": "methods/Sevcik_Op1_Book3.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "SEVCIK_OP1_B4",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.1 — Livro 4",
+   "levels": [
+    "L4",
+    "L5",
+    "L6"
+   ],
+   "localPdf": "methods/Sevcik_Op1_Book4.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": [
+    {
+     "lessonId": "OP1B4_01",
+     "exercise": "Exercício 1 — Octaves",
+     "pdfPage": 1,
+     "pageEnd": 2,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "BRUCH_OP26",
+       "sessionId": "B26-A",
+       "concert": "Bruch — Concerto nº 1 em Sol menor Op.26",
+       "session": "I — Vorspiel",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "musicalidade",
+        "fraseado",
+        "mudancas_posicao"
+       ]
+      },
+      {
+       "concertId": "LALO_OP21",
+       "sessionId": "L21-A",
+       "concert": "Lalo — Symphonie espagnole Op.21",
+       "session": "I — Allegro non troppo",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "mudancas_posicao"
+       ]
+      },
+      {
+       "concertId": "TCHAIKOVSKY_OP35",
+       "sessionId": "T35-A",
+       "concert": "Tchaikovsky — Concerto em Ré maior Op.35",
+       "session": "I — Allegro moderato",
+       "priority": "1ª opção",
+       "competencies": [
+        "mudancas_posicao",
+        "afinacao",
+        "mao_esquerda",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "WIENIAWSKI_OP22",
+       "sessionId": "W22-A",
+       "concert": "Wieniawski — Concerto nº 2 em Ré menor Op.22",
+       "session": "I — Allegro moderato",
+       "priority": "1ª opção",
+       "competencies": [
+        "mudancas_posicao",
+        "afinacao",
+        "mao_esquerda",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "BEETHOVEN_OP61",
+       "sessionId": "BE61-A",
+       "concert": "Beethoven — Concerto em Ré maior Op.61",
+       "session": "I — Allegro ma non troppo",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "afinacao",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "BACH_CHACONNE",
+       "sessionId": "BC-A",
+       "concert": "Bach — Chaconne da Partita nº 2 BWV 1004",
+       "session": "Chaconne — Abertura e tema",
+       "priority": "1ª opção",
+       "competencies": [
+        "mao_esquerda",
+        "afinacao"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP1B4_10",
+     "exercise": "Exercício 10 — Sixths",
+     "pdfPage": 21,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "ACCOLAY_NO1",
+       "sessionId": "A1-A",
+       "concert": "Accolay — Concerto nº 1 em Lá menor",
+       "session": "I — Tema e entrada",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "arco",
+        "mudancas_posicao"
+       ]
+      },
+      {
+       "concertId": "SIBELIUS_OP47",
+       "sessionId": "S47-A",
+       "concert": "Sibelius — Concerto em Ré menor Op.47",
+       "session": "I — Allegro moderato",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "mudancas_posicao",
+        "musicalidade",
+        "fraseado"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP1B4_12",
+     "exercise": "Exercício 12 — Tenths",
+     "pdfPage": 26,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B4_19",
+     "exercise": "Exercício 19 — Pizzicato for the left hand",
+     "pdfPage": 36,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "BACH_CHACONNE",
+       "sessionId": "BC-C",
+       "concert": "Bach — Chaconne da Partita nº 2 BWV 1004",
+       "session": "Chaconne — Reintegração",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "resistencia",
+        "mao_esquerda"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP1B4_21",
+     "exercise": "Exercício 21 — Exercises in Harmonics",
+     "pdfPage": 39,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "BACH_CHACONNE",
+       "sessionId": "BC-B",
+       "concert": "Bach — Chaconne da Partita nº 2 BWV 1004",
+       "session": "Chaconne — Variações",
+       "priority": "1ª opção",
+       "competencies": [
+        "mao_esquerda"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP1B4_23",
+     "exercise": "Exercício 23 — Major Scales in Thirds",
+     "pdfPage": 41,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    }
+   ]
+  },
+  {
+   "id": "SEVCIK_OP2_P1",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.2 — Parte 1",
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "localPdf": "methods/Sevcik_Op2_Part1.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": [
+    {
+     "lessonId": "OP2P1_01",
+     "exercise": "Exercício 1 — How to Hold the Bow",
+     "pdfPage": 1,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP2P1_02",
+     "exercise": "Exercício 2 — How to Guide the Bow",
+     "pdfPage": 1,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP2P1_03",
+     "exercise": "Exercício 3 — Whole notes with 57 variations",
+     "pdfPage": 2,
+     "pageEnd": 4,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP2P1_04",
+     "exercise": "Exercício 4 — Half-notes with 75 variations",
+     "pdfPage": 5,
+     "pageEnd": 6,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "RIEDING_OP35",
+       "sessionId": "R35-B",
+       "concert": "Rieding Op.35 — Concerto nº 2 em Si menor",
+       "session": "II — Tema cantabile",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "musicalidade",
+        "fraseado"
+       ]
+      },
+      {
+       "concertId": "SEITZ_OP22",
+       "sessionId": "S22-B",
+       "concert": "Seitz Op.22 nº5 — Concerto de Estudante",
+       "session": "II — Cantabile",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "musicalidade",
+        "fraseado"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV356",
+       "sessionId": "V356-B",
+       "concert": "Vivaldi RV356 — Concerto em Lá menor",
+       "session": "II — Largo",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "musicalidade",
+        "fraseado"
+       ]
+      },
+      {
+       "concertId": "HAYDN_HOB_VIIA4",
+       "sessionId": "H4-B",
+       "concert": "Haydn Hob.VIIa:4 — Concerto em Sol maior",
+       "session": "II — Adagio",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "musicalidade",
+        "fraseado"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV310",
+       "sessionId": "V310-B",
+       "concert": "Vivaldi RV310 — Concerto em Sol maior",
+       "session": "II — Largo",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "musicalidade",
+        "fraseado",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "ACCOLAY_NO1",
+       "sessionId": "A1-B",
+       "concert": "Accolay — Concerto nº 1 em Lá menor",
+       "session": "II — Cantabile",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "MOZART_K216",
+       "sessionId": "K216-B",
+       "concert": "Mozart — Concerto nº 3 em Sol maior K.216",
+       "session": "II — Adagio",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "BRUCH_OP26",
+       "sessionId": "B26-B",
+       "concert": "Bruch — Concerto nº 1 em Sol menor Op.26",
+       "session": "II — Adagio",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "MENDELSSOHN_OP64",
+       "sessionId": "M64-B",
+       "concert": "Mendelssohn — Concerto em Mi menor Op.64",
+       "session": "II — Andante",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "SIBELIUS_OP47",
+       "sessionId": "S47-B",
+       "concert": "Sibelius — Concerto em Ré menor Op.47",
+       "session": "II — Adagio di molto",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "TCHAIKOVSKY_OP35",
+       "sessionId": "T35-B",
+       "concert": "Tchaikovsky — Concerto em Ré maior Op.35",
+       "session": "II — Canzonetta",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "WIENIAWSKI_OP22",
+       "sessionId": "W22-B",
+       "concert": "Wieniawski — Concerto nº 2 em Ré menor Op.22",
+       "session": "II — Romance",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "afinacao",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "BRAHMS_OP77",
+       "sessionId": "BR77-A",
+       "concert": "Brahms — Concerto em Ré maior Op.77",
+       "session": "I — Allegro non troppo",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "BRAHMS_OP77",
+       "sessionId": "BR77-B",
+       "concert": "Brahms — Concerto em Ré maior Op.77",
+       "session": "II — Adagio",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "afinacao",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "BEETHOVEN_OP61",
+       "sessionId": "BE61-B",
+       "concert": "Beethoven — Concerto em Ré maior Op.61",
+       "session": "II — Larghetto",
+       "priority": "1ª opção",
+       "competencies": [
+        "musicalidade",
+        "fraseado",
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "RIEDING_OP34",
+       "sessionId": "R34-B",
+       "concert": "Rieding — Concerto em Sol maior Op.34",
+       "session": "II — Andante",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "musicalidade",
+        "fraseado",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "VIOTTI_OP22",
+       "sessionId": "V22-B",
+       "concert": "Viotti — Concerto nº 22 em Lá menor G.97",
+       "session": "II — Adagio",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "musicalidade",
+        "fraseado",
+        "afinacao"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP2P1_05",
+     "exercise": "Exercício 5 — Détaché and springing bow",
+     "pdfPage": 7,
+     "pageEnd": 14,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "SEITZ_OP22",
+       "sessionId": "S22-A",
+       "concert": "Seitz Op.22 nº5 — Concerto de Estudante",
+       "session": "I — Tema",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV356",
+       "sessionId": "V356-A",
+       "concert": "Vivaldi RV356 — Concerto em Lá menor",
+       "session": "I — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "HAYDN_HOB_VIIA4",
+       "sessionId": "H4-A",
+       "concert": "Haydn Hob.VIIa:4 — Concerto em Sol maior",
+       "session": "I — Tema",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "mudancas_posicao"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV310",
+       "sessionId": "V310-A",
+       "concert": "Vivaldi RV310 — Concerto em Sol maior",
+       "session": "I — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "MOZART_K216",
+       "sessionId": "K216-A",
+       "concert": "Mozart — Concerto nº 3 em Sol maior K.216",
+       "session": "I — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "LALO_OP21",
+       "sessionId": "L21-B",
+       "concert": "Lalo — Symphonie espagnole Op.21",
+       "session": "III — Intermezzo",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "ritmo",
+        "musicalidade",
+        "fraseado"
+       ]
+      },
+      {
+       "concertId": "VIOTTI_OP22",
+       "sessionId": "V22-A",
+       "concert": "Viotti — Concerto nº 22 em Lá menor G.97",
+       "session": "I — Moderato",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "afinacao",
+        "coordenacao"
+       ]
+      }
+     ]
+    },
+    {
+     "lessonId": "OP2P1_06",
+     "exercise": "Exercício 6 — Eighth-notes with 214 bowing variations",
+     "pdfPage": 15,
+     "pageEnd": 20,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": [
+      {
+       "concertId": "RIEDING_OP35",
+       "sessionId": "R35-C",
+       "concert": "Rieding Op.35 — Concerto nº 2 em Si menor",
+       "session": "III — Passagem rápida",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "SEITZ_OP22",
+       "sessionId": "S22-C",
+       "concert": "Seitz Op.22 nº5 — Concerto de Estudante",
+       "session": "III — Final",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV356",
+       "sessionId": "V356-C",
+       "concert": "Vivaldi RV356 — Concerto em Lá menor",
+       "session": "III — Presto",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "HAYDN_HOB_VIIA4",
+       "sessionId": "H4-C",
+       "concert": "Haydn Hob.VIIa:4 — Concerto em Sol maior",
+       "session": "III — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "mudancas_posicao",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "VIVALDI_RV310",
+       "sessionId": "V310-C",
+       "concert": "Vivaldi RV310 — Concerto em Sol maior",
+       "session": "III — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "ACCOLAY_NO1",
+       "sessionId": "A1-C",
+       "concert": "Accolay — Concerto nº 1 em Lá menor",
+       "session": "III — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "mudancas_posicao",
+        "afinacao"
+       ]
+      },
+      {
+       "concertId": "MOZART_K216",
+       "sessionId": "K216-C",
+       "concert": "Mozart — Concerto nº 3 em Sol maior K.216",
+       "session": "III — Rondeau",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "BRUCH_OP26",
+       "sessionId": "B26-C",
+       "concert": "Bruch — Concerto nº 1 em Sol menor Op.26",
+       "session": "III — Finale",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "MENDELSSOHN_OP64",
+       "sessionId": "M64-A",
+       "concert": "Mendelssohn — Concerto em Mi menor Op.64",
+       "session": "I — Allegro molto appassionato",
+       "priority": "1ª opção",
+       "competencies": [
+        "afinacao",
+        "coordenacao",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "MENDELSSOHN_OP64",
+       "sessionId": "M64-C",
+       "concert": "Mendelssohn — Concerto em Mi menor Op.64",
+       "session": "III — Allegretto non troppo / Allegro molto vivace",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "LALO_OP21",
+       "sessionId": "L21-C",
+       "concert": "Lalo — Symphonie espagnole Op.21",
+       "session": "V — Rondo",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "resistencia",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "SIBELIUS_OP47",
+       "sessionId": "S47-C",
+       "concert": "Sibelius — Concerto em Ré menor Op.47",
+       "session": "III — Allegro ma non tanto",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "resistencia",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "TCHAIKOVSKY_OP35",
+       "sessionId": "T35-C",
+       "concert": "Tchaikovsky — Concerto em Ré maior Op.35",
+       "session": "III — Finale",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "resistencia",
+        "coordenacao"
+       ]
+      },
+      {
+       "concertId": "WIENIAWSKI_OP22",
+       "sessionId": "W22-C",
+       "concert": "Wieniawski — Concerto nº 2 em Ré menor Op.22",
+       "session": "III — La Cadenza / Finale",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "resistencia",
+        "mao_esquerda"
+       ]
+      },
+      {
+       "concertId": "BRAHMS_OP77",
+       "sessionId": "BR77-C",
+       "concert": "Brahms — Concerto em Ré maior Op.77",
+       "session": "III — Allegro giocoso",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "coordenacao",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "BEETHOVEN_OP61",
+       "sessionId": "BE61-C",
+       "concert": "Beethoven — Concerto em Ré maior Op.61",
+       "session": "III — Rondo",
+       "priority": "1ª opção",
+       "competencies": [
+        "arco",
+        "coordenacao",
+        "resistencia"
+       ]
+      },
+      {
+       "concertId": "RIEDING_OP34",
+       "sessionId": "R34-C",
+       "concert": "Rieding — Concerto em Sol maior Op.34",
+       "session": "III — Allegro",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "arco"
+       ]
+      },
+      {
+       "concertId": "VIOTTI_OP22",
+       "sessionId": "V22-C",
+       "concert": "Viotti — Concerto nº 22 em Lá menor G.97",
+       "session": "III — Agitato assai",
+       "priority": "1ª opção",
+       "competencies": [
+        "velocidade",
+        "coordenacao",
+        "arco"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SEVCIK_OP2_P2",
+   "author": "SEVCIK",
+   "label": "Ševčík Op.2 — Parte 2",
+   "levels": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "localPdf": "methods/Sevcik_Op2_Part2.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "WOHLFAHRT_OP45_B1",
+   "author": "WOHLFAHRT",
+   "label": "Wohlfahrt Op.45 — Livro 1",
+   "levels": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "localPdf": "methods/Wohlfahrt_Op45_Book1.pdf",
+   "status": "PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "KAYSER_OP20",
+   "author": "KAYSER",
+   "label": "Kayser Op.20",
+   "levels": [
+    "L3"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "KREUTZER_42",
+   "author": "KREUTZER",
+   "label": "Kreutzer 42",
+   "levels": [
+    "L4",
+    "L5",
+    "L6"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "MAZAS_OP36",
+   "author": "MAZAS",
+   "label": "Mazas Op.36",
+   "levels": [
+    "L4"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "FIORILLO_36",
+   "author": "FIORILLO",
+   "label": "Fiorillo Op.3",
+   "levels": [
+    "L5",
+    "L6"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "DONT_OP35",
+   "author": "DONT",
+   "label": "Dont Op.35",
+   "levels": [
+    "L5",
+    "L6"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  },
+  {
+   "id": "FLESCH_SCALE",
+   "author": "FLESCH",
+   "label": "Flesch — Das Skalensystem",
+   "levels": [
+    "L5",
+    "L6"
+   ],
+   "localPdf": null,
+   "status": "SEM_PDF_LOCAL",
+   "exercises": []
+  }
+ ]
+}

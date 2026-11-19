@@ -40,6 +40,7 @@ class RunResult:
     n_notes: int
     n_review: int
     audit: dict = field(default_factory=dict)
+    validation: dict = field(default_factory=dict)
 
 
 def _default_string(midi: int) -> Optional[int]:
@@ -277,9 +278,14 @@ def run(pdf_path: str, out_dir: str, profile: str = "pedagogico", beam: int = DE
         summary.append("Nenhuma referência adequada encontrada na biblioteca: solução calculada pelo motor.")
     if printed:
         summary.append(f"Dedilhados já impressos na partitura reconhecidos: {len(printed)} (usados como referência).")
-    if agreement is not None:
-        summary.append(f"Concordância da solução final com as referências: {agreement:.0%}; "
-                       f"solução puramente calculada coincide com a final em {comp_vs_final:.0%} das notas.")
+    validation = build_validation(melody, final, sols, priors, agreement, identified, printed, ref_checks,
+                                  chord_skipped, comp_vs_final)
+    summary.insert(0, f"ESTADO DO DEDILHADO: {validation['label']}")
+    if validation["referenced_notes"]:
+        summary.append(f"Referência cobre {validation['referenced_notes']} de {validation['total_notes']} notas "
+                       f"({validation['reference_coverage']:.0%}); nessas notas a proposta coincide em "
+                       f"{validation['agreeing_notes']}. As restantes {validation['total_notes'] - validation['referenced_notes']} "
+                       f"notas foram calculadas pelo motor.")
     if ref_checks:
         summary.append(f"Indicações de referência rejeitadas por inviabilidade física: {len(ref_checks)}.")
     summary.append(f"Mudanças de posição: {final.shifts()}; golpes de arco: {len(strokes)}; "
@@ -292,6 +298,7 @@ def run(pdf_path: str, out_dir: str, profile: str = "pedagogico", beam: int = DE
         summary.append(f"Compasso {n.measure + 1}, {midi_name(n.midi, score.key_fifths)}: {e['text']}")
 
     audit = {
+        "validation": validation,
         "source_pdf": pdf_path, "profile": profile, "beam": beam, "tempo_bpm": bpm, "tempo_source": tempo_src,
         "key_fifths": score.key_fifths, "key_confidence": score.key_confidence,
         "identification": {
@@ -315,7 +322,8 @@ def run(pdf_path: str, out_dir: str, profile: str = "pedagogico", beam: int = DE
     }
 
     annotated = out / f"{stem}_anotado.pdf"
-    annotate_pdf(pdf_path, str(annotated), score.staves, anns, summary_lines=summary)
+    annotate_pdf(pdf_path, str(annotated), score.staves, anns, summary_lines=summary,
+                 notice=f"HERMES · proposta automática de dedilhado · {validation['label']}")
     audit_path = out / f"{stem}_auditoria.json"
     audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
@@ -342,7 +350,67 @@ def run(pdf_path: str, out_dir: str, profile: str = "pedagogico", beam: int = DE
     return RunResult(original_pdf=str(original_copy), annotated_pdf=str(annotated), audit_json=str(audit_path),
                      musicxml=str(xml_path), summary=summary, identified=identified.ref.id if identified else None,
                      agreement_with_reference=agreement, n_notes=len(melody),
-                     n_review=sum(1 for n in melody if n.needs_review()), audit=audit)
+                     n_review=sum(1 for n in melody if n.needs_review()), audit=audit, validation=validation)
+
+
+VALIDATION_LABELS = {
+    "NAO_VALIDADO": "DEDILHADO NÃO VALIDADO",
+    "PARCIALMENTE_CORROBORADO": "DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+}
+
+
+def build_validation(melody, final, sols, priors, agreement, identified, printed, ref_checks, chord_skipped,
+                     comp_vs_final) -> dict:
+    """Separa IDENTIFICAÇÃO DA OBRA de VALIDAÇÃO DO DEDILHADO.
+
+    O motor nunca declara um dedilhado "validado": isso cabe ao professor. No
+    máximo diz que a proposta coincide com a referência nas notas em que a
+    referência tem informação — e quantas são.
+    """
+    total = len(final.steps)
+    ref_ids = [s.note_id for s in final.steps if s.note_id in priors]
+    agreeing = 0
+    for s in final.steps:
+        pr = priors.get(s.note_id)
+        if pr and (pr.finger is None or s.cand.finger == pr.finger) and (pr.string is None or s.cand.string == pr.string):
+            agreeing += 1
+    status = "PARCIALMENTE_CORROBORADO" if ref_ids and agreeing else "NAO_VALIDADO"
+    alt = None
+    if len(sols) > 1:
+        diff = sum(1 for a, b in zip(final.steps, sols[1].steps)
+                   if (a.cand.string, a.cand.finger, a.hand) != (b.cand.string, b.cand.finger, b.hand))
+        alt = {"cost_delta": round(sols[1].cost - final.cost, 3), "notes_different": diff}
+    review = sum(1 for n in melody if n.needs_review())
+    limits = ["Proposta automática: deve ser revista pelo professor antes de ser considerada validada."]
+    if not ref_ids:
+        limits.append("Sem referência de dedilhado para esta partitura: todas as notas foram calculadas.")
+    elif len(ref_ids) < total:
+        limits.append(f"A referência só indica dedilhado em {len(ref_ids)} notas; as outras foram calculadas.")
+    if review:
+        limits.append(f"{review} notas lidas com baixa confiança (marcadas com '?' no PDF).")
+    if chord_skipped:
+        limits.append("Cordas dobradas/acordes: só a nota superior recebeu dedilhado.")
+    if ref_checks:
+        limits.append(f"{len(ref_checks)} indicações da referência eram fisicamente impossíveis e foram ignoradas.")
+    src = None
+    if identified:
+        m = identified.ref.meta
+        src = {"reference_id": identified.ref.id, "work": f"{m.get('composer', '')} — {m.get('work', '')} {m.get('movement', '')}".strip(),
+               "edition": m.get("source", {}).get("edition"), "license": identified.ref.license_class,
+               "category": identified.ref.category}
+    return {
+        "status": status, "label": VALIDATION_LABELS[status],
+        "teacher_validated": False,
+        "identification": {"identified": bool(identified),
+                           "alignment_score": round(identified.score, 3) if identified else None,
+                           "aligned_notes": identified.coverage if identified else 0,
+                           "note": "Identificar a obra NÃO valida o dedilhado."},
+        "source": src, "printed_fingerings_in_user_pdf": len(printed),
+        "total_notes": total, "referenced_notes": len(ref_ids), "agreeing_notes": agreeing,
+        "reference_coverage": round(len(ref_ids) / total, 3) if total else 0.0,
+        "computed_without_reference_matches_final": round(comp_vs_final, 3),
+        "alternative": alt, "notes_needing_review": review, "limitations": limits,
+    }
 
 
 def _bow_with_canonical(bow_notes: list[BowNote], al: Alignment, spq: float) -> tuple[list[BowNote], int]:

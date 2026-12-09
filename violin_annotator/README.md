@@ -20,6 +20,44 @@ Saída (pasta `saida/`):
 Opções: `--perfil pedagogico|tecnico|cantabile|concerto`, `--beam 50` (K do Beam Search),
 `--paginas 3,4`, `--armacao 2` (forçar armação), `--tempo 96`.
 
+## Propostas, trecho e indicação de corda (dez. 2026)
+
+- **Duas propostas** em cada pedido (um PDF por proposta, separadores no visualizador):
+  - **Mais confortável:** menos mudanças, sem extensões, mão estável; a referência é só uma sugestão.
+  - **Escola / época:** segue com força os dedilhados das edições de referência da biblioteca. Onde não há
+    referência, aplica regras gerais da época (barroco, clássico ou romântico). A época vem da obra
+    identificada ou é escolhida pelo utilizador; quando não é identificada, o rótulo di-lo.
+- **Dedo + corda:** cada nota leva o dedo (1–4, 0 = corda solta) e, ao lado, a corda em numeração romana
+  (I = Mi, II = Lá, III = Ré, IV = Sol), por exemplo «4 II».
+- **Linha de corda:** quando uma passagem fica 4 ou mais notas na mesma corda, aparece por baixo da pauta
+  «III ·········┐» até à última nota nessa corda. Dentro da linha, as notas mostram só o dedo.
+- **Só um trecho:** no visualizador, «✂ Seleccionar trecho» e arrastar sobre a partitura (pode haver
+  vários). O motor analisa a música inteira e anota só o trecho.
+- **Violino + piano:** só a pauta superior de cada sistema (o violino) é analisada.
+- **Robustez:** uma nota fora da tessitura do violino (erro de leitura) já não interrompe a análise; fica
+  assinalada para revisão.
+
+API: `variantes=confortavel,escola`, `epoca=auto|barroco|classico|romantico`, `cordas=todas|mudancas`,
+`trecho=[{"pagina":1,"x0":…,"y0":…,"x1":…,"y1":…}]` (fracções da página), `formato=json`. Com JSON, a
+resposta traz `variantes[]` com `pdf_base64`, `validacao` e `resumo`.
+
+CLI: `python -m violin_annotator partitura.pdf --propostas confortavel,escola --epoca auto --corda todas`
+
+### Ligar o motor (o GitHub Pages não o executa)
+
+- **Windows:** duplo clique em `INICIAR_HERMES.bat`. Na primeira vez instala as dependências (precisa do Python 3).
+- **Mac/Linux:** `./iniciar_hermes.sh`.
+
+Abre-se http://localhost:8000 com o HERMES completo e o dedilhado a funcionar.
+
+### Referências: o que existe e o que não existe
+
+O motor procura primeiro na **biblioteca de referências do HERMES** (`reference_library/`) e nos dedilhados
+já impressos no PDF do utilizador. **Ainda não pesquisa na Internet**: o IMSLP e outros acervos exigem
+aceitar avisos legais e as edições com dedilhado estão em digitalizações que teriam de ser lidas e
+verificadas. Cada edição acrescentada à biblioteca (com licença verificada) melhora a proposta
+«Escola / época» dessa obra.
+
 ## Na plataforma: botão «Fazer dedilhado»
 
 No topo da plataforma HERMES (`hermes.html`) há um botão em destaque **🎻 Fazer dedilhado**.
@@ -134,7 +172,7 @@ Formato de transcrição: `NOTA:duração[:fDEDO][:sCORDA][:pPOSIÇÃO][:down|up
 ## Testes
 
 ```bash
-python -m pytest -q          # 83 testes (inclui E2E no navegador): OMR, identificação, referências, dedo, corda,
+python -m pytest -q          # 94 testes (inclui E2E no navegador e loop das Escalas): OMR, identificação, referências, dedo, corda,
                              # posição, mudança, arco, PDF, preservação visual, foto, link, servidor
 python tests/make_fixtures.py   # regenera os PDFs de teste (requer LilyPond)
 ```

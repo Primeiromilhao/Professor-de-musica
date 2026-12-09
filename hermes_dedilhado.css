@@ -66,3 +66,10 @@ body.hd-lock{overflow:hidden}
 .hd-valid.pc{background:#eef6ff;border:1px solid #9cc3ea;color:#123a63}
 .hd-valid ul{margin:6px 0 0;padding-left:18px}
 .hd-view{width:100%;box-sizing:border-box;background:#e6f1ef;color:#0f554d;box-shadow:0 4px 0 #9cc1b9}
+.hd-props{border:1px solid #dfe7e4;border-radius:12px;padding:10px 12px;margin:14px 0 0;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.hd-props legend{font-weight:800;font-size:13px;padding:0 4px}
+.hd-props label{display:flex;gap:6px;align-items:baseline}
+.hd-inline select{font:14px Inter,sans-serif;padding:6px 8px;border:1.5px solid #cbd8d4;border-radius:8px}
+.hd-variant{display:flex;flex-direction:column;gap:6px;border:1px solid #dfe7e4;border-radius:12px;padding:10px;background:#fff}
+.hd-variant>span{font-size:12.5px;color:#4a5753}
+ol.hd-help{padding-left:18px}

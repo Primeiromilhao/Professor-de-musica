@@ -48,3 +48,14 @@ body.hsv-lock{overflow:hidden}
   .hsv-zoom{display:none}
   .hsv-body{padding:8px}
 }
+/* selecção de trecho e propostas */
+.hsv-actions #hsv-sel.hsv-on{background:#ffd166!important;border-color:#c9971f!important;font-weight:800}
+.hsv-selecting .hsv-page{cursor:crosshair;touch-action:none}
+.hsv-selbox{position:absolute;border:2px dashed #c0392b;background:rgba(255,209,102,.22);border-radius:4px;pointer-events:none}
+.hsv-selbox span{position:absolute;left:4px;top:-18px;font:700 11px Inter,sans-serif;color:#c0392b;background:#fff;padding:0 4px;border-radius:4px}
+.hsv-selbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#fff8e1;border-bottom:1px solid #f0d58a;font-size:13px}
+.hsv-selbar[hidden]{display:none}
+.hsv-props{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #dfe7e4;border-radius:10px;padding:6px 10px}
+.hsv-props legend{font-weight:700;font-size:12px;padding:0 4px}
+.hsv-props label{display:flex;gap:4px;align-items:center;font-weight:600}
+.hsv-desc{margin:0 0 6px;font-size:13px;color:#4a5753}

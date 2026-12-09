@@ -98,6 +98,30 @@ def detect_staves(bw: np.ndarray, page_no: int, scale: float, first_index: int) 
     return staves, lines_mask
 
 
+def group_systems(bw: np.ndarray, staves: list[Staff]) -> list[list[Staff]]:
+    """Agrupa pentagramas em sistemas: dois pentagramas seguidos pertencem ao mesmo sistema
+    quando uma linha vertical os une no início (linha de sistema / chaveta do piano)."""
+    if not staves:
+        return []
+    systems = [[staves[0]]]
+    h, w = bw.shape
+    for a, b in zip(staves, staves[1:]):
+        sp = a.spacing
+        y0, y1 = int(a.bottom) + 2, int(b.top) - 1
+        joined = False
+        if y1 > y0 and b.top - a.bottom < 12 * sp:
+            x0 = int(max(0, min(a.x0, b.x0) - 2.0 * sp))
+            x1 = int(min(w, max(a.x0, b.x0) + 0.6 * sp))
+            band = bw[y0:y1, x0:x1]
+            if band.size and (band.mean(axis=0) > 0.9).any():
+                joined = True
+        if joined:
+            systems[-1].append(b)
+        else:
+            systems.append([b])
+    return systems
+
+
 def remove_staff_lines(bw: np.ndarray, staves: list[Staff], line_thickness: int) -> np.ndarray:
     """Remove as linhas do pentagrama preservando símbolos que as cruzam.
 
@@ -146,14 +170,19 @@ class Head:
     score: float = 1.0
 
 
-def _holes(img: np.ndarray, max_area: float) -> np.ndarray:
-    """Máscara das pequenas regiões brancas totalmente fechadas (ex.: interior de mínimas)."""
+def _holes(img: np.ndarray, max_area: float, sp: float | None = None) -> np.ndarray:
+    """Máscara das pequenas regiões brancas totalmente fechadas (ex.: interior de mínimas).
+
+    Com ``sp``, só conta a forma de interior de cabeça (compacta, ≤ ~1,2 × 1,0 espaços):
+    rectângulos fechados por hastes, vigas e linhas da pauta não são cabeças ocas."""
     inv = (1 - img).astype(np.uint8)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
     small = np.zeros(n, dtype=bool)
     for i in range(1, n):
         x, y, w, h, a = stats[i]
         if a <= max_area and x > 0 and y > 0 and x + w < img.shape[1] and y + h < img.shape[0]:
+            if sp is not None and (w > 1.2 * sp or h > 1.0 * sp or a < 0.35 * w * h):
+                continue
             small[i] = True
     return small[lab].astype(np.uint8)
 
@@ -177,28 +206,53 @@ def detect_heads(bw: np.ndarray, nostaff: np.ndarray, staves: list[Staff]) -> li
 def _detect_heads_group(bw: np.ndarray, nostaff: np.ndarray, group: list[Staff], all_staves: list[Staff]) -> list[Head]:
     heads: list[Head] = []
     sp = float(np.median([s.spacing for s in group]))
-    holes = _holes(bw, max_area=0.6 * sp * sp)
+    # interior das cabeças ocas: na imagem original (cabeça num espaço) e sem linhas de pauta
+    # (cabeça EM CIMA de uma linha, cujo interior a linha dividia em duas metades)
+    holes = _holes(bw, max_area=0.6 * sp * sp, sp=sp) | _holes(nostaff, max_area=0.6 * sp * sp, sp=sp)
     filled_img = nostaff | holes
     kw = max(3, int(round(sp * 0.75)))
     kh = max(3, int(round(sp * 0.62)))
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kw, kh))
     opened = cv2.morphologyEx(filled_img, cv2.MORPH_OPEN, kernel)
+    opened_plain = None   # abertura SEM preencher buracos (só para a alternativa abaixo)
+
+    def plain_heads(x, y, w, h):
+        """Alternativa: um "buraco" falso (linhas + hastes + viga) colou cabeças vizinhas.
+        Nessa zona, procurar só cabeças cheias, sem preencher buracos."""
+        nonlocal opened_plain
+        if opened_plain is None:
+            opened_plain = cv2.morphologyEx(nostaff, cv2.MORPH_OPEN, kernel)
+        sub = opened_plain[y:y + h, x:x + w]
+        m, lab2, st2, _ = cv2.connectedComponentsWithStats(sub, connectivity=8)
+        for j in range(1, m):
+            x2, y2, w2, h2, a2 = st2[j]
+            if 0.8 * sp <= w2 <= 1.7 * sp and 0.6 * sp <= h2 <= 1.4 * sp:
+                stf = _nearest_staff(all_staves, y + y2 + h2 / 2)
+                if stf is not None and stf in group:
+                    heads.append(Head(x=x + x2 + w2 / 2, y=y + y2 + h2 / 2, w=float(w2), h=float(h2), filled=True,
+                                      fill_ratio=float(nostaff[y + y2:y + y2 + h2, x + x2:x + x2 + w2].mean()), staff=stf))
+
     n, lab, stats, cents = cv2.connectedComponentsWithStats(opened, connectivity=8)
     for i in range(1, n):
         x, y, w, h, a = stats[i]
-        if w < 0.8 * sp or w > 2.0 * sp or h < 0.6 * sp:
+        if w < 0.8 * sp or h < 0.6 * sp:
             continue
         staff = _nearest_staff(all_staves, y + h / 2)
         if staff is None or staff not in group:
             continue
-        extent = a / float(w * h)
         hf = holes[y:y + h, x:x + w].mean()
+        if w > 2.0 * sp:
+            if hf >= 0.03 and h <= 2.2 * sp:
+                plain_heads(x, y, w, h)
+            continue
+        extent = a / float(w * h)
         if 0.06 <= hf < 0.24 and not (hf >= 0.15 and h >= 0.9 * sp and w <= 1.5 * sp):
+            plain_heads(x, y, w, h)
             continue  # buraco parcial: espaço fechado entre vigas/hastes/linhas
         if 0.06 <= hf < 0.24:
             hf = 0.24  # mínima atravessada por linha suplementar
-        if hf >= 0.24 and (extent > 0.86 or w > 1.5 * sp or h > 1.5 * sp):
-            continue  # região rectangular fechada (barras/linhas), não é cabeça oca  # região rectangular fechada (barras/linhas), não é cabeça oca
+        if hf >= 0.24 and (extent > 0.86 or w > 2.0 * sp or h > 1.5 * sp):
+            continue  # região rectangular fechada (barras/linhas), não é cabeça oca
         # Cabeças empilhadas (acordes) — dividir verticalmente.
         k = max(1, int(round(h / (1.05 * sp))))
         if h > 1.5 * sp:
@@ -213,6 +267,18 @@ def _detect_heads_group(bw: np.ndarray, nostaff: np.ndarray, group: list[Staff],
             heads.append(Head(x=x + w / 2, y=(yy0 + yy1) / 2, w=float(w), h=float(yy1 - yy0),
                               filled=hole_frac < 0.06, fill_ratio=fr, staff=staff))
     return heads
+
+
+def _isolated(nostaff: np.ndarray, hd: "Head") -> bool:
+    """Uma semibreve não tem haste nem viga: à sua volta (0,6 espaços) quase não há tinta."""
+    sp = hd.staff.spacing
+    H, W = nostaff.shape
+    x0, x1 = int(max(0, hd.x - hd.w / 2 - 0.6 * sp)), int(min(W, hd.x + hd.w / 2 + 0.6 * sp))
+    y0, y1 = int(max(0, hd.y - hd.h / 2 - 0.6 * sp)), int(min(H, hd.y + hd.h / 2 + 0.6 * sp))
+    ring = nostaff[y0:y1, x0:x1].astype(np.float32).copy()
+    hx0, hy0 = int(hd.x - hd.w / 2 - x0), int(hd.y - hd.h / 2 - y0)
+    ring[max(0, hy0):hy0 + int(hd.h) + 1, max(0, hx0):hx0 + int(hd.w) + 1] = 0
+    return float(ring.mean()) < 0.06
 
 
 def _nearest_staff(staves: list[Staff], y: float) -> Staff | None:
@@ -670,6 +736,15 @@ def extract_score(pdf_path: str, pages: list[int] | None = None, key_override: i
         if not staves:
             warnings.append(f"página {pno + 1}: nenhum pentagrama detectado")
             continue
+        systems = group_systems(bw, staves)
+        if any(len(sy) > 1 for sy in systems):
+            # violino + piano (ou várias pautas): só a pauta superior de cada sistema é o violino
+            keep = [sy[0] for sy in systems]
+            warnings.append(f"página {pno + 1}: partitura com várias pautas por sistema (ex.: violino e piano); "
+                            f"analisada só a pauta superior de cada sistema ({len(keep)} de {len(staves)}).")
+            for i, st in enumerate(keep):
+                st.index = len(staves_all) + i
+            staves = keep
         sp = float(np.median([s.spacing for s in staves]))
         if not page.get_text("words") and shutil.which("tesseract"):
             bw = _mask_ocr_words(gray, bw, staves)
@@ -682,6 +757,10 @@ def extract_score(pdf_path: str, pages: list[int] | None = None, key_override: i
             # cabeças sem haste só são aceites se forem semibreves (ocas e largas)
             if hd.stem_dir == 0 and (hd.filled or hd.w < 1.15 * hd.staff.spacing):
                 continue
+            if not hd.filled and hd.stem_dir != 0 and hd.w > 1.55 * hd.staff.spacing:
+                continue  # mínima demasiado larga: espaço fechado entre vigas/hastes
+            if not hd.filled and hd.stem_dir == 0 and not _isolated(nostaff, hd):
+                continue  # "semibreve" encostada a vigas/hastes: não é nota
             hd.beams = count_beams(nostaff, hd) if hd.filled else 0
             hd.dotted = detect_dot(nostaff, hd)
             good.append(hd)

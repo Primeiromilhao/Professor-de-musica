@@ -383,6 +383,13 @@
       onload: () => { pronto = true; estado("Som de violino real carregado — pronto a tocar."); botoesTocar(); },
       onerror: () => estado("Não consegui carregar as gravações do violino (sem internet?)."),
     }).connect(eq);
+    criarAuxiliares();
+  }
+
+  // Metrónomo e bordão: recriados ao parar, para cancelar os cliques já agendados no futuro.
+  function criarAuxiliares() {
+    if (clique) clique.dispose();
+    if (bordao) bordao.dispose();
     clique = new Tone.Synth({ oscillator: { type: "triangle" }, envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.01 }, volume: -12 }).toDestination();
     bordao = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.6, decay: 0, sustain: 1, release: 0.8 }, volume: -22 }).toDestination();
   }
@@ -400,6 +407,11 @@
     if (marcada) marcada.classList.add("atual");
   }
 
+  /* Reprodução.
+   * Cada passagem agenda TODAS as suas notas com a hora exacta de áudio no instante em que começa
+   * (tm + deslocamento). A repetição seguinte começa exactamente quando a última nota termina:
+   * acabou a última nota, conta-se o seu valor e recomeça-se de imediato, sem pausa extra.
+   * (O loop do Tone.Transport com loopStart/loopEnd perdia as primeiras notas de cada repetição.) */
   async function tocar() {
     if (!pronto) return;
     await Tone.start();
@@ -412,28 +424,28 @@
       t += 4 * beat;
     }
     const inicio = t;
-    const bordoes = [];
-    let tonicaAtual = null;
-    eventos.forEach((ev, i) => {
-      const dur = ev.dur;
-      if (cfg.bordao && (i === 0 || eventos[i - 1].fim)) bordoes.push([t, ev.midi]);   // bordão na tónica de cada secção
-      T.schedule((tm) => {
-        violino.triggerAttackRelease(Tone.Frequency(ev.midi, "midi").toFrequency(), dur * (ev.fim ? 1 : 1.04), tm, ev.fim ? 0.75 : 0.8);
-        Tone.Draw.schedule(() => marcar(ev), tm);
-      }, t);
-      t += dur;
+    // deslocamentos dentro de uma passagem
+    let off = 0;
+    const plano = eventos.map((ev, i) => {
+      const x = { ev: ev, off: off, bordao: cfg.bordao && (i === 0 || eventos[i - 1].fim) };
+      off += ev.dur;
+      return x;
     });
-    const fim = t + beat;                     // 1 tempo de pausa antes de repetir
-    if (cfg.metronomo) for (let b = inicio, i = 0; b < t - 1e-6; b += beat, i++) {
-      T.schedule((tm) => clique.triggerAttackRelease(i % 4 === 0 ? "C7" : "G6", 0.03, tm), b);
-    }
-    bordoes.forEach(([tb, m]) => T.schedule((tm) => {
-      if (tonicaAtual !== null) bordao.setNote(Tone.Frequency(m, "midi").toFrequency(), tm);
-      else bordao.triggerAttack(Tone.Frequency(m, "midi").toFrequency(), tm);
-      tonicaAtual = m;
-    }, tb));
-    T.schedule((tm) => Tone.Draw.schedule(() => { if (!cfg.repetir) parar(); else marcar(null); }, tm), fim - 0.05);
-    if (cfg.repetir) { T.loop = true; T.loopStart = inicio; T.loopEnd = fim; } else T.loop = false;
+    const duracao = off;                                  // fim exacto da última nota
+    const passagem = (tm) => {
+      plano.forEach((x) => {
+        const ev = x.ev, quando = tm + x.off;
+        violino.triggerAttackRelease(Tone.Frequency(ev.midi, "midi").toFrequency(), ev.dur * (ev.fim ? 1 : 1.04), quando, ev.fim ? 0.75 : 0.8);
+        Tone.Draw.schedule(() => marcar(ev), quando);
+        if (x.bordao) bordao.triggerAttack(Tone.Frequency(ev.midi, "midi").toFrequency(), quando);
+      });
+      if (cfg.metronomo) for (let b = 0, i = 0; b < duracao - 1e-6; b += beat, i++) {
+        clique.triggerAttackRelease(i % 4 === 0 ? "C7" : "G6", 0.03, tm + b);
+      }
+      if (!cfg.repetir) Tone.Draw.schedule(() => parar(), tm + duracao);
+    };
+    if (cfg.repetir) T.scheduleRepeat(passagem, duracao, inicio);
+    else T.scheduleOnce(passagem, inicio);
     T.start();
     aTocar = true;
     botoesTocar();
@@ -443,8 +455,9 @@
   function parar() {
     const T = Tone.Transport;
     T.stop(); T.cancel(0); T.loop = false;
-    if (violino) violino.releaseAll();
+    if (violino) violino.releaseAll();                    // também cancela as notas já agendadas
     if (bordao) bordao.triggerRelease();
+    if (clique || bordao) criarAuxiliares();              // descarta cliques/bordões agendados
     marcar(null);
     if (aTocar) estado("Parado.");
     aTocar = false;

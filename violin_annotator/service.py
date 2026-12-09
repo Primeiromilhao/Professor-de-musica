@@ -5,6 +5,7 @@ existe) seguido de uma página que explica o que aconteceu.
 """
 from __future__ import annotations
 
+import json
 import tempfile
 import traceback
 from dataclasses import dataclass, field
@@ -26,6 +27,7 @@ class ServiceResult:
     summary: list[str] = field(default_factory=list)
     message: str = ""
     validation: dict = field(default_factory=dict)
+    variants: list = field(default_factory=list)   # [{id, label, description, pdf (bytes), validation, summary, filename}]
 
 
 def _message_pdf(title: str, lines: list[str], base_pdf: Optional[bytes] = None) -> bytes:
@@ -80,8 +82,45 @@ def parse_pages(spec: str, n_pages: int) -> list[int] | None:
     return sorted(set(out))
 
 
+VARIANTS = {
+    "confortavel": {"id": "confortavel", "label": "Mais confortável", "profile": "confortavel"},
+    "escola": {"id": "escola", "label": "Escola / época", "profile": "auto_era"},
+}
+
+
+def _variant_plan(variantes, epoca: str) -> list[dict]:
+    ids = [v for v in (variantes or []) if v in VARIANTS]
+    plan = []
+    for vid in ids:
+        v = dict(VARIANTS[vid])
+        if vid == "escola" and epoca in ("barroco", "classico", "romantico"):
+            v["profile"] = epoca
+            v["label"] = f"Escola / época ({ {'barroco': 'barroco', 'classico': 'clássico', 'romantico': 'romântico'}[epoca] })"
+        plan.append(v)
+    return plan
+
+
+def parse_selection(trecho) -> list[dict] | None:
+    if not trecho:
+        return None
+    data = json.loads(trecho) if isinstance(trecho, str) else trecho
+    if isinstance(data, dict):
+        data = [data]
+    out = []
+    for r in data[:20]:
+        r = {k: r[k] for k in ("pagina", "x0", "y0", "x1", "y1")}
+        for k in ("x0", "y0", "x1", "y1"):
+            r[k] = min(1.0, max(0.0, float(r[k])))
+        r["pagina"] = int(r["pagina"])
+        if abs(r["x1"] - r["x0"]) < 0.01 or abs(r["y1"] - r["y0"]) < 0.005:
+            raise InputError("O trecho seleccionado é demasiado pequeno.")
+        out.append(r)
+    return out or None
+
+
 def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", profile: str = "pedagogico",
-            allow_private_urls=False, pages: str = "") -> ServiceResult:
+            allow_private_urls=False, pages: str = "", variantes=None, epoca: str = "auto",
+            trecho=None, cordas: str = "todas") -> ServiceResult:
     """files: lista de (nome, bytes, content-type). Ou ``url``. Devolve sempre um PDF."""
     files = files or []
     if profile not in PROFILES:
@@ -119,6 +158,12 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
         except Exception as exc:
             pdf_bytes = None
             raise InputError("O ficheiro recebido não é um PDF válido.") from exc
+        selection = parse_selection(trecho)
+        if selection:
+            for r in selection:
+                if not 1 <= r["pagina"] <= n_pages:
+                    raise InputError(f"O trecho está na página {r['pagina']}, mas o PDF tem {n_pages} páginas.")
+            pages = ""   # com trecho, analisa-se a música inteira (contexto) e anota-se só o trecho
         page_list = parse_pages(pages, n_pages)
         if (len(page_list) if page_list else n_pages) > MAX_PDF_PAGES:
             raise InputError(f"Demasiadas páginas para analisar de uma vez (máximo {MAX_PDF_PAGES}). "
@@ -129,11 +174,20 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
         with tempfile.TemporaryDirectory() as td:
             src = Path(td) / f"{name}.pdf"
             src.write_bytes(pdf_bytes)
-            res = run(str(src), str(Path(td) / "saida"), profile=profile, pages=page_list)
+            plan = _variant_plan(variantes, epoca)
+            res = run(str(src), str(Path(td) / "saida"), profile=profile, pages=page_list,
+                      variants=plan or None, selection=selection,
+                      string_mode="todas" if cordas != "mudancas" else "mudancas")
             out = Path(res.annotated_pdf).read_bytes()
+            variants = []
+            for v in res.variants if plan else []:
+                variants.append({"id": v["id"], "label": v["label"], "description": v["description"],
+                                 "pdf": Path(v["annotated_pdf"]).read_bytes(), "validation": v["validation"],
+                                 "summary": notes + v["summary"], "filename": f"{name}_dedilhado_{v['id']}.pdf"})
         summary = notes + res.summary
-        return ServiceResult(pdf=out, filename=f"{name}_dedilhado.pdf", ok=True, summary=summary,
-                             validation=res.validation)
+        fname = variants[0]["filename"] if variants else f"{name}_dedilhado.pdf"
+        return ServiceResult(pdf=out, filename=fname, ok=True, summary=summary,
+                             validation=res.validation, variants=variants)
     except InputError as exc:
         msg = str(exc)
     except ValueError as exc:

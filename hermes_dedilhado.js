@@ -70,21 +70,29 @@
       '<input type="url" id="hd-url" placeholder="https://.../partitura.pdf" autocomplete="off"></label>' +
       '<small>Se for uma página web, o sistema procura o PDF dentro dela e descarrega-o.</small></div>' +
       '<div id="hd-chosen" class="hd-chosen"></div>' +
-      '<label class="hd-field">Estilo do dedilhado<select id="hd-perfil">' +
-      '<option value="pedagogico">Pedagógico — seguro e estável</option>' +
-      '<option value="tecnico">Técnico — económico e rápido</option>' +
-      '<option value="cantabile">Cantabile — homogéneo e expressivo</option>' +
-      '<option value="concerto">Concerto — projecção e performance</option></select></label>' +
+      '<fieldset class="hd-props"><legend>Propostas de dedilhado</legend>' +
+      '<label><input type="checkbox" id="hd-v-conf" checked> <b>Mais confortável</b> — menos mudanças, mão estável</label>' +
+      '<label><input type="checkbox" id="hd-v-esc" checked> <b>Escola / época</b> — segue as edições de referência e o estilo</label>' +
+      '<label class="hd-inline">Época <select id="hd-epoca"><option value="auto">automática (pela obra identificada)</option>' +
+      '<option value="barroco">Barroco</option><option value="classico">Clássico</option><option value="romantico">Romântico</option>' +
+      '</select></label></fieldset>' +
+      '<label class="hd-field">Corda<select id="hd-cordas"><option value="todas">dedo + corda em numeração romana (ex.: 4 II)</option>' +
+      '<option value="mudancas">só indicar a corda quando muda</option></select></label>' +
+      '<p class="hd-help">Para dedilhar só um trecho: use «👁 Ver» depois de carregar a partitura e «✂ Seleccionar trecho».</p>' +
       '<button id="hd-go" class="hd-big hd-go" type="button">Fazer dedilhado</button>' +
       '<div id="hd-status" class="hd-status" aria-live="polite"></div>' +
       '<div id="hd-result" class="hd-result" hidden></div>' +
-      '<details class="hd-server"><summary>Servidor de dedilhados</summary>' +
+      '<details class="hd-server"><summary>Como ligar o motor de dedilhado</summary>' +
       '<p id="hd-server-state">A verificar…</p>' +
-      '<label class="hd-field">Endereço do servidor<input id="hd-server-url" type="url" placeholder="http://localhost:8000"></label>' +
-      '<button type="button" id="hd-server-save" class="hd-small">Guardar e testar</button>' +
-      '<p class="hd-help">O motor corre em Python. No computador, dentro da pasta do projecto: ' +
-      '<code>pip install -r requirements.txt</code> e <code>python -m violin_annotator.server</code>, ' +
-      'e abra <code>http://localhost:8000</code>.</p></details>' +
+      '<p class="hd-help">O dedilhado é calculado por um programa (o «motor») que tem de estar a funcionar num computador. ' +
+      'O site no GitHub Pages só mostra as páginas: <b>não consegue correr o motor sozinho</b>.</p>' +
+      '<ol class="hd-help"><li><b>Windows:</b> descarregue o projecto do GitHub (botão «Code» → «Download ZIP»), descompacte e ' +
+      'faça duplo clique em <code>INICIAR_HERMES.bat</code>. Na primeira vez instala o que falta (precisa do Python 3 instalado).</li>' +
+      '<li><b>Mac/Linux:</b> no terminal, dentro da pasta: <code>./iniciar_hermes.sh</code>.</li>' +
+      '<li>Abre-se <code>http://localhost:8000</code> com o HERMES completo e o botão de dedilhado a funcionar. ' +
+      'Deixe a janela preta aberta enquanto usa.</li></ol>' +
+      '<label class="hd-field">Endereço do motor (se estiver noutro computador/servidor)<input id="hd-server-url" type="url" placeholder="http://localhost:8000"></label>' +
+      '<button type="button" id="hd-server-save" class="hd-small">Guardar e testar</button></details>' +
       '</div></div>');
     document.body.appendChild(m);
     m.addEventListener("click", function (e) { if (e.target === m) closeModal(); });
@@ -179,12 +187,22 @@
   /* Pedido programático ao motor (usado pela janela, pelo visualizador e pelas sessões).
    * opts: { files: [File|Blob], url: "", perfil, paginas: "7-14", contexto: "RIEDING_OP35/R35-A" }
    * Devolve { blob, name, info } — info.validacao traz o estado do dedilhado. */
+  function b64ToBlob(b64, type) {
+    var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: type || "application/pdf" });
+  }
+
+  /* Pedido ao motor (janela, visualizador e sessões).
+   * opts: { files, url, perfil, paginas, trecho (JSON), variantes: "confortavel,escola", epoca, cordas, contexto }
+   * Com «variantes» a resposta traz várias propostas: { variants: [{id, label, description, blob, name, info}], info } */
   function request(opts) {
     var fd = new FormData();
     fd.append("perfil", opts.perfil || "pedagogico");
-    if (opts.paginas) fd.append("paginas", opts.paginas);
-    if (opts.contexto) fd.append("contexto", opts.contexto);
-    if (opts.url) fd.append("url", opts.url);
+    ["paginas", "contexto", "url", "trecho", "variantes", "epoca", "cordas"].forEach(function (k) {
+      if (opts[k]) fd.append(k, opts[k]);
+    });
+    if (opts.variantes) fd.append("formato", "json");
     (opts.files || []).forEach(function (f, i) {
       fd.append("ficheiro", f, f.name || ("partitura" + (i ? "_" + i : "") + ".pdf"));
     });
@@ -194,6 +212,17 @@
       return fetch(base + "/api/dedilhado", { method: "POST", body: fd });
     }).then(function (r) {
       if (!r.ok) return r.json().then(function (j) { throw new Error(j.erro || ("erro " + r.status)); });
+      if (opts.variantes) {
+        return r.json().then(function (j) {
+          var info = { ok: j.ok, mensagem: j.mensagem, resumo: j.resumo, validacao: j.validacao };
+          var variants = (j.variantes || []).map(function (v) {
+            return { id: v.id, label: v.nome, description: v.descricao, name: v.ficheiro, blob: b64ToBlob(v.pdf_base64),
+              info: { ok: j.ok, mensagem: j.mensagem, resumo: v.resumo, validacao: v.validacao, descricao: v.descricao } };
+          });
+          return { info: info, variants: variants, blob: variants[0] && variants[0].blob,
+            name: variants[0] && variants[0].name };
+        });
+      }
       var info = decodeResumo(r.headers.get("X-Resumo")) || {};
       var cd = r.headers.get("Content-Disposition") || "";
       var m = /filename="([^"]+)"/.exec(cd);
@@ -218,7 +247,11 @@
   }
 
   function submit() {
-    var opts = { perfil: $("#hd-perfil").value, files: [] };
+    var variantes = [];
+    if ($("#hd-v-conf").checked) variantes.push("confortavel");
+    if ($("#hd-v-esc").checked) variantes.push("escola");
+    if (!variantes.length) { status("Escolha pelo menos uma proposta.", "err"); return; }
+    var opts = { variantes: variantes.join(","), epoca: $("#hd-epoca").value, cordas: $("#hd-cordas").value, files: [] };
     if (state.tab === "link") {
       var u = $("#hd-url").value.trim();
       if (!/^https?:\/\//i.test(u)) { status("Cole um endereço que comece por http:// ou https://", "err"); return; }
@@ -230,33 +263,39 @@
     var go = $("#hd-go");
     go.disabled = true;
     $("#hd-result").hidden = true;
-    status('<span class="hd-spin"></span> A ler a partitura e a calcular o dedilhado… (normalmente 10–60 segundos)');
+    status('<span class="hd-spin"></span> A ler a partitura, procurar referências e calcular as propostas… (20–90 segundos)');
     request(opts).then(function (res) {
-      if (state.blobUrl) URL.revokeObjectURL(state.blobUrl);
-      state.blobUrl = URL.createObjectURL(res.blob);
+      (state.urls || []).forEach(function (u) { URL.revokeObjectURL(u); });
+      state.urls = [];
       state.last = res;
       var ok = res.info.ok !== false;
-      var lines = (res.info.resumo || []).slice(0, 10).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
       var box = $("#hd-result");
-      box.innerHTML = (ok ? '<p class="hd-ok">✓ Pronto! O PDF com a proposta de dedilhado está pronto.</p>'
-        : '<p class="hd-warn">Não foi possível anotar: ' + esc(res.info.mensagem || "") + '<br>O PDF explica o motivo.</p>') +
-        (ok ? validationHtml(res.info) : "") +
-        '<button type="button" class="hd-big hd-view">👁 Ver no HERMES</button>' +
-        '<a class="hd-big hd-download" href="' + state.blobUrl + '" download="' + esc(res.name) + '">⬇ Baixar PDF</a>' +
-        (lines ? '<details><summary>Resumo da análise</summary><ul>' + lines + "</ul></details>" : "");
+      var html = ok ? '<p class="hd-ok">✓ Pronto! ' + res.variants.length + ' proposta(s) de dedilhado.</p>'
+        : '<p class="hd-warn">Não foi possível anotar: ' + esc(res.info.mensagem || "") + '<br>O PDF explica o motivo.</p>';
+      res.variants.forEach(function (v) {
+        var url = URL.createObjectURL(v.blob);
+        state.urls.push(url);
+        html += '<div class="hd-variant"><b>' + esc(v.label) + "</b>" + (v.description ? "<span>" + esc(v.description) + "</span>" : "") +
+          (ok ? validationHtml(v.info) : "") +
+          '<a class="hd-big hd-download" href="' + url + '" download="' + esc(v.name) + '">⬇ Baixar PDF — ' + esc(v.label) + "</a></div>";
+      });
+      html += '<button type="button" class="hd-big hd-view">👁 Ver no HERMES (original e propostas)</button>';
+      var lines = (res.info.resumo || []).slice(0, 10).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+      if (lines) html += '<details><summary>Resumo da análise</summary><ul>' + lines + "</ul></details>";
+      box.innerHTML = html;
       box.hidden = false;
       box.querySelector(".hd-view").addEventListener("click", function () {
         if (!window.HERMES_VIEWER) return;
-        var orig = (opts.files && opts.files[0] && /pdf$/i.test(opts.files[0].type || opts.files[0].name)) ? opts.files[0] : null;
+        var f0 = opts.files && opts.files[0];
+        var orig = f0 ? { blob: f0, name: f0.name, kind: /^image\//.test(f0.type) ? "image" : "pdf" } : null;
         closeModal();
-        window.HERMES_VIEWER.open({ title: "Partitura com dedilhado", subtitle: res.name,
-          original: orig ? { blob: orig, name: orig.name, kind: "pdf" } : null,
-          annotated: { blob: res.blob, name: res.name, info: res.info }, show: "anotado" });
+        window.HERMES_VIEWER.open({ title: "Partitura com dedilhado", subtitle: (f0 && f0.name) || opts.url || "",
+          original: orig, variants: res.variants, show: res.variants[0] ? res.variants[0].id : "original" });
       });
       status("");
     }).catch(function (e) {
       if (String(e && e.message) === "sem servidor") {
-        status("O servidor de dedilhados não está ligado. Veja as instruções em «Servidor de dedilhados» abaixo.", "err");
+        status("O motor de dedilhado não está ligado. Veja abaixo «Como ligar o motor de dedilhado».", "err");
         checkServer().catch(function () {});
       } else {
         status("Falhou: " + esc(e && e.message ? e.message : e), "err");

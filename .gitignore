@@ -21,3 +21,7 @@ node_modules/
 !tools/*.py
 .pytest_cache/
 saida/
+
+# lançadores do motor (versionados)
+!INICIAR_HERMES.bat
+.venv/

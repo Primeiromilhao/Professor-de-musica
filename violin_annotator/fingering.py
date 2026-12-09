@@ -49,7 +49,35 @@ PROFILES = {
                         open_long=1.0, fourth=0.0, cross=0.8, cross_skip=2.0, cross_in_slur=0.8,
                         stretch=0.9, slide_same_finger=1.2, ref_weight=4.0,
                         description="Projecção e performance: aceita posições altas e mudanças."),
+    # --- propostas do HERMES ---------------------------------------------------------------
+    "confortavel": Profile("confortavel", shift_fixed=4.5, shift_dist=0.45, pos_height=0.7, open_string=0.0,
+                           open_long=0.3, fourth=0.35, cross=0.7, cross_skip=2.2, cross_in_slur=0.5,
+                           stretch=3.0, slide_same_finger=4.0, ref_weight=2.0,
+                           description="Mais confortável: menos mudanças, sem extensões, mão estável; "
+                                       "a referência é só uma sugestão."),
+    # Época: regras técnicas gerais (não citações de uma escola concreta); a referência pesa muito.
+    "barroco": Profile("barroco", shift_fixed=3.0, shift_dist=0.35, pos_height=0.9, open_string=0.05,
+                       open_long=0.2, fourth=0.1, cross=0.4, cross_skip=1.4, cross_in_slur=0.3,
+                       stretch=1.8, slide_same_finger=8.0, ref_weight=12.0,
+                       description="Barroco: posições baixas (1.ª–3.ª), cordas soltas e cruzamentos aceites, "
+                                   "mudanças raras."),
+    "classico": Profile("classico", shift_fixed=3.2, shift_dist=0.3, pos_height=0.6, open_string=0.35,
+                        open_long=0.6, fourth=0.1, cross=0.7, cross_skip=1.8, cross_in_slur=0.6,
+                        stretch=1.4, slide_same_finger=3.0, ref_weight=12.0,
+                        description="Clássico: clareza e articulação; mudanças nas mudanças de arco, "
+                                    "cordas soltas moderadas."),
+    "romantico": Profile("romantico", shift_fixed=2.0, shift_dist=0.2, pos_height=0.25, open_string=1.0,
+                         open_long=1.5, fourth=0.0, cross=1.2, cross_skip=2.5, cross_in_slur=1.3,
+                         stretch=1.0, slide_same_finger=2.5, ref_weight=12.0,
+                         description="Romântico: timbre homogéneo numa corda, evita cordas soltas, "
+                                     "mudanças expressivas aceites."),
 }
+
+VARIANT_LABELS = {
+    "confortavel": "Mais confortável",
+    "escola": "Escola / época",
+}
+ERA_PROFILES = ("barroco", "classico", "romantico")
 
 
 @dataclass

@@ -33,5 +33,7 @@
   "canonical_musicxml": "score.musicxml",
   "verification": "Transcrito a partir do OMR do próprio sistema e verificado visualmente compasso a compasso contra a digitalização.",
   "slurs_transcribed": true,
-  "bowings_transcribed": false
+  "bowings_transcribed": false,
+  "period": "romantico",
+  "period_note": "Franz Wohlfahrt (1833–1884); edição G. Schirmer 1905."
 }

@@ -19,7 +19,12 @@
 Entrega o PDF de uma partitura de violino e recebe o mesmo PDF anotado com dedilhados,
 cordas, posições, mudanças de posição e arcadas:
 
-Na plataforma: botão **🎻 Fazer dedilhado** no topo — aceita **PDF**, **foto** ou **link** e devolve sempre um PDF.
+Na plataforma: botão **🎻 Fazer dedilhado** no topo — aceita **PDF**, **foto** ou **link** e devolve sempre PDF,
+com **duas propostas** (mais confortável · escola/época), **dedo + corda em numeração romana** («4 II»),
+**linhas de corda** («III ·····┐») e a opção de **dedilhar só um trecho** seleccionado na partitura.
+
+**Ligar o motor:** Windows → duplo clique em `INICIAR_HERMES.bat`; Mac/Linux → `./iniciar_hermes.sh`
+(o site no GitHub Pages não consegue correr o motor sozinho).
 
 ```bash
 pip install -r requirements.txt

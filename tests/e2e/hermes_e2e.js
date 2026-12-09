@@ -98,13 +98,15 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     // 5. Partitura da obra: carregar a edição do aluno, ver, fazer dedilhado, original vs anotado
     await p.click('#ht2-cycle [data-act="score"]');
     await p.waitForSelector("#hsv-file", { state: "attached" });
-    check("obra_sem_pdf_mostra_estado_vazio", (await p.textContent("#hsv-body")).includes("ainda não está no acervo"), "");
+    check("obra_sem_pdf_mostra_estado_vazio", (await p.textContent("#hsv-body")).includes("Primeiro, a partitura"), "");
     await p.setInputFiles("#hsv-file", path.join(FIX, "wohlfahrt_no1_other_edition.pdf"));
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
     check("partitura_do_aluno_visualizada", (await canvasCount(p)) > 0, "");
     await p.click("#hsv-fing");
     await p.click("#hsv-go");
-    await p.waitForFunction(() => { const t = document.querySelector('.hsv-tabs [data-v="anotado"]'); return t && t.classList.contains("active"); }, null, { timeout: 240000 });
+    await p.waitForFunction(() => { const t = document.querySelector('.hsv-tabs [data-v="confortavel"]'); return t && t.classList.contains("active"); }, null, { timeout: 300000 });
+    const tabs = await p.$$eval(".hsv-tabs button", (b) => b.map((x) => x.textContent));
+    check("duas_propostas_em_separadores", tabs[0] === "Original" && tabs.includes("Mais confortável") && tabs.some((t) => t.startsWith("Escola / época")), tabs.join(" | "));
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
     const vtxt = await p.textContent("#hsv-valid");
     check("anotado_mostra_estado_de_validacao", /NÃO VALIDADO|não validado por professor/.test(vtxt) && vtxt.includes("Fonte"), vtxt.slice(0, 160));
@@ -112,7 +114,11 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     const [dl2] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
     const annPath = path.join(OUT, "e2e_anotado.pdf");
     await dl2.saveAs(annPath);
-    check("baixar_pdf_anotado", dl2.suggestedFilename().endsWith("_dedilhado.pdf") && fs.statSync(annPath).size > 10000, dl2.suggestedFilename());
+    check("baixar_pdf_anotado", dl2.suggestedFilename().endsWith("_dedilhado_confortavel.pdf") && fs.statSync(annPath).size > 10000, dl2.suggestedFilename());
+    await p.click('.hsv-tabs [data-v="escola"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    const [dl2b] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
+    check("baixar_pdf_escola", dl2b.suggestedFilename().endsWith("_dedilhado_escola.pdf"), dl2b.suggestedFilename());
     await p.click('.hsv-tabs [data-v="original"]');
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
     const [dl3] = await Promise.all([p.waitForEvent("download"), p.click("#hsv-dl")]);
@@ -121,6 +127,35 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     const same = fs.readFileSync(origPath).equals(fs.readFileSync(path.join(FIX, "wohlfahrt_no1_other_edition.pdf")));
     check("original_preservado_byte_a_byte", same, dl3.suggestedFilename());
     await p.screenshot({ path: path.join(OUT, "e2e_obra_original.png") });
+    await p.click("#hsv-back");
+
+    // 5b. Seleccionar um trecho com o rato e dedilhar só esse trecho
+    await p.click('#ht2-cycle [data-act="score"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.click('.hsv-tabs [data-v="original"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.click("#hsv-sel");
+    const pg1 = await p.$('.hsv-page[data-page="1"]');
+    const bb = await pg1.boundingBox();
+    await p.mouse.move(bb.x + bb.width * 0.05, bb.y + bb.height * 0.08);
+    await p.mouse.down();
+    await p.mouse.move(bb.x + bb.width * 0.55, bb.y + bb.height * 0.2, { steps: 8 });
+    await p.mouse.up();
+    const nsel = await p.$$eval(".hsv-selbox", (x) => x.length);
+    check("trecho_marcado_com_o_rato", nsel === 1 && (await p.$eval("#hsv-pages", (s) => s.value)) === "sel", "caixas=" + nsel);
+    await p.screenshot({ path: path.join(OUT, "e2e_trecho_seleccionado.png") });
+    await p.click("#hsv-fing");
+    await p.uncheck("#hsv-v-esc");
+    await p.click("#hsv-go");
+    await p.waitForFunction(() => /proposta\(s\) gerada|Não foi possível|Falhou/.test(document.querySelector("#hsv-fstatus").textContent), null, { timeout: 300000 });
+    const vtx2 = await p.textContent("#hsv-valid");
+    const st2 = await p.textContent("#hsv-fstatus");
+    const mN = /(?:Todas as|de) (\d+) notas/.exec(vtx2);
+    const nTrecho = mN ? parseInt(mN[1], 10) : -1;
+    check("dedilhado_so_do_trecho", st2.includes("1 proposta(s) gerada(s)") && nTrecho > 0 && nTrecho < 217,
+      "notas no trecho=" + nTrecho + " | " + vtx2.slice(0, 160));
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.screenshot({ path: path.join(OUT, "e2e_trecho_anotado.png") });
     await p.click("#hsv-back");
 
     // 6. Evidências do aluno (registo, não nota)
@@ -134,7 +169,8 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     await p.evaluate(() => window.HERMES_TRAINING_UI.openConcert("RIEDING_OP35"));
     await p.click("#ht2-view-score");
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
-    const annEnabled = await p.$eval('.hsv-tabs [data-v="anotado"]', (b) => !b.disabled);
+    const annEnabled = await p.$eval('.hsv-tabs [data-v="confortavel"]', (b) => !b.disabled)
+      && await p.$eval('.hsv-tabs [data-v="escola"]', (b) => !b.disabled);
     check("original_e_anotado_persistem", annEnabled, "");
     await p.screenshot({ path: path.join(OUT, "e2e_persistencia.png") });
     await p.close();
@@ -146,7 +182,8 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     await p.setInputFiles("#hd-file-foto", path.join(FIX, "foto_perspectiva.jpg"));
     await p.click("#hd-go");
     await p.waitForSelector("#hd-result:not([hidden])", { timeout: 240000 });
-    check("foto_resultado_com_validacao", (await p.textContent("#hd-result")).includes("Fonte"), "");
+    const rtxt = await p.textContent("#hd-result");
+    check("foto_resultado_com_validacao", rtxt.includes("Fonte") && rtxt.includes("Mais confortável") && rtxt.includes("Escola / época"), rtxt.slice(0, 120));
     await p.click(".hd-view");
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
     check("resultado_aberto_no_hermes", await p.isVisible("#hv-viewer"), "");
@@ -160,7 +197,7 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     check("visualizador_funciona_sem_servidor", (await canvasCount(p)) > 0, "");
     await p.click("#hsv-fing");
     await p.click("#hsv-go");
-    await p.waitForFunction(() => /servidor de dedilhados não está ligado/.test(document.querySelector("#hsv-fstatus").textContent), null, { timeout: 30000 });
+    await p.waitForFunction(() => /motor de dedilhado não está ligado/.test(document.querySelector("#hsv-fstatus").textContent), null, { timeout: 30000 });
     check("sem_servidor_mensagem_clara", true, await p.textContent("#hsv-fstatus"));
     await p.close();
 

@@ -1,19 +1,20 @@
 /* HERMES — Visualizador de partituras (dentro do HERMES, compatível com GitHub Pages).
  *
  * VER PARTITURA  -> abre aqui, sem descarregar nem sair da página.
- * BAIXAR PDF     -> acção separada e explícita.
- * ORIGINAL / ANOTADO -> duas versões guardadas lado a lado; o original nunca é alterado.
+ * BAIXAR PDF     -> acção separada e explícita (descarrega a versão do separador activo).
+ * ORIGINAL + PROPOSTAS -> «Original», «Mais confortável», «Escola / época»; o original nunca é alterado.
+ * SELECCIONAR TRECHO -> arrastar um rectângulo sobre a partitura; o motor analisa a música inteira
+ *                       e anota só o trecho seleccionado.
  *
  * HERMES_VIEWER.open({
  *   title, subtitle,
  *   original:  { url | blob, name, kind: "pdf" | "image" } | null,
- *   annotated: { blob, name, info } | null,
- *   page, pageEnd,             // foco (ex.: páginas da lição)
- *   rangeLabel,                // ex.: "Lição: pp. 7–14"
- *   storeKey,                  // ex.: "obra:RIEDING_OP35" -> guarda original/anotado neste navegador
- *   context: { concertId, sessionId, label },   // para o motor e para as evidências
- *   external: { url, label },  // página externa (ex.: IMSLP) quando não há cópia local
- *   allowUpload, allowFingering, show: "original" | "anotado", returnLabel
+ *   annotated: { blob, name, info } | null,          // compatibilidade (uma proposta)
+ *   variants:  [{ id, label, blob, name, info }],      // várias propostas
+ *   page, pageEnd, rangeLabel,                         // foco (ex.: páginas da lição)
+ *   storeKey,                                          // ex.: "obra:RIEDING_OP35" (guarda neste navegador)
+ *   context: { concertId, sessionId },                 // para o motor e para as evidências
+ *   external: { url, label }, allowUpload, allowFingering, show, returnLabel, onClose, onFingering
  * })
  */
 (function () {
@@ -58,8 +59,7 @@
       '<header class="hsv-head">' +
       '<button type="button" class="hsv-back" id="hsv-back">← <span>Voltar ao HERMES</span></button>' +
       '<div class="hsv-titles"><h2 id="hsv-title"></h2><small id="hsv-sub"></small></div>' +
-      '<div class="hsv-tabs" role="tablist"><button type="button" data-v="original" class="active">Original</button>' +
-      '<button type="button" data-v="anotado" disabled>Com dedilhado</button></div></header>' +
+      '<div class="hsv-tabs" role="tablist" id="hsv-tabs"></div></header>' +
       '<div class="hsv-bar">' +
       '<div class="hsv-nav"><button type="button" id="hsv-prev" aria-label="Página anterior">‹</button>' +
       '<label>p. <input id="hsv-page" type="number" min="1" value="1" inputmode="numeric"> / <span id="hsv-count">–</span></label>' +
@@ -67,20 +67,29 @@
       '<button type="button" id="hsv-range" class="hsv-chip" hidden></button></div>' +
       '<div class="hsv-zoom"><button type="button" id="hsv-zout" aria-label="Reduzir">−</button>' +
       '<button type="button" id="hsv-zfit">Ajustar</button><button type="button" id="hsv-zin" aria-label="Ampliar">+</button></div>' +
-      '<div class="hsv-actions"><button type="button" id="hsv-fing" class="hsv-primary">🎻 Fazer dedilhado</button>' +
+      '<div class="hsv-actions"><button type="button" id="hsv-sel" aria-pressed="false">✂ Seleccionar trecho</button>' +
+      '<button type="button" id="hsv-fing" class="hsv-primary">🎻 Fazer dedilhado</button>' +
       '<button type="button" id="hsv-dl">⬇ Baixar PDF</button></div></div>' +
+      '<div id="hsv-selbar" class="hsv-selbar" hidden><span id="hsv-seltxt"></span>' +
+      '<button type="button" id="hsv-selclear">Limpar selecção</button></div>' +
       '<div id="hsv-fpanel" class="hsv-fpanel" hidden>' +
-      '<label>Páginas a anotar <select id="hsv-pages"><option value="">Todas</option><option value="cur">Só esta página</option>' +
-      '<option value="range" hidden>Páginas do trecho/lição</option></select></label>' +
-      '<label>Estilo <select id="hsv-perfil"><option value="pedagogico">Pedagógico</option><option value="tecnico">Técnico</option>' +
-      '<option value="cantabile">Cantabile</option><option value="concerto">Concerto</option></select></label>' +
-      '<button type="button" id="hsv-go" class="hsv-primary">Gerar proposta</button>' +
+      '<label>O que anotar <select id="hsv-pages"><option value="">Página inteira (todas as páginas)</option>' +
+      '<option value="cur">Só esta página</option><option value="range" hidden>Páginas da lição/trecho</option>' +
+      '<option value="sel" hidden>Só o trecho seleccionado</option></select></label>' +
+      '<fieldset class="hsv-props"><legend>Propostas</legend>' +
+      '<label><input type="checkbox" id="hsv-v-conf" checked> Mais confortável</label>' +
+      '<label><input type="checkbox" id="hsv-v-esc" checked> Escola / época</label>' +
+      '<select id="hsv-epoca" aria-label="Época"><option value="auto">época automática</option>' +
+      '<option value="barroco">Barroco</option><option value="classico">Clássico</option>' +
+      '<option value="romantico">Romântico</option></select></fieldset>' +
+      '<label>Corda <select id="hsv-cordas"><option value="todas">em todas as notas (dedo + nº romano)</option>' +
+      '<option value="mudancas">só quando muda</option></select></label>' +
+      '<button type="button" id="hsv-go" class="hsv-primary">Gerar propostas</button>' +
       '<span id="hsv-fstatus" class="hsv-fstatus" aria-live="polite"></span></div>' +
       '<div id="hsv-valid" class="hsv-valid" hidden></div>' +
       '<main id="hsv-body" class="hsv-body" tabindex="0"></main>';
     document.body.appendChild(el);
     $("#hsv-back").onclick = close;
-    el.querySelectorAll(".hsv-tabs button").forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
     $("#hsv-prev").onclick = function () { goto(st.cur - 1); };
     $("#hsv-next").onclick = function () { goto(st.cur + 1); };
     $("#hsv-page").onchange = function (e) { goto(parseInt(e.target.value, 10) || 1); };
@@ -91,9 +100,11 @@
     $("#hsv-fing").onclick = function () { var p = $("#hsv-fpanel"); p.hidden = !p.hidden; };
     $("#hsv-go").onclick = runFingering;
     $("#hsv-range").onclick = function () { goto(st.page || 1); };
+    $("#hsv-sel").onclick = function () { setSelecting(!st.selecting); };
+    $("#hsv-selclear").onclick = function () { st.selection = []; drawSelections(); updateSelBar(); };
     document.addEventListener("keydown", function (e) {
-      if (el.hidden) return;
-      if (e.key === "Escape") close();
+      if (el.hidden || !st) return;
+      if (e.key === "Escape") { if (st.selecting) setSelecting(false); else close(); }
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
       if (e.key === "ArrowRight" || e.key === "PageDown") goto(st.cur + 1);
       if (e.key === "ArrowLeft" || e.key === "PageUp") goto(st.cur - 1);
@@ -101,12 +112,22 @@
     return el;
   }
 
+  // ------------------------------------------------------------------ versões (original + propostas)
+
+  function addVersion(id, v) {
+    st.versions[id] = v;
+    if (st.order.indexOf(id) < 0) st.order.push(id);
+  }
+
   function open(opts) {
     var el = build();
-    st = { opts: opts || {}, versions: { original: null, anotado: null }, view: "original", doc: null, pages: [],
-      cur: 1, scale: null, page: opts.page || null, pageEnd: opts.pageEnd || null, token: 0 };
+    opts = opts || {};
+    st = { opts: opts, versions: {}, order: ["original"], view: "original", doc: null, pages: [],
+      cur: 1, scale: null, page: opts.page || null, pageEnd: opts.pageEnd || null, token: 0,
+      selecting: false, selection: [] };
     if (opts.original) st.versions.original = opts.original;
-    if (opts.annotated) st.versions.anotado = opts.annotated;
+    if (opts.annotated) addVersion("anotado", Object.assign({ label: "Com dedilhado" }, opts.annotated));
+    (opts.variants || []).forEach(function (v) { addVersion(v.id, v); });
     $("#hsv-title").textContent = opts.title || "Partitura";
     $("#hsv-sub").textContent = opts.subtitle || "";
     $("#hsv-back span").textContent = opts.returnLabel || "Voltar ao HERMES";
@@ -117,19 +138,28 @@
       $("#hsv-pages option[value=range]").hidden = false;
     } else { rb.hidden = true; $("#hsv-pages option[value=range]").hidden = true; }
     $("#hsv-fing").hidden = opts.allowFingering === false;
+    $("#hsv-sel").hidden = opts.allowFingering === false;
     $("#hsv-fpanel").hidden = true;
     $("#hsv-valid").hidden = true;
     $("#hsv-fstatus").textContent = "";
+    $("#hsv-pages").value = "";
+    updateSelBar();
     el.hidden = false;
     document.body.classList.add("hsv-lock");
-    var pre = opts.storeKey && window.HERMES_STORE ? Promise.all([
-      st.versions.original ? null : window.HERMES_STORE.getScore(opts.storeKey, "original"),
-      st.versions.anotado ? null : window.HERMES_STORE.getScore(opts.storeKey, "anotado")
-    ]) : Promise.resolve([null, null]);
+    var S = window.HERMES_STORE;
+    var pre = opts.storeKey && S ? Promise.all([
+      st.versions.original ? null : S.getScore(opts.storeKey, "original"),
+      S.listVariants ? S.listVariants(opts.storeKey) : Promise.resolve([])
+    ]) : Promise.resolve([null, []]);
     return pre.then(function (r) {
       if (r[0]) st.versions.original = { blob: r[0].blob, name: r[0].meta.name, kind: r[0].meta.kind || "pdf", stored: true };
-      if (r[1]) st.versions.anotado = { blob: r[1].blob, name: r[1].meta.name, info: r[1].meta.info, stored: true };
-      return show(opts.show && st.versions[opts.show] ? opts.show : (st.versions.original ? "original" : (st.versions.anotado ? "anotado" : "original")));
+      (r[1] || []).forEach(function (rec) {
+        if (!st.versions[rec.id]) addVersion(rec.id, { blob: rec.blob, name: rec.meta.name, info: rec.meta.info,
+          label: rec.meta.label || "Com dedilhado", stored: true });
+      });
+      var first = st.order.filter(function (k) { return k !== "original" && st.versions[k]; })[0];
+      var want = opts.show === "anotado" ? first : opts.show;
+      return show(want && st.versions[want] ? want : (st.versions.original ? "original" : (first || "original")));
     });
   }
 
@@ -146,25 +176,38 @@
     if (typeof cb === "function") cb();
   }
 
-  function setTabs() {
-    var tabs = document.querySelectorAll("#hv-viewer .hsv-tabs button");
-    tabs.forEach(function (b) {
+  function renderTabs() {
+    var box = $("#hsv-tabs");
+    box.innerHTML = st.order.map(function (id) {
+      var label = id === "original" ? "Original" : (st.versions[id] && st.versions[id].label) || "Com dedilhado";
+      return '<button type="button" role="tab" data-v="' + esc(id) + '">' + esc(label) + "</button>";
+    }).join("") + (st.order.length === 1 ? '<button type="button" role="tab" data-v="anotado" disabled>Com dedilhado</button>' : "");
+    box.querySelectorAll("button").forEach(function (b) {
       b.classList.toggle("active", b.dataset.v === st.view);
       b.disabled = !st.versions[b.dataset.v];
       b.setAttribute("aria-selected", b.dataset.v === st.view ? "true" : "false");
+      b.onclick = function () { show(b.dataset.v); };
     });
+  }
+
+  function setTabs() {
+    renderTabs();
     $("#hsv-dl").disabled = !st.versions[st.view];
     $("#hsv-fing").disabled = !st.versions.original;
-    var v = st.versions.anotado && st.versions.anotado.info;
+    $("#hsv-sel").disabled = !st.versions.original || st.view !== "original" || st.versions.original.kind === "image";
+    var v = st.view !== "original" && st.versions[st.view] && st.versions[st.view].info;
     var box = $("#hsv-valid");
-    if (st.view === "anotado" && v && window.HermesDedilhado) {
-      box.innerHTML = window.HermesDedilhado.validationHtml(v);
+    if (v && window.HermesDedilhado) {
+      var d = st.versions[st.view].description || (v.descricao || "");
+      box.innerHTML = (d ? '<p class="hsv-desc"><b>' + esc(st.versions[st.view].label) + ":</b> " + esc(d) + "</p>" : "") +
+        window.HermesDedilhado.validationHtml(v);
       box.hidden = !box.innerHTML;
     } else box.hidden = true;
   }
 
   function show(view) {
     st.view = view;
+    if (view !== "original" && st.selecting) setSelecting(false);
     setTabs();
     var ver = st.versions[view];
     var body = $("#hsv-body");
@@ -212,17 +255,16 @@
         wrap.innerHTML = '<span class="hsv-pnum">' + i + "</span>";
         body.appendChild(wrap);
         st.pages.push(wrap);
+        bindSelection(wrap);
       }
       if (obs) obs.disconnect();
       obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) renderPage(parseInt(en.target.dataset.page, 10));
-        });
-        var vis = entries.filter(function (e) { return e.isIntersecting; });
-        if (vis.length) updateCur();
+        entries.forEach(function (en) { if (en.isIntersecting) renderPage(parseInt(en.target.dataset.page, 10)); });
+        if (entries.some(function (e) { return e.isIntersecting; })) updateCur();
       }, { root: body, rootMargin: "600px 0px" });
       st.pages.forEach(function (p) { obs.observe(p); });
       body.onscroll = updateCur;
+      drawSelections();
     });
   }
 
@@ -249,7 +291,7 @@
     }).catch(function () { wrap.dataset.rendered = ""; });
   }
 
-  function renderImages(ver, tok) {
+  function renderImages(ver) {
     var body = $("#hsv-body");
     var url = URL.createObjectURL(ver.blob);
     body.innerHTML = '<div class="hsv-page hsv-img"><img alt="Fotografia da partitura" src="' + url + '"></div>';
@@ -274,30 +316,105 @@
     n = Math.max(1, Math.min(st.pages.length, n));
     st.cur = n;
     $("#hsv-page").value = n;
-    var body = $("#hsv-body");
-    body.scrollTo({ top: st.pages[n - 1].offsetTop - 8, behavior: instant ? "auto" : "smooth" });
+    $("#hsv-body").scrollTo({ top: st.pages[n - 1].offsetTop - 8, behavior: instant ? "auto" : "smooth" });
     renderPage(n);
   }
 
-  function zoom(f) {
-    st.scale = Math.max(0.3, Math.min(4, (st.scale || 1) * f));
-    rerender();
-  }
+  function zoom(f) { st.scale = Math.max(0.3, Math.min(4, (st.scale || 1) * f)); rerender(); }
   function rerender() {
     if (!st.doc) return;
     var cur = st.cur;
     layoutPages(st.doc.numPages).then(function () { goto(cur, true); });
   }
 
+  // ------------------------------------------------------------------ selecção de trecho
+
+  function setSelecting(on) {
+    st.selecting = !!on && st.view === "original";
+    $("#hv-viewer").classList.toggle("hsv-selecting", st.selecting);
+    $("#hsv-sel").setAttribute("aria-pressed", st.selecting ? "true" : "false");
+    $("#hsv-sel").classList.toggle("hsv-on", st.selecting);
+    updateSelBar();
+  }
+
+  function updateSelBar() {
+    if (!st) return;
+    var n = st.selection.length;
+    var bar = $("#hsv-selbar");
+    bar.hidden = !st.selecting && !n;
+    $("#hsv-seltxt").textContent = st.selecting
+      ? "Arraste sobre a partitura para marcar o trecho" + (n ? " — " + n + " marcado(s)." : ".") + " Pode marcar mais do que um."
+      : n + " trecho(s) seleccionado(s). O motor analisa a música inteira e anota só o trecho.";
+    var opt = $("#hsv-pages option[value=sel]");
+    opt.hidden = !n;
+    opt.textContent = "Só o trecho seleccionado (" + n + ")";
+    if (n) $("#hsv-pages").value = "sel";
+    else if ($("#hsv-pages").value === "sel") $("#hsv-pages").value = "";
+  }
+
+  function bindSelection(wrap) {
+    var start = null, box = null;
+    wrap.addEventListener("pointerdown", function (e) {
+      if (!st || !st.selecting) return;
+      e.preventDefault();
+      var r = wrap.getBoundingClientRect();
+      start = { x: e.clientX - r.left, y: e.clientY - r.top };
+      box = document.createElement("div");
+      box.className = "hsv-selbox hsv-drawing";
+      wrap.appendChild(box);
+      wrap.setPointerCapture(e.pointerId);
+    });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!start || !box) return;
+      var r = wrap.getBoundingClientRect();
+      var x = Math.max(0, Math.min(r.width, e.clientX - r.left)), y = Math.max(0, Math.min(r.height, e.clientY - r.top));
+      box.style.left = Math.min(x, start.x) + "px"; box.style.top = Math.min(y, start.y) + "px";
+      box.style.width = Math.abs(x - start.x) + "px"; box.style.height = Math.abs(y - start.y) + "px";
+    });
+    var end = function (e) {
+      if (!start || !box) return;
+      var r = wrap.getBoundingClientRect();
+      var x = Math.max(0, Math.min(r.width, e.clientX - r.left)), y = Math.max(0, Math.min(r.height, e.clientY - r.top));
+      var sel = { pagina: parseInt(wrap.dataset.page, 10),
+        x0: Math.min(x, start.x) / r.width, x1: Math.max(x, start.x) / r.width,
+        y0: Math.min(y, start.y) / r.height, y1: Math.max(y, start.y) / r.height };
+      box.remove();
+      start = box = null;
+      if (sel.x1 - sel.x0 > 0.02 && sel.y1 - sel.y0 > 0.01) st.selection.push(sel);
+      drawSelections();
+      updateSelBar();
+    };
+    wrap.addEventListener("pointerup", end);
+    wrap.addEventListener("pointercancel", function () { if (box) box.remove(); start = box = null; });
+  }
+
+  function drawSelections() {
+    if (!st) return;
+    st.pages.forEach(function (w) { w.querySelectorAll(".hsv-selbox:not(.hsv-drawing)").forEach(function (b) { b.remove(); }); });
+    if (st.view !== "original") return;
+    st.selection.forEach(function (s, i) {
+      var w = st.pages[s.pagina - 1];
+      if (!w) return;
+      var b = document.createElement("div");
+      b.className = "hsv-selbox";
+      b.style.left = (s.x0 * 100) + "%"; b.style.top = (s.y0 * 100) + "%";
+      b.style.width = ((s.x1 - s.x0) * 100) + "%"; b.style.height = ((s.y1 - s.y0) * 100) + "%";
+      b.innerHTML = '<span>Trecho ' + (i + 1) + "</span>";
+      w.appendChild(b);
+    });
+  }
+
+  // ------------------------------------------------------------------ estado vazio / carregar partitura
+
   function emptyState() {
     var o = st.opts;
     $("#hsv-count").textContent = "–";
     var body = $("#hsv-body");
-    body.innerHTML = '<div class="hsv-empty"><h3>Partitura ainda não está no acervo do HERMES</h3>' +
-      "<p>Para estudar esta obra aqui dentro, carregue a sua edição. Fica guardada só neste navegador, " +
-      "separada da versão com dedilhado.</p>" +
+    body.innerHTML = '<div class="hsv-empty"><h3>Primeiro, a partitura</h3>' +
+      "<p>Carregue a partitura da música (PDF ou fotografia). Depois pode ver, seleccionar o trecho e pedir o dedilhado. " +
+      "Fica guardada só neste navegador; o original nunca é alterado.</p>" +
       (o.allowUpload !== false ? '<label class="hsv-upload"><input type="file" id="hsv-file" accept="application/pdf,.pdf,image/*">' +
-        "<b>Carregar a minha partitura</b><span>PDF ou fotografia</span></label>" : "") +
+        "<b>Carregar a partitura</b><span>PDF ou fotografia</span></label>" : "") +
       (o.external ? '<p class="hsv-ext">Fonte externa: <a href="' + esc(o.external.url) + '" target="_blank" rel="noopener">' +
         esc(o.external.label || o.external.url) + " ↗</a><br><small>Abre noutro separador. O HERMES não descarrega " +
         "partituras de sites que exigem aceitar avisos legais.</small></p>" : "") + "</div>";
@@ -308,6 +425,7 @@
   function setOriginal(file) {
     var kind = /^image\//.test(file.type) ? "image" : "pdf";
     st.versions.original = { blob: file, name: file.name, kind: kind };
+    st.selection = [];
     if (st.opts.storeKey && window.HERMES_STORE) {
       window.HERMES_STORE.putScore(st.opts.storeKey, "original", file, { name: file.name, kind: kind }).catch(function () {});
     }
@@ -322,7 +440,7 @@
   function download() {
     var ver = st && st.versions[st.view];
     if (!ver) return;
-    var name = ver.name || (st.view === "anotado" ? "partitura_dedilhado.pdf" : "partitura.pdf");
+    var name = ver.name || (st.view === "original" ? "partitura.pdf" : "partitura_dedilhado.pdf");
     currentBlob(ver).then(function (b) {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(b);
@@ -333,46 +451,61 @@
     }).catch(function (e) { $("#hsv-fstatus").textContent = e.message; });
   }
 
-  function pagesSpec() {
-    var v = $("#hsv-pages").value;
-    if (v === "cur") return String(st.cur);
-    if (v === "range" && st.page) return st.page + (st.pageEnd ? "-" + st.pageEnd : "");
-    return "";
-  }
+  // ------------------------------------------------------------------ pedir o dedilhado
 
   function runFingering() {
     var ver = st.versions.original;
     var fs = $("#hsv-fstatus");
     if (!ver) { fs.textContent = "Carregue primeiro a partitura."; return; }
     if (!window.HermesDedilhado) { fs.textContent = "Motor de dedilhado indisponível nesta página."; return; }
+    var what = $("#hsv-pages").value, paginas = "", trecho = "";
+    if (what === "cur") paginas = String(st.cur);
+    else if (what === "range" && st.page) paginas = st.page + (st.pageEnd ? "-" + st.pageEnd : "");
+    else if (what === "sel") {
+      if (!st.selection.length) { fs.textContent = "Marque primeiro o trecho com «✂ Seleccionar trecho»."; return; }
+      trecho = JSON.stringify(st.selection);
+    }
+    var variantes = [];
+    if ($("#hsv-v-conf").checked) variantes.push("confortavel");
+    if ($("#hsv-v-esc").checked) variantes.push("escola");
+    if (!variantes.length) { fs.textContent = "Escolha pelo menos uma proposta."; return; }
     var go = $("#hsv-go");
     go.disabled = true;
-    fs.innerHTML = '<span class="hd-spin"></span> A calcular a proposta… (10–60 s)';
+    setSelecting(false);
+    fs.innerHTML = '<span class="hd-spin"></span> A analisar a música e a calcular as propostas… (20–90 s)';
     var ctx = st.opts.context || {};
     var mySt = st;
     currentBlob(ver).then(function (b) {
       var f = b.name ? b : new File([b], ver.name || "partitura.pdf", { type: b.type || "application/pdf" });
-      return window.HermesDedilhado.request({ files: [f], perfil: $("#hsv-perfil").value,
-        paginas: ver.kind === "image" ? "" : pagesSpec(),
+      return window.HermesDedilhado.request({ files: [f], paginas: ver.kind === "image" ? "" : paginas, trecho: trecho,
+        variantes: variantes.join(","), epoca: $("#hsv-epoca").value, cordas: $("#hsv-cordas").value,
         contexto: [ctx.concertId, ctx.sessionId].filter(Boolean).join("/") });
     }).then(function (res) {
       if (st !== mySt) return;
-      st.versions.anotado = { blob: res.blob, name: res.name, info: res.info };
-      if (st.opts.storeKey && window.HERMES_STORE) {
-        window.HERMES_STORE.putScore(st.opts.storeKey, "anotado", res.blob, { name: res.name, info: res.info }).catch(function () {});
+      if (res.info.ok === false) {
+        fs.textContent = "Não foi possível anotar: " + (res.info.mensagem || "");
+        (res.variants || []).forEach(function (v) { addVersion("erro", { blob: v.blob, name: v.name, info: v.info, label: "Explicação" }); });
+        return show("erro");
       }
+      (res.variants || []).forEach(function (v) {
+        addVersion(v.id, { blob: v.blob, name: v.name, info: v.info, label: v.label, description: v.description });
+        if (st.opts.storeKey && window.HERMES_STORE) {
+          window.HERMES_STORE.putScore(st.opts.storeKey, "anotado:" + v.id, v.blob,
+            { name: v.name, info: v.info, label: v.label }).catch(function () {});
+        }
+      });
       if (ctx.sessionId && window.HERMES_STORE) {
         window.HERMES_STORE.addEvidence({ concertId: ctx.concertId, sessionId: ctx.sessionId, step: "dedilhado",
           kind: "dedilhado_gerado", source: "hermes",
-          note: (res.info.validacao && res.info.validacao.label) || (res.info.ok === false ? "falhou: " + res.info.mensagem : "") });
+          note: (res.variants || []).map(function (v) { return v.label + ": " + ((v.info.validacao && v.info.validacao.label) || ""); }).join(" | ") });
       }
-      fs.textContent = res.info.ok === false ? "Não foi possível anotar: " + (res.info.mensagem || "") : "Proposta gerada.";
-      $("#hsv-fpanel").hidden = res.info.ok !== false;
-      show("anotado");
+      fs.textContent = (res.variants || []).length + " proposta(s) gerada(s).";
+      $("#hsv-fpanel").hidden = true;
+      show(res.variants[0].id);
       if (typeof st.opts.onFingering === "function") st.opts.onFingering(res);
     }).catch(function (e) {
       fs.textContent = String(e && e.message) === "sem servidor"
-        ? "O servidor de dedilhados não está ligado (veja «🎻 Fazer dedilhado» no topo → Servidor de dedilhados)."
+        ? "O motor de dedilhado não está ligado. Veja «🎻 Fazer dedilhado» no topo → «Como ligar o motor»."
         : "Falhou: " + (e && e.message ? e.message : e);
     }).then(function () { go.disabled = false; });
   }

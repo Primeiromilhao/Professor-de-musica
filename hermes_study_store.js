@@ -38,13 +38,36 @@
   }
 
   function putScore(key, variant, blob, meta) {
-    if (variant !== "original" && variant !== "anotado") return Promise.reject(new Error("variante inválida"));
+    if (variant !== "original" && variant !== "anotado" && !/^anotado:[a-z_]+$/.test(variant)) {
+      return Promise.reject(new Error("variante inválida"));
+    }
     var rec = { blob: blob, meta: Object.assign({ savedAt: new Date().toISOString() }, meta || {}) };
     return tx("readwrite", function (st) { return st.put(rec, key + "::" + variant); });
   }
   function getScore(key, variant) {
     return tx("readonly", function (st) { return st.get(key + "::" + variant); })
       .then(function (r) { return r || null; }).catch(function () { return null; });
+  }
+  // Propostas guardadas de uma obra: [{id, blob, meta}] ("anotado" antigo = id "anotado")
+  function listVariants(key) {
+    return idb().then(function (db) {
+      return new Promise(function (res) {
+        var out = [], t = db.transaction(STORE, "readonly"), st = t.objectStore(STORE);
+        var req = st.openCursor();
+        req.onsuccess = function () {
+          var c = req.result;
+          if (!c) return;
+          var k = String(c.key);
+          if (k.indexOf(key + "::anotado") === 0) {
+            var id = k.slice((key + "::").length).replace(/^anotado:/, "");
+            out.push({ id: id, blob: c.value.blob, meta: c.value.meta || {} });
+          }
+          c.continue();
+        };
+        t.oncomplete = function () { res(out); };
+        t.onerror = function () { res(out); };
+      });
+    }).catch(function () { return []; });
   }
   function deleteScore(key, variant) {
     return tx("readwrite", function (st) { return st.delete(key + "::" + variant); });
@@ -82,7 +105,7 @@
     return p.competencies[competency];
   }
 
-  window.HERMES_STORE = { putScore: putScore, getScore: getScore, deleteScore: deleteScore,
+  window.HERMES_STORE = { putScore: putScore, getScore: getScore, deleteScore: deleteScore, listVariants: listVariants,
     addEvidence: addEvidence, listEvidence: listEvidence, removeEvidence: removeEvidence,
     getProfile: getProfile, setCompetencyStatus: setCompetencyStatus, STATUSES: STATUSES };
 })();

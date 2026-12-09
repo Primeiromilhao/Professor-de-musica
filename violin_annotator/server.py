@@ -103,9 +103,27 @@ class Handler(SimpleHTTPRequestHandler):
         context = (fields.get("contexto") or q.get("contexto") or "")[:200]
         if len(files) > 20:
             return self._json(400, {"erro": "demasiados ficheiros (máximo 20)"})
+        variantes = fields.get("variantes") or q.get("variantes") or ""
+        variantes = [v.strip() for v in variantes.split(",") if v.strip()]
+        epoca = fields.get("epoca") or q.get("epoca") or "auto"
+        trecho = fields.get("trecho") or q.get("trecho") or ""
+        cordas = fields.get("cordas") or q.get("cordas") or "todas"
+        formato = fields.get("formato") or q.get("formato") or "pdf"
         with _SLOTS:
             res = process(files=files, url=url, profile=profile, allow_private_urls=self.allow_private_urls,
-                          pages=pages)
+                          pages=pages, variantes=variantes, epoca=epoca, trecho=trecho, cordas=cordas)
+        if formato == "json":
+            # várias propostas: cada uma é um PDF completo (original intacto + anotações), em base64
+            return self._json(200, {
+                "ok": res.ok, "mensagem": res.message, "resumo": res.summary, "validacao": res.validation,
+                "contexto": context,
+                "variantes": [{"id": v["id"], "nome": v["label"], "descricao": v["description"],
+                               "ficheiro": v["filename"], "validacao": v["validation"], "resumo": v["summary"],
+                               "pdf_base64": base64.b64encode(v["pdf"]).decode()} for v in res.variants]
+                             or [{"id": "unica", "nome": "Proposta", "descricao": "", "ficheiro": res.filename,
+                                  "validacao": res.validation, "resumo": res.summary,
+                                  "pdf_base64": base64.b64encode(res.pdf).decode()}],
+            })
         resumo = base64.b64encode(json.dumps({"ok": res.ok, "mensagem": res.message, "resumo": res.summary,
                                               "validacao": res.validation, "contexto": context},
                                              ensure_ascii=False).encode()).decode()

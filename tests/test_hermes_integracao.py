@@ -299,3 +299,164 @@ def test_browser_end_to_end(tmp_path):
     failed = [x for x in rows if not x["ok"]]
     assert rows and not failed, failed or r.stderr[-2000:]
     assert len(rows) >= 26
+
+
+# ---------------------------------------------------------------- partituras reais: violino + piano, notas ocas
+
+def test_piano_staves_are_not_fingered():
+    from violin_annotator.omr import extract_score
+    s = extract_score(str(FIX / "violino_piano_baixo.pdf"))
+    assert len(s.staves) == 1 and s.key_fifths == 1          # só a pauta do violino; Sol maior
+    assert [n.name for n in s.notes][:6] == ["G4", "A4", "B4", "C5", "D5", "E5"] and len(s.notes) == 28
+    assert any("várias pautas" in w for w in s.warnings)
+
+
+def test_half_and_whole_notes_on_staff_lines():
+    from violin_annotator.omr import extract_score
+    s = extract_score(str(FIX / "violino_piano.pdf"))
+    assert len(s.notes) == 28 and s.key_fifths == 2
+    durs = [n.duration for n in s.notes]
+    assert durs.count(2.0) == 2 and durs.count(4.0) == 2
+
+
+def test_out_of_range_note_does_not_abort(monkeypatch, tmp_path):
+    import copy
+    import violin_annotator.pipeline as pl
+    from violin_annotator.omr import extract_score as real
+    def fake(*a, **k):
+        s = real(*a, **k)
+        bad = copy.deepcopy(s.notes[3]); bad.id = 9999; bad.midi = 40      # Mi2: impossível no violino
+        s.notes.insert(4, bad)
+        return s
+    monkeypatch.setattr(pl, "extract_score", fake)
+    r = pl.run(str(FIX / "g_major_scale.pdf"), str(tmp_path))
+    assert Path(r.annotated_pdf).exists()
+    assert any("fora da tessitura" in l for l in r.summary)
+
+
+# ---------------------------------------------------------------- duas propostas, trecho, corda ao lado do dedo
+
+def test_two_proposals_comfortable_and_school():
+    r = process(files=[("w.pdf", (FIX / "wohlfahrt_no1_other_edition.pdf").read_bytes(), "application/pdf")],
+                variantes=["confortavel", "escola"])
+    assert r.ok and [v["id"] for v in r.variants] == ["confortavel", "escola"]
+    assert r.variants[0]["label"] == "Mais confortável"
+    assert r.variants[1]["label"] == "Escola / época (romântico)"          # época da referência identificada
+    for v in r.variants:
+        assert v["pdf"].startswith(b"%PDF") and v["validation"]["teacher_validated"] is False
+        assert v["filename"].endswith(f"_dedilhado_{v['id']}.pdf")
+
+
+def test_school_without_reference_says_so():
+    r = process(files=[("s.pdf", (FIX / "shifting_passage.pdf").read_bytes(), "application/pdf")], variantes=["escola"])
+    assert "época não identificada" in r.variants[0]["label"]
+    assert any("Nenhum dedilhado de referência" in l for l in r.variants[0]["summary"])
+
+
+def test_selection_annotates_only_excerpt_but_analyses_all():
+    full = process(files=[("s.pdf", (FIX / "shifting_passage.pdf").read_bytes(), "application/pdf")], variantes=["confortavel"])
+    sel = process(files=[("s.pdf", (FIX / "shifting_passage.pdf").read_bytes(), "application/pdf")], variantes=["confortavel"],
+                  trecho='[{"pagina":1,"x0":0.0,"y0":0.0,"x1":0.45,"y1":0.3}]')
+    nf, ns = full.variants[0]["validation"]["total_notes"], sel.variants[0]["validation"]["total_notes"]
+    assert 0 < ns < nf
+    assert any("Trecho seleccionado" in l and "música inteira" in l for l in sel.variants[0]["summary"])
+    with pytest.raises(Exception):
+        from violin_annotator.service import parse_selection
+        parse_selection('[{"pagina":1,"x0":0.1,"y0":0.1,"x1":0.1,"y1":0.1}]')
+
+
+def test_finger_with_roman_string_and_string_lines():
+    r = process(files=[("w.pdf", (FIX / "wohlfahrt_no1_other_edition.pdf").read_bytes(), "application/pdf")],
+                variantes=["confortavel"])
+    page = pymupdf.open(stream=r.variants[0]["pdf"], filetype="pdf")[0]
+    words = [w[4] for w in page.get_text("words")]
+    assert {"I", "II", "III", "IV"} & set(words)                         # cordas em numeração romana
+    dashed = [d for d in page.get_drawings() if d.get("dashes") and d["dashes"] not in ("[] 0", "")]
+    assert len(dashed) >= 3                                              # linhas pontilhadas de corda
+
+
+def test_string_lines_cover_runs_on_one_string():
+    from violin_annotator.annotate import NoteAnnotation
+    from violin_annotator.model import Note
+    from violin_annotator.pipeline import _string_lines
+    notes = [Note(id=i, page=0, staff=0, measure=0, x=100 + 40 * i, y=50, head_w=10, head_h=8, step="C", octave=5,
+                  alter=0, midi=72, duration=0.5) for i in range(9)]
+    strings = [2, 2, 2, 2, 2, 1, 1, 2, 2]                                 # 5 na Lá, 2 na Ré, 2 na Lá
+    anns = [NoteAnnotation(note=n, finger=1, string=s) for n, s in zip(notes, strings)]
+    lines = _string_lines(anns, notes, None)
+    assert len(lines) == 1 and lines[0]["string"] == 2 and lines[0]["note_ids"] == [0, 1, 2, 3, 4]
+    assert all(a.in_string_line for a in anns[:5]) and not any(a.in_string_line for a in anns[5:])
+
+
+def test_api_json_returns_each_proposal(api):
+    import base64, uuid
+    b = uuid.uuid4().hex
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="variantes"\r\n\r\nconfortavel,escola\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="formato"\r\n\r\njson\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="ficheiro"; filename="s.pdf"\r\nContent-Type: application/pdf\r\n\r\n').encode() \
+        + (FIX / "shifting_passage.pdf").read_bytes() + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(api + "/api/dedilhado", data=body, method="POST",
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        j = json.load(r)
+    assert j["ok"] and [v["id"] for v in j["variantes"]] == ["confortavel", "escola"]
+    for v in j["variantes"]:
+        assert base64.b64decode(v["pdf_base64"]).startswith(b"%PDF") and v["validacao"]["label"]
+
+
+# ---------------------------------------------------------------- Escalas: o loop não perde notas
+
+def _escalas_assets(tmp):
+    """Tone.js e VexFlow das mesmas versões, do registo npm (para o ensaio sem CDN)."""
+    if shutil.which("npm") is None:
+        return None
+    out = {}
+    for pkg, rel in (("tone@14.8.49", "package/build/Tone.js"), ("vexflow@4.2.2", "package/build/cjs/vexflow.js")):
+        d = tmp / pkg.split("@")[0]
+        d.mkdir()
+        r = subprocess.run(["npm", "pack", pkg, "--silent"], cwd=d, capture_output=True, text=True, timeout=180)
+        tgz = list(d.glob("*.tgz"))
+        if r.returncode or not tgz:
+            return None
+        subprocess.run(["tar", "xzf", tgz[0].name], cwd=d, check=True)
+        out[pkg.split("@")[0]] = d / rel
+    import math, struct, wave
+    w = wave.open(str(tmp / "beep.wav"), "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050)
+    w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(2 * math.pi * 440 * i / 22050))) for i in range(8820)))
+    w.close()
+    out["beep"] = tmp / "beep.wav"
+    return out
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
+@pytest.mark.parametrize("cfg", [
+    {"aba": "maior", "tipo": "maior", "tonica": "G", "oitavas": 1, "figura": 2, "bpm": 240, "repetir": True,
+     "contagem": False, "metronomo": False, "bordao": False},
+    {"aba": "maior", "tipo": "maior", "tonica": "G", "oitavas": 2, "figura": 4, "bpm": 60, "repetir": True,
+     "contagem": True, "metronomo": True, "bordao": True},
+])
+def test_escalas_loop_keeps_every_note_and_restarts_on_time(tmp_path, cfg):
+    assets = _escalas_assets(tmp_path)
+    if not assets:
+        pytest.skip("sem acesso ao registo npm para Tone.js/VexFlow")
+    static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", str(ROOT / "tests/e2e/escalas_loop.js"), f"http://127.0.0.1:{static.server_port}",
+                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"]), json.dumps(cfg), "16000"],
+                           capture_output=True, text=True, timeout=120)
+    finally:
+        static.shutdown()
+    data = json.loads([l for l in r.stdout.splitlines() if l.startswith("{")][0])
+    notes = data["notes"]
+    assert not data["errors"] and data["stopped"]
+    longest = max(n["d"] for n in notes)
+    L = next(i for i, n in enumerate(notes) if n["d"] >= longest - 1e-6) + 1      # termina na nota final
+    first = [n["m"] for n in notes[:L]]
+    passes = len(notes) // L
+    assert passes >= 2
+    for k in range(1, passes):
+        seq = notes[k * L:(k + 1) * L]
+        assert [n["m"] for n in seq] == first                                    # nenhuma nota perdida
+        prev = notes[k * L - 1]
+        assert abs(seq[0]["t"] - (prev["t"] + prev["d"])) < 0.005               # recomeça quando a última acaba

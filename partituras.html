@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES · Buscar partitura e plano de estudo</title>
+<link rel="stylesheet" href="hermes_partituras.css?v=3">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+<header class="pt-top">
+  <a class="pt-voltar" href="hermes.html">← Hermes</a>
+  <h1>Buscar partitura <span>→ escolher trechos → plano de estudo</span></h1>
+  <nav class="pt-passos">
+    <button data-passo="busca" class="ativo">1 · Buscar</button>
+    <button data-passo="leitor">2 · Trechos</button>
+    <button data-passo="plano">3 · Plano</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. BUSCA -->
+  <section id="passo-busca" class="pt-passo ativo">
+    <form id="pt-form" class="pt-busca" autocomplete="off">
+      <input id="pt-q" type="search" placeholder="Ex.: concerto violino Mozart sol maior · Wieniawski concerto 2 · Kreutzer estudos">
+      <button type="submit">Pesquisar</button>
+    </form>
+    <div id="pt-sugestao" class="pt-sugestao" hidden></div>
+    <div id="pt-estado" class="pt-estado">Escreva o nome da obra ou do compositor. O Hermes procura no IMSLP (Petrucci) e no Wikimedia Commons e só mostra ficheiros cuja existência confirmou.</div>
+    <div class="pt-colunas">
+      <div><div id="pt-obras" class="pt-lista"></div><div id="pt-commons" class="pt-ficheiros" style="margin-top:16px"></div></div>
+      <div id="pt-ficheiros" class="pt-ficheiros"></div>
+    </div>
+    <div class="pt-carregar">
+      <b>Já tem o PDF?</b> Arraste-o para aqui ou
+      <label class="pt-botao">escolher ficheiro<input id="pt-file" type="file" accept="application/pdf" hidden></label>
+    </div>
+  </section>
+
+  <!-- 2. LEITOR / TRECHOS -->
+  <section id="passo-leitor" class="pt-passo">
+    <div class="pt-leitor-barra">
+      <div><b id="pt-obra-titulo">Nenhuma partitura aberta</b><small id="pt-obra-fonte"></small></div>
+      <div class="pt-leitor-acoes">
+        <span id="pt-n-trechos">0 trechos</span>
+        <button id="pt-zoom-menos" title="Diminuir">−</button>
+        <button id="pt-zoom-mais" title="Aumentar">+</button>
+        <button id="pt-limpar">Limpar seleção</button>
+        <button id="pt-usar" class="pt-primario" disabled>Carregar só os trechos →</button>
+      </div>
+    </div>
+    <p class="pt-dica">Arraste o rato por cima da partitura para marcar um trecho. Pode marcar vários, em várias páginas. Clique no ✕ de um trecho para o apagar.</p>
+    <div id="pt-paginas" class="pt-paginas"></div>
+  </section>
+
+  <!-- 3. PLANO -->
+  <section id="passo-plano" class="pt-passo">
+    <div class="pt-plano-barra">
+      <div><b id="pt-plano-titulo">Plano de estudo</b><small>O Ševčík vem sempre primeiro; depois os estudos complementares.</small></div>
+      <div>
+        <label>Dias <input id="pt-dias" type="number" min="3" max="42" value="14"></label>
+        <label>Minutos por dia <input id="pt-min" type="number" min="15" max="240" step="5" value="60"></label>
+        <button id="pt-gerar" class="pt-primario">Montar plano</button>
+        <button id="pt-imprimir">Imprimir</button>
+      </div>
+    </div>
+    <div id="pt-trechos" class="pt-trechos"></div>
+    <div id="pt-plano" class="pt-plano"></div>
+    <div id="pt-guardados" class="pt-guardados"></div>
+  </section>
+</main>
+
+<script src="hermes_partituras.js?v=5"></script>
+<script src="hermes_trecho_audio.js?v=1"></script>
+</body>
+</html>

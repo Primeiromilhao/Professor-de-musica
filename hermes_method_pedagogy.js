@@ -21,13 +21,13 @@ function renderPanel(){
 let old=document.getElementById("hermes-method-pedagogy-panel");if(old)old.remove();
 const host=document.querySelector("#hermes-formation-panel")||document.querySelector(".formation-panel")||document.querySelector("main");if(!host)return;
 const p=document.createElement("section");p.id="hermes-method-pedagogy-panel";p.className="panel no-print";
-p.innerHTML='<h2 class="panel-title">🧭 Como estudar os métodos</h2><p class="cvc-evidence">HERMES não manda fazer exercício 1→2→3 automaticamente. Seleciona uma família pela competência, relaciona exercícios, aplica variações e volta ao repertório.</p><div id="hermes-method-route"></div>';
+p.innerHTML='<h2 class="panel-title">ðŸ§­ Como estudar os mÃ©todos</h2><p class="cvc-evidence">HERMES nÃ£o manda fazer exercÃ­cio 1â†’2â†’3 automaticamente. Seleciona uma famÃ­lia pela competÃªncia, relaciona exercÃ­cios, aplica variaÃ§Ãµes e volta ao repertÃ³rio.</p><div id="hermes-method-route"></div>';
 host.parentNode.insertBefore(p,host.nextSibling);updatePanel();}
 function updatePanel(){const box=document.getElementById("hermes-method-route");if(!box||!data)return;
 const profile=window.HERMES_CVC?.getProfile?.()||{};const level=document.getElementById("level-select")?.value||profile.level||"iniciante";
-const comp=window.HERMES_CVC?.chooseCompetency?.("CVC_INDEPENDENCIA",profile)||{label:"Independência dos dedos"};
-const route=buildRoute("CVC_INDEPENDENCIA",level,"diagnóstico inicial","repertório atual");if(!route)return;
-box.innerHTML='<div class="cvc-chain">'+route.chain.map((f,i)=>'<span>'+esc(f.id)+' — '+esc(f.name)+'</span>'+ (i<route.chain.length-1?'<b>→</b>':'')).join("")+'</div><p class="cvc-evidence"><strong>Aplicação:</strong> '+esc(route.chain[0].transfer)+'</p>';
+const comp=window.HERMES_CVC?.chooseCompetency?.("CVC_INDEPENDENCIA",profile)||{label:"IndependÃªncia dos dedos"};
+const route=buildRoute("CVC_INDEPENDENCIA",level,"diagnÃ³stico inicial","repertÃ³rio atual");if(!route)return;
+box.innerHTML='<div class="cvc-chain">'+route.chain.map((f,i)=>'<span>'+esc(f.id)+' â€” '+esc(f.name)+'</span>'+ (i<route.chain.length-1?'<b>â†’</b>':'')).join("")+'</div><p class="cvc-evidence"><strong>AplicaÃ§Ã£o:</strong> '+esc(route.chain[0].transfer)+'</p>';
 }
 function patchCvc(){if(!window.HERMES_CVC||window.HERMES_CVC._methodPatched)return;const orig=window.HERMES_CVC.recommend;
 window.HERMES_CVC.recommend=function(problemId,opts={}){const r=orig(problemId,opts);if(r&&data){const fam=selectFamily(r.primary?.id||"CVC_INDEPENDENCIA",opts.profile?.level||"iniciante",problemId);r.methodFamily=fam;r.studyRule=data.methodRules?.[r.sevcik?.method]||null;r.methodRoute=buildRoute(r.primary?.id||"CVC_INDEPENDENCIA",opts.profile?.level,problemId,opts.repertoire);}

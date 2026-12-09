@@ -86,15 +86,15 @@ const sevcikDb = {
             "id": "sevcik_a_intermedio",
             "level": "intermedio",
             "bookId": "sevcik_op8",
-            "title": "Ševčk Op.8 Ex.3 (Mudana de Posio em L)",
-            "foco": "Avano e recuo na 3 posio usando o 1 dedo como ncora.",
+            "title": "Ševčík Op.8 Ex.3 (Mudança de Posição em Lá)",
+            "foco": "Avanço e recuo na 3ª posição usando o 1º dedo como âncora.",
             "notes": ["A3", "C#4", "E4", "A4", "B4", "D5", "F#5", "A5", "G#5", "E5", "C#5", "A4", "E4", "C#4", "A3"]
         },
         {
             "id": "sevcik_a_avancado",
             "level": "avancado",
             "bookId": "sevcik_op9",
-            "title": "evčík Op.9 Ex.4 (Sextas e Quintas em Lá Maior)",
+            "title": "Ševčík Op.9 Ex.4 (Sextas e Quintas em Lá Maior)",
             "foco": "Apoio balanceado do arco em cordas duplas e afinação harmônica.",
             "notes": ["A3-F#4", "B3-G#4", "C#4-A4", "D4-B4", "E4-C#5", "F#4-D5", "E4-C#5", "D4-B4", "C#4-A4", "B3-G#4", "A3-F#4"]
         },
@@ -366,15 +366,15 @@ const sevcikDb = {
             "id": "sevcik_f_avancado",
             "level": "avancado",
             "bookId": "sevcik_op9",
-            "title": "Ševčk Op.9 Ex.12 (Sextas e Quintas em F)",
-            "foco": "Evitar esmagamento de som e focar na ressonncia em cordas duplas.",
+            "title": "Ševčík Op.9 Ex.12 (Sextas e Quintas em Fá)",
+            "foco": "Evitar esmagamento de som e focar na ressonância em cordas duplas.",
             "notes": ["F4-D5", "G4-E5", "A4-F5", "Bb4-G5", "C5-A5", "D5-Bb5", "C5-A5", "Bb4-G5", "A4-F5", "G4-E5", "F4-D5"]
         },
         {
             "id": "sevcik_f_solista",
             "level": "solista",
             "bookId": "sevcik_op1_1",
-            "title": "evčík Op.1 Part 4 Ex.28 (Acordes em Fá)",
+            "title": "Ševčík Op.1 Part 4 Ex.28 (Acordes em Fá)",
             "foco": "Articulação limpa e balanço do arco nos acordes de 3 vozes em Fá.",
             "notes": ["F4-C5-A5", "G4-D5-Bb5", "A4-E5-C6", "F4-C5-A5-F6", "A4-E5-C6", "G4-D5-Bb5", "F4-C5-A5"]
         }

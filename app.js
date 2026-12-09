@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loadHermesPath();
 
-    // ── HERMES FORMAO: tcnica obrigatria + repertrio de escolha ──
+    // ── HERMES FORMAÇÃO: técnica obrigatória + repertório de escolha ──
     let hermesTraining = null;
     async function loadHermesTraining() {
         try {
@@ -203,8 +203,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 "weeks": {
                     "1": {
                         "focus": "Tema do Allegro Inicial (Compassos 1-15)",
-                        "justification": "O staccato enérgico e o tempo firme de Ševčk Op. 2 preparam a clareza e a pulsao precisas exigidas no tema principal.",
-                        "suggestedEtude": "Wohlfahrt Op. 45 N 3",
+                        "justification": "O staccato enérgico e o tempo firme de Ševčík Op. 2 preparam a clareza e a pulsação precisas exigidas no tema principal.",
+                        "suggestedEtude": "Wohlfahrt Op. 45 Nº 3",
                         "etudeFocus": "Leitura de notas lentas e uniformidade de arco.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/5/5b/IMSLP521404-PMLP46200-Vivaldi_RV356_PianoScore.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP20716-PMLP48100-Wohlfahrt_Op45_Book_1.pdf",
@@ -214,14 +214,14 @@ document.addEventListener("DOMContentLoaded", () => {
                             { name: "C", octave: 5, fingerOptions: { "1": "2 [A]", "2": "4 [D]", "3": "2 [A]" } },
                             { name: "A", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
                             { name: "A4-E5", isChord: true, chordPitches: ["A4", "E5"], hasTuningRef: true, fingerOptions: { "1": "0 [E] / Ref [A]", "2": "4 [A] / Ref [A]", "3": "0 [E]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "B", octave: 4, fingerOptions: { "1": "2 [A]", "2": "0 (3 Pos) [A]", "3": "2 [A]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "B", octave: 4, fingerOptions: { "1": "2 [A]", "2": "0 (3ª Pos) [A]", "3": "2 [A]" } }
                         ]
                     },
                     "2": {
-                        "focus": "Transies de Cordas na 1 Posio",
-                        "justification": "A alternncia rpida entre a corda L e Mi requer que o pulso direito esteja relaxado. Use o pedal de L menor para verificar a afinao.",
-                        "suggestedEtude": "evčk Op. 2 Ex. 5",
+                        "focus": "Transições de Cordas na 1ª Posição",
+                        "justification": "A alternância rápida entre a corda Lá e Mi requer que o pulso direito esteja relaxado. Use o pedal de Lá menor para verificar a afinação.",
+                        "suggestedEtude": "Ševčík Op. 2 Ex. 5",
                         "etudeFocus": "Passagem de cordas e flexibilidade de pulso direito.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/5/5b/IMSLP521404-PMLP46200-Vivaldi_RV356_PianoScore.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/6/6b/IMSLP21590-PMLP48659-Sevcik_Op2_Book1.pdf",
@@ -229,16 +229,16 @@ document.addEventListener("DOMContentLoaded", () => {
                             { name: "E", octave: 4, fingerOptions: { "1": "1 [D]", "2": "1 [D]", "3": "1 [D]" } },
                             { name: "A", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
                             { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "4 [A]", "3": "0 [E]" } },
-                            { name: "D4-D5", isChord: true, chordPitches: ["D4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [D]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
+                            { name: "D4-D5", isChord: true, chordPitches: ["D4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [D]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
                             { name: "C", octave: 5, fingerOptions: { "1": "2 [A]", "2": "4 [D]", "3": "2 [A]" } },
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } }
                         ]
                     },
                     "3": {
-                        "focus": "Estudo de Dinmica no Adagio (Largo)",
+                        "focus": "Estudo de Dinâmica no Adagio (Largo)",
                         "justification": "O movimento lento exige legato longo sustentando a nota. O uso de notas longas ajuda a manter um tom de violino ressonante.",
-                        "suggestedEtude": "Wohlfahrt Op. 45 N 10",
-                        "etudeFocus": "Distribuio de arco lento e controle de intensidade sonora.",
+                        "suggestedEtude": "Wohlfahrt Op. 45 Nº 10",
+                        "etudeFocus": "Distribuição de arco lento e controle de intensidade sonora.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/5/5b/IMSLP521404-PMLP46200-Vivaldi_RV356_PianoScore.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP20716-PMLP48100-Wohlfahrt_Op45_Book_1.pdf",
                         "notes": [
@@ -250,9 +250,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         ]
                     },
                     "4": {
-                        "focus": "Presto - Finalizao do Terceiro Movimento",
-                        "justification": "Agilidade de dedos no tempo rpido. O metrnomo dirio de 60 a 80 BPM dar a estabilidade rtmica para finalizar a pea.",
-                        "suggestedEtude": "evčík Op. 1 Part 1 Ex. 7",
+                        "focus": "Presto - Finalização do Terceiro Movimento",
+                        "justification": "Agilidade de dedos no tempo rápido. O metrônomo diário de 60 a 80 BPM dará a estabilidade rítmica para finalizar a peça.",
+                        "suggestedEtude": "Ševčík Op. 1 Part 1 Ex. 7",
                         "etudeFocus": "Coordenação de dedos da mão esquerda em andamento rápido.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/5/5b/IMSLP521404-PMLP46200-Vivaldi_RV356_PianoScore.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/b/ba/IMSLP21589-PMLP48658-Sevcik_Op1_Book1.pdf",
@@ -272,25 +272,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 "weeks": {
                     "1": {
                         "focus": "Entrada Solo em Ré Maior",
-                        "justification": "A escala de Ré Maior garante o posicionamento correto do 2º dedo baixo na corda Lá. O Ševčk ajuda a estabilizar o ataque de arco no calcanhar.",
-                        "suggestedEtude": "Wohlfahrt Op. 45 N 5",
-                        "etudeFocus": "Afinao em tons com sustenidos e spiccato leve.",
+                        "justification": "A escala de Ré Maior garante o posicionamento correto do 2º dedo baixo na corda Lá. O Ševčík ajuda a estabilizar o ataque de arco no calcanhar.",
+                        "suggestedEtude": "Wohlfahrt Op. 45 Nº 5",
+                        "etudeFocus": "Afinação em tons com sustenidos e spiccato leve.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/1/1a/IMSLP30614-PMLP67540-Seitz_Op22_ViolinSolo.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP20716-PMLP48100-Wohlfahrt_Op45_Book_1.pdf",
                         "notes": [
                             { name: "D", octave: 4, fingerOptions: { "1": "0 [D]", "2": "0 [D]", "3": "0 [D]" } },
                             { name: "F#", octave: 4, fingerOptions: { "1": "2 [D]", "2": "2 [D]", "3": "2 [D]" } },
                             { name: "A", octave: 4, fingerOptions: { "1": "0 [A]", "2": "4 [D]", "3": "0 [A]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "A4-D5", isChord: true, chordPitches: ["A4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "A4-D5", isChord: true, chordPitches: ["A4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "1 [A]", "3": "1 [A]" } },
                             { name: "A", octave: 4, fingerOptions: { "1": "0 [A]", "2": "0 [A]", "3": "0 [A]" } }
                         ]
                     },
                     "2": {
-                        "focus": "Teras e Cordas Duplas Fceis",
-                        "justification": "A introduo  conduo de vozes e o treino com pedal de tnica facilitam a afinao dupla ao tocar duas cordas simultneas.",
-                        "suggestedEtude": "evčík Op. 9 Ex. 1",
+                        "focus": "Terças e Cordas Duplas Fáceis",
+                        "justification": "A introdução à condução de vozes e o treino com pedal de tónica facilitam a afinação dupla ao tocar duas cordas simultâneas.",
+                        "suggestedEtude": "Ševčík Op. 9 Ex. 1",
                         "etudeFocus": "Preparação da mão esquerda para acordes de duas cordas.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/1/1a/IMSLP30614-PMLP67540-Seitz_Op22_ViolinSolo.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP22880-PMLP48663-Sevcik_Op9.pdf",
@@ -323,16 +323,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     "4": {
                         "focus": "Presto - Andamento Alegre Final",
                         "justification": "Destaque para o detaché rápido na ponta do arco. Pratique de forma lenta (50 BPM) antes de acelerar.",
-                        "suggestedEtude": "Ševčk Op. 2 Ex. 2",
-                        "etudeFocus": "Independncia dos golpes de arco na metade superior.",
+                        "suggestedEtude": "Ševčík Op. 2 Ex. 2",
+                        "etudeFocus": "Independência dos golpes de arco na metade superior.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/1/1a/IMSLP30614-PMLP67540-Seitz_Op22_ViolinSolo.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/6/6b/IMSLP21590-PMLP48659-Sevcik_Op2_Book1.pdf",
                         "notes": [
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "E", octave: 5, fingerOptions: { "1": "1 [E]", "2": "2 (3 Pos) [A]", "3": "1 [E]" } },
-                            { name: "F#", octave: 5, fingerOptions: { "1": "2 [E]", "2": "3 (3 Pos) [A]", "3": "2 [E]" } },
-                            { name: "A", octave: 5, fingerOptions: { "1": "4 [E]", "2": "1 (5 Pos) [E]", "3": "4 [E]" } },
-                            { name: "D4-D5", isChord: true, chordPitches: ["D4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [D]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "E", octave: 5, fingerOptions: { "1": "1 [E]", "2": "2 (3ª Pos) [A]", "3": "1 [E]" } },
+                            { name: "F#", octave: 5, fingerOptions: { "1": "2 [E]", "2": "3 (3ª Pos) [A]", "3": "2 [E]" } },
+                            { name: "A", octave: 5, fingerOptions: { "1": "4 [E]", "2": "1 (5ª Pos) [E]", "3": "4 [E]" } },
+                            { name: "D4-D5", isChord: true, chordPitches: ["D4", "D5"], hasTuningRef: true, fingerOptions: { "1": "3 [A] / Ref [D]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "1 [A]", "3": "1 [A]" } }
                         ]
                     }
@@ -344,9 +344,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "weeks": {
                     "1": {
                         "focus": "Tema Principal Expressivo",
-                        "justification": "Exige uma sonoridade cantada e expressiva na 1 posio. O uso do pedal em Si Menor ajuda a afinar o 2 dedo colado no 1 dedo na corda R.",
-                        "suggestedEtude": "Wohlfahrt Op. 45 N 1",
-                        "etudeFocus": "Produo de som estvel em notas longas.",
+                        "justification": "Exige uma sonoridade cantada e expressiva na 1ª posição. O uso do pedal em Si Menor ajuda a afinar o 2º dedo colado no 1º dedo na corda Ré.",
+                        "suggestedEtude": "Wohlfahrt Op. 45 Nº 1",
+                        "etudeFocus": "Produção de som estável em notas longas.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/5/58/IMSLP31940-PMLP70034-Rieding_Op35_ViolinSolo.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP20716-PMLP48100-Wohlfahrt_Op45_Book_1.pdf",
                         "notes": [
@@ -358,9 +358,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         ]
                     },
                     "2": {
-                        "focus": "Saltos de Intervalo de 4 e 5",
-                        "justification": "Os saltos entre as cordas R e L exigem controle do ngulo do cotovelo direito. A prtica das lies de arco previne rudos nas mudanas.",
-                        "suggestedEtude": "evčík Op. 2 Ex. 3",
+                        "focus": "Saltos de Intervalo de 4ª e 5ª",
+                        "justification": "Os saltos entre as cordas Ré e Lá exigem controle do ângulo do cotovelo direito. A prática das lições de arco previne ruídos nas mudanças.",
+                        "suggestedEtude": "Ševčík Op. 2 Ex. 3",
                         "etudeFocus": "Mudanças de cordas limpas sem ruídos secundários.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/5/58/IMSLP31940-PMLP70034-Rieding_Op35_ViolinSolo.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/6/6b/IMSLP21590-PMLP48659-Sevcik_Op2_Book1.pdf",
@@ -390,16 +390,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     "4": {
                         "focus": "Allegro Moderato Final",
                         "justification": "Controle do ritmo com colcheias e semicolcheias alternadas. O metrônomo ajuda a manter a pulsação constante.",
-                        "suggestedEtude": "Ševčk Op. 2 Ex. 7",
-                        "etudeFocus": "Detach rpido e spiccato na ponta.",
+                        "suggestedEtude": "Ševčík Op. 2 Ex. 7",
+                        "etudeFocus": "Detaché rápido e spiccato na ponta.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/5/58/IMSLP31940-PMLP70034-Rieding_Op35_ViolinSolo.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/6/6b/IMSLP21590-PMLP48659-Sevcik_Op2_Book1.pdf",
                         "notes": [
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "F#", octave: 5, fingerOptions: { "1": "2 [E]", "2": "3 (3 Pos) [A]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "1 (7 Pos) [E]", "3": "4 [E]" } },
-                            { name: "F#4-B5", isChord: true, chordPitches: ["F#4", "B5"], hasTuningRef: true, fingerOptions: { "1": "4 [E] / Ref [D]", "2": "1 (7 Pos) [E]", "3": "4 [E]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "F#", octave: 5, fingerOptions: { "1": "2 [E]", "2": "3 (3ª Pos) [A]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "1 (7ª Pos) [E]", "3": "4 [E]" } },
+                            { name: "F#4-B5", isChord: true, chordPitches: ["F#4", "B5"], hasTuningRef: true, fingerOptions: { "1": "4 [E] / Ref [D]", "2": "1 (7ª Pos) [E]", "3": "4 [E]" } }
                         ]
                     }
                 }
@@ -407,67 +407,67 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         "intermedio": {
             "accolay_a": {
-                "title": "Concerto em L Menor",
+                "title": "Concerto em Lá Menor",
                 "composer": "Jean-Baptiste Accolay",
                 "weeks": {
                     "1": {
-                        "focus": "Abertura Dramtica e Legato",
-                        "justification": "O tema romntico exige legato expressivo na corda Sol e L. A escala de 2 oitavas limpa e o pedal ativo facilitam a afinao nos shifts para a 3 posio.",
-                        "suggestedEtude": "Kayser Op. 20 N 13",
-                        "etudeFocus": "Shifts e passagens rpidas para a terceira posio.",
+                        "focus": "Abertura Dramática e Legato",
+                        "justification": "O tema romântico exige legato expressivo na corda Sol e Lá. A escala de 2 oitavas limpa e o pedal ativo facilitam a afinação nos shifts para a 3ª posição.",
+                        "suggestedEtude": "Kayser Op. 20 Nº 13",
+                        "etudeFocus": "Shifts e passagens rápidas para a terceira posição.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/7/7b/IMSLP51206-PMLP71813-Accolay_Concerto_No_1.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/0/07/IMSLP17642-Kayser_Op20_1-12.pdf",
                         "notes": [
                             { name: "A", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
                             { name: "C", octave: 5, fingerOptions: { "1": "2 [A]", "2": "4 [D]", "3": "2 [A]" } },
-                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3 Pos) [A]", "3": "0 [E]" } },
-                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "E5-A5", isChord: true, chordPitches: ["E5", "A5"], hasTuningRef: true, fingerOptions: { "1": "3 [E] / Ref [E]", "2": "1 (3 Pos) [E]", "3": "3 [E]" } }
+                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3ª Pos) [A]", "3": "0 [E]" } },
+                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "E5-A5", isChord: true, chordPitches: ["E5", "A5"], hasTuningRef: true, fingerOptions: { "1": "3 [E] / Ref [E]", "2": "1 (3ª Pos) [E]", "3": "3 [E]" } }
                         ]
                     },
                     "2": {
-                        "focus": "Arpejos e Mudanas Rpidas",
-                        "justification": "A passagem de arpejos na corda Mi exige shifts suaves (evčík Op. 8). Mantenha o polegar relaxado.",
-                        "suggestedEtude": "Ševčk Op. 8 Ex. 1",
-                        "etudeFocus": "Deslizamento preciso do polegar para manter a afinao ps-shift.",
+                        "focus": "Arpejos e Mudanças Rápidas",
+                        "justification": "A passagem de arpejos na corda Mi exige shifts suaves (Ševčík Op. 8). Mantenha o polegar relaxado.",
+                        "suggestedEtude": "Ševčík Op. 8 Ex. 1",
+                        "etudeFocus": "Deslizamento preciso do polegar para manter a afinação pós-shift.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/7/7b/IMSLP51206-PMLP71813-Accolay_Concerto_No_1.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/e/e0/IMSLP21593-PMLP48662-Sevcik_Op8.pdf",
                         "notes": [
                             { name: "C", octave: 5, fingerOptions: { "1": "2 [A]", "2": "4 [D]", "3": "2 [A]" } },
-                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3 Pos) [A]", "3": "0 [E]" } },
-                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "A4-C6", isChord: true, chordPitches: ["A4", "C6"], hasTuningRef: true, fingerOptions: { "1": "1 (3 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } }
+                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3ª Pos) [A]", "3": "0 [E]" } },
+                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "A4-C6", isChord: true, chordPitches: ["A4", "C6"], hasTuningRef: true, fingerOptions: { "1": "1 (3ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } }
                         ]
                     },
                     "3": {
-                        "focus": "Seco Cantabile em D Maior",
-                        "justification": "Treino de vibrato contnuo e projeo de som em notas longas. A dinmica expressiva d o carter lrico exigido.",
-                        "suggestedEtude": "Kayser Op. 20 N 22",
-                        "etudeFocus": "Vibrato e fluidez de arco em frases romnticas lentas.",
+                        "focus": "Secção Cantabile em Dó Maior",
+                        "justification": "Treino de vibrato contínuo e projeção de som em notas longas. A dinâmica expressiva dá o caráter lírico exigido.",
+                        "suggestedEtude": "Kayser Op. 20 Nº 22",
+                        "etudeFocus": "Vibrato e fluidez de arco em frases românticas lentas.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/7/7b/IMSLP51206-PMLP71813-Accolay_Concerto_No_1.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/0/07/IMSLP17642-Kayser_Op20_1-12.pdf",
                         "notes": [
-                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3 Pos) [A]", "3": "0 [E]" } },
-                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "E", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "2 (5 Pos) [E]", "3": "1 (5 Pos) [E]" } },
-                            { name: "A4-E6", isChord: true, chordPitches: ["A4", "E6"], hasTuningRef: true, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "2 (5 Pos) [E]", "3": "1 (5 Pos) [E]" } }
+                            { name: "E", octave: 5, fingerOptions: { "1": "0 [E]", "2": "1 (3ª Pos) [A]", "3": "0 [E]" } },
+                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "E", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "2 (5ª Pos) [E]", "3": "1 (5ª Pos) [E]" } },
+                            { name: "A4-E6", isChord: true, chordPitches: ["A4", "E6"], hasTuningRef: true, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "2 (5ª Pos) [E]", "3": "1 (5ª Pos) [E]" } }
                         ]
                     },
                     "4": {
                         "focus": "Final Presto e Staccato",
-                        "justification": "Dedilhado veloz na corda Mi e staccato na metade superior do arco. Use metrnomo lento a mdio para garantir clareza tcnica.",
-                        "suggestedEtude": "evčk Op. 3 Ex. 2",
-                        "etudeFocus": "Articulao rpida de arco staccato no meio superior.",
+                        "justification": "Dedilhado veloz na corda Mi e staccato na metade superior do arco. Use metrônomo lento a médio para garantir clareza técnica.",
+                        "suggestedEtude": "Ševčík Op. 3 Ex. 2",
+                        "etudeFocus": "Articulação rápida de arco staccato no meio superior.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/7/7b/IMSLP51206-PMLP71813-Accolay_Concerto_No_1.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/b/ba/IMSLP21589-PMLP48658-Sevcik_Op1_Book1.pdf",
                         "notes": [
-                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3 Pos) [E]", "2": "2 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "E", octave: 6, fingerOptions: { "1": "3 (3 Pos) [E]", "2": "1 (5 Pos) [E]", "3": "3 (3 Pos) [E]" } },
-                            { name: "A", octave: 6, fingerOptions: { "1": "1 (7 Pos) [E]", "2": "3 (7 Pos) [E]", "3": "1 (7 Pos) [E]" } },
-                            { name: "A4-A6", isChord: true, chordPitches: ["A4", "A6"], hasTuningRef: true, fingerOptions: { "1": "1 (7 Pos) [E]", "2": "3 (7 Pos) [E]", "3": "1 (7 Pos) [E]" } }
+                            { name: "A", octave: 5, fingerOptions: { "1": "3 [E]", "2": "1 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "C", octave: 6, fingerOptions: { "1": "1 (3ª Pos) [E]", "2": "2 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "E", octave: 6, fingerOptions: { "1": "3 (3ª Pos) [E]", "2": "1 (5ª Pos) [E]", "3": "3 (3ª Pos) [E]" } },
+                            { name: "A", octave: 6, fingerOptions: { "1": "1 (7ª Pos) [E]", "2": "3 (7ª Pos) [E]", "3": "1 (7ª Pos) [E]" } },
+                            { name: "A4-A6", isChord: true, chordPitches: ["A4", "A6"], hasTuningRef: true, fingerOptions: { "1": "1 (7ª Pos) [E]", "2": "3 (7ª Pos) [E]", "3": "1 (7ª Pos) [E]" } }
                         ]
                     }
                 }
@@ -478,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "weeks": {
                     "1": {
                         "focus": "Tema do Allegro Inicial",
-                        "justification": "Articulao rpida de semicolcheias na corda R e L. O tempo dinmico do evčík Op. 2 prepara a agilidade e sincronia.",
+                        "justification": "Articulação rápida de semicolcheias na corda Ré e Lá. O tempo dinâmico do Ševčík Op. 2 prepara a agilidade e sincronia.",
                         "suggestedEtude": "Kayser Op. 20 Nº 11",
                         "etudeFocus": "Semicolcheias contínuas em détaché rápido.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/30/IMSLP01683-Vivaldi_-_RV310.pdf",
@@ -524,16 +524,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     "4": {
                         "focus": "Terceiro Movimento (Allegro Giga)",
                         "justification": "Mudanças rápidas de corda em ritmo de giga. O cotovelo direito flexível previne fadiga muscular nas mudanças de plano.",
-                        "suggestedEtude": "Ševčk Op. 3 Ex. 5",
-                        "etudeFocus": "Pulo de cordas cruzadas com agilidade no brao direito.",
+                        "suggestedEtude": "Ševčík Op. 3 Ex. 5",
+                        "etudeFocus": "Pulo de cordas cruzadas com agilidade no braço direito.",
                         "piecePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/30/IMSLP01683-Vivaldi_-_RV310.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/b/ba/IMSLP21589-PMLP48658-Sevcik_Op1_Book1.pdf",
                         "notes": [
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (5 Pos) [E]" } },
-                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5 Pos) [E]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } },
-                            { name: "G4-G6", isChord: true, chordPitches: ["G4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5 Pos) [E] / Ref [G]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } }
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (5ª Pos) [E]" } },
+                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5ª Pos) [E]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } },
+                            { name: "G4-G6", isChord: true, chordPitches: ["G4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5ª Pos) [E] / Ref [G]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } }
                         ]
                     }
                 }
@@ -543,10 +543,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "composer": "Oskar Rieding",
                 "weeks": {
                     "1": {
-                        "focus": "Primeiro Tema Melanclico",
-                        "justification": "A afinao precisa de Mi menor meldica  estabilizada com o pedal ativo. O legato longo apoia o carter lrico.",
-                        "suggestedEtude": "Kayser Op. 20 N 8",
-                        "etudeFocus": "Sustentao expressiva e dinmica em legato lento.",
+                        "focus": "Primeiro Tema Melancólico",
+                        "justification": "A afinação precisa de Mi menor melódica é estabilizada com o pedal ativo. O legato longo apoia o caráter lírico.",
+                        "suggestedEtude": "Kayser Op. 20 Nº 8",
+                        "etudeFocus": "Sustentação expressiva e dinâmica em legato lento.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/1/19/IMSLP110321-PMLP224219-Rieding_Concertino_Op21_vn.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/0/07/IMSLP17642-Kayser_Op20_1-12.pdf",
                         "notes": [
@@ -558,9 +558,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         ]
                     },
                     "2": {
-                        "focus": "Agilidade de Dedos na 1 e 3 Posio",
-                        "justification": "Os exerccios de evčk Op. 8 garantem a preciso do slide para a terceira posio nos picos de dinmica.",
-                        "suggestedEtude": "evčík Op. 8 Ex. 3",
+                        "focus": "Agilidade de Dedos na 1ª e 3ª Posição",
+                        "justification": "Os exercícios de Ševčík Op. 8 garantem a precisão do slide para a terceira posição nos picos de dinâmica.",
+                        "suggestedEtude": "Ševčík Op. 8 Ex. 3",
                         "etudeFocus": "Deslizamento de dedos com estabilidade e afinamento puro.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/1/19/IMSLP110321-PMLP224219-Rieding_Concertino_Op21_vn.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/e/e0/IMSLP21593-PMLP48662-Sevcik_Op8.pdf",
@@ -678,128 +678,128 @@ document.addEventListener("DOMContentLoaded", () => {
                 "weeks": {
                     "1": {
                         "focus": "Ataque Inicial com Cordas Duplas",
-                        "justification": "Ataque dramático com acordes de cordas duplas. O alinhamento de 45º do arco e o peso estável (Ševčk Op. 9) so cruciais para a projeo sem trastejar.",
-                        "suggestedEtude": "Kreutzer 42 Estudos N 15",
-                        "etudeFocus": "Estudo de teras e cordas duplas estveis.",
+                        "justification": "Ataque dramático com acordes de cordas duplas. O alinhamento de 45º do arco e o peso estável (Ševčík Op. 9) são cruciais para a projeção sem trastejar.",
+                        "suggestedEtude": "Kreutzer 42 Estudos Nº 15",
+                        "etudeFocus": "Estudo de terças e cordas duplas estáveis.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/ca/IMSLP499423-PMLP3256-Bruch_Op_26_Violin_Solo_Schirmer_1920.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cb/IMSLP499424-PMLP3206-Kreutzer_42_Etudes_Schirmer_Singer_1923.pdf",
                         "notes": [
                             { name: "G3-D4", isChord: true, chordPitches: ["G3", "D4"], fingerOptions: { "1": "0+0 [G+D]", "2": "0+0", "3": "0+0" } },
-                            { name: "G4-D5", isChord: true, chordPitches: ["G4", "D5"], fingerOptions: { "1": "3+3 [D+A]", "2": "1+1 (3 Pos)", "3": "3+3" } },
-                            { name: "G4-G5", isChord: true, chordPitches: ["G4", "G5"], hasTuningRef: true, fingerOptions: { "1": "3+2 [D+E]", "2": "1+1 (3 Pos)", "3": "3+2" } }
+                            { name: "G4-D5", isChord: true, chordPitches: ["G4", "D5"], fingerOptions: { "1": "3+3 [D+A]", "2": "1+1 (3ª Pos)", "3": "3+3" } },
+                            { name: "G4-G5", isChord: true, chordPitches: ["G4", "G5"], hasTuningRef: true, fingerOptions: { "1": "3+2 [D+E]", "2": "1+1 (3ª Pos)", "3": "3+2" } }
                         ]
                     },
                     "2": {
                         "focus": "Adagio - Cantabile Sublime",
-                        "justification": "Fraseado lrico expressivo de grande amplitude dinmica. A afinao em Mi Bemol/L Bemol  refinada usando o pedal de sustentao contnuo.",
-                        "suggestedEtude": "Fiorillo 36 Caprichos N 5",
-                        "etudeFocus": "Lirismo romntico e fraseado amplo.",
+                        "justification": "Fraseado lírico expressivo de grande amplitude dinâmica. A afinação em Mi Bemol/Lá Bemol é refinada usando o pedal de sustentação contínuo.",
+                        "suggestedEtude": "Fiorillo 36 Caprichos Nº 5",
+                        "etudeFocus": "Lirismo romântico e fraseado amplo.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/ca/IMSLP499423-PMLP3256-Bruch_Op_26_Violin_Solo_Schirmer_1920.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cf/IMSLP20718-PMLP48102-Fiorillo_36_Caprices.pdf",
                         "notes": [
                             { name: "Bb", octave: 4, fingerOptions: { "1": "1 [A]", "2": "1 [A]", "3": "1 [A]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "Bb", octave: 5, fingerOptions: { "1": "3 [E]", "2": "2 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "D4-Bb5", isChord: true, chordPitches: ["D4", "Bb5"], hasTuningRef: true, fingerOptions: { "1": "3 [E] / Ref [D]", "2": "2 (3 Pos) [E]", "3": "3 [E]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "Bb", octave: 5, fingerOptions: { "1": "3 [E]", "2": "2 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "D4-Bb5", isChord: true, chordPitches: ["D4", "Bb5"], hasTuningRef: true, fingerOptions: { "1": "3 [E] / Ref [D]", "2": "2 (3ª Pos) [E]", "3": "3 [E]" } }
                         ]
                     },
                     "3": {
                         "focus": "Passagens de Oitavas Paralelas",
-                        "justification": "Shifts rpidos de oitavas paralelas (dedos 1-4) na corda L e Mi. O treino de oitavas com ancoragem do primeiro dedo fornece estabilidade.",
-                        "suggestedEtude": "Kreutzer 42 Estudos N 22",
+                        "justification": "Shifts rápidos de oitavas paralelas (dedos 1-4) na corda Lá e Mi. O treino de oitavas com ancoragem do primeiro dedo fornece estabilidade.",
+                        "suggestedEtude": "Kreutzer 42 Estudos Nº 22",
                         "etudeFocus": "Oitavas paralelas com shifts limpos.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/ca/IMSLP499423-PMLP3256-Bruch_Op_26_Violin_Solo_Schirmer_1920.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cb/IMSLP499424-PMLP3206-Kreutzer_42_Etudes_Schirmer_Singer_1923.pdf",
                         "notes": [
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "Bb", octave: 5, fingerOptions: { "1": "3 [E]", "2": "2 (3 Pos) [E]", "3": "3 [E]" } },
-                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (5 Pos) [E]" } },
-                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5 Pos) [E]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } },
-                            { name: "D4-G6", isChord: true, chordPitches: ["D4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5 Pos) [E] / Ref [D]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } }
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "Bb", octave: 5, fingerOptions: { "1": "3 [E]", "2": "2 (3ª Pos) [E]", "3": "3 [E]" } },
+                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (5ª Pos) [E]" } },
+                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5ª Pos) [E]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } },
+                            { name: "D4-G6", isChord: true, chordPitches: ["D4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5ª Pos) [E] / Ref [D]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } }
                         ]
                     },
                     "4": {
-                        "focus": "Finale - Tema Enrgico (Allegro energico)",
-                        "justification": "Uso de cordas duplas rtmicas e spiccato forte. O plano semanal de golpes de arco prepara o pulso para a resposta rpida do arco.",
-                        "suggestedEtude": "evčk Op. 9 Ex. 8",
-                        "etudeFocus": "Estudo avanado de teras e sextas rpidas rtmicas.",
+                        "focus": "Finale - Tema Enérgico (Allegro energico)",
+                        "justification": "Uso de cordas duplas rítmicas e spiccato forte. O plano semanal de golpes de arco prepara o pulso para a resposta rápida do arco.",
+                        "suggestedEtude": "Ševčík Op. 9 Ex. 8",
+                        "etudeFocus": "Estudo avançado de terças e sextas rápidas rítmicas.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/ca/IMSLP499423-PMLP3256-Bruch_Op_26_Violin_Solo_Schirmer_1920.pdf",
                         "etudePdfUrl": "https://imslp.simssa.ca/files/imglnks/usimg/3/36/IMSLP22880-PMLP48663-Sevcik_Op9.pdf",
                         "notes": [
-                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (5 Pos) [E]" } },
-                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5 Pos) [E]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } },
-                            { name: "Bb", octave: 6, fingerOptions: { "1": "4 (5 Pos) [E]", "2": "2 (10 Pos) [E]", "3": "4 (5 Pos) [E]" } },
-                            { name: "D", octave: 7, fingerOptions: { "1": "1 (10 Pos) [E]", "2": "4 (7 Pos) [E]", "3": "1 (10 Pos) [E]" } },
-                            { name: "A4-D7", isChord: true, chordPitches: ["A4", "D7"], hasTuningRef: true, fingerOptions: { "1": "1 (10 Pos) [E] / Ref [A]", "2": "4 (7 Pos) [E]", "3": "1 (10 Pos) [E]" } }
+                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (5ª Pos) [E]" } },
+                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5ª Pos) [E]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } },
+                            { name: "Bb", octave: 6, fingerOptions: { "1": "4 (5ª Pos) [E]", "2": "2 (10ª Pos) [E]", "3": "4 (5ª Pos) [E]" } },
+                            { name: "D", octave: 7, fingerOptions: { "1": "1 (10ª Pos) [E]", "2": "4 (7ª Pos) [E]", "3": "1 (10ª Pos) [E]" } },
+                            { name: "A4-D7", isChord: true, chordPitches: ["A4", "D7"], hasTuningRef: true, fingerOptions: { "1": "1 (10ª Pos) [E] / Ref [A]", "2": "4 (7ª Pos) [E]", "3": "1 (10ª Pos) [E]" } }
                         ]
                     }
                 }
             },
             "mozart_3": {
-                "title": "Concerto para Violino n 3 em Sol Maior, K. 216",
+                "title": "Concerto para Violino nº 3 em Sol Maior, K. 216",
                 "composer": "W. A. Mozart",
                 "weeks": {
                     "1": {
                         "focus": "Primeiro Tema Solo (Allegro)",
-                        "justification": "Mozart exige elegncia clssica. A escala de 3 oitavas limpa e o staccato leve do evčk preparam a leveza e clareza de arco necessrias.",
-                        "suggestedEtude": "Kreutzer 42 Estudos N 2",
-                        "etudeFocus": "Clareza rtmica em staccato e detach clssico.",
+                        "justification": "Mozart exige elegância clássica. A escala de 3 oitavas limpa e o staccato leve do Ševčík preparam a leveza e clareza de arco necessárias.",
+                        "suggestedEtude": "Kreutzer 42 Estudos Nº 2",
+                        "etudeFocus": "Clareza rítmica em staccato e detaché clássico.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/2/20/IMSLP50337-PMLP16075-Mozart_Violin_Concerto_No_3_K216_Violin.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cb/IMSLP499424-PMLP3206-Kreutzer_42_Etudes_Schirmer_Singer_1923.pdf",
                         "notes": [
                             { name: "G", octave: 4, fingerOptions: { "1": "3 [D]", "2": "3 [D]", "3": "3 [D]" } },
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "D4-G5", isChord: true, chordPitches: ["D4", "G5"], hasTuningRef: true, fingerOptions: { "1": "2 [E] / Ref [D]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (5 Pos) [E]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "D4-G5", isChord: true, chordPitches: ["D4", "G5"], hasTuningRef: true, fingerOptions: { "1": "2 [E] / Ref [D]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (5ª Pos) [E]" } }
                         ]
                     },
                     "2": {
-                        "focus": "Apogiaturas e Ornamentao",
-                        "justification": "O estudo de flexibilidade da mo esquerda e os trinados de preparao facilitam a agilidade do 2 e 3 dedos nos ornamentos mozartianos.",
-                        "suggestedEtude": "Fiorillo 36 Caprichos N 12",
-                        "etudeFocus": "Trinados e articulao rpida de dedos.",
+                        "focus": "Apogiaturas e Ornamentação",
+                        "justification": "O estudo de flexibilidade da mão esquerda e os trinados de preparação facilitam a agilidade do 2º e 3º dedos nos ornamentos mozartianos.",
+                        "suggestedEtude": "Fiorillo 36 Caprichos Nº 12",
+                        "etudeFocus": "Trinados e articulação rápida de dedos.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/2/20/IMSLP50337-PMLP16075-Mozart_Violin_Concerto_No_3_K216_Violin.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cf/IMSLP20718-PMLP48102-Fiorillo_36_Caprices.pdf",
                         "notes": [
                             { name: "B", octave: 4, fingerOptions: { "1": "1 [A]", "2": "3 [D]", "3": "1 [A]" } },
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "G4-B5", isChord: true, chordPitches: ["G4", "B5"], hasTuningRef: true, fingerOptions: { "1": "4 [E] / Ref [G]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "G4-B5", isChord: true, chordPitches: ["G4", "B5"], hasTuningRef: true, fingerOptions: { "1": "4 [E] / Ref [G]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } }
                         ]
                     },
                     "3": {
                         "focus": "Adagio - Cantabile Expressivo",
-                        "justification": "Mudanas de posio para a 3 e 5 posies na corda R e L. O vibrato contnuo e sustentado com apoio do pedal no fundo garante a expressividade do tema.",
-                        "suggestedEtude": "Kreutzer 42 Estudos N 14",
+                        "justification": "Mudanças de posição para a 3ª e 5ª posições na corda Ré e Lá. O vibrato contínuo e sustentado com apoio do pedal no fundo garante a expressividade do tema.",
+                        "suggestedEtude": "Kreutzer 42 Estudos Nº 14",
                         "etudeFocus": "Legato lento expressivo com vibrato.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/2/20/IMSLP50337-PMLP16075-Mozart_Violin_Concerto_No_3_K216_Violin.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cb/IMSLP499424-PMLP3206-Kreutzer_42_Etudes_Schirmer_Singer_1923.pdf",
                         "notes": [
-                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3 Pos) [A]", "3": "3 [A]" } },
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "D", octave: 6, fingerOptions: { "1": "2 (5 Pos) [E]", "2": "1 (5 Pos) [E]", "3": "3 (3 Pos) [E]" } },
-                            { name: "D4-D6", isChord: true, chordPitches: ["D4", "D6"], hasTuningRef: true, fingerOptions: { "1": "2 (5 Pos) [E] / Ref [D]", "2": "1 (5 Pos) [E]", "3": "3 (3 Pos) [E]" } }
+                            { name: "D", octave: 5, fingerOptions: { "1": "3 [A]", "2": "1 (3ª Pos) [A]", "3": "3 [A]" } },
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "D", octave: 6, fingerOptions: { "1": "2 (5ª Pos) [E]", "2": "1 (5ª Pos) [E]", "3": "3 (3ª Pos) [E]" } },
+                            { name: "D4-D6", isChord: true, chordPitches: ["D4", "D6"], hasTuningRef: true, fingerOptions: { "1": "2 (5ª Pos) [E] / Ref [D]", "2": "1 (5ª Pos) [E]", "3": "3 (3ª Pos) [E]" } }
                         ]
                     },
                     "4": {
-                        "focus": "Rondeau - Alternncia de Tempos",
-                        "justification": "Sincronizao rtmica nas passagens rpidas e mudanas de carter (do clssico ao folclrico). O metrnomo rigoroso na prtica semanal resolve as quebras de andamento.",
-                        "suggestedEtude": "Fiorillo 36 Caprichos N 18",
-                        "etudeFocus": "Agilidade e variaes rtmicas com leveza.",
+                        "focus": "Rondeau - Alternância de Tempos",
+                        "justification": "Sincronização rítmica nas passagens rápidas e mudanças de caráter (do clássico ao folclórico). O metrônomo rigoroso na prática semanal resolve as quebras de andamento.",
+                        "suggestedEtude": "Fiorillo 36 Caprichos Nº 18",
+                        "etudeFocus": "Agilidade e variações rítmicas com leveza.",
                         "piecePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/2/20/IMSLP50337-PMLP16075-Mozart_Violin_Concerto_No_3_K216_Violin.pdf",
                         "etudePdfUrl": "https://s9.imslp.org/files/imglnks/usimg/c/cf/IMSLP20718-PMLP48102-Fiorillo_36_Caprices.pdf",
                         "notes": [
-                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3 Pos) [E]", "3": "2 [E]" } },
-                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3 Pos) [E]", "3": "1 (3 Pos) [E]" } },
-                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5 Pos) [E]", "2": "3 (3 Pos) [E]", "3": "1 (5 Pos) [E]" } },
-                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5 Pos) [E]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } },
-                            { name: "G4-G6", isChord: true, chordPitches: ["G4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5 Pos) [E] / Ref [G]", "2": "1 (10 Pos) [E]", "3": "3 (5 Pos) [E]" } }
+                            { name: "G", octave: 5, fingerOptions: { "1": "2 [E]", "2": "1 (3ª Pos) [E]", "3": "2 [E]" } },
+                            { name: "B", octave: 5, fingerOptions: { "1": "4 [E]", "2": "3 (3ª Pos) [E]", "3": "1 (3ª Pos) [E]" } },
+                            { name: "D", octave: 6, fingerOptions: { "1": "1 (5ª Pos) [E]", "2": "3 (3ª Pos) [E]", "3": "1 (5ª Pos) [E]" } },
+                            { name: "G", octave: 6, fingerOptions: { "1": "3 (5ª Pos) [E]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } },
+                            { name: "G4-G6", isChord: true, chordPitches: ["G4", "G6"], hasTuningRef: true, fingerOptions: { "1": "3 (5ª Pos) [E] / Ref [G]", "2": "1 (10ª Pos) [E]", "3": "3 (5ª Pos) [E]" } }
                         ]
                     }
                 }
@@ -815,53 +815,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const notesViolinMap = {
         "G3":  {string:"G",finger:0,pos:"Solta",x:30},
-        "A3":  {string:"G",finger:1,pos:"1 Pos",x:80},
-        "Bb3": {string:"G",finger:2,pos:"1 Pos (baixo)",x:110},
-        "B3":  {string:"G",finger:2,pos:"1 Pos",x:130},
-        "C4":  {string:"G",finger:3,pos:"1 Pos",x:155},
-        "C#4": {string:"G",finger:3,pos:"1 Pos (alto)",x:175},
+        "A3":  {string:"G",finger:1,pos:"1ª Pos",x:80},
+        "Bb3": {string:"G",finger:2,pos:"1ª Pos (baixo)",x:110},
+        "B3":  {string:"G",finger:2,pos:"1ª Pos",x:130},
+        "C4":  {string:"G",finger:3,pos:"1ª Pos",x:155},
+        "C#4": {string:"G",finger:3,pos:"1ª Pos (alto)",x:175},
         "D4":  {string:"D",finger:0,pos:"Solta",x:30},
-        "Eb4": {string:"D",finger:1,pos:"1 Pos (baixo)",x:55},
-        "E4":  {string:"D",finger:1,pos:"1 Pos",x:80},
-        "F4":  {string:"D",finger:2,pos:"1 Pos (baixo)",x:110},
-        "F#4": {string:"D",finger:2,pos:"1 Pos",x:130},
-        "G4":  {string:"D",finger:3,pos:"1 Pos",x:155},
-        "Ab4": {string:"D",finger:3,pos:"1 Pos (alto)",x:175},
+        "Eb4": {string:"D",finger:1,pos:"1ª Pos (baixo)",x:55},
+        "E4":  {string:"D",finger:1,pos:"1ª Pos",x:80},
+        "F4":  {string:"D",finger:2,pos:"1ª Pos (baixo)",x:110},
+        "F#4": {string:"D",finger:2,pos:"1ª Pos",x:130},
+        "G4":  {string:"D",finger:3,pos:"1ª Pos",x:155},
+        "Ab4": {string:"D",finger:3,pos:"1ª Pos (alto)",x:175},
         "A4":  {string:"A",finger:0,pos:"Solta",x:30},
-        "Bb4": {string:"A",finger:1,pos:"1 Pos (baixo)",x:55},
-        "B4":  {string:"A",finger:1,pos:"1 Pos",x:80},
-        "C5":  {string:"A",finger:2,pos:"1 Pos (baixo)",x:110},
-        "C#5": {string:"A",finger:2,pos:"1 Pos",x:130},
-        "D5":  {string:"A",finger:3,pos:"1 Pos",x:155},
-        "Eb5": {string:"A",finger:3,pos:"1 Pos (alto)",x:175},
+        "Bb4": {string:"A",finger:1,pos:"1ª Pos (baixo)",x:55},
+        "B4":  {string:"A",finger:1,pos:"1ª Pos",x:80},
+        "C5":  {string:"A",finger:2,pos:"1ª Pos (baixo)",x:110},
+        "C#5": {string:"A",finger:2,pos:"1ª Pos",x:130},
+        "D5":  {string:"A",finger:3,pos:"1ª Pos",x:155},
+        "Eb5": {string:"A",finger:3,pos:"1ª Pos (alto)",x:175},
         "E5":  {string:"E",finger:0,pos:"Solta",x:30},
-        "F5":  {string:"E",finger:1,pos:"1 Pos (baixo)",x:55},
-        "F#5": {string:"E",finger:1,pos:"1 Pos",x:80},
-        "G5":  {string:"E",finger:2,pos:"1 Pos (baixo)",x:110},
-        "Ab5": {string:"E",finger:2,pos:"1 Pos",x:130},
-        "A5":  {string:"E",finger:3,pos:"1 Pos",x:155},
-        "Bb5": {string:"E",finger:3,pos:"1 Pos (alto)",x:175},
-        "B5":  {string:"E",finger:4,pos:"1 Pos",x:195},
-        "C6":  {string:"E",finger:1,pos:"3 Pos",x:110},
-        "C#6": {string:"E",finger:2,pos:"3 Pos",x:130},
-        "D6":  {string:"E",finger:3,pos:"3 Pos",x:155},
-        "Eb6": {string:"E",finger:3,pos:"3 Pos",x:175},
-        "E6":  {string:"E",finger:1,pos:"5 Pos",x:80},
-        "F6":  {string:"E",finger:1,pos:"5 Pos",x:100},
-        "F#6": {string:"E",finger:2,pos:"5 Pos",x:120},
-        "G6":  {string:"E",finger:3,pos:"5 Pos",x:140},
-        "Ab6": {string:"E",finger:3,pos:"5 Pos",x:160},
-        "A6":  {string:"E",finger:1,pos:"7 Pos",x:80},
-        "Bb6": {string:"E",finger:1,pos:"7 Pos",x:100},
-        "B6":  {string:"E",finger:2,pos:"7 Pos",x:120},
-        "C7":  {string:"E",finger:3,pos:"7 Pos",x:140},
-        "C#7": {string:"E",finger:3,pos:"7 Pos",x:160},
-        "D7":  {string:"E",finger:4,pos:"7 Pos",x:180},
-        "Eb7": {string:"E",finger:4,pos:"7 Pos",x:190},
-        "E7":  {string:"E",finger:1,pos:"10 Pos",x:80},
-        "F7":  {string:"E",finger:2,pos:"10 Pos",x:110},
-        "F#7": {string:"E",finger:3,pos:"10 Pos",x:140},
-        "G7":  {string:"E",finger:4,pos:"10 Pos",x:170}
+        "F5":  {string:"E",finger:1,pos:"1ª Pos (baixo)",x:55},
+        "F#5": {string:"E",finger:1,pos:"1ª Pos",x:80},
+        "G5":  {string:"E",finger:2,pos:"1ª Pos (baixo)",x:110},
+        "Ab5": {string:"E",finger:2,pos:"1ª Pos",x:130},
+        "A5":  {string:"E",finger:3,pos:"1ª Pos",x:155},
+        "Bb5": {string:"E",finger:3,pos:"1ª Pos (alto)",x:175},
+        "B5":  {string:"E",finger:4,pos:"1ª Pos",x:195},
+        "C6":  {string:"E",finger:1,pos:"3ª Pos",x:110},
+        "C#6": {string:"E",finger:2,pos:"3ª Pos",x:130},
+        "D6":  {string:"E",finger:3,pos:"3ª Pos",x:155},
+        "Eb6": {string:"E",finger:3,pos:"3ª Pos",x:175},
+        "E6":  {string:"E",finger:1,pos:"5ª Pos",x:80},
+        "F6":  {string:"E",finger:1,pos:"5ª Pos",x:100},
+        "F#6": {string:"E",finger:2,pos:"5ª Pos",x:120},
+        "G6":  {string:"E",finger:3,pos:"5ª Pos",x:140},
+        "Ab6": {string:"E",finger:3,pos:"5ª Pos",x:160},
+        "A6":  {string:"E",finger:1,pos:"7ª Pos",x:80},
+        "Bb6": {string:"E",finger:1,pos:"7ª Pos",x:100},
+        "B6":  {string:"E",finger:2,pos:"7ª Pos",x:120},
+        "C7":  {string:"E",finger:3,pos:"7ª Pos",x:140},
+        "C#7": {string:"E",finger:3,pos:"7ª Pos",x:160},
+        "D7":  {string:"E",finger:4,pos:"7ª Pos",x:180},
+        "Eb7": {string:"E",finger:4,pos:"7ª Pos",x:190},
+        "E7":  {string:"E",finger:1,pos:"10ª Pos",x:80},
+        "F7":  {string:"E",finger:2,pos:"10ª Pos",x:110},
+        "F#7": {string:"E",finger:3,pos:"10ª Pos",x:140},
+        "G7":  {string:"E",finger:4,pos:"10ª Pos",x:170}
     };
 
     // ── STATE VARIABLES ───────────────────────────────────────
@@ -1270,14 +1270,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const keySig  = keySignatureMap[`${tonic}${mode}`] || "C";
         const itvSel  = intervalSelect.value;
 
-        // Largura disponvel
+        // Largura disponível
         const containerWidth = staffDiv.parentElement ? staffDiv.parentElement.offsetWidth : 900;
         const width = Math.max(containerWidth - 40, 600);
 
         // Quantas notas cabem por linha (pauta)
         const NOTES_PER_LINE = 8;
         
-        // Agrupar notas por seco
+        // Agrupar notas por secção
         const sections = [];
         let currentSection = null;
         notes.forEach(n => {
@@ -1289,7 +1289,7 @@ document.addEventListener("DOMContentLoaded", () => {
             currentSection.notes.push(n);
         });
 
-        // Dividir cada seco em blocos (chunks) separadamente
+        // Dividir cada secção em blocos (chunks) separadamente
         const chunks = [];
         sections.forEach(sec => {
             const secNotes = sec.notes;
@@ -1306,7 +1306,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        const STAVE_HEIGHT = 180; // espao entre linhas de pauta (inclui anotaes)
+        const STAVE_HEIGHT = 180; // espaço entre linhas de pauta (inclui anotações)
         const totalHeight  = chunks.length * STAVE_HEIGHT + 40;
 
         const renderer = new Renderer(staffDiv, Renderer.Backends.SVG);
@@ -1363,7 +1363,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const staveNote = new StaveNote({ clef: "treble", keys, duration: vexDuration });
 
-                // Acidentais explcitos (quando NO fazem parte da armadura)
+                // Acidentais explícitos (quando NÃO fazem parte da armadura)
                 keys.forEach((k, kIdx) => {
                     const pitch = k.split("/")[0];
                     if (pitch.includes("#")) {
@@ -1373,7 +1373,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
 
-                // Grau funcional como anotao no TOPO da nota
+                // Grau funcional como anotação no TOPO da nota
                 const chkShowDegrees = document.getElementById("chk-show-degrees");
                 const showDegrees = (chkShowDegrees && chkShowDegrees.checked) || (activePlaybackType === "scale");
                 if (showDegrees && n.degree !== undefined) {
@@ -1386,7 +1386,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     staveNote.addModifier(annotation, 0);
                 }
 
-                // Dedilhado interativo (se no for escala)
+                // Dedilhado interativo (se não for escala)
                 if (activePlaybackType !== "scale") {
                     const fingeringOptionSelect = document.getElementById("fingering-option-select");
                     const activeOption = fingeringOptionSelect ? fingeringOptionSelect.value : "1";
@@ -1395,9 +1395,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (n.fingerOptions && n.fingerOptions[activeOption]) {
                             fingerLabel = n.fingerOptions[activeOption];
                         } else {
-                            // Fallback para propriedades bsicas
+                            // Fallback para propriedades básicas
                             const finger = n.finger !== undefined ? n.finger : "";
-                            const posText = n.position && n.position !== "?" ? ` (${n.position} Pos)` : "";
+                            const posText = n.position && n.position !== "?" ? ` (${n.position}ª Pos)` : "";
                             const strText = n.string ? ` [${n.string}]` : "";
                             fingerLabel = `${finger}${posText}${strText}`.trim();
                         }
@@ -1430,7 +1430,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 beams.forEach(b => b.setContext(ctx).draw());
             }
 
-            // Desenhar conexes de afinao tracejadas para notas com afinamento
+            // Desenhar conexões de afinação tracejadas para notas com afinamento
             chunk.forEach((n, localIdx) => {
                 if (n.hasTuningRef === true) {
                     const sNote = vexNotes[localIdx];
@@ -2189,53 +2189,53 @@ document.addEventListener("DOMContentLoaded", () => {
         const pattern = route ? route.bowingPattern : "2 notas ligadas, 2 separadas";
         if (pattern.includes("ligadas") && pattern.includes("separadas")) {
             bowTechniqueHtml = `
-                <strong>Golpe de Arco: Legato + Dtach Misto</strong><br>
-                Use metade do arco para as duas notas ligadas (distribuio lenta e constante) e ative um dtach rpido e enrgico no meio do arco para as duas notas soltas. 
-                Mantenha o brao direito relaxado e o pulso flexvel nas transies.
+                <strong>Golpe de Arco: Legato + Détaché Misto</strong><br>
+                Use metade do arco para as duas notas ligadas (distribuição lenta e constante) e ative um détaché rápido e enérgico no meio do arco para as duas notas soltas. 
+                Mantenha o braço direito relaxado e o pulso flexível nas transições.
             `;
         } else if (pattern.includes("marteladas") || pattern.includes("martelado")) {
             bowTechniqueHtml = `
-                <strong>Golpe de Arco: Martel (Martelado)</strong><br>
-                Exige uma mordida limpa no incio de cada nota (pressione ligeiramente o indicador sobre o arco, solte a presso ao puxar). 
-                Pare o arco completamente entre as notas para criar um silncio ntido. timo para preciso e velocidade.
+                <strong>Golpe de Arco: Martelé (Martelado)</strong><br>
+                Exige uma mordida limpa no início de cada nota (pressione ligeiramente o indicador sobre o arco, solte a pressão ao puxar). 
+                Pare o arco completamente entre as notas para criar um silêncio nítido. Ótimo para precisão e velocidade.
             `;
         } else if (pattern.includes("polifonia") || pattern.includes("acordos") || pattern.includes("acordes")) {
             bowTechniqueHtml = `
                 <strong>Golpe de Arco: Quebra de Acordes (Polifonia)</strong><br>
                 Para acordes de 3 ou 4 cordas (ex: Bach Chaconne), toque as duas notas inferiores juntas no calcanhar (graves) e imediatamente gire o cotovelo para tocar as duas notas superiores (agudas). 
-                Evite esmagar o som; use velocidade de arco em vez de presso excessiva.
+                Evite esmagar o som; use velocidade de arco em vez de pressão excessiva.
             `;
         } else {
             bowTechniqueHtml = `
-                <strong>Golpe de Arco: Dtach no Meio do Arco</strong><br>
-                Toque com notas separadas e bem cantadas, usando a seo central do arco. 
-                O som deve ser contnuo e uniforme (pronunciado, mas sem acentos secos), mantendo a presso constante do indicador.
+                <strong>Golpe de Arco: Détaché no Meio do Arco</strong><br>
+                Toque com notas separadas e bem cantadas, usando a seção central do arco. 
+                O som deve ser contínuo e uniforme (pronunciado, mas sem acentos secos), mantendo a pressão constante do indicador.
             `;
         }
         
         coordHtml = `
-            <strong>Sincronizao de Mos (Coordenao)</strong><br>
-            A mo esquerda deve antecipar a nota seguinte colocada antes da mudana de direo do arco. 
-            Pratique de forma lenta (40-50 BPM), garantindo que os dedos da mo esquerda caiam exatamente no mesmo milsimo de segundo em que o arco muda de direo. 
-            Para arpejos ou saltos largos, prepare o ngulo do cotovelo direito com antecedncia.
+            <strong>Sincronização de Mãos (Coordenação)</strong><br>
+            A mão esquerda deve antecipar a nota seguinte colocada antes da mudança de direção do arco. 
+            Pratique de forma lenta (40-50 BPM), garantindo que os dedos da mão esquerda caiam exatamente no mesmo milésimo de segundo em que o arco muda de direção. 
+            Para arpejos ou saltos largos, prepare o ângulo do cotovelo direito com antecedência.
         `;
         
         if (isAvancadoOrSolista) {
             doubleStopHtml = `
-                <strong>Estudo de Cordas Duplas e Afinao</strong><br>
-                Ao praticar teras, sextas ou oitavas (evčk Op.9 / Kreutzer):
+                <strong>Estudo de Cordas Duplas e Afinação</strong><br>
+                Ao praticar terças, sextas ou oitavas (Ševčík Op.9 / Kreutzer):
                 <ul>
-                    <li>Toque primeiro cada nota separadamente para conferir a afinao individual.</li>
-                    <li>Toque juntas com peso igual do arco nas duas cordas (ngulo de 45).</li>
-                    <li>Use o conceito de <i>Notas de Apoio (Anchor Fingers)</i>: mantenha o dedo mais baixo fixo enquanto move o dedo mais alto para estabilizar a mo esquerda.</li>
-                    <li>Oua os batimentos acsticos (sons de combinao de Tartini); quando perfeitamente afinado, o som ressoa de forma limpa e sem oscilaes speras.</li>
+                    <li>Toque primeiro cada nota separadamente para conferir a afinação individual.</li>
+                    <li>Toque juntas com peso igual do arco nas duas cordas (ângulo de 45º).</li>
+                    <li>Use o conceito de <i>Notas de Apoio (Anchor Fingers)</i>: mantenha o dedo mais baixo fixo enquanto move o dedo mais alto para estabilizar a mão esquerda.</li>
+                    <li>Ouça os batimentos acústicos (sons de combinação de Tartini); quando perfeitamente afinado, o som ressoa de forma limpa e sem oscilações ásperas.</li>
                 </ul>
             `;
         } else {
             doubleStopHtml = `
-                <strong>Introduo  Conduo de Vozes</strong><br>
-                Ainda que esteja na 1 posio, prepare-se para o estudo de cordas duplas mantendo os dedos da mo esquerda curvados e prximos das cordas. 
-                Ao tocar escalas, deixe a nota anterior soar o mximo de tempo possvel (legato de dedos) para criar uma transio ressonante e fluida.
+                <strong>Introdução à Condução de Vozes</strong><br>
+                Ainda que esteja na 1ª posição, prepare-se para o estudo de cordas duplas mantendo os dedos da mão esquerda curvados e próximos das cordas. 
+                Ao tocar escalas, deixe a nota anterior soar o máximo de tempo possível (legato de dedos) para criar uma transição ressonante e fluida.
             `;
         }
         
@@ -2257,26 +2257,26 @@ document.addEventListener("DOMContentLoaded", () => {
         const note7     = raw[6]?.name || "";
 
         const el = id => tryGet(id);
-        if (el("study-tonic-desc"))      el("study-tonic-desc").innerHTML      = `<strong>Tnica (I Grau):</strong> ${note1}  Resoluo e repouso principal.`;
-        if (el("study-subdominant-desc"))el("study-subdominant-desc").innerHTML = `<strong>Subdominante (IV Grau):</strong> ${note4}  Tenso intermdia.`;
-        if (el("study-dominant-desc"))   el("study-dominant-desc").innerHTML   = `<strong>Dominante (V Grau):</strong> ${note5}  Grande tenso que resolve para a tnica.`;
-        if (el("study-leading-desc"))    el("study-leading-desc").innerHTML    = `<strong>${isMinor?"Subtnica":"Sensvel"} (VII Grau):</strong> ${note7}  Forte atrao para ${note1}.`;
+        if (el("study-tonic-desc"))      el("study-tonic-desc").innerHTML      = `<strong>Tónica (I Grau):</strong> ${note1} — Resolução e repouso principal.`;
+        if (el("study-subdominant-desc"))el("study-subdominant-desc").innerHTML = `<strong>Subdominante (IV Grau):</strong> ${note4} — Tensão intermédia.`;
+        if (el("study-dominant-desc"))   el("study-dominant-desc").innerHTML   = `<strong>Dominante (V Grau):</strong> ${note5} — Grande tensão que resolve para a tónica.`;
+        if (el("study-leading-desc"))    el("study-leading-desc").innerHTML    = `<strong>${isMinor?"Subtónica":"Sensível"} (VII Grau):</strong> ${note7} — Forte atração para ${note1}.`;
 
         const tips = {
             "G": "Sol Maior: tom natural do violino! Corda Sol solta ressoa por simpatia.",
-            "Ab": "L Bemol Maior: 4 bemis. Ateno ao 1 dedo recuado (Ab, Db) e afinao estreita de semitons.",
-            "A": "L Maior: introduz C#, F# e G#. Dedos 1 e 2 afastados nas cordas R e L.",
-            "Bb": "Si Bemol Maior: 2 bemis (Bb, Eb). O 2 dedo colado no 1 dedo na corda L e Mi.",
-            "B": "Si Maior: 5 sustenidos. Posies de dedilhado alto. Ateno ao A# e D# (dedos esticados).",
-            "C": "D Maior: sem acidentais. Todos os 2s dedos em posio baixa (F, D) na 1 posio.",
-            "C#": "D Sustenido Maior: 7 sustenidos. Dedilhado de semitons agudos, dedos altos.",
-            "D": "R Maior: padres idnticos nas cordas R e L. A corda R ressoa no R superior por simpatia.",
-            "Eb": "Mi Bemol Maior: 3 bemis (Bb, Eb, Ab). Recue o 1 dedo (F natural) na corda Mi e use 2 dedo baixo.",
-            "E": "Mi Maior: 4 sustenidos. Dedos altos na pestana e afinao exata do D# com o 4 dedo.",
-            "F": "F Maior: tem 1 bemol (Bb). O 1 dedo na corda L e Mi recua para a posio baixa.",
-            "F#": "F Sustenido Maior: 6 sustenidos. Afinao precisa com semitons elevados e controle posicional."
+            "Ab": "Lá Bemol Maior: 4 bemóis. Atenção ao 1º dedo recuado (Ab, Db) e afinação estreita de semitons.",
+            "A": "Lá Maior: introduz C#, F# e G#. Dedos 1 e 2 afastados nas cordas Ré e Lá.",
+            "Bb": "Si Bemol Maior: 2 bemóis (Bb, Eb). O 2º dedo colado no 1º dedo na corda Lá e Mi.",
+            "B": "Si Maior: 5 sustenidos. Posições de dedilhado alto. Atenção ao A# e D# (dedos esticados).",
+            "C": "Dó Maior: sem acidentais. Todos os 2ºs dedos em posição baixa (Fá, Dó) na 1ª posição.",
+            "C#": "Dó Sustenido Maior: 7 sustenidos. Dedilhado de semitons agudos, dedos altos.",
+            "D": "Ré Maior: padrões idênticos nas cordas Ré e Lá. A corda Ré ressoa no Ré superior por simpatia.",
+            "Eb": "Mi Bemol Maior: 3 bemóis (Bb, Eb, Ab). Recue o 1º dedo (Fá natural) na corda Mi e use 2º dedo baixo.",
+            "E": "Mi Maior: 4 sustenidos. Dedos altos na pestana e afinação exata do D# com o 4º dedo.",
+            "F": "Fá Maior: tem 1 bemol (Bb). O 1º dedo na corda Lá e Mi recua para a posição baixa.",
+            "F#": "Fá Sustenido Maior: 6 sustenidos. Afinação precisa com semitons elevados e controle posicional."
         };
-        const tip = tips[key] || `Estudo de entonao em ${key}. Verifique postura do arco e flexibilidade do punho.`;
+        const tip = tips[key] || `Estudo de entonação em ${key}. Verifique postura do arco e flexibilidade do punho.`;
         if (teacherTipsContent) teacherTipsContent.innerHTML = `<p><i class="fa-solid fa-lightbulb"></i> ${tip}</p>`;
         if (tryGet("study-practice-guide")) {
             tryGet("study-practice-guide").innerHTML = getDetailedStudyGuide(key, mode, level, route);
@@ -2329,7 +2329,7 @@ document.addEventListener("DOMContentLoaded", () => {
             doubleStopType = "Terças / Quartas";
         } else if (level === "avancado" || level === "solista") {
             scaleBook = "Carl Flesch (Sistema de Escalas)";
-            techBookLeft = "Ševčk Op. 9 (Cordas Duplas)";
+            techBookLeft = "Ševčík Op. 9 (Cordas Duplas)";
             techBookRight = "Fiorillo 36 Estudos";
             etudeBook = "Kreutzer 42 Estudos";
             doubleStopType = "Sextas / Oitavas";
@@ -2357,45 +2357,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let pieceName = chosenConcerto ? `${chosenConcerto.title} (${chosenConcerto.composer})` : `Concerto em ${key} ${modeLabel}`;
         let weekInfo = chosenConcerto ? chosenConcerto.weeks[selectedWeekKey] : null;
-        let weekFocusText = weekInfo ? weekInfo.focus : "Desenvolvimento Tcnico";
+        let weekFocusText = weekInfo ? weekInfo.focus : "Desenvolvimento Técnico";
 
-        // Ajustar Roteiro Dirio
+        // Ajustar Roteiro Diário
         const days = [
-            { name: "Segunda-Feira", time: 45, focus: "Articulao e Legato", 
-              bow: `10 min: ${techBookRight} - Detach e ligaduras uniformes.`, 
+            { name: "Segunda-Feira", time: 45, focus: "Articulação e Legato", 
+              bow: `10 min: ${techBookRight} - Detaché e ligaduras uniformes.`, 
               left: `10 min: ${techBookLeft} - Flexibilidade e postura.`, 
               scale: `10 min: ${scaleBook} em ${key} ${modeLabel} - 1 oitava bem cantada.`, 
               piece: `15 min: Estudo de ${etudeBook} - Leitura lenta com foco em: ${weekFocusText}.` },
-            { name: "Tera-Feira", time: 45, focus: "Agilidade de Dedos (Esquerda)", 
+            { name: "Terça-Feira", time: 45, focus: "Agilidade de Dedos (Esquerda)", 
               bow: `10 min: Velocidade de arco no meio do arco.`, 
-              left: `10 min: ${techBookLeft} - Fora e queda vertical dos dedos.`, 
+              left: `10 min: ${techBookLeft} - Força e queda vertical dos dedos.`, 
               scale: `10 min: ${scaleBook} com ligaduras de 2 notas.`, 
               piece: `15 min: Concerto: ${pieceName} - Praticar compassos/detalhes de: ${weekFocusText}.` },
-            { name: "Quarta-Feira", time: 50, focus: "Cordas Duplas e Afinao", 
-              bow: `10 min: ngulo de arco plano (45) tocando duas cordas.`, 
-              left: `15 min: ${techBookLeft} - Preparao de dedos duplos (${doubleStopType}).`, 
-              scale: `10 min: Escala em ${key} com pedal de tnica ativo no fundo para afinao pura.`, 
-              piece: `15 min: ${etudeBook} - Sincronizao e fluidez tcnica para o concerto.` },
-            { name: "Quinta-Feira", time: 45, focus: "Arcadas Curtas (Martel/Spiccato)", 
-              bow: `10 min: ${techBookRight} - Martel com pausas e presso firme.`, 
-              left: `10 min: Extenso do 4 dedo para afinao alta.`, 
+            { name: "Quarta-Feira", time: 50, focus: "Cordas Duplas e Afinação", 
+              bow: `10 min: Ângulo de arco plano (45º) tocando duas cordas.`, 
+              left: `15 min: ${techBookLeft} - Preparação de dedos duplos (${doubleStopType}).`, 
+              scale: `10 min: Escala em ${key} com pedal de tónica ativo no fundo para afinação pura.`, 
+              piece: `15 min: ${etudeBook} - Sincronização e fluidez técnica para o concerto.` },
+            { name: "Quinta-Feira", time: 45, focus: "Arcadas Curtas (Martelé/Spiccato)", 
+              bow: `10 min: ${techBookRight} - Martelé com pausas e pressão firme.`, 
+              left: `10 min: Extensão do 4º dedo para afinação alta.`, 
               scale: `10 min: ${scaleBook} em staccato curto.`, 
-              piece: `15 min: Concerto: ${pieceName} - Foco tcnico spiccato/martel na seco: ${weekFocusText}.` },
+              piece: `15 min: Concerto: ${pieceName} - Foco técnico spiccato/martelé na secção: ${weekFocusText}.` },
             { name: "Sexta-Feira", time: 50, focus: "Expressividade e Vibrato", 
               bow: `10 min: Controle de volume (crescendo / decrescendo) nas frases.`, 
-              left: `15 min: Dedos de apoio (Anchor) e vibrato contnuo em notas longas.`, 
+              left: `15 min: Dedos de apoio (Anchor) e vibrato contínuo em notas longas.`, 
               scale: `10 min: ${scaleBook} em legato lento de 4 notas por arco.`, 
               piece: `15 min: Concerto: ${pieceName} - Cantabile expressivo em: ${weekFocusText}.` },
-            { name: "Sbado", time: 60, focus: "Performance e Gravao", 
-              bow: `15 min: Aquecimento completo com variaes de arco da semana.`, 
-              left: `10 min: Reviso de trechos tcnicos difceis do concerto.`, 
-              scale: `15 min: Tocar a escala com metrnomo no tempo ideal.`, 
+            { name: "Sábado", time: 60, focus: "Performance e Gravação", 
+              bow: `15 min: Aquecimento completo com variações de arco da semana.`, 
+              left: `10 min: Revisão de trechos técnicos difíceis do concerto.`, 
+              scale: `15 min: Tocar a escala com metrônomo no tempo ideal.`, 
               piece: `20 min: Gravar em WAV o trecho de ${pieceName} (foco: ${weekFocusText}) e auto-avaliar.` },
-            { name: "Domingo", time: 30, focus: "Auto-Avaliao e Leitura", 
-              bow: `10 min: Prtica de leitura  primeira vista livre.`, 
-              left: `10 min: Alongamentos e relaxamento muscular da mo e braos.`, 
-              scale: `10 min: Prtica livre no Crculo de Quintas.`, 
-              piece: `Marcar conquistas da semana de ${pieceName} e planejar a prxima fase.` }
+            { name: "Domingo", time: 30, focus: "Auto-Avaliação e Leitura", 
+              bow: `10 min: Prática de leitura à primeira vista livre.`, 
+              left: `10 min: Alongamentos e relaxamento muscular da mão e braços.`, 
+              scale: `10 min: Prática livre no Círculo de Quintas.`, 
+              piece: `Marcar conquistas da semana de ${pieceName} e planejar a próxima fase.` }
         ];
 
         container.innerHTML = "";
@@ -2410,13 +2410,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 </h3>
                 <p style="font-size:0.75rem; color:var(--secondary); font-weight:600; margin:0.25rem 0 0.5rem 0; font-style:italic;"><i class="fa-solid fa-bullseye"></i> ${day.focus}</p>
                 <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.75rem;">
-                    <div class="practice-item"><strong>Mo Direita:</strong> <span>${day.bow}</span></div>
-                    <div class="practice-item"><strong>Mo Esquerda:</strong> <span>${day.left}</span></div>
+                    <div class="practice-item"><strong>Mão Direita:</strong> <span>${day.bow}</span></div>
+                    <div class="practice-item"><strong>Mão Esquerda:</strong> <span>${day.left}</span></div>
                     <div class="practice-item"><strong>Escala:</strong> <span>${day.scale}</span></div>
-                    <div class="practice-item"><strong>Repertrio/Estudo:</strong> <span>${day.piece}</span></div>
+                    <div class="practice-item"><strong>Repertório/Estudo:</strong> <span>${day.piece}</span></div>
                 </div>
                 <div style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; font-size:0.7rem; border-top:1px dashed var(--border-color); padding-top:0.5rem;">
-                    <span style="color:var(--text-muted); font-style:italic;">Concludo:</span>
+                    <span style="color:var(--text-muted); font-style:italic;">Concluído:</span>
                     <input type="checkbox" class="weekly-day-checkbox" data-day="${day.name}" ${isCompleted ? "checked" : ""} style="width:auto; height:16px; width:16px; cursor:pointer;">
                 </div>
             `;
@@ -2472,15 +2472,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 8px; border-left: 3px solid var(--secondary); font-size: 0.8rem; line-height: 1.4; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div>
                             <p style="margin: 0 0 0.25rem 0; color: var(--text-main); font-weight: 600;">
-                                <i class="fa-solid fa-star" style="color: var(--primary);"></i> Seco de Estudo: ${weekInfo.focus}
+                                <i class="fa-solid fa-star" style="color: var(--primary);"></i> Secção de Estudo: ${weekInfo.focus}
                             </p>
                             <p style="margin: 0; color: var(--text-muted);">
-                                <strong>Justificao Pedaggica:</strong> ${weekInfo.justification}
+                                <strong>Justificação Pedagógica:</strong> ${weekInfo.justification}
                             </p>
                         </div>
                         <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.5rem;">
                             <p style="margin: 0 0 0.25rem 0; color: var(--text-main); font-weight: 600;">
-                                <i class="fa-solid fa-book-open" style="color: var(--secondary);"></i> Estudo Tcnico Sugerido: ${weekInfo.suggestedEtude || 'Nenhum'}
+                                <i class="fa-solid fa-book-open" style="color: var(--secondary);"></i> Estudo Técnico Sugerido: ${weekInfo.suggestedEtude || 'Nenhum'}
                             </p>
                             <p style="margin: 0; color: var(--text-muted);">
                                 <strong>Foco do Estudo:</strong> ${weekInfo.etudeFocus || 'Nenhum'}
@@ -2615,12 +2615,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (suzukiHistoryContainer) suzukiHistoryContainer.style.display = "none";
 
         const STEPS = {
-            1:{ t:"Passo 1: Ouvir antes de tocar", i:"Oia a escala completa para absorver a entonao do tom.", btn:"Ouvir Escala" },
-            2:{ t:"Passo 2: Cantar e Reconhecer Graus", i:"Cante a escala. Os graus I, III, V e VII esto destacados na pauta.", btn:"Cantar com Apoio" },
-            3:{ t:"Passo 3: Imitao Fraseada (Eco)", i:"O sistema toca 4 notas e pausa. Imite no seu violino.", btn:"Iniciar Eco" },
-            4:{ t:"Passo 4: Repetir Pequeno (Loop)", i:"Selecione um trecho difcil e repita em loop.", btn:"Iniciar Repetio" },
-            5:{ t:"Passo 5: Execuo Completa", i:"Execute a escala inteira com o sintetizador de referncia.", btn:"Tocar Junto" },
-            6:{ t:"Passo 6: Reviso & Histrico", i:"Reveja escalas anteriores e registe o progresso.", btn:null }
+            1:{ t:"Passo 1: Ouvir antes de tocar", i:"Oiça a escala completa para absorver a entonação do tom.", btn:"Ouvir Escala" },
+            2:{ t:"Passo 2: Cantar e Reconhecer Graus", i:"Cante a escala. Os graus I, III, V e VII estão destacados na pauta.", btn:"Cantar com Apoio" },
+            3:{ t:"Passo 3: Imitação Fraseada (Eco)", i:"O sistema toca 4 notas e pausa. Imite no seu violino.", btn:"Iniciar Eco" },
+            4:{ t:"Passo 4: Repetir Pequeno (Loop)", i:"Selecione um trecho difícil e repita em loop.", btn:"Iniciar Repetição" },
+            5:{ t:"Passo 5: Execução Completa", i:"Execute a escala inteira com o sintetizador de referência.", btn:"Tocar Junto" },
+            6:{ t:"Passo 6: Revisão & Histórico", i:"Reveja escalas anteriores e registe o progresso.", btn:null }
         };
 
         const s = STEPS[stepNum];
@@ -2704,12 +2704,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!ul) return;
         ul.innerHTML = "";
         const objectives = {
-            1:[{id:"hear_full",text:"Ouvir a escala completa sem interrupo."},{id:"hear_drone",text:"Identificar a consonncia do pedal harmnico."}],
-            2:[{id:"sing_notes",text:"Cantar as notas subindo e descendo."},{id:"degree_tonic",text:"Reconhecer a Sensvel (VII) a resolver na Tnica (I)."}],
+            1:[{id:"hear_full",text:"Ouvir a escala completa sem interrupção."},{id:"hear_drone",text:"Identificar a consonância do pedal harmónico."}],
+            2:[{id:"sing_notes",text:"Cantar as notas subindo e descendo."},{id:"degree_tonic",text:"Reconhecer a Sensível (VII) a resolver na Tónica (I)."}],
             3:[{id:"imitate_eco",text:"Completar com sucesso pelo menos 2 frases em Eco."}],
             4:[{id:"repeat_loop",text:"Repetir o loop de 4 notas 5 vezes seguidas sem errar."}],
-            5:[{id:"play_tempo",text:"Tocar a escala inteira no andamento definido."},{id:"pitch_tuning",text:"Afinar com o sintetizador de referncia."}],
-            6:[{id:"check_history",text:"Arquivar a sesso e registar progresso."}]
+            5:[{id:"play_tempo",text:"Tocar a escala inteira no andamento definido."},{id:"pitch_tuning",text:"Afinar com o sintetizador de referência."}],
+            6:[{id:"check_history",text:"Arquivar a sessão e registar progresso."}]
         };
         const key    = `${tonicSelect.value}_${scaleTypeSelect.value}_step_${currentStep}`;
         (objectives[currentStep] || []).forEach(item => {
@@ -2751,12 +2751,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getBonusChallengeText(day) {
         const list = [
-            "Pratique com olhos fechados para focar na memria muscular.",
-            "Tocar com mxima presso do arco sem rachar o som.",
-            "Tocar em pianssimo extremo na ponta do arco.",
-            "Estudo de ressonncia: cordas soltas vibram por simpatia?",
-            "Mantenha postura perfeita por 2 minutos contnuos.",
-            "Tocar a escala inteira sem olhar para o brao esquerdo."
+            "Pratique com olhos fechados para focar na memória muscular.",
+            "Tocar com máxima pressão do arco sem rachar o som.",
+            "Tocar em pianíssimo extremo na ponta do arco.",
+            "Estudo de ressonância: cordas soltas vibram por simpatia?",
+            "Mantenha postura perfeita por 2 minutos contínuos.",
+            "Tocar a escala inteira sem olhar para o braço esquerdo."
         ];
         return list[day % list.length];
     }
@@ -2825,64 +2825,64 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "sevcik_double_g",
                 bookId: "sevcik_op9",
-                title: "Ševčk Op.9 Ex.1 - Teras e Sextas em Sol",
-                focus: "Afinao e dedilhado de cordas duplas. Dedos 1 e 3, 2 e 4 atuando em pares.",
+                title: "Ševčík Op.9 Ex.1 - Terças e Sextas em Sol",
+                focus: "Afinação e dedilhado de cordas duplas. Dedos 1 e 3, 2 e 4 atuando em pares.",
                 notes: ["G3-B3", "A3-C4", "B3-D4", "C4-E4", "D4-F#4", "E4-G4", "F#4-A4", "G4-B4", "F#4-A4", "E4-G4", "D4-F#4", "C4-E4", "B3-D4", "A3-C4", "G3-B3"]
             },
             {
                 id: "kreutzer_unit_g_maj",
                 bookId: "kreutzer_42",
-                title: "Kreutzer Estudo N 35 - Sextas e Oitavas (Sol Maior)",
+                title: "Kreutzer Estudo Nº 35 - Sextas e Oitavas (Sol Maior)",
                 focus: "Montagem de oitavas paralelas e sextas. Apoio igual nos dois pontos do arco.",
                 notes: ["G3-E4", "A3-F#4", "B3-G4", "C4-A4", "D4-B4", "E4-C5", "F#4-D5", "G4-E5", "G3-G4", "A3-A4", "B3-B4", "C4-C5", "G3-E4"]
             },
             {
                 id: "fiorillo_unit_g_maj",
                 bookId: "fiorillo_36",
-                title: "Fiorillo Estudo N 12 - Acordes de 3 e 4 cordas",
-                focus: "Ataque simultneo das cordas. Cotovelo direito alinhado para a diviso do peso.",
+                title: "Fiorillo Estudo Nº 12 - Acordes de 3 e 4 cordas",
+                focus: "Ataque simultâneo das cordas. Cotovelo direito alinhado para a divisão do peso.",
                 notes: ["G3-D4-B4", "A3-E4-C5", "B3-F#4-D5", "G3-D4-B4-G5", "B3-F#4-D5", "A3-E4-C5", "G3-D4-B4"]
             },
             {
                 id: "sevcik_unit_d_maj",
                 bookId: "sevcik_op1_1",
-                title: "evčík Op.1 Part 1 Ex.18 (Ré Maior)",
+                title: "Ševčík Op.1 Part 1 Ex.18 (Ré Maior)",
                 focus: "Estudo de terças e quintas na 1ª posição com cruzamento de cordas rápido.",
                 notes: ["D4", "F#4", "E4", "G4", "F#4", "A4", "G4", "B4", "A4", "C#5", "B4", "D5", "C#5", "B4", "A4", "G4", "F#4", "E4", "D4"]
             },
             {
                 id: "sevcik_double_d",
                 bookId: "sevcik_op9",
-                title: "Ševčk Op.9 Ex.2 - Teras e Quartas em R",
-                focus: "Afinao e montagem de acordes de R. 1 e 2 dedos colados.",
+                title: "Ševčík Op.9 Ex.2 - Terças e Quartas em Ré",
+                focus: "Afinação e montagem de acordes de Ré. 1º e 2º dedos colados.",
                 notes: ["D4-F#4", "E4-G4", "F#4-A4", "G4-B4", "A4-C#5", "B4-D5", "A4-C#5", "G4-B4", "F#4-A4", "E4-G4", "D4-F#4"]
             },
             {
                 id: "kayser_unit_g_maj",
                 bookId: "kayser_op20",
-                title: "Kayser Op.20 Estudo N 2 (Sol Maior)",
-                focus: "Desenvolvimento do staccato na metade superior do arco, transio gil de corda.",
+                title: "Kayser Op.20 Estudo Nº 2 (Sol Maior)",
+                focus: "Desenvolvimento do staccato na metade superior do arco, transição ágil de corda.",
                 notes: ["G4", "B4", "D5", "G5", "F#5", "D5", "B4", "G4", "A4", "C5", "E5", "A5", "G5", "E5", "C5", "A4"]
             },
             {
                 id: "kayser_unit_d_maj",
                 bookId: "kayser_op20",
-                title: "Kayser Op.20 Estudo N 5 (R Maior)",
-                focus: "Cruzes de corda complexos, mantendo dedilhado firme na primeira posio.",
+                title: "Kayser Op.20 Estudo Nº 5 (Ré Maior)",
+                focus: "Cruzes de corda complexos, mantendo dedilhado firme na primeira posição.",
                 notes: ["D4", "A4", "F#4", "D5", "A4", "F#5", "D5", "A5", "G5", "E5", "C#5", "A4", "D4"]
             },
             {
                 id: "kayser_unit_a_maj",
                 bookId: "kayser_op20",
-                title: "Kayser Op.20 Estudo N 7 (L Maior)",
-                focus: "Distribuio de arco (Whole Bow / Half Bow) com ligaduras amplas.",
+                title: "Kayser Op.20 Estudo Nº 7 (Lá Maior)",
+                focus: "Distribuição de arco (Whole Bow / Half Bow) com ligaduras amplas.",
                 notes: ["A4", "E5", "C#5", "A5", "E5", "A5", "G#5", "E5", "D5", "B4", "G#4", "E4", "A4"]
             },
             {
                 id: "suzuki_unit_g_maj",
                 bookId: "suzuki_vol1",
                 title: "Suzuki Vol 1 - Escala de Sol Maior",
-                focus: "Estudo de afinao bsica na 1 posio com dedilhado padro nas cordas G e D.",
+                focus: "Estudo de afinação básica na 1ª posição com dedilhado padrão nas cordas G e D.",
                 notes: ["G3", "A3", "B3", "C4", "D4", "E4", "F#4", "G4", "F#4", "E4", "D4", "C4", "B3", "A3", "G3"]
             }
         ],
@@ -2894,70 +2894,70 @@ document.addEventListener("DOMContentLoaded", () => {
                 key: "G",
                 mode: "major",
                 studentLevel: "iniciante",
-                difficultyDescription: "Concerto barroco alegre com passagens brilhantes de semicolcheias na 1 posio."
+                difficultyDescription: "Concerto barroco alegre com passagens brilhantes de semicolcheias na 1ª posição."
             },
             {
                 id: "mozart_k216",
-                title: "Concerto para Violino n 3 em Sol Maior K.216",
+                title: "Concerto para Violino nº 3 em Sol Maior K.216",
                 composer: "W. A. Mozart",
                 key: "G",
                 mode: "major",
                 studentLevel: "avancado",
-                difficultyDescription: "Fraseado clssico refinado, passagens de semicolcheias brilhantes, saltos expressivos."
+                difficultyDescription: "Fraseado clássico refinado, passagens de semicolcheias brilhantes, saltos expressivos."
             },
             {
                 id: "handel_hwv371",
-                title: "Sonata em R Maior HWV 371",
+                title: "Sonata em Ré Maior HWV 371",
                 composer: "G. F. Handel",
                 key: "D",
                 mode: "major",
                 studentLevel: "intermedio",
-                difficultyDescription: "Sonata clssica barroca exigindo expressividade nos movimentos lentos e agilidade no Allegro."
+                difficultyDescription: "Sonata clássica barroca exigindo expressividade nos movimentos lentos e agilidade no Allegro."
             },
             {
                 id: "bach_chaconne",
-                title: "Chaconne em R Menor (Partita BWV 1004)",
+                title: "Chaconne em Ré Menor (Partita BWV 1004)",
                 composer: "J. S. Bach",
                 key: "D",
                 mode: "minor-natural",
                 studentLevel: "solista",
-                difficultyDescription: "O maior teste de polifonia no violino. Exige acordes de 3 e 4 cordas perfeitos e controle tmbrico."
+                difficultyDescription: "O maior teste de polifonia no violino. Exige acordes de 3 e 4 cordas perfeitos e controle tímbrico."
             },
             {
                 id: "vivaldi_rv356",
-                title: "Concerto em L Menor Op.3 No.6 RV 356",
+                title: "Concerto em Lá Menor Op.3 No.6 RV 356",
                 composer: "Antonio Vivaldi",
                 key: "A",
                 mode: "minor-natural",
                 studentLevel: "iniciante",
-                difficultyDescription: "Obra pedaggica clssica de violino. Estudo excelente de staccato e posies na corda E."
+                difficultyDescription: "Obra pedagógica clássica de violino. Estudo excelente de staccato e posições na corda E."
             },
             {
                 id: "paganini_caprice24",
-                title: "24 Caprichos Op.1: Capricho N 24",
-                composer: "Niccol Paganini",
+                title: "24 Caprichos Op.1: Capricho Nº 24",
+                composer: "Niccolò Paganini",
                 key: "A",
                 mode: "minor-natural",
                 studentLevel: "solista",
-                difficultyDescription: "Variaes com pizzicato de mo esquerda, oitavas paralelas, dcimas e arpejos velozes."
+                difficultyDescription: "Variações com pizzicato de mão esquerda, oitavas paralelas, décimas e arpejos velozes."
             },
             {
                 id: "wieniawski_concerto2",
-                title: "Concerto n 2 em R Menor Op.22",
+                title: "Concerto nº 2 em Ré Menor Op.22",
                 composer: "Henryk Wieniawski",
                 key: "D",
                 mode: "minor-natural",
                 studentLevel: "solista",
-                difficultyDescription: "Romantismo virtuoso polaco. Passagens cromticas velozes, spiccato volante e expressividade."
+                difficultyDescription: "Romantismo virtuoso polaco. Passagens cromáticas velozes, spiccato volante e expressividade."
             },
             {
                 id: "ysaye_sonata3",
-                title: "Sonata n 3 'Ballade' Op.27",
-                composer: "Eugne Ysae",
+                title: "Sonata nº 3 'Ballade' Op.27",
+                composer: "Eugène Ysaÿe",
                 key: "D",
                 mode: "minor-natural",
                 studentLevel: "solista",
-                difficultyDescription: "Obra-prima impressionista para violino solo. Acordes densos, dinmicas extremas e rubato expressivo."
+                difficultyDescription: "Obra-prima impressionista para violino solo. Acordes densos, dinâmicas extremas e rubato expressivo."
             }
         ],
         excerptLinks: [
@@ -2966,15 +2966,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "vivaldi_rv310",
                 title: "Tema do Allegro Inicial",
                 bars: "Compassos 1-8",
-                transferObjective: "Controle do staccato martelado na metade superior do arco e ressonncia da tnica G nas cordas soltas.",
+                transferObjective: "Controle do staccato martelado na metade superior do arco e ressonância da tónica G nas cordas soltas.",
                 notes: ["G4", "B4", "D5", "G5", "F#5", "D5", "B4", "G4", "D5", "B4", "G4", "D4", "G4"]
             },
             {
                 id: "mozart_k216_exc1",
                 pieceId: "mozart_k216",
-                title: "Exposio do Solo (Allegro)",
+                title: "Exposição do Solo (Allegro)",
                 bars: "Compassos 40-48",
-                transferObjective: "Leveza clssica no arco, articulao limpa de colcheias e semicolcheias e shifts de posio para a 3.",
+                transferObjective: "Leveza clássica no arco, articulação limpa de colcheias e semicolcheias e shifts de posição para a 3ª.",
                 notes: ["G4", "D5", "B5", "G5", "F#5", "E5", "D5", "C5", "B4", "A4", "G4", "F#4", "G4", "A4", "B4", "C5", "D5"]
             },
             {
@@ -2982,7 +2982,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "handel_hwv371",
                 title: "Affettuoso - Abertura",
                 bars: "Compassos 1-6",
-                transferObjective: "Expressividade em notas longas, vibrato controlado e passagens suaves de arco na corda R e L.",
+                transferObjective: "Expressividade em notas longas, vibrato controlado e passagens suaves de arco na corda Ré e Lá.",
                 notes: ["D4", "A4", "F#4", "D5", "C#5", "B4", "A4", "G4", "F#4", "E4", "D4"]
             },
             {
@@ -2990,15 +2990,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "bach_chaconne",
                 title: "Tema Principal & Acordes",
                 bars: "Compassos 1-8",
-                transferObjective: "Montagem rpida de acordes de 3/4 cordas. Distribuio de peso no calcanhar do arco.",
+                transferObjective: "Montagem rápida de acordes de 3/4 cordas. Distribuição de peso no calcanhar do arco.",
                 notes: ["D4-F4-A4-D5", "D4-F4-A4-D5", "C#4-E4-G4-A4", "D4-F4-A4-F5", "E4-G4-C#5-G5", "F4-A4-D5-A5", "F4-Bb4-D5-Bb5", "F4-A4-D5-A5"]
             },
             {
                 id: "paganini_cap24_exc1",
                 pieceId: "paganini_caprice24",
                 title: "Tema (Quasi Presto)",
-                bars: "Variao 1 (Compassos 1-12)",
-                transferObjective: "Coordenao de arpejos rpidos e cordas duplas dedilhadas com preciso na afinao L Menor.",
+                bars: "Variação 1 (Compassos 1-12)",
+                transferObjective: "Coordenação de arpejos rápidos e cordas duplas dedilhadas com precisão na afinação Lá Menor.",
                 notes: ["A4", "C5-E5", "B4", "D5-F5", "C5-E5", "A5", "G#5-B5", "E5", "A4", "C5-E5", "B4", "D5-F5", "C5-E5", "A4"]
             },
             {
@@ -3006,7 +3006,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "vivaldi_rv356",
                 title: "Tema Principal do Allegro",
                 bars: "Compassos 1-10",
-                transferObjective: "Preciso tonal na corda E, shift para a 3 posio e cruzamento rpido de cordas.",
+                transferObjective: "Precisão tonal na corda E, shift para a 3ª posição e cruzamento rápido de cordas.",
                 notes: ["A4", "C5", "E5", "A5", "G#5", "E5", "C5", "A4", "B4", "D5", "F5", "D5", "B4", "G#4", "A4"]
             },
             {
@@ -3014,7 +3014,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "wieniawski_concerto2",
                 title: "Passagem de Semicolcheias do Solo",
                 bars: "Compassos 70-76",
-                transferObjective: "Aumento do controlo de arcada detach na corda Mi com dedilhado veloz cromtico.",
+                transferObjective: "Aumento do controlo de arcada detaché na corda Mi com dedilhado veloz cromático.",
                 notes: ["D4", "F4", "A4", "D5", "E5", "F5", "G#5", "A5", "Bb5", "G5", "E5", "C#5", "D5"]
             },
             {
@@ -3022,7 +3022,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pieceId: "ysaye_sonata3",
                 title: "Tema de Abertura (Lento)",
                 bars: "Compassos 1-5",
-                transferObjective: "Flexibilidade dos dedos da mo esquerda na montagem de acordes e sonoridade dramtica.",
+                transferObjective: "Flexibilidade dos dedos da mão esquerda na montagem de acordes e sonoridade dramática.",
                 notes: ["D4-F4-A4-D5", "C#4-E4-A4-E5", "D4-F4-A4-F5", "G4-C5-E5-G5", "A4-F5-A5"]
             }
         ],
@@ -3074,7 +3074,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 mode: "minor-natural",
                 studentLevel: "iniciante",
                 octaves: 1,
-                bowingPattern: "Detach simples no meio do arco",
+                bowingPattern: "Detaché simples no meio do arco",
                 dailyPlan: {
                     scaleUnits: ["sevcik_unit_a_maj"],
                     bowUnits: ["sevcik_unit_a_maj"],
@@ -3088,7 +3088,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 mode: "minor-natural",
                 studentLevel: "solista",
                 octaves: 3,
-                bowingPattern: "Variaes rpidas de arco",
+                bowingPattern: "Variações rápidas de arco",
                 dailyPlan: {
                     scaleUnits: ["flesch_unit_g_maj"],
                     bowUnits: ["sevcik_double_g"],
@@ -3116,7 +3116,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "pdf_sevcik_op1_1",
                 bookId: "sevcik_op1_1",
-                title: "evčík School of Violin Technics Op.1 Book 1",
+                title: "Ševčík School of Violin Technics Op.1 Book 1",
                 composer: "Ševčík",
                 sourceDomain: "s9.imslp.org",
                 sourcePageUrl: "https://imslp.org/wiki/School_of_Violin_Technics_(%C5%A0ev%C4%8D%C3%ADk,_Otakar)",

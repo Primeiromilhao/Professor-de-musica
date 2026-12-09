@@ -1,0 +1,6 @@
+.git
+exemplos
+saida
+__pycache__
+.pytest_cache
+tests/e2e

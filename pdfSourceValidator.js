@@ -155,19 +155,19 @@ function generatePedagogicFallback(key, mode, studentLevel, catalog) {
   
   if (studentLevel === "intermedio") {
     scaleBookId = "sevcik_op1_1";
-    scaleTitle = `Ševčk - Escala de ${key} ${isMinor ? "Menor" : "Maior"}`;
-    scaleFocus = `Estudo posicional (1 a 3 posio) na escala de ${key} para entonao.`;
+    scaleTitle = `Ševčík - Escala de ${key} ${isMinor ? "Menor" : "Maior"}`;
+    scaleFocus = `Estudo posicional (1ª a 3ª posição) na escala de ${key} para entonação.`;
   } else if (studentLevel === "avancado" || studentLevel === "pre_solista") {
     scaleBookId = "flesch_scale_system";
     scaleTitle = `Carl Flesch - Sistema de Escalas em ${key} ${isMinor ? "Menor" : "Maior"}`;
-    scaleFocus = `Sistema de 3 oitavas de Carl Flesch em ${key} com dedilhado de mudanas.`;
+    scaleFocus = `Sistema de 3 oitavas de Carl Flesch em ${key} com dedilhado de mudanças.`;
   } else if (studentLevel === "solista") {
     scaleBookId = "galamian_scale_system";
-    scaleTitle = `Ivan Galamian - Escala Contempornea de ${key} ${isMinor ? "Menor" : "Maior"}`;
-    scaleFocus = `Padres de ritmo e acelerao de arco de Ivan Galamian em ${key} (3/4 oitavas).`;
+    scaleTitle = `Ivan Galamian - Escala Contemporânea de ${key} ${isMinor ? "Menor" : "Maior"}`;
+    scaleFocus = `Padrões de ritmo e aceleração de arco de Ivan Galamian em ${key} (3/4 oitavas).`;
   }
 
-  // Se j no estiverem no catalog, injetamos
+  // Se já não estiverem no catalog, injetamos
   if (!catalog.studyUnits.find(u => u.id === fallbackScaleId)) {
     catalog.studyUnits.push({
       id: fallbackScaleId,
@@ -178,7 +178,7 @@ function generatePedagogicFallback(key, mode, studentLevel, catalog) {
     });
   }
 
-  // Tcnica (evčík)
+  // Técnica (Ševčík)
   let bowBookId = "sevcik_op1_1";
   let bowTitle = `Ševčík Op.1 Part 1 - Técnica em ${key}`;
   let bowFocus = `Distribuição uniforme e articulação de dedos em ${key}.`;

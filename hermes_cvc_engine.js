@@ -1,6 +1,6 @@
 /* HERMES CVC Engine v1
-   CVC = arquitetura de competncias; no  uma sequncia rgida.
-   Direes: competncia -> treino -> repertrio e repertrio -> diagnstico -> treino.
+   CVC = arquitetura de competências; não é uma sequência rígida.
+   Direções: competência -> treino -> repertório e repertório -> diagnóstico -> treino.
 */
 (function(global){
   "use strict";
@@ -9,18 +9,18 @@
   const FALLBACK={
     masteryStages:["exposicao","compreensao","lenta","controlada","musical","transferencia","automatizacao","dominio"],
     competencies:{
-      CVC_POSTURA:{label:"Postura e equilbrio",sevcik:["SEVCIK_OP6","SEVCIK_OP1"],complementary:["WOHLFAHRT_OP45"],applications:["toda prtica"]},
-      CVC_AFINACAO:{label:"Afinao",sevcik:["SEVCIK_OP1","SEVCIK_OP8","SEVCIK_OP11"],complementary:["FLESCH_SCALE","KREUTZER_42"],applications:["escalas","arpejos","repertrio"]},
-      CVC_INDEPENDENCIA:{label:"Independncia dos dedos",sevcik:["SEVCIK_OP1","SEVCIK_OP3","SEVCIK_OP7"],complementary:["WOHLFAHRT_OP45","KAYSER_OP20"],applications:["escalas","passagens rpidas"]},
-      CVC_ARCO:{label:"Controle do arco",sevcik:["SEVCIK_OP2","SEVCIK_OP3"],complementary:["KREUTZER_42","FIORILLO_36"],applications:["dtach","martel","spiccato"]},
-      CVC_COORDENACAO:{label:"Coordenao esquerda-direita",sevcik:["SEVCIK_OP1","SEVCIK_OP2","SEVCIK_OP3"],complementary:["KREUTZER_42","MAZAS"],applications:["escalas","semicolcheias","concerto"]},
-      CVC_MUDANCA_POSICAO:{label:"Mudana de posio",sevcik:["SEVCIK_OP1","SEVCIK_OP8"],complementary:["KREUTZER_42","FLESCH_SCALE"],applications:["escalas 3 oitavas","Mendelssohn","Mozart"]},
-      CVC_EXTENSOES:{label:"Extenses e formas da mo",sevcik:["SEVCIK_OP1","SEVCIK_OP9"],complementary:["KREUTZER_42","FIORILLO_36"],applications:["cordas duplas","passagens cromticas"]},
+      CVC_POSTURA:{label:"Postura e equilíbrio",sevcik:["SEVCIK_OP6","SEVCIK_OP1"],complementary:["WOHLFAHRT_OP45"],applications:["toda prática"]},
+      CVC_AFINACAO:{label:"Afinação",sevcik:["SEVCIK_OP1","SEVCIK_OP8","SEVCIK_OP11"],complementary:["FLESCH_SCALE","KREUTZER_42"],applications:["escalas","arpejos","repertório"]},
+      CVC_INDEPENDENCIA:{label:"Independência dos dedos",sevcik:["SEVCIK_OP1","SEVCIK_OP3","SEVCIK_OP7"],complementary:["WOHLFAHRT_OP45","KAYSER_OP20"],applications:["escalas","passagens rápidas"]},
+      CVC_ARCO:{label:"Controle do arco",sevcik:["SEVCIK_OP2","SEVCIK_OP3"],complementary:["KREUTZER_42","FIORILLO_36"],applications:["détaché","martelé","spiccato"]},
+      CVC_COORDENACAO:{label:"Coordenação esquerda-direita",sevcik:["SEVCIK_OP1","SEVCIK_OP2","SEVCIK_OP3"],complementary:["KREUTZER_42","MAZAS"],applications:["escalas","semicolcheias","concerto"]},
+      CVC_MUDANCA_POSICAO:{label:"Mudança de posição",sevcik:["SEVCIK_OP1","SEVCIK_OP8"],complementary:["KREUTZER_42","FLESCH_SCALE"],applications:["escalas 3 oitavas","Mendelssohn","Mozart"]},
+      CVC_EXTENSOES:{label:"Extensões e formas da mão",sevcik:["SEVCIK_OP1","SEVCIK_OP9"],complementary:["KREUTZER_42","FIORILLO_36"],applications:["cordas duplas","passagens cromáticas"]},
       CVC_CORDAS_DUPLAS:{label:"Cordas duplas e acordes",sevcik:["SEVCIK_OP1","SEVCIK_OP7","SEVCIK_OP9"],complementary:["KREUTZER_42","FIORILLO_36","DONT_OP35"],applications:["Bach","Paganini","Brahms"]},
-      CVC_VELOCIDADE:{label:"Velocidade controlada",sevcik:["SEVCIK_OP1","SEVCIK_OP3","SEVCIK_OP7"],complementary:["KREUTZER_42","FIORILLO_36","DONT_OP35"],applications:["passagens rpidas","Paganini","Mendelssohn"]},
-      CVC_ESCALAS:{label:"Escalas como mapa tcnico",sevcik:["SEVCIK_OP8","SEVCIK_OP11"],complementary:["FLESCH_SCALE"],applications:["todo repertrio tonal"]},
-      CVC_ARPEJOS:{label:"Arpejos",sevcik:["SEVCIK_OP13"],complementary:["FLESCH_SCALE","DONT_OP35"],applications:["concertos","cadncias"]},
-      CVC_MUSICALIDADE:{label:"Musicalidade aplicada",sevcik:["SEVCIK_OP16"],complementary:["BACH","KREUTZER_42","FIORILLO_36"],applications:["fraseado","dinmica","estilo"]}
+      CVC_VELOCIDADE:{label:"Velocidade controlada",sevcik:["SEVCIK_OP1","SEVCIK_OP3","SEVCIK_OP7"],complementary:["KREUTZER_42","FIORILLO_36","DONT_OP35"],applications:["passagens rápidas","Paganini","Mendelssohn"]},
+      CVC_ESCALAS:{label:"Escalas como mapa técnico",sevcik:["SEVCIK_OP8","SEVCIK_OP11"],complementary:["FLESCH_SCALE"],applications:["todo repertório tonal"]},
+      CVC_ARPEJOS:{label:"Arpejos",sevcik:["SEVCIK_OP13"],complementary:["FLESCH_SCALE","DONT_OP35"],applications:["concertos","cadências"]},
+      CVC_MUSICALIDADE:{label:"Musicalidade aplicada",sevcik:["SEVCIK_OP16"],complementary:["BACH","KREUTZER_42","FIORILLO_36"],applications:["fraseado","dinâmica","estilo"]}
     },
     levels:{
       iniciante:{preferred:["SEVCIK_OP6","SEVCIK_OP1","WOHLFAHRT_OP45"]},
@@ -30,13 +30,13 @@
       solista:{preferred:["SEVCIK_OP7","SEVCIK_OP9","SEVCIK_OP11","SEVCIK_OP16","DONT_OP35","FLESCH_SCALE"]}
     },
     problems:[
-      {id:"problema_afinao",label:"Afinao instvel",keywords:["afinao","pitch","semitom"],competencies:["CVC_AFINACAO","CVC_ESCALAS"]},
-      {id:"problema_shift",label:"Mudana de posio insegura",keywords:["mudana de posio","posio","shift"],competencies:["CVC_MUDANCA_POSICAO","CVC_AFINACAO"]},
-      {id:"problema_arco",label:"Arco inconsistente",keywords:["arco","spiccato","martel","detach"],competencies:["CVC_ARCO","CVC_COORDENACAO"]},
-      {id:"problema_rapidez",label:"Passagem rpida no estabiliza",keywords:["rpida","semicolcheias","velocidade"],competencies:["CVC_VELOCIDADE","CVC_COORDENACAO"]},
-      {id:"problema_duplas",label:"Cordas duplas/acordes instveis",competencies:["CVC_CORDAS_DUPLAS","CVC_EXTENSOES"]},
-      {id:"problema_coordenacao",label:"Mos no sincronizam",competencies:["CVC_COORDENACAO","CVC_INDEPENDENCIA"]},
-      {id:"problema_musical",label:"Tcnica funciona mas a frase no comunica",keywords:["fraseado","musicalidade","dinmica","som","timbre"],competencies:["CVC_MUSICALIDADE","CVC_ARCO"]}
+      {id:"problema_afinação",label:"Afinação instável",keywords:["afinação","pitch","semitom"],competencies:["CVC_AFINACAO","CVC_ESCALAS"]},
+      {id:"problema_shift",label:"Mudança de posição insegura",keywords:["mudança de posição","posição","shift"],competencies:["CVC_MUDANCA_POSICAO","CVC_AFINACAO"]},
+      {id:"problema_arco",label:"Arco inconsistente",keywords:["arco","spiccato","martelé","detaché"],competencies:["CVC_ARCO","CVC_COORDENACAO"]},
+      {id:"problema_rapidez",label:"Passagem rápida não estabiliza",keywords:["rápida","semicolcheias","velocidade"],competencies:["CVC_VELOCIDADE","CVC_COORDENACAO"]},
+      {id:"problema_duplas",label:"Cordas duplas/acordes instáveis",competencies:["CVC_CORDAS_DUPLAS","CVC_EXTENSOES"]},
+      {id:"problema_coordenacao",label:"Mãos não sincronizam",competencies:["CVC_COORDENACAO","CVC_INDEPENDENCIA"]},
+      {id:"problema_musical",label:"Técnica funciona mas a frase não comunica",keywords:["fraseado","musicalidade","dinâmica","som","timbre"],competencies:["CVC_MUSICALIDADE","CVC_ARCO"]}
     ]
   };  let graph=FALLBACK;
   function normalizeGraph(raw){
@@ -87,13 +87,13 @@
     const sevcik=pickSevcik(primary,profile);
     const exercise=findSevcikExercise(sevcik.method,profile.level,opts.key||"G");
     const reason=opts.repertoire
-      ? "Este treino foi escolhido porque a passagem/repertrio apresenta a dificuldade diagnosticada."
-      : "Este treino foi escolhido para construir a competncia antes da aplicao musical.";
+      ? "Este treino foi escolhido porque a passagem/repertório apresenta a dificuldade diagnosticada."
+      : "Este treino foi escolhido para construir a competência antes da aplicação musical.";
     return {
       problem,primary,alternatives:competencies.slice(1),sevcik,
       exercise:exercise?{id:exercise.id,title:exercise.title,focus:exercise.foco||exercise.focus,bookId:exercise.bookId}:null,
       complementary:primary.complementary||[],
-      application:opts.repertoire||primary.applications?.[0]||"aplicao musical",
+      application:opts.repertoire||primary.applications?.[0]||"aplicação musical",
       reason
     };
   }  function diagnoseFromText(text,opts={}){
@@ -124,8 +124,8 @@
       const ratio=total/30; blocks=blocks.map(x=>Math.max(2,Math.round(x*ratio)));
     }
     return {minutes:blocks.reduce((a,b)=>a+b,0),blocks:[
-      {minutes:blocks[0],name:"Preparao CVC",purpose:rec.primary.label},
-      {minutes:blocks[1],name:"evčík",purpose:rec.exercise?.title||rec.sevcik.method},
+      {minutes:blocks[0],name:"Preparação CVC",purpose:rec.primary.label},
+      {minutes:blocks[1],name:"Ševčík",purpose:rec.exercise?.title||rec.sevcik.method},
       {minutes:blocks[2],name:"Escala/estudo",purpose:(rec.complementary||[]).join(" + ")},
       {minutes:blocks[3],name:"Repertório",purpose:rec.application}
     ],recommendation:rec,adaptive:true};

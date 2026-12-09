@@ -25,37 +25,37 @@ Cada nó possui pré-requisitos, métodos, aplicações e evidências observáve
 Competência → preparação → Ševčík → complemento → aplicação → avaliação.
 
 ### Reversa
-Repertório → problema técnico → competência CVC → preparação → Ševčík → retorno ao repertrio.
+Repertório → problema técnico → competência CVC → preparação → Ševčík → retorno ao repertório.
 
-A rota reversa  implementada em HERMES_CVC.reverseFromRepertoire() e integrada ao
-resolvePracticePlan() existente, sem substituir o motor de currculo anterior.
+A rota reversa é implementada em HERMES_CVC.reverseFromRepertoire() e integrada ao
+resolvePracticePlan() existente, sem substituir o motor de currículo anterior.
 
-## Perfil dinmico
+## Perfil dinâmico
 O perfil local usa hermes_cvc_profile_v1 e guarda:
-- nvel;
-- score por competncia;
-- estgio de domnio 07;
+- nível;
+- score por competência;
+- estágio de domínio 0–7;
 - falhas recentes;
-- ltima atualizao.
+- última atualização.
 
-Uma competncia pode regredir. Falha de transferncia aumenta a presso para consolidar
-a competncia antes de aumentar a exigncia.
-## Progresso de domnio
-0 exposio
-1 compreenso
-2 execuo lenta
-3 execuo controlada
-4 execuo musical
-5 transferncia
-6 automatizao
-7 domnio
+Uma competência pode regredir. Falha de transferência aumenta a pressão para consolidar
+a competência antes de aumentar a exigência.
+## Progressão de domínio
+0 exposição
+1 compreensão
+2 execução lenta
+3 execução controlada
+4 execução musical
+5 transferência
+6 automatização
+7 domínio
 
-No existe desbloqueio por BPM isolado.
+Não existe desbloqueio por BPM isolado.
 
-## Sesso adaptativa
+## Sessão adaptativa
 Base de 30 min:
-- 5 min preparao CVC
-- 8 min evčík
+- 5 min preparação CVC
+- 8 min Ševčík
 - 7 min escala/estudo
 - 10 min repertório
 

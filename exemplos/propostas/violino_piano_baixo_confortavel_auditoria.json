@@ -1,0 +1,1019 @@
+{
+ "variant": {
+  "id": "confortavel",
+  "label": "Mais confortável",
+  "profile": "confortavel"
+ },
+ "validation": {
+  "status": "NAO_VALIDADO",
+  "label": "DEDILHADO NÃO VALIDADO",
+  "teacher_validated": false,
+  "identification": {
+   "identified": false,
+   "alignment_score": null,
+   "aligned_notes": 0,
+   "note": "Identificar a obra NÃO valida o dedilhado."
+  },
+  "source": null,
+  "printed_fingerings_in_user_pdf": 0,
+  "total_notes": 28,
+  "referenced_notes": 0,
+  "agreeing_notes": 0,
+  "reference_coverage": 0.0,
+  "computed_without_reference_matches_final": 1.0,
+  "alternative": {
+   "cost_delta": 4.066,
+   "notes_different": 1
+  },
+  "notes_needing_review": 0,
+  "limitations": [
+   "Proposta automática: deve ser revista pelo professor antes de ser considerada validada.",
+   "Sem referência de dedilhado para esta partitura: todas as notas foram calculadas."
+  ]
+ },
+ "source_pdf": "tests/fixtures/violino_piano_baixo.pdf",
+ "profile": "confortavel",
+ "beam": 50,
+ "tempo_bpm": 100,
+ "tempo_source": "por omissão",
+ "key_fifths": 1,
+ "key_confidence": 1.0,
+ "selection": null,
+ "identification": {
+  "identified": null,
+  "candidates": [],
+  "canonical_corrections": []
+ },
+ "references": {
+  "consensus": null,
+  "rejected": [],
+  "deviations": [],
+  "agreement": null,
+  "computed_vs_final_agreement": 1.0
+ },
+ "fingering": {
+  "total_cost": 5.35,
+  "component_totals": {
+   "cruzamento": 4.7,
+   "quarto_dedo": 0.35,
+   "corda_solta": 0.3
+  },
+  "alternatives_total_cost": [
+   9.416,
+   9.558
+  ],
+  "computed_without_references_cost": 5.35
+ },
+ "bowing": {
+  "strokes": [
+   {
+    "notes": [
+     0
+    ],
+    "direction": "down",
+    "x_start": 0.03,
+    "x_end": 0.73,
+    "length": 0.7,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "distribuição": 0.135,
+     "zona_do_arco": 0.036
+    }
+   },
+   {
+    "notes": [
+     1
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.23,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     2
+    ],
+    "direction": "down",
+    "x_start": 0.23,
+    "x_end": 0.73,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     3
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.23,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     4
+    ],
+    "direction": "down",
+    "x_start": 0.23,
+    "x_end": 0.73,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     5
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.23,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     6
+    ],
+    "direction": "down",
+    "x_start": 0.23,
+    "x_end": 0.73,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.254,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.002
+    }
+   },
+   {
+    "notes": [
+     11
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.754,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     12
+    ],
+    "direction": "up",
+    "x_start": 0.754,
+    "x_end": 0.254,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     13
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.754,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     14
+    ],
+    "direction": "up",
+    "x_start": 0.754,
+    "x_end": 0.254,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     15
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.754,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     16
+    ],
+    "direction": "up",
+    "x_start": 0.754,
+    "x_end": 0.254,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     17
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.754,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     18
+    ],
+    "direction": "up",
+    "x_start": 0.754,
+    "x_end": 0.254,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     19
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.754,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     20
+    ],
+    "direction": "up",
+    "x_start": 0.754,
+    "x_end": 0.254,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.001
+    }
+   },
+   {
+    "notes": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "direction": "down",
+    "x_start": 0.254,
+    "x_end": 0.73,
+    "length": 0.476,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.002
+    }
+   },
+   {
+    "notes": [
+     25
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.23,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     26
+    ],
+    "direction": "down",
+    "x_start": 0.23,
+    "x_end": 0.73,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "zona_do_arco": 0.006
+    }
+   },
+   {
+    "notes": [
+     27
+    ],
+    "direction": "up",
+    "x_start": 0.73,
+    "x_end": 0.23,
+    "length": 0.5,
+    "retake": false,
+    "split_from_slur": false,
+    "costs": {
+     "tempo_forte": 0.6,
+     "zona_do_arco": 0.006
+    }
+   }
+  ],
+  "log": [],
+  "anacrusis": false
+ },
+ "explanations": [
+  {
+   "note_id": 5,
+   "chosen": "dedo 4 na corda Lá, 1ª posição",
+   "alternative": "corda solta Mi",
+   "total_cost_delta": 1.05,
+   "component_delta": {
+    "cruzamento": 1.4,
+    "quarto_dedo": -0.35
+   },
+   "count_delta": {
+    "cruzamento": -2,
+    "quarto_dedo": 1
+   },
+   "text": "Escolhido: dedo 4 na corda Lá, 1ª posição. Melhor alternativa calculada: corda solta Mi (custo total +1.05). A escolha reduz: cruzamentos de corda (−1.40). Em troca aceita: uso do 4.º dedo (+0.35). Contagens na peça (escolha − alternativa): cruzamentos de corda -2, uso do 4.º dedo +1."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": 0,
+   "page": 1,
+   "measure": 1,
+   "pitch": "G4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 1,
+   "page": 1,
+   "measure": 1,
+   "pitch": "A4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.7
+   }
+  },
+  {
+   "note_id": 2,
+   "page": 1,
+   "measure": 1,
+   "pitch": "B4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 3,
+   "page": 1,
+   "measure": 1,
+   "pitch": "C5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 4,
+   "page": 1,
+   "measure": 2,
+   "pitch": "D5",
+   "in_selection": true,
+   "duration_quarters": 2.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 5,
+   "page": 1,
+   "measure": 2,
+   "pitch": "E5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 4,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "quarto_dedo": 0.35
+   }
+  },
+  {
+   "note_id": 6,
+   "page": 1,
+   "measure": 2,
+   "pitch": "D5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 7,
+   "page": 1,
+   "measure": 3,
+   "pitch": "C5",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 8,
+   "page": 1,
+   "measure": 3,
+   "pitch": "B4",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 9,
+   "page": 1,
+   "measure": 3,
+   "pitch": "A4",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 10,
+   "page": 1,
+   "measure": 3,
+   "pitch": "G4",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 1.2
+   }
+  },
+  {
+   "note_id": 11,
+   "page": 1,
+   "measure": 3,
+   "pitch": "F#4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 12,
+   "page": 1,
+   "measure": 3,
+   "pitch": "E4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 13,
+   "page": 1,
+   "measure": 4,
+   "pitch": "D4",
+   "in_selection": true,
+   "duration_quarters": 4.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "corda_solta": 0.3
+   }
+  },
+  {
+   "note_id": 14,
+   "page": 1,
+   "measure": 5,
+   "pitch": "G4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 15,
+   "page": 1,
+   "measure": 5,
+   "pitch": "A4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.7
+   }
+  },
+  {
+   "note_id": 16,
+   "page": 1,
+   "measure": 5,
+   "pitch": "B4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 17,
+   "page": 1,
+   "measure": 5,
+   "pitch": "C5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 18,
+   "page": 1,
+   "measure": 6,
+   "pitch": "D5",
+   "in_selection": true,
+   "duration_quarters": 2.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 19,
+   "page": 1,
+   "measure": 6,
+   "pitch": "B4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 20,
+   "page": 1,
+   "measure": 6,
+   "pitch": "G4",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Ré",
+    "string_roman": "III",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.7
+   }
+  },
+  {
+   "note_id": 21,
+   "page": 1,
+   "measure": 7,
+   "pitch": "A4",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.7
+   }
+  },
+  {
+   "note_id": 22,
+   "page": 1,
+   "measure": 7,
+   "pitch": "B4",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 23,
+   "page": 1,
+   "measure": 7,
+   "pitch": "C5",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 24,
+   "page": 1,
+   "measure": 7,
+   "pitch": "D5",
+   "in_selection": true,
+   "duration_quarters": 0.5,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Lá",
+    "string_roman": "II",
+    "finger": 3,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 25,
+   "page": 1,
+   "measure": 7,
+   "pitch": "E5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "string_roman": "I",
+    "finger": 0,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {
+    "cruzamento": 0.7
+   }
+  },
+  {
+   "note_id": 26,
+   "page": 1,
+   "measure": 7,
+   "pitch": "F#5",
+   "in_selection": true,
+   "duration_quarters": 1.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "string_roman": "I",
+    "finger": 1,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  },
+  {
+   "note_id": 27,
+   "page": 1,
+   "measure": 8,
+   "pitch": "G5",
+   "in_selection": true,
+   "duration_quarters": 4.0,
+   "omr_confidence": 1.0,
+   "confidence_notes": [],
+   "needs_review": false,
+   "printed_finger": null,
+   "reference": null,
+   "chosen": {
+    "string": "Mi",
+    "string_roman": "I",
+    "finger": 2,
+    "position": "1ª",
+    "shift": false
+   },
+   "costs": {}
+  }
+ ],
+ "omr_warnings": [
+  "página 1: partitura com várias pautas por sistema (ex.: violino e piano); analisada só a pauta superior de cada sistema (1 de 3)."
+ ],
+ "elapsed_seconds": 1.17
+}

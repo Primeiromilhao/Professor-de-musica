@@ -30,20 +30,20 @@
           "methods": [
             {
               "methodId": "SEVCIK_OP2_P1",
-              "label": "Ševčk Op.2 Parte 1  Exerccio 5, bloco de staccato",
+              "label": "Ševčk Op.2 Parte 1  Exercício 5, bloco de staccato",
               "pdf": "methods/Sevcik_Op2_Part1.pdf",
               "pdfPage": 8,
               "pageEnd": 11,
               "verified": true,
               "why": "ataques separados e regulares sem confundir com spiccato",
-              "study": "1) 4 notas; 2) parar o arco; 3) repetir em grupos; 4) manter a mesma distncia sonora; 5) aumentar andamento s quando todos os ataques forem iguais."
+              "study": "1) 4 notas; 2) parar o arco; 3) repetir em grupos; 4) manter a mesma distância sonora; 5) aumentar andamento s quando todos os ataques forem iguais."
             }
           ]
         },
         {
           "id": "spiccato",
           "title": "Spiccato / sciolto balzato",
-          "level": "avanado",
+          "level": "avançado",
           "methods": [
             {
               "methodId": "SEVCIK_OP2_P1",
@@ -81,19 +81,19 @@
           "methods": [
             {
               "methodId": "SEVCIK_OP2_P1",
-              "label": "Ševčk Op.2 Parte 1  Exerccio 4",
+              "label": "Ševčk Op.2 Parte 1  Exercício 4",
               "pdf": "methods/Sevcik_Op2_Part1.pdf",
               "pdfPage": 5,
               "verified": true,
               "why": "aprender a sustentar e dividir o arco",
-              "study": "1) notas longas; 2) contar a subdiviso; 3) usar o mesmo arco em dinmicas diferentes; 4) marcar ponto de mudana; 5) aplicar  frase do concerto."
+              "study": "1) notas longas; 2) contar a subdivisão; 3) usar o mesmo arco em dinâmicas diferentes; 4) marcar ponto de mudança; 5) aplicar à frase do concerto."
             }
           ]
         },
         {
           "id": "cruzamento_cordas",
           "title": "Cruzamento de cordas",
-          "level": "fundao→avançado",
+          "level": "fundação→avançado",
           "methods": [
             {
               "methodId": "SEVCIK_OP2_P1",
@@ -220,19 +220,19 @@
           "methods": [
             {
               "methodId": "SEVCIK_OP1_B4",
-              "label": "Ševčk Op.1 Livro 4  Exerccio 12: Tenths",
+              "label": "Ševčk Op.1 Livro 4  Exercício 12: Tenths",
               "pdf": "methods/Sevcik_Op1_Book4.pdf",
               "pdfPage": 13,
               "verified": true,
-              "why": "preparar extenso ampla com controle",
-              "study": "1) sem presso; 2) encontrar distncia; 3) tocar lento; 4) verificar relaxamento; 5) nunca aumentar velocidade com tenso."
+              "why": "preparar extensão ampla com controle",
+              "study": "1) sem pressão; 2) encontrar distância; 3) tocar lento; 4) verificar relaxamento; 5) nunca aumentar velocidade com tensão."
             }
           ]
         },
         {
           "id": "pizzicato_esquerdo",
-          "title": "Pizzicato da mo esquerda",
-          "level": "avanado",
+          "title": "Pizzicato da mão esquerda",
+          "level": "avançado",
           "methods": [
             {
               "methodId": "SEVCIK_OP1_B4",
@@ -302,13 +302,13 @@
           "methods": [
             {
               "methodId": "SEVCIK_OP1_B1",
-              "label": "Ševčk Op.1 Livro 1  Exerccios 35",
+              "label": "Ševčk Op.1 Livro 1  Exercícios 35",
               "pdf": "methods/Sevcik_Op1_Book1.pdf",
               "pdfPage": 3,
               "pageEnd": 5,
               "verified": true,
-              "why": "ganhar independncia antes de acelerar o trilo",
-              "study": "1) nota base; 2) dedo superior isolado; 3) alternncia lenta; 4) grupos de 4/6/8; 5) aplicar ao ornamento real."
+              "why": "ganhar independência antes de acelerar o trilo",
+              "study": "1) nota base; 2) dedo superior isolado; 3) alternância lenta; 4) grupos de 4/6/8; 5) aplicar ao ornamento real."
             }
           ]
         }
@@ -316,12 +316,12 @@
     },
     {
       "id": "integracao",
-      "title": "Integrao musical",
+      "title": "Integração musical",
       "techniques": [
         {
           "id": "arpejos",
           "title": "Arpejos",
-          "level": "intermdio→solista",
+          "level": "intermédio→solista",
           "methods": [
             {
               "methodId": "SEVCIK_OP2_P1",

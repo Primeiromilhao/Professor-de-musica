@@ -8,12 +8,12 @@
     "onlyRelevantKnowledge":true,
     "localFirst":true
   },
-  "informationLabels":["DOCUMENTADO","INTERPRETAO","TRADIO","CURIOSIDADE","HIPTESE"],
+  "informationLabels":["DOCUMENTADO","INTERPRETAÇÃO","TRADIÇÃO","CURIOSIDADE","HIPÓTESE"],
   "performanceContexts":{
-    "solo":"Construir referncia interna sem depender do acompanhamento.",
-    "piano":"Ouvir relao vertical, harmnicos, sustentao e afinao relativa.",
-    "playback":"No confiar no volume sinttico; manter referncia interna e projeo acstica.",
-    "orchestra":"Ouvir baixo, vozes-guia, respostas, entradas e afinao relacional do conjunto."
+    "solo":"Construir referência interna sem depender do acompanhamento.",
+    "piano":"Ouvir relação vertical, harmônicos, sustentação e afinação relativa.",
+    "playback":"Não confiar no volume sintético; manter referência interna e projeção acústica.",
+    "orchestra":"Ouvir baixo, vozes-guia, respostas, entradas e afinação relacional do conjunto."
   },
   "analysisLayers":[
     "tonalidade","harmonia","notas_estruturais","notas_de_tensao","baixo",
@@ -22,8 +22,8 @@
   ],
   "gapLearning":{
     "enabled":true,
-    "rule":"Quando uma competncia necessria no estiver dominada, criar uma microaula antes de exigir a aplicao.",
+    "rule":"Quando uma competência necessária não estiver dominada, criar uma microaula antes de exigir a aplicação.",
     "flow":["identificar_lacuna","explicar","demonstrar","praticar","aplicar_na_obra","verificar"],
-    "exampleTopics":["harmonicos","oitavas","pizzicato","spiccato","mudanca_de_posicao","afinao","ritmo","arco"]
+    "exampleTopics":["harmonicos","oitavas","pizzicato","spiccato","mudanca_de_posicao","afinação","ritmo","arco"]
   }
 }

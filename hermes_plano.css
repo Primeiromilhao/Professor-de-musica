@@ -1,0 +1,24 @@
+/* HERMES — Plano de estudo (fica por baixo do visualizador, para as lições abrirem por cima) */
+.hpl{position:fixed;inset:0;z-index:19500;background:rgba(10,25,22,.6);overflow:auto;padding:3vh 14px;font-family:Inter,system-ui,sans-serif}
+.hpl[hidden]{display:none}
+.hpl-box{max-width:920px;margin:auto;background:#fff;border-radius:18px;padding:22px;color:#17211f}
+.hpl-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe7e4;padding-bottom:12px}
+.hpl-head small{color:#687570;font-weight:700;letter-spacing:.06em}
+.hpl-head h2{margin:2px 0;font:800 22px Outfit,Inter,sans-serif}.hpl-head p{margin:0;color:#4a5753;font-size:13px}
+.hpl-close{border:0;background:#edf4f2;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.hpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.hpl-grid>div{background:#f5f9f8;border:1px solid #dfe7e4;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.hpl h3{font:800 15px Outfit,Inter,sans-serif;margin:6px 0}.hpl ul{margin:4px 0;padding-left:18px;line-height:1.45}
+.hpl-steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.hpl-step{counter-increment:s;display:flex;flex-direction:column;gap:4px;border:1px solid #dfe7e4;border-radius:12px;padding:10px 12px 10px 42px;position:relative}
+.hpl-step:before{content:counter(s);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#176b61;color:#fff;font:800 12px/22px Inter;text-align:center}
+.hpl-step span{font-size:12.5px;color:#4a5753}.hpl-pend{opacity:.7;border-style:dashed}
+.hpl-btn{align-self:flex-start;border:0;background:#176b61;color:#fff;border-radius:10px;padding:9px 13px;font:700 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.hpl-eval{margin-top:16px;border-top:1px solid #dfe7e4;padding-top:10px;font-size:14px}
+.hpl-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hpl-rec{background:#b3261e}
+.hpl-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.hpl-chips span{border-radius:999px;padding:5px 10px;font-weight:700;font-size:12.5px}
+.hpl-chips .ok{background:#e6f4ea;color:#14532d}.hpl-chips .bad{background:#fde2e1;color:#7f1d1d}
+.hpl-chips .warn{background:#fff1d6;color:#7a4b00}.hpl-chips .soft{background:#eef2f1;color:#3d4a46}
+.hpl-muted{color:#687570;font-size:12px}.hpl h4{margin:10px 0 2px;font-size:14px}
+.hpl-btn:focus-visible,.hpl-close:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media (max-width:700px){.hpl-grid{grid-template-columns:1fr}.hpl-box{padding:16px}}

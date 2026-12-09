@@ -1,4 +1,4 @@
-/* HERMES Readiness v1 — prova de prontidão por obra; livre decisão do aluno */
+/* HERMES Readiness v1  prova de prontido por obra; livre deciso do aluno */
 (function(){
 "use strict";
 const DATA="08_DADOS/hermes_readiness_v1.json";
@@ -6,7 +6,7 @@ let db=null,state={work:null,index:0,tests:[],stream:null,ctx:null,analyser:null
 const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 async function load(){try{const r=await fetch(DATA,{cache:"no-store"});if(r.ok)db=await r.json();}catch(e){}}
 function ensure(){if(document.getElementById("hermes-readiness"))return;
-const p=document.createElement("div");p.id="hermes-readiness";p.innerHTML='<div class="hr-card"><div class="hr-head"><div><span class="hr-badge">PROVA DE PRONTIDÃO · MICROFONE LOCAL</span><h2 id="hr-title">Prontidão para a obra</h2><p class="hr-sub" id="hr-sub">O HERMES mede competências necessárias antes do estudo.</p></div><button class="hr-close" id="hr-close">Fechar</button></div><div id="hr-tests" class="hr-grid"></div><div id="hr-live"></div><div class="hr-controls"><button id="hr-start" class="hr-btn hr-primary">🎙️ Fazer teste</button><button id="hr-stop" class="hr-btn hr-danger" disabled>⏹ Parar</button></div><div id="hr-result"></div></div>';document.body.appendChild(p);
+const p=document.createElement("div");p.id="hermes-readiness";p.innerHTML='<div class="hr-card"><div class="hr-head"><div><span class="hr-badge">PROVA DE PRONTIDO  MICROFONE LOCAL</span><h2 id="hr-title">Prontido para a obra</h2><p class="hr-sub" id="hr-sub">O HERMES mede competncias necessrias antes do estudo.</p></div><button class="hr-close" id="hr-close">Fechar</button></div><div id="hr-tests" class="hr-grid"></div><div id="hr-live"></div><div class="hr-controls"><button id="hr-start" class="hr-btn hr-primary">🎙️ Fazer teste</button><button id="hr-stop" class="hr-btn hr-danger" disabled>⏹ Parar</button></div><div id="hr-result"></div></div>';document.body.appendChild(p);
 p.querySelector("#hr-close").onclick=close;p.querySelector("#hr-start").onclick=start;p.querySelector("#hr-stop").onclick=stop;}
 function find(id){
  const w=db?.works?.find(x=>x.id===id); if(w)return w;

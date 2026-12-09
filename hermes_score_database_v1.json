@@ -98,23 +98,23 @@
               ],
               "prerequisites": [
                 {"type":"scale","item":"Mi menor","requirement":"3 oitavas com mudanças de posição"},
-                {"type":"study","book":"Ševčík Op.8","purpose":"mudanças de posição"},
-                {"type":"study","book":"Kreutzer 42 Estudos","purpose":"coordenação"}
+                {"type":"study","book":"Ševčk Op.8","purpose":"mudanas de posio"},
+                {"type":"study","book":"Kreutzer 42 Estudos","purpose":"coordenao"}
               ]
             },
             {
               "id": "mvt1_session_C",
-              "label": "Sessão C — Cordas duplas e extensão",
+              "label": "Sesso C  Cordas duplas e extenso",
               "mappingStatus": "needs_score_mapping",
               "focus": [
-                "intervalos simultâneos",
-                "extensões",
-                "afinação relativa"
+                "intervalos simultneos",
+                "extenses",
+                "afinao relativa"
               ],
               "prerequisites": [
-                {"type":"double_stop","item":"terças","requirement":"2 oitavas"},
+                {"type":"double_stop","item":"teras","requirement":"2 oitavas"},
                 {"type":"double_stop","item":"sextas","requirement":"2 oitavas"},
-                {"type":"study","book":"Ševčík Op.9","purpose":"preparação de cordas duplas"},
+                {"type":"study","book":"evčík Op.9","purpose":"preparação de cordas duplas"},
                 {"type":"study","book":"Kreutzer 42 Estudos","purpose":"afinação de intervalos"}
               ]
             },

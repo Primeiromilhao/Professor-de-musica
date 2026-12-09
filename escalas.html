@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES — Estudo de Escalas</title>
+<link rel="stylesheet" href="hermes_escalas.css?v=2">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script src="hermes_escalas.js?v=2"></script>
+</head>
+<body>
+<header class="topo nao-imprimir">
+  <a class="voltar" href="hermes.html">← HERMES</a>
+  <h1>Estudo de Escalas</h1>
+  <span class="nota-topo">Flesch · Galamian · Hřímalý — som de violino real</span>
+</header>
+
+<main class="estudo">
+  <section class="controlos nao-imprimir">
+    <div class="bloco"><span class="rotulo">O que estudar</span><div id="abas" class="chips abas"></div></div>
+    <div class="bloco" id="info-completa"><p class="info">Toca em sequência: escala Maior → arpejo Maior → relativa menor
+      natural → arpejo menor → harmónica → arpejo → melódica → arpejo. Repete tudo até carregar em Parar.</p></div>
+    <div class="bloco" id="linha-tipo"><span class="rotulo">Tipo</span><div id="tipos" class="chips"></div></div>
+    <div class="bloco" id="linha-corda"><span class="rotulo">Corda</span><div id="cordas" class="chips"></div></div>
+    <div class="bloco"><span class="rotulo">Tonalidade</span><div id="tonicas" class="chips tonicas"></div></div>
+    <div class="bloco"><span class="rotulo">Oitavas</span><div id="oitavas" class="chips"></div></div>
+    <div class="bloco"><span class="rotulo">Figura</span><div id="figuras" class="chips"></div></div>
+    <div class="bloco"><span class="rotulo">Andamento</span>
+      <div class="andamento">
+        <button type="button" id="menos" class="chip">−</button>
+        <input type="range" id="bpm" min="30" max="200" step="1">
+        <button type="button" id="mais" class="chip">+</button>
+        <span class="bpm"><b id="bpm-num">60</b> BPM</span>
+      </div>
+    </div>
+    <div class="bloco opcoes">
+      <label><input type="checkbox" id="repetir"> Repetir (loop)</label>
+      <label><input type="checkbox" id="contagem"> Contagem de entrada</label>
+      <label><input type="checkbox" id="metronomo"> Metrónomo</label>
+      <label><input type="checkbox" id="bordao"> Bordão na tónica</label>
+    </div>
+    <div class="acoes">
+      <button type="button" id="tocar" class="tocar">▶ Tocar</button>
+      <button type="button" id="tela-abrir" class="chip">⛶ Ecrã inteiro</button>
+      <button type="button" id="imprimir" class="chip">Imprimir / PDF</button>
+    </div>
+    <p id="estado" class="estado"></p>
+    <p class="creditos">Som: gravações de violino da Philharmonia Orchestra (tonejs-instruments, CC BY 3.0).
+      Barra de espaço = tocar / parar.</p>
+  </section>
+
+  <section id="palco" class="palco">
+    <div class="barra-tela">
+      <button type="button" id="tela-tocar" class="tocar">▶ Tocar</button>
+      <button type="button" id="tela-loop" class="chip">⟳ Loop</button>
+      <button type="button" id="tela-sair" class="fechar" title="Sair do ecrã inteiro">✕</button>
+    </div>
+    <button type="button" id="tela-abrir2" class="abrir-canto nao-imprimir" title="Ecrã inteiro">⛶</button>
+    <div id="folha" class="folha"><div id="partitura"></div></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+:root { --fundo: #ece8e0; --tinta: #1f1a14; --madeira: #7a3e12; --suave: #6b6257; --linha: #ddd5c8; --ativo: #b4232f; --topo: 52px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--fundo); color: var(--tinta); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+.topo { height: var(--topo); display: flex; align-items: center; gap: 18px; padding: 0 22px; background: #2a1d12; color: #f5ead8; }
+.topo h1 { margin: 0; font: 600 20px Georgia, serif; }
+.topo .voltar { color: #e9c99a; text-decoration: none; font-weight: 600; }
+.topo .nota-topo { color: #c9b89c; font-size: 12px; margin-left: auto; }
+
+.estudo { display: grid; grid-template-columns: minmax(330px, 440px) 1fr; height: calc(100vh - var(--topo)); }
+.controlos { overflow-y: auto; padding: 14px 16px 20px; background: #fffdf8; border-right: 1px solid var(--linha); display: grid; gap: 12px; align-content: start; }
+.bloco { display: grid; gap: 6px; }
+.rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--suave); font-weight: 700; }
+.info { margin: 0; padding: 8px 10px; background: #f6efe4; border-left: 3px solid var(--madeira); border-radius: 4px; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { border: 1px solid var(--linha); background: #fff; color: var(--tinta); border-radius: 999px; padding: 4px 11px; font: inherit; cursor: pointer; }
+.chip:hover:not(:disabled) { border-color: var(--madeira); }
+.chip.ativo { background: var(--madeira); border-color: var(--madeira); color: #fff; }
+.chip:disabled { opacity: .35; cursor: not-allowed; }
+.abas .chip { font-weight: 600; }
+.tonicas .chip { min-width: 46px; }
+.andamento { display: flex; align-items: center; gap: 8px; }
+.andamento input[type=range] { flex: 1; accent-color: var(--madeira); }
+.bpm { font-variant-numeric: tabular-nums; white-space: nowrap; } .bpm b { font-size: 20px; }
+.opcoes { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.opcoes label { cursor: pointer; user-select: none; }
+.opcoes input { accent-color: var(--madeira); }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tocar { background: #2f7d32; color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font: 600 16px system-ui; cursor: pointer; min-width: 120px; }
+.tocar.parar { background: var(--ativo); }
+.tocar:disabled { background: #b9aea0; cursor: wait; }
+.estado { margin: 0; color: var(--suave); font-size: 13px; min-height: 18px; }
+.creditos { margin: 0; color: var(--suave); font-size: 11px; }
+
+/* folha A4 inteira, sempre visível sem deslizar */
+.palco { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px; overflow: hidden; min-height: 0; }
+.folha { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); height: 100%; max-width: 100%; aspect-ratio: 210 / 297; }
+#partitura, #partitura svg { width: 100%; height: 100%; display: block; }
+#partitura .atual, #partitura .atual * { fill: var(--ativo) !important; stroke: var(--ativo) !important; }
+.abrir-canto { position: absolute; top: 18px; right: 22px; z-index: 2; border: 1px solid var(--linha); background: #fff; border-radius: 6px; font-size: 18px; width: 38px; height: 38px; cursor: pointer; }
+.barra-tela { display: none; }
+
+/* ecrã inteiro: só a folha + Tocar/Parar, Loop e ✕ */
+.palco.cheio, .palco:fullscreen { position: fixed; inset: 0; z-index: 50; background: #3b3632; padding: 10px 10px 10px 10px; }
+.palco.cheio .abrir-canto { display: none; }
+.palco.cheio .barra-tela { display: flex; gap: 10px; align-items: center; position: absolute; top: 14px; right: 16px; z-index: 3; }
+.palco.cheio .folha { height: 100%; }
+.barra-tela .chip { background: rgba(255,255,255,.92); padding: 8px 14px; font-weight: 600; }
+.barra-tela .chip.ativo { background: var(--madeira); color: #fff; }
+.fechar { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 20px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .estudo { grid-template-columns: 1fr; height: auto; }
+  .palco { height: calc(100vh - var(--topo)); }
+}
+@media print {
+  .nao-imprimir, .barra-tela { display: none !important; }
+  body { background: #fff; }
+  .estudo { display: block; height: auto; }
+  .palco { padding: 0; height: auto; }
+  .folha { box-shadow: none; height: auto; width: 100%; }
+  @page { size: A4; margin: 8mm; }
+}

@@ -7,54 +7,54 @@ const curriculumDb = {
     // Desafios fixos para G Major
     "G": {
         "dia_1": {
-            "tecnica": "Tocar Ševčík Op.1 Part 1 Ex.17 a 60 BPM (2 repetições completas).",
+            "tecnica": "Tocar Ševčk Op.1 Part 1 Ex.17 a 60 BPM (2 repeties completas).",
             "escala": "Ouvir a escala G Maior (Passo 1 Suzuki) 2 vezes.",
             "repertorio": "Cantar as notas do Vivaldi RV 310 compassos 1-4.",
-            "bonus": "Prestar atenção à ressonância da corda solta Ré na nota Ré4.",
+            "bonus": "Prestar ateno  ressonncia da corda solta R na nota R4.",
             "xp": 50
         },
         "dia_3": {
-            "tecnica": "Ševčík Op.1 Part 1 Ex.17 com ligaduras mais rápidas a 72 BPM.",
+            "tecnica": "evčík Op.1 Part 1 Ex.17 com ligaduras mais rápidas a 72 BPM.",
             "escala": "Executar a escala de G Maior (2 oitavas) a 70 BPM.",
             "repertorio": "Tocar as primeiras 4 notas do Vivaldi RV 310.",
             "bonus": "Tocar sem olhar para a mão esquerda.",
             "xp": 70
         },
         "dia_7": {
-            "tecnica": "Executar Ševčík Op.1 Part 1 Ex.17 a 80 BPM de forma limpa.",
-            "escala": "Cantar e tocar a tríade de G Maior com pedal harmónico.",
+            "tecnica": "Executar Ševčk Op.1 Part 1 Ex.17 a 80 BPM de forma limpa.",
+            "escala": "Cantar e tocar a trade de G Maior com pedal harmnico.",
             "repertorio": "Executar Vivaldi RV 310 compassos 1-8 no tempo.",
-            "bonus": "Manter o arco perfeitamente perpendicular às cordas.",
+            "bonus": "Manter o arco perfeitamente perpendicular s cordas.",
             "xp": 100
         }
     }
 };
 
-// Gerador dinâmico para qualquer dia (1 a 30) e tonalidade
+// Gerador dinmico para qualquer dia (1 a 30) e tonalidade
 function getDailyChallengeForTonic(tonic, type, level, day) {
     const scaleName = `${tonic} ${type === "major" ? "Maior" : "Menor"}`;
     
-    // Se existe desafio específico no DB, usa-o
+    // Se existe desafio especfico no DB, usa-o
     if (curriculumDb[tonic] && curriculumDb[tonic][`dia_${day}`]) {
         return curriculumDb[tonic][`dia_${day}`];
     }
 
-    // Resolvendo métodos e livros com base no nível
+    // Resolvendo mtodos e livros com base no nvel
     let scaleSystem = "Suzuki Vol. 1";
     let etudeBook = "Wohlfahrt Op. 45";
     
     if (level.toLowerCase() === "intermedio") {
-        scaleSystem = "Ševčík Op. 1";
+        scaleSystem = "evčk Op. 1";
         etudeBook = "Kayser Op. 20";
     } else if (level.toLowerCase() === "avancado") {
         scaleSystem = "Carl Flesch (3 oitavas)";
         etudeBook = "Kreutzer 42 Estudos";
     } else if (level.toLowerCase() === "solista") {
-        scaleSystem = "Ivan Galamian (Escala Contemporânea)";
+        scaleSystem = "Ivan Galamian (Escala Contempornea)";
         etudeBook = "Jakob Dont Op. 35";
     }
 
-    // Resolvendo exercício específico do Ševčík
+    // Resolvendo exerccio especfico do evčík
     let sevcikEx = "Exercício Ševčík Geral";
     if (typeof sevcikDb !== "undefined" && sevcikDb[tonic]) {
         const list = sevcikDb[tonic];

@@ -1,0 +1,123 @@
+/* HERMES Responsive Layout v1
+   PC > tablet > smartphone. Loaded last so every module inherits the same responsive rules. */
+*{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden}
+body.hermes-v1{width:100%;max-width:100%;overflow-x:hidden}
+body.hermes-v1 input,body.hermes-v1 select,body.hermes-v1 textarea,body.hermes-v1 button{font-size:16px}
+.hermes-v1-shell{width:100%;max-width:100%;min-width:0}
+.hv-main,.hv-right,.hv-sidebar,.hv-work,.hv-bottom,.hv-score,.hv-critical,.hv-card{min-width:0}
+.hv-main{overflow-x:hidden}
+.hv-top{min-width:0}
+.hv-top>div{min-width:0}
+.hv-top h1,.hv-top p,.hv-hero h2,.hv-hero p{overflow-wrap:anywhere}
+.hv-nav{min-width:0}
+.hv-nav button{min-height:44px}
+.hv-action,.hv-nav button,.hm-tech,.hm-method,.ht2-card button,.ht2-method button,.ht2-open,.hm-row button{min-height:44px}
+img,svg,video,canvas{max-width:100%;height:auto}
+select{max-width:100%}
+button{touch-action:manipulation}
+
+@media (max-width:1100px){
+  .hermes-v1-shell{grid-template-columns:210px minmax(0,1fr)}
+  .hv-right{display:none}
+  .hv-main{padding:22px}
+  .hv-bottom{grid-template-columns:1fr 1fr}
+  .hv-work{grid-template-columns:minmax(0,1fr) 230px}
+  .ht2-panel,.hm-panel>div,.hm-panel>section,.hm-work-select,.hm-analysis-grid,.hm-movements,.hm-selection-box,.hm-method-card{max-width:100%}
+}
+
+@media (max-width:900px){
+  .hermes-v1-shell{display:block}
+  .hv-sidebar{position:sticky;top:0;z-index:200;padding:12px 14px;gap:10px}
+  .hv-profile,.hv-side-note{display:none}
+  .hv-brand{font-size:20px}
+  .hv-brand span{display:inline;margin-left:6px}
+  .hv-nav{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hv-nav::-webkit-scrollbar{display:none}
+  .hv-nav button{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
+  .hv-main{padding:18px}
+  .hv-work{grid-template-columns:1fr}
+  .hv-score{min-height:400px}
+  .hv-bottom{grid-template-columns:1fr 1fr}
+  .hsp-levels{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (max-width:700px){
+  .hv-sidebar{padding:10px}
+  .hv-brand{font-size:18px}
+  .hv-brand span{display:none}
+  .hv-main{padding:12px}
+  .hv-top{align-items:flex-start;gap:10px;flex-direction:column;margin-bottom:14px}
+  .hv-top h1{font-size:22px}
+  .hv-status{font-size:11px}
+  .hv-hero{padding:15px;border-radius:14px}
+  .hv-hero h2{font-size:19px}
+  .hv-score{min-height:330px;padding:12px;border-radius:14px}
+  .hv-score-placeholder{height:260px;padding:14px}
+  .hv-bottom{grid-template-columns:1fr}
+  .hv-card{padding:14px}
+  .ht2-overlay,.hm-panel,.hsp-overlay{padding:6px}
+  .ht2-panel{width:100%;max-width:none;min-height:calc(100dvh - 12px);padding:12px;border-radius:14px}
+  .ht2-head{align-items:flex-start}
+  .ht2-head h2{font-size:20px}
+  .ht2-levels,.ht2-methods,.ht2-sessions{grid-template-columns:1fr}
+  .ht2-support-row{grid-template-columns:1fr}
+  .ht2-open{width:100%;text-align:center}
+  .hm-head{padding:14px;gap:10px}
+  .hm-head h3{font-size:18px}
+  .hm-panel>p,.hm-panel>.hm-steps,.hm-panel>.hm-categories,.hm-panel>.hm-study,.hm-panel>.hm-lab-methods,.hm-panel>.hm-method-detail,.hm-panel>.hm-back{padding-left:12px;padding-right:12px}
+  .hm-tech-grid{grid-template-columns:1fr}
+  .hm-method-card{grid-template-columns:1fr}
+  .hm-method{width:100%;text-align:center;min-height:44px}
+  .hm-work-select,.hm-analysis-grid,.hm-movements,.hm-selection-box,.hm-tags,.hm-method-card{padding-left:12px;padding-right:12px}
+  .hm-analysis-grid{grid-template-columns:1fr}
+  .hm-row{grid-template-columns:1fr}
+  .hm-row button{width:100%}
+  .hsp-overlay{padding:6px}
+  .hsp-panel{padding:14px;border-radius:14px}
+  .hsp-panel header{gap:10px}
+  .hsp-panel h2{font-size:21px}
+  .hsp-levels{grid-template-columns:1fr 1fr}
+  .hsp-grid{grid-template-columns:1fr}
+  .hcore-overlay{padding:6px}
+  .hcore-panel{width:100%;max-width:none;max-height:calc(100dvh - 12px);border-radius:14px}
+  .hcore-panel header{padding:16px}
+  .hcore-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .hcore-tabs button{white-space:nowrap;min-height:44px}
+  .hr-card{width:100%;max-height:calc(100dvh - 12px)}
+  .hermes-audio-live{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:430px){
+  .hv-main{padding:10px}
+  .hv-nav button{padding:9px 10px}
+  .hv-hero p,.hv-card p,.hv-critical-item{font-size:13px}
+  .hv-score{padding:10px}
+  .ht2-panel,.hsp-panel,.hcore-panel,.hr-card{padding:11px}
+  .ht2-critical,.ht2-selection{padding:11px}
+  .hm-panel{padding:4px}
+  .hm-head{border-radius:12px 12px 0 0}
+  .hm-categories,.hm-methods,.hm-study{padding:12px}
+  .hsp-levels{grid-template-columns:1fr}
+  .hsp-chapter{grid-template-columns:36px 1fr;gap:9px}
+  .hermes-audio-live{grid-template-columns:1fr}
+  .hermes-audio-live>div:last-child{grid-column:auto}
+}
+
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  .hermes-v1-shell{display:block}
+  .hv-sidebar{position:sticky;top:0;z-index:200}
+  .hv-profile,.hv-side-note{display:none}
+  .hv-nav{display:flex;overflow-x:auto}
+  .hv-nav button{white-space:nowrap;flex:0 0 auto}
+  .hv-main{padding:18px}
+}
+
+@media (min-width:1101px){
+  .hermes-v1-shell{grid-template-columns:minmax(220px,250px) minmax(0,1fr) minmax(250px,285px)}
+  .hv-main{min-width:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

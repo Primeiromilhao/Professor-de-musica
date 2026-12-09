@@ -26,64 +26,64 @@
     {
       "id": "sevcik_double_g",
       "bookId": "sevcik_op9",
-      "title": "Ševčík Op.9 Ex.1 - Terças e Sextas em Sol",
-      "focus": "Afinação e dedilhado de cordas duplas. Dedos 1 e 3, 2 e 4 atuando em pares.",
+      "title": "Ševčk Op.9 Ex.1 - Teras e Sextas em Sol",
+      "focus": "Afinao e dedilhado de cordas duplas. Dedos 1 e 3, 2 e 4 atuando em pares.",
       "notes": ["G3-B3", "A3-C4", "B3-D4", "C4-E4", "D4-F#4", "E4-G4", "F#4-A4", "G4-B4", "F#4-A4", "E4-G4", "D4-F#4", "C4-E4", "B3-D4", "A3-C4", "G3-B3"]
     },
     {
       "id": "kreutzer_unit_g_maj",
       "bookId": "kreutzer_42",
-      "title": "Kreutzer Estudo Nº 35 - Sextas e Oitavas (Sol Maior)",
+      "title": "Kreutzer Estudo N 35 - Sextas e Oitavas (Sol Maior)",
       "focus": "Montagem de oitavas paralelas e sextas. Apoio igual nos dois pontos do arco.",
       "notes": ["G3-E4", "A3-F#4", "B3-G4", "C4-A4", "D4-B4", "E4-C5", "F#4-D5", "G4-E5", "G3-G4", "A3-A4", "B3-B4", "C4-C5", "G3-E4"]
     },
     {
       "id": "fiorillo_unit_g_maj",
       "bookId": "fiorillo_36",
-      "title": "Fiorillo Estudo Nº 12 - Acordes de 3 e 4 cordas",
-      "focus": "Ataque simultâneo das cordas. Cotovelo direito alinhado para a divisão do peso.",
+      "title": "Fiorillo Estudo N 12 - Acordes de 3 e 4 cordas",
+      "focus": "Ataque simultneo das cordas. Cotovelo direito alinhado para a diviso do peso.",
       "notes": ["G3-D4-B4", "A3-E4-C5", "B3-F#4-D5", "G3-D4-B4-G5", "B3-F#4-D5", "A3-E4-C5", "G3-D4-B4"]
     },
     {
       "id": "sevcik_unit_d_maj",
       "bookId": "sevcik_op1_1",
-      "title": "Ševčík Op.1 Part 1 Ex.18 (Ré Maior)",
+      "title": "evčík Op.1 Part 1 Ex.18 (Ré Maior)",
       "focus": "Estudo de terças e quintas na 1ª posição com cruzamento de cordas rápido.",
       "notes": ["D4", "F#4", "E4", "G4", "F#4", "A4", "G4", "B4", "A4", "C#5", "B4", "D5", "C#5", "B4", "A4", "G4", "F#4", "E4", "D4"]
     },
     {
       "id": "sevcik_double_d",
       "bookId": "sevcik_op9",
-      "title": "Ševčík Op.9 Ex.2 - Terças e Quartas em Ré",
-      "focus": "Afinação e montagem de acordes de Ré. 1º e 2º dedos colados.",
+      "title": "Ševčk Op.9 Ex.2 - Teras e Quartas em R",
+      "focus": "Afinao e montagem de acordes de R. 1 e 2 dedos colados.",
       "notes": ["D4-F#4", "E4-G4", "F#4-A4", "G4-B4", "A4-C#5", "B4-D5", "A4-C#5", "G4-B4", "F#4-A4", "E4-G4", "D4-F#4"]
     },
     {
       "id": "kayser_unit_g_maj",
       "bookId": "kayser_op20",
-      "title": "Kayser Op.20 Estudo Nº 2 (Sol Maior)",
-      "focus": "Desenvolvimento do staccato na metade superior do arco, transição ágil de corda.",
+      "title": "Kayser Op.20 Estudo N 2 (Sol Maior)",
+      "focus": "Desenvolvimento do staccato na metade superior do arco, transio gil de corda.",
       "notes": ["G4", "B4", "D5", "G5", "F#5", "D5", "B4", "G4", "A4", "C5", "E5", "A5", "G5", "E5", "C5", "A4"]
     },
     {
       "id": "kayser_unit_d_maj",
       "bookId": "kayser_op20",
-      "title": "Kayser Op.20 Estudo Nº 5 (Ré Maior)",
-      "focus": "Cruzes de corda complexos, mantendo dedilhado firme na primeira posição.",
+      "title": "Kayser Op.20 Estudo N 5 (R Maior)",
+      "focus": "Cruzes de corda complexos, mantendo dedilhado firme na primeira posio.",
       "notes": ["D4", "A4", "F#4", "D5", "A4", "F#5", "D5", "A5", "G5", "E5", "C#5", "A4", "D4"]
     },
     {
       "id": "kayser_unit_a_maj",
       "bookId": "kayser_op20",
-      "title": "Kayser Op.20 Estudo Nº 7 (Lá Maior)",
-      "focus": "Distribuição de arco (Whole Bow / Half Bow) com ligaduras amplas.",
+      "title": "Kayser Op.20 Estudo N 7 (L Maior)",
+      "focus": "Distribuio de arco (Whole Bow / Half Bow) com ligaduras amplas.",
       "notes": ["A4", "E5", "C#5", "A5", "E5", "A5", "G#5", "E5", "D5", "B4", "G#4", "E4", "A4"]
     },
     {
       "id": "suzuki_unit_g_maj",
       "bookId": "suzuki_vol1",
       "title": "Suzuki Vol 1 - Escala de Sol Maior",
-      "focus": "Estudo de afinação básica na 1ª posição com dedilhado padrão nas cordas G e D.",
+      "focus": "Estudo de afinao bsica na 1 posio com dedilhado padro nas cordas G e D.",
       "notes": ["G3", "A3", "B3", "C4", "D4", "E4", "F#4", "G4", "F#4", "E4", "D4", "C4", "B3", "A3", "G3"]
     }
   ],
@@ -95,70 +95,70 @@
       "key": "G",
       "mode": "major",
       "studentLevel": "iniciante",
-      "difficultyDescription": "Concerto barroco alegre com passagens brilhantes de semicolcheias na 1ª posição."
+      "difficultyDescription": "Concerto barroco alegre com passagens brilhantes de semicolcheias na 1 posio."
     },
     {
       "id": "mozart_k216",
-      "title": "Concerto para Violino nº 3 em Sol Maior K.216",
+      "title": "Concerto para Violino n 3 em Sol Maior K.216",
       "composer": "W. A. Mozart",
       "key": "G",
       "mode": "major",
       "studentLevel": "avancado",
-      "difficultyDescription": "Fraseado clássico refinado, passagens de semicolcheias brilhantes, saltos expressivos."
+      "difficultyDescription": "Fraseado clssico refinado, passagens de semicolcheias brilhantes, saltos expressivos."
     },
     {
       "id": "handel_hwv371",
-      "title": "Sonata em Ré Maior HWV 371",
+      "title": "Sonata em R Maior HWV 371",
       "composer": "G. F. Handel",
       "key": "D",
       "mode": "major",
       "studentLevel": "intermedio",
-      "difficultyDescription": "Sonata clássica barroca exigindo expressividade nos movimentos lentos e agilidade no Allegro."
+      "difficultyDescription": "Sonata clssica barroca exigindo expressividade nos movimentos lentos e agilidade no Allegro."
     },
     {
       "id": "bach_chaconne",
-      "title": "Chaconne em Ré Menor (Partita BWV 1004)",
+      "title": "Chaconne em R Menor (Partita BWV 1004)",
       "composer": "J. S. Bach",
       "key": "D",
       "mode": "minor-natural",
       "studentLevel": "solista",
-      "difficultyDescription": "O maior teste de polifonia no violino. Exige acordes de 3 e 4 cordas perfeitos e controle tímbrico."
+      "difficultyDescription": "O maior teste de polifonia no violino. Exige acordes de 3 e 4 cordas perfeitos e controle tmbrico."
     },
     {
       "id": "vivaldi_rv356",
-      "title": "Concerto em Lá Menor Op.3 No.6 RV 356",
+      "title": "Concerto em L Menor Op.3 No.6 RV 356",
       "composer": "Antonio Vivaldi",
       "key": "A",
       "mode": "minor-natural",
       "studentLevel": "iniciante",
-      "difficultyDescription": "Obra pedagógica clássica de violino. Estudo excelente de staccato e posições na corda E."
+      "difficultyDescription": "Obra pedaggica clssica de violino. Estudo excelente de staccato e posies na corda E."
     },
     {
       "id": "paganini_caprice24",
-      "title": "24 Caprichos Op.1: Capricho Nº 24",
-      "composer": "Niccolò Paganini",
+      "title": "24 Caprichos Op.1: Capricho N 24",
+      "composer": "Niccol Paganini",
       "key": "A",
       "mode": "minor-natural",
       "studentLevel": "solista",
-      "difficultyDescription": "Variações com pizzicato de mão esquerda, oitavas paralelas, décimas e arpejos velozes."
+      "difficultyDescription": "Variaes com pizzicato de mo esquerda, oitavas paralelas, dcimas e arpejos velozes."
     },
     {
       "id": "wieniawski_concerto2",
-      "title": "Concerto nº 2 em Ré Menor Op.22",
+      "title": "Concerto n 2 em R Menor Op.22",
       "composer": "Henryk Wieniawski",
       "key": "D",
       "mode": "minor-natural",
       "studentLevel": "solista",
-      "difficultyDescription": "Romantismo virtuoso polaco. Passagens cromáticas velozes, spiccato volante e expressividade."
+      "difficultyDescription": "Romantismo virtuoso polaco. Passagens cromticas velozes, spiccato volante e expressividade."
     },
     {
       "id": "ysaye_sonata3",
-      "title": "Sonata nº 3 'Ballade' Op.27",
-      "composer": "Eugène Ysaÿe",
+      "title": "Sonata n 3 'Ballade' Op.27",
+      "composer": "Eugne Ysae",
       "key": "D",
       "mode": "minor-natural",
       "studentLevel": "solista",
-      "difficultyDescription": "Obra-prima impressionista para violino solo. Acordes densos, dinâmicas extremas e rubato expressivo."
+      "difficultyDescription": "Obra-prima impressionista para violino solo. Acordes densos, dinmicas extremas e rubato expressivo."
     }
   ],
   "excerptLinks": [
@@ -167,15 +167,15 @@
       "pieceId": "vivaldi_rv310",
       "title": "Tema do Allegro Inicial",
       "bars": "Compassos 1-8",
-      "transferObjective": "Controle do staccato martelado na metade superior do arco e ressonância da tónica G nas cordas soltas.",
+      "transferObjective": "Controle do staccato martelado na metade superior do arco e ressonncia da tnica G nas cordas soltas.",
       "notes": ["G4", "B4", "D5", "G5", "F#5", "D5", "B4", "G4", "D5", "B4", "G4", "D4", "G4"]
     },
     {
       "id": "mozart_k216_exc1",
       "pieceId": "mozart_k216",
-      "title": "Exposição do Solo (Allegro)",
+      "title": "Exposio do Solo (Allegro)",
       "bars": "Compassos 40-48",
-      "transferObjective": "Leveza clássica no arco, articulação limpa de colcheias e semicolcheias e shifts de posição para a 3ª.",
+      "transferObjective": "Leveza clssica no arco, articulao limpa de colcheias e semicolcheias e shifts de posio para a 3.",
       "notes": ["G4", "D5", "B5", "G5", "F#5", "E5", "D5", "C5", "B4", "A4", "G4", "F#4", "G4", "A4", "B4", "C5", "D5"]
     },
     {
@@ -183,7 +183,7 @@
       "pieceId": "handel_hwv371",
       "title": "Affettuoso - Abertura",
       "bars": "Compassos 1-6",
-      "transferObjective": "Expressividade em notas longas, vibrato controlado e passagens suaves de arco na corda Ré e Lá.",
+      "transferObjective": "Expressividade em notas longas, vibrato controlado e passagens suaves de arco na corda R e L.",
       "notes": ["D4", "A4", "F#4", "D5", "C#5", "B4", "A4", "G4", "F#4", "E4", "D4"]
     },
     {
@@ -191,15 +191,15 @@
       "pieceId": "bach_chaconne",
       "title": "Tema Principal & Acordes",
       "bars": "Compassos 1-8",
-      "transferObjective": "Montagem rápida de acordes de 3/4 cordas. Distribuição de peso no calcanhar do arco.",
+      "transferObjective": "Montagem rpida de acordes de 3/4 cordas. Distribuio de peso no calcanhar do arco.",
       "notes": ["D4-F4-A4-D5", "D4-F4-A4-D5", "C#4-E4-G4-A4", "D4-F4-A4-F5", "E4-G4-C#5-G5", "F4-A4-D5-A5", "F4-Bb4-D5-Bb5", "F4-A4-D5-A5"]
     },
     {
       "id": "paganini_cap24_exc1",
       "pieceId": "paganini_caprice24",
       "title": "Tema (Quasi Presto)",
-      "bars": "Variação 1 (Compassos 1-12)",
-      "transferObjective": "Coordenação de arpejos rápidos e cordas duplas dedilhadas com precisão na afinação Lá Menor.",
+      "bars": "Variao 1 (Compassos 1-12)",
+      "transferObjective": "Coordenao de arpejos rpidos e cordas duplas dedilhadas com preciso na afinao L Menor.",
       "notes": ["A4", "C5-E5", "B4", "D5-F5", "C5-E5", "A5", "G#5-B5", "E5", "A4", "C5-E5", "B4", "D5-F5", "C5-E5", "A4"]
     },
     {
@@ -207,7 +207,7 @@
       "pieceId": "vivaldi_rv356",
       "title": "Tema Principal do Allegro",
       "bars": "Compassos 1-10",
-      "transferObjective": "Precisão tonal na corda E, shift para a 3ª posição e cruzamento rápido de cordas.",
+      "transferObjective": "Preciso tonal na corda E, shift para a 3 posio e cruzamento rpido de cordas.",
       "notes": ["A4", "C5", "E5", "A5", "G#5", "E5", "C5", "A4", "B4", "D5", "F5", "D5", "B4", "G#4", "A4"]
     },
     {
@@ -215,7 +215,7 @@
       "pieceId": "wieniawski_concerto2",
       "title": "Passagem de Semicolcheias do Solo",
       "bars": "Compassos 70-76",
-      "transferObjective": "Aumento do controlo de arcada detaché na corda Mi com dedilhado veloz cromático.",
+      "transferObjective": "Aumento do controlo de arcada detach na corda Mi com dedilhado veloz cromtico.",
       "notes": ["D4", "F4", "A4", "D5", "E5", "F5", "G#5", "A5", "Bb5", "G5", "E5", "C#5", "D5"]
     },
     {
@@ -223,7 +223,7 @@
       "pieceId": "ysaye_sonata3",
       "title": "Tema de Abertura (Lento)",
       "bars": "Compassos 1-5",
-      "transferObjective": "Flexibilidade dos dedos da mão esquerda na montagem de acordes e sonoridade dramática.",
+      "transferObjective": "Flexibilidade dos dedos da mo esquerda na montagem de acordes e sonoridade dramtica.",
       "notes": ["D4-F4-A4-D5", "C#4-E4-A4-E5", "D4-F4-A4-F5", "G4-C5-E5-G5", "A4-F5-A5"]
     }
   ],
@@ -275,7 +275,7 @@
       "mode": "minor-natural",
       "studentLevel": "iniciante",
       "octaves": 1,
-      "bowingPattern": "Detaché simples no meio do arco",
+      "bowingPattern": "Detach simples no meio do arco",
       "dailyPlan": {
         "scaleUnits": ["sevcik_unit_a_maj"],
         "bowUnits": ["sevcik_unit_a_maj"],
@@ -289,7 +289,7 @@
       "mode": "minor-natural",
       "studentLevel": "solista",
       "octaves": 3,
-      "bowingPattern": "Variações rápidas de arco",
+      "bowingPattern": "Variaes rpidas de arco",
       "dailyPlan": {
         "scaleUnits": ["flesch_unit_g_maj"],
         "bowUnits": ["sevcik_double_g"],
@@ -317,7 +317,7 @@
     {
       "id": "pdf_sevcik_op1_1",
       "bookId": "sevcik_op1_1",
-      "title": "Ševčík School of Violin Technics Op.1 Book 1",
+      "title": "evčík School of Violin Technics Op.1 Book 1",
       "composer": "Ševčík",
       "sourceDomain": "s9.imslp.org",
       "sourcePageUrl": "https://imslp.org/wiki/School_of_Violin_Technics_(%C5%A0ev%C4%8D%C3%ADk,_Otakar)",

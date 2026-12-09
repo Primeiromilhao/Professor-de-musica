@@ -73,3 +73,6 @@ body.hd-lock{overflow:hidden}
 .hd-variant{display:flex;flex-direction:column;gap:6px;border:1px solid #dfe7e4;border-radius:12px;padding:10px;background:#fff}
 .hd-variant>span{font-size:12.5px;color:#4a5753}
 ol.hd-help{padding-left:18px}
+.hd-bar-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hd-big2{background:#e6f1ef;color:#0f554d;box-shadow:0 4px 0 #9cc1b9}
+@media (max-width:640px){.hd-bar-btns{flex-direction:column}}

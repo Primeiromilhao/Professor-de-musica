@@ -41,6 +41,28 @@ VERIFIED_PAGES = {
     },
 }
 
+# --- lições novas, indexadas pelos cabeçalhos das páginas (OCR, auditoria de 2026-11-19) ---
+# fim de cada lição = página anterior ao cabeçalho seguinte
+ADD_LESSONS = {
+    "SEVCIK_OP1_B2": ("Ševčík Op.1 — Livro 2", "methods/Sevcik_Op1_Book2.pdf", [
+        ("OP1B2_POS2", "Exercícios na 2.ª posição", 1, 2, "p.1: 'Exercises in the 2d Position'", "Posições"),
+        ("OP1B2_POS1_2", "Exercícios na 1.ª e 2.ª posições", 3, 14, "p.3: 'Exercises in the 1st and 2d Positions'", "Mudança 1.ª↔2.ª"),
+        ("OP1B2_POS3", "Exercícios na 3.ª posição", 15, 18, "p.15: '12. Exercises in the 3d Position'", "Posições"),
+        ("OP1B2_POS1_3", "Exercícios na 1.ª e 3.ª posições", 19, 28, "p.19: '16. Exercises in the 1st and 3d Positions'", "Mudança 1.ª↔3.ª"),
+        ("OP1B2_POS1_4", "Exercícios na 1.ª e 4.ª posições", 29, 35, "p.29: 'Exercises in the 1st and 4th Positions'", "Mudança 1.ª↔4.ª"),
+        ("OP1B2_POS5", "Exercícios na 5.ª posição", 36, 41, "p.36: '30. Exercises in the 5th Position'", "Posições altas"),
+        ("OP1B2_POS6", "Exercícios na 6.ª posição", 42, 45, "p.42: '35. Exercises in the 6th Position'", "Posições altas"),
+        ("OP1B2_POS7", "Exercícios na 7.ª posição", 46, 48, "p.46: '39. Exercises in the 7th Position'", "Posições altas"),
+    ]),
+    "SEVCIK_OP1_B3": ("Ševčík Op.1 — Livro 3", "methods/Sevcik_Op1_Book3.pdf", [
+        ("OP1B3_ESC1CORDA", "Mudança de posição — escalas numa só corda", 1, 4, "p.1: 'Shifting — Scales on One String'", "Mudanças"),
+        ("OP1B3_ARP1CORDA", "Arpejos numa só corda", 5, 5, "p.5: 'Arpeggios on One String'", "Arpejos"),
+        ("OP1B3_ARP3OIT", "Arpejos em três oitavas", 6, 15, "p.6: 'Arpeggios through Three Octaves'", "Arpejos"),
+        ("OP1B3_CROMATICA", "Escala cromática", 16, 16, "p.16: 'Chromatic Scale'", "Cromatismo"),
+        ("OP1B3_MUDANCAS", "Exercícios para mudar de posição", 17, 28, "p.17: 'Exercises for Changing Positions'", "Mudanças"),
+    ]),
+}
+
 # --- problema (texto usado nas sessões) -> competências do grafo CVC ---
 PROBLEM_NORMALIZE = {"cordas_duplas": "cordas duplas", "cordas_triplas": "cordas triplas",
                      "independencia": "independência"}
@@ -96,6 +118,22 @@ def migrate(db: dict) -> list[str]:
         if obj.get(key) != val:
             log.append(f"{where}: {key} {obj.get(key)!r} -> {val!r}")
             obj[key] = val
+
+    # 0. Lições novas (indexação por cabeçalho de página)
+    for mid, (label, src, items) in ADD_LESSONS.items():
+        info = db["methodLessons"].setdefault(mid, {"label": label, "source": src, "lessons": []})
+        have = {l["id"] for l in info["lessons"]}
+        for lid, ex, p0, p1, ev, desc in items:
+            if lid in have:
+                continue
+            info["lessons"].append({"id": lid, "exercise": ex, "page": p0, "pdfPage": p0,
+                                    "pageEnd": p1 if p1 != p0 else None, "verified": True, "description": desc})
+            log.append(f"methodLessons.{mid}: nova lição {lid} (p.{p0}–{p1})")
+        for lid, ex, p0, p1, ev, desc in items:
+            les = next(l for l in info["lessons"] if l["id"] == lid)
+            setv(les, "verification", {"status": "VERIFIED_PDF_PAGE", "method": "OCR do cabeçalho da página",
+                                       "date": DATE, "evidence": ev + " (fim = página anterior ao cabeçalho seguinte)"},
+                 f"{mid}.{lid}")
 
     # 1. Lições: páginas e disponibilidade dos ficheiros
     for mid, info in db["methodLessons"].items():

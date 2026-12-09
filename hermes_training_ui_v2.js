@@ -402,7 +402,7 @@
   }
 
   window.HERMES_TRAINING_UI = { open: openFormation, openConcerts: openConcerts, openStudies: openStudies,
-    openConcert: openConcert, openLesson: openLesson, ready: function () { return !!db; } };
+    openConcert: openConcert, openLesson: openLesson, openCustomBook: openCustomBook, ready: function () { return !!db; } };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
   else load();

@@ -4841,6 +4841,215 @@
     }
    ],
    "fileAvailable": true
+  },
+  "SEVCIK_OP1_B2": {
+   "label": "Ševčík Op.1 — Livro 2",
+   "source": "methods/Sevcik_Op1_Book2.pdf",
+   "lessons": [
+    {
+     "id": "OP1B2_POS2",
+     "exercise": "Exercícios na 2.ª posição",
+     "page": 1,
+     "pdfPage": 1,
+     "pageEnd": 2,
+     "verified": true,
+     "description": "Posições",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.1: 'Exercises in the 2d Position' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS1_2",
+     "exercise": "Exercícios na 1.ª e 2.ª posições",
+     "page": 3,
+     "pdfPage": 3,
+     "pageEnd": 14,
+     "verified": true,
+     "description": "Mudança 1.ª↔2.ª",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.3: 'Exercises in the 1st and 2d Positions' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS3",
+     "exercise": "Exercícios na 3.ª posição",
+     "page": 15,
+     "pdfPage": 15,
+     "pageEnd": 18,
+     "verified": true,
+     "description": "Posições",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.15: '12. Exercises in the 3d Position' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS1_3",
+     "exercise": "Exercícios na 1.ª e 3.ª posições",
+     "page": 19,
+     "pdfPage": 19,
+     "pageEnd": 28,
+     "verified": true,
+     "description": "Mudança 1.ª↔3.ª",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.19: '16. Exercises in the 1st and 3d Positions' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS1_4",
+     "exercise": "Exercícios na 1.ª e 4.ª posições",
+     "page": 29,
+     "pdfPage": 29,
+     "pageEnd": 35,
+     "verified": true,
+     "description": "Mudança 1.ª↔4.ª",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.29: 'Exercises in the 1st and 4th Positions' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS5",
+     "exercise": "Exercícios na 5.ª posição",
+     "page": 36,
+     "pdfPage": 36,
+     "pageEnd": 41,
+     "verified": true,
+     "description": "Posições altas",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.36: '30. Exercises in the 5th Position' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS6",
+     "exercise": "Exercícios na 6.ª posição",
+     "page": 42,
+     "pdfPage": 42,
+     "pageEnd": 45,
+     "verified": true,
+     "description": "Posições altas",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.42: '35. Exercises in the 6th Position' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B2_POS7",
+     "exercise": "Exercícios na 7.ª posição",
+     "page": 46,
+     "pdfPage": 46,
+     "pageEnd": 48,
+     "verified": true,
+     "description": "Posições altas",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.46: '39. Exercises in the 7th Position' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    }
+   ],
+   "fileAvailable": true
+  },
+  "SEVCIK_OP1_B3": {
+   "label": "Ševčík Op.1 — Livro 3",
+   "source": "methods/Sevcik_Op1_Book3.pdf",
+   "lessons": [
+    {
+     "id": "OP1B3_ESC1CORDA",
+     "exercise": "Mudança de posição — escalas numa só corda",
+     "page": 1,
+     "pdfPage": 1,
+     "pageEnd": 4,
+     "verified": true,
+     "description": "Mudanças",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.1: 'Shifting — Scales on One String' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B3_ARP1CORDA",
+     "exercise": "Arpejos numa só corda",
+     "page": 5,
+     "pdfPage": 5,
+     "pageEnd": null,
+     "verified": true,
+     "description": "Arpejos",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.5: 'Arpeggios on One String' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B3_ARP3OIT",
+     "exercise": "Arpejos em três oitavas",
+     "page": 6,
+     "pdfPage": 6,
+     "pageEnd": 15,
+     "verified": true,
+     "description": "Arpejos",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.6: 'Arpeggios through Three Octaves' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B3_CROMATICA",
+     "exercise": "Escala cromática",
+     "page": 16,
+     "pdfPage": 16,
+     "pageEnd": null,
+     "verified": true,
+     "description": "Cromatismo",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.16: 'Chromatic Scale' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    },
+    {
+     "id": "OP1B3_MUDANCAS",
+     "exercise": "Exercícios para mudar de posição",
+     "page": 17,
+     "pdfPage": 17,
+     "pageEnd": 28,
+     "verified": true,
+     "description": "Mudanças",
+     "verification": {
+      "status": "VERIFIED_PDF_PAGE",
+      "method": "OCR do cabeçalho da página",
+      "date": "2026-11-19",
+      "evidence": "p.17: 'Exercises for Changing Positions' (fim = página anterior ao cabeçalho seguinte)"
+     }
+    }
+   ],
+   "fileAvailable": true
   }
  },
  "sevcikPersonalizedBooks": {

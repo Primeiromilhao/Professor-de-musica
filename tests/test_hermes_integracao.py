@@ -298,7 +298,7 @@ def test_browser_end_to_end(tmp_path):
     rows = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
     failed = [x for x in rows if not x["ok"]]
     assert rows and not failed, failed or r.stderr[-2000:]
-    assert len(rows) >= 26
+    assert len(rows) >= 33
 
 
 # ---------------------------------------------------------------- partituras reais: violino + piano, notas ocas
@@ -460,3 +460,76 @@ def test_escalas_loop_keeps_every_note_and_restarts_on_time(tmp_path, cfg):
         assert [n["m"] for n in seq] == first                                    # nenhuma nota perdida
         prev = notes[k * L - 1]
         assert abs(seq[0]["t"] - (prev["t"] + prev["d"])) < 0.005               # recomeça quando a última acaba
+
+
+# ---------------------------------------------------------------- Plano de estudo + professor que ouve
+
+def test_plan_whole_piece_recommends_exact_verified_lessons():
+    from violin_annotator.plan import analyze
+    r = analyze(str(FIX / "shifting_passage.pdf"))
+    assert r["mode"] == "inteira" and r["key"] == "Lá maior" and r["notes_analysed"] == 36
+    ex = [p for p in r["plan"] if p["kind"] == "exercicio" and p["status"] == "OK"]
+    ids = [p["lessonId"] for p in ex]
+    assert "OP1B2_POS5" in ids and "OP1B3_MUDANCAS" in ids            # 5.ª posição e mudanças detectadas
+    assert all(p["page"] and p["why"] for p in ex)                    # página exacta + porquê
+    assert r["plan"][0]["kind"] == "escala" and "escalas.html?aba=completa&tonica=A" in r["plan"][0]["link"]
+    assert r["plan"][-1]["kind"] == "retorno"
+
+
+def test_plan_excerpt_excludes_rest_of_music():
+    from violin_annotator.plan import analyze
+    full = analyze(str(FIX / "wohlfahrt_no1_other_edition.pdf"))
+    part = analyze(str(FIX / "wohlfahrt_no1_other_edition.pdf"), [{"pagina": 1, "x0": 0, "y0": 0.1, "x1": 0.5, "y1": 0.22}])
+    assert part["mode"] == "trecho" and 0 < part["notes_analysed"] < full["notes_analysed"] // 3
+    assert len(part["expected"]) == part["notes_analysed"]
+
+
+@pytest.mark.skipif(shutil.which("tesseract") is None, reason="tesseract não instalado")
+@pytest.mark.parametrize("pdf,page,word", [("Sevcik_Op1_Book2.pdf", 15, "Position"), ("Sevcik_Op1_Book3.pdf", 17, "Changing")])
+def test_new_position_lessons_confirmed_by_ocr(pdf, page, word, tmp_path):
+    pymupdf.open(str(ROOT / "methods" / pdf))[page - 1].get_pixmap(dpi=150, colorspace=pymupdf.csGRAY).save(str(tmp_path / "p.png"))
+    txt = subprocess.run(["tesseract", str(tmp_path / "p.png"), "stdout", "--psm", "4"], capture_output=True, text=True).stdout
+    assert word.lower() in txt.lower()
+
+
+def test_listening_teacher_clean_performance_has_no_false_errors():
+    sys.path.insert(0, str(ROOT / "tests"))
+    from audio_synth import synth
+    from violin_annotator.evaluate import evaluate
+    from violin_annotator.plan import analyze
+    exp = analyze(str(FIX / "shifting_passage.pdf"))["expected"]
+    s = evaluate(synth([(e["midi"], e["seconds"]) for e in exp]), exp)["summary"]
+    assert s["in_tune"] == s["expected"] == 36 and s["wrong"] == s["out_of_tune"] == s["missing"] == s["extra"] == 0
+
+
+def test_listening_teacher_finds_wrong_out_of_tune_and_flat_trend():
+    from violin_annotator.evaluate import evaluate
+    from violin_annotator.plan import analyze
+    exp = analyze(str(FIX / "shifting_passage.pdf"))["expected"]
+    r = evaluate((FIX / "gravacao_passagem_com_erros.wav").read_bytes(), exp)
+    s = r["summary"]
+    assert s["wrong"] == 1 and s["out_of_tune"] == 1
+    assert any("errada" in x and exp[3]["name"] in x for x in r["melhorar"])
+    assert any("+42" in x or "+41" in x or "+43" in x for x in r["melhorar"])
+    assert any(t["group"].startswith("dedo 4") and t["direction"] == "baixo" for t in r["trends"])
+    assert any("Hipótese" in x for x in r["evoluir"]) and "harmónicos" in " ".join(r["nao_avaliado"])
+
+
+def test_plan_and_evaluate_apis(api):
+    import uuid
+    def post(path, parts):
+        b = uuid.uuid4().hex
+        body = b"".join((f'--{b}\r\nContent-Disposition: form-data; name="{k}"' +
+                         (f'; filename="{fn}"\r\nContent-Type: {ct}\r\n\r\n' if fn else '\r\n\r\n')).encode() + v + b"\r\n"
+                        for k, v, fn, ct in parts) + f"--{b}--\r\n".encode()
+        req = urllib.request.Request(api + path, data=body, method="POST",
+                                     headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.load(r)
+    plan = post("/api/plano", [("ficheiro", (FIX / "shifting_passage.pdf").read_bytes(), "s.pdf", "application/pdf")])
+    assert plan["ok"] and plan["expected"] and plan["plan"]
+    ev = post("/api/avaliar", [("ficheiro", (FIX / "gravacao_passagem_com_erros.wav").read_bytes(), "g.wav", "audio/wav"),
+                               ("esperado", json.dumps(plan["expected"]).encode(), None, None)])
+    assert ev["ok"] and ev["summary"]["wrong"] == 1
+    bad = post("/api/avaliar", [("ficheiro", b"nada", "g.wav", "audio/wav"), ("esperado", b"[]", None, None)])
+    assert not bad["ok"] and bad["mensagem"]

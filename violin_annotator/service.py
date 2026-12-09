@@ -204,3 +204,51 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
     ]
     return ServiceResult(pdf=_message_pdf("Não foi possível anotar esta partitura", lines, pdf_bytes),
                          filename=f"{name}_dedilhado.pdf", ok=False, summary=notes, message=msg)
+
+
+def load_input(files, url: str, allow_private_urls=False) -> tuple[str, bytes, list[str]]:
+    """PDF, fotografias ou link -> (nome, bytes do PDF, notas). Levanta InputError com mensagem para o aluno."""
+    files = files or []
+    notes: list[str] = []
+    if files:
+        name = safe_name(files[0][0])
+        kinds = [sniff_kind(d, c) for _, d, c in files]
+        if kinds[0] == "pdf":
+            data = files[0][1]
+        elif all(k == "image" for k in kinds):
+            rep: list[str] = []
+            data = images_to_pdf([d for _, d, _ in files], rep)
+            notes.append(f"{len(files)} fotografia(s) convertida(s) em PDF" + (": " + "; ".join(dict.fromkeys(rep)) if rep else ""))
+        else:
+            raise InputError("Formato não reconhecido. Envie um PDF ou fotografias (JPG/PNG).")
+    elif url:
+        dl = download(url, allow_private=allow_private_urls)
+        name = safe_name(Path(dl.url.split("?")[0]).name, "partitura_do_link")
+        data = dl.data if dl.kind == "pdf" else images_to_pdf([dl.data])
+        notes.append(f"Descarregado de: {dl.url}")
+    else:
+        raise InputError("Envie um PDF, uma fotografia ou um endereço.")
+    try:
+        pymupdf.open(stream=data, filetype="pdf")
+    except Exception as exc:
+        raise InputError("O ficheiro recebido não é um PDF válido.") from exc
+    return name, data, notes
+
+
+def process_plan(files=None, url: str = "", trecho=None, allow_private_urls=False) -> dict:
+    """Plano de estudo (JSON). Com trecho, só o trecho é analisado."""
+    from .plan import analyze
+    try:
+        name, data, notes = load_input(files, url, allow_private_urls)
+        selection = parse_selection(trecho)
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / f"{name}.pdf"
+            src.write_bytes(data)
+            res = analyze(str(src), selection)
+        res.update({"ok": True, "notes": notes, "name": name})
+        return res
+    except (InputError, RuntimeError, ValueError) as exc:
+        return {"ok": False, "mensagem": str(exc)}
+    except Exception as exc:
+        traceback.print_exc()
+        return {"ok": False, "mensagem": f"Erro inesperado ({exc.__class__.__name__}: {exc})."}

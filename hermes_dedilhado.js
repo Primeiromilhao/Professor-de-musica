@@ -43,9 +43,11 @@
     if ($("#hd-bar")) return;
     var bar = el('<div id="hd-bar" class="hd-bar"><div class="hd-bar-text"><b>Dedilhado automático</b>' +
       '<span>Envie a partitura (PDF, foto ou link) e receba o PDF com dedilhados, cordas, posições e arcadas.</span></div>' +
-      '<button id="hd-open" class="hd-big" type="button">🎻 Fazer dedilhado</button></div>');
+      '<div class="hd-bar-btns"><button id="hd-plan" class="hd-big hd-big2" type="button">📋 Plano de estudo</button>' +
+      '<button id="hd-open" class="hd-big" type="button">🎻 Fazer dedilhado</button></div></div>');
     document.body.insertBefore(bar, document.body.firstChild);
     $("#hd-open").addEventListener("click", openModal);
+    $("#hd-plan").addEventListener("click", function () { if (window.HERMES_PLANO) window.HERMES_PLANO.open(); });
   }
 
   function buildModal() {
@@ -309,6 +311,14 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.HermesDedilhado = { open: openModal, request: request, findServer: findServer,
+  // pedido genérico ao motor (JSON): plano de estudo, avaliação
+  function api(path, fd) {
+    var ready = state.base ? Promise.resolve(state.base) : findServer().then(function (b) { state.base = b; return b; })
+      .catch(function () { throw new Error("sem servidor"); });
+    return ready.then(function (base) { return fetch(base + path, { method: "POST", body: fd }); })
+      .then(function (r) { return r.json(); });
+  }
+
+  window.HermesDedilhado = { open: openModal, request: request, findServer: findServer, api: api,
     validationHtml: validationHtml, esc: esc };
 })();

@@ -189,6 +189,32 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     check("resultado_aberto_no_hermes", await p.isVisible("#hv-viewer"), "");
     await p.close();
 
+    // 8b. Plano de estudo: partitura → música inteira → exercício exacto → regresso → gravação → avaliação
+    p = await fresh(ctx, BASE + "/");
+    await p.click("#hd-plan");
+    await p.waitForSelector("#hsv-file", { state: "attached" });
+    check("plano_pede_partitura_e_modo", await p.isVisible("#hsv-ppanel"), "");
+    await p.setInputFiles("#hsv-file", path.join(FIX, "shifting_passage.pdf"));
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.click('[data-pm="inteira"]');
+    await p.waitForSelector("#hpl:not([hidden])", { timeout: 300000 });
+    const ptxt = await p.textContent("#hpl");
+    check("plano_relatorio_maos_e_postura", ptxt.includes("Mão esquerda") && ptxt.includes("Mão direita / arco") && ptxt.includes("Postura / ombro"), "");
+    check("plano_exercicios_exactos", ptxt.includes("5.ª posição") && ptxt.includes("Ver só este exercício"), ptxt.slice(0, 200));
+    await p.screenshot({ path: path.join(OUT, "e2e_plano.png"), fullPage: true });
+    await p.click('[data-lesson="OP1B2_POS5"]');
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });
+    await p.waitForTimeout(500);
+    check("plano_abre_so_o_exercicio_na_pagina", (await p.$eval("#hsv-page", (e) => e.value)) === "36", await p.$eval("#hsv-page", (e) => e.value));
+    await p.click("#hsv-back");
+    check("plano_regressa_do_exercicio", await p.isVisible("#hpl"), "");
+    await p.setInputFiles("#hpl-file", path.join(FIX, "gravacao_passagem_com_erros.wav"));
+    await p.waitForFunction(() => /afinadas/.test(document.querySelector("#hpl-res").textContent), null, { timeout: 120000 });
+    const etxt = await p.textContent("#hpl-res");
+    check("professor_ouve_e_corrige", etxt.includes("1 erradas") && etxt.includes("1 desafinadas") && etxt.includes("Hipótese"), etxt.slice(0, 220));
+    await p.screenshot({ path: path.join(OUT, "e2e_avaliacao.png"), fullPage: true });
+    await p.close();
+
     // 9. Sem servidor (como no GitHub Pages): o visualizador funciona e o dedilhado explica o que falta
     p = await fresh(ctx, STATIC_BASE + "/hermes.html");
     await p.click('.hv-nav button[data-view="studies"]');

@@ -27,7 +27,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .fingering import PROFILES
-from .service import process
+from .service import process, process_plan
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_UPLOAD = 80 * 1024 * 1024
@@ -81,7 +81,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path != "/api/dedilhado":
+        if parsed.path not in ("/api/dedilhado", "/api/plano", "/api/avaliar"):
             return self._json(404, {"erro": "rota desconhecida"})
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0:
@@ -97,6 +97,14 @@ class Handler(SimpleHTTPRequestHandler):
             files, fields = [], json.loads(body.decode("utf-8") or "{}")
         else:
             files, fields = [(q.get("nome", "partitura"), body, ctype)], {}
+        if parsed.path == "/api/plano":
+            with _SLOTS:
+                return self._json(200, process_plan(files=files, url=fields.get("url", ""), trecho=fields.get("trecho") or "",
+                                                    allow_private_urls=self.allow_private_urls))
+        if parsed.path == "/api/avaliar":
+            from .evaluate import evaluate_request
+            with _SLOTS:
+                return self._json(200, evaluate_request(files, fields))
         profile = fields.get("perfil") or q.get("perfil") or "pedagogico"
         url = fields.get("url", "")
         pages = fields.get("paginas") or q.get("paginas") or ""

@@ -136,6 +136,12 @@
   const cfg = { aba: "maior", tipo: "maior", tonica: "G", oitavas: 3, corda: "", figura: 2, bpm: 60,
                 repetir: true, metronomo: false, contagem: true, bordao: false };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_escalas_cfg") || "{}")); } catch (e) {}
+  // abrir directamente uma escala pedida pelo Plano de estudo: ?aba=…&tipo=…&tonica=…&oitavas=…
+  try {
+    const q = new URLSearchParams(location.search);
+    ["aba", "tipo", "tonica"].forEach((k) => { if (q.get(k)) cfg[k] = q.get(k); });
+    if (q.get("oitavas")) cfg.oitavas = Math.max(1, Math.min(4, parseInt(q.get("oitavas"), 10) || cfg.oitavas));
+  } catch (e) {}
   if (!ABAS[cfg.aba]) cfg.aba = "maior";
   const guardar = () => { try { localStorage.setItem("hermes_escalas_cfg", JSON.stringify(cfg)); } catch (e) {} };
 

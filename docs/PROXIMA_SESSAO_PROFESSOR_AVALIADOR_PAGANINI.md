@@ -1,5 +1,17 @@
 # Próxima sessão — Escola virtual: professor que ouve + meta «Aquecimento Paganini»
 
+> **Estado (9 dez. 2026) — V1 do «professor que ouve» feita e testada.** Feito:
+> - no plano, «● Gravar» ou «⬆ Enviar gravação» → `POST /api/avaliar` (`violin_annotator/evaluate.py`);
+> - YIN até ~3600 Hz, alinhamento com as notas do trecho, nota errada > desafinada (> 35 cents) > baixa/alta (15–35),
+>   notas em falta, ritmo e tendências sistemáticas (por dedo e corda, bemóis/sustenidos, chegada de mudança) com
+>   causas como hipótese; relatório «melhorar / evoluir / fazer»; evidência «avaliacao_automatica»;
+> - testado com gravações sintéticas: limpa = 0 falsos erros; com erros = detecta a nota errada, a desafinada (+42) e
+>   o 4.º dedo baixo (−21).
+>
+> Falta: gravações reais de violino para calibrar; cordas dobradas, acordes, harmónicos, golpe de arco e fraseado;
+> meta Paganini (ordem e pré-requisitos com fontes); decisões do §6 (IA, gravações, fontes, autoridade).
+
+
 > Pedido do Bruno (9 dez. 2026), registado para desenvolvimento futuro. Complementa
 > `PROXIMA_SESSAO_PLANO_DE_ESTUDO.md`, que a meta Paganini também usa.
 

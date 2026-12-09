@@ -34,5 +34,5 @@
   Verificar antes de juntar ao `main`.
 
 ## Testes
-`python -m pytest -q` corre 94 testes, incluindo o E2E no navegador (`tests/e2e/hermes_e2e.js`) e o ensaio do
+`python -m pytest -q` corre 101 testes, incluindo o E2E no navegador (`tests/e2e/hermes_e2e.js`) e o ensaio do
 loop das Escalas (`tests/e2e/escalas_loop.js`, com Tone.js/VexFlow vindos do registo npm).

@@ -485,7 +485,72 @@
    ],
    "localPdf": "methods/Sevcik_Op1_Book2.pdf",
    "status": "PDF_LOCAL",
-   "exercises": []
+   "exercises": [
+    {
+     "lessonId": "OP1B2_POS2",
+     "exercise": "Exercícios na 2.ª posição",
+     "pdfPage": 1,
+     "pageEnd": 2,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS1_2",
+     "exercise": "Exercícios na 1.ª e 2.ª posições",
+     "pdfPage": 3,
+     "pageEnd": 14,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS3",
+     "exercise": "Exercícios na 3.ª posição",
+     "pdfPage": 15,
+     "pageEnd": 18,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS1_3",
+     "exercise": "Exercícios na 1.ª e 3.ª posições",
+     "pdfPage": 19,
+     "pageEnd": 28,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS1_4",
+     "exercise": "Exercícios na 1.ª e 4.ª posições",
+     "pdfPage": 29,
+     "pageEnd": 35,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS5",
+     "exercise": "Exercícios na 5.ª posição",
+     "pdfPage": 36,
+     "pageEnd": 41,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS6",
+     "exercise": "Exercícios na 6.ª posição",
+     "pdfPage": 42,
+     "pageEnd": 45,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B2_POS7",
+     "exercise": "Exercícios na 7.ª posição",
+     "pdfPage": 46,
+     "pageEnd": 48,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    }
+   ]
   },
   {
    "id": "SEVCIK_OP1_B3",
@@ -498,7 +563,48 @@
    ],
    "localPdf": "methods/Sevcik_Op1_Book3.pdf",
    "status": "PDF_LOCAL",
-   "exercises": []
+   "exercises": [
+    {
+     "lessonId": "OP1B3_ESC1CORDA",
+     "exercise": "Mudança de posição — escalas numa só corda",
+     "pdfPage": 1,
+     "pageEnd": 4,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B3_ARP1CORDA",
+     "exercise": "Arpejos numa só corda",
+     "pdfPage": 5,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B3_ARP3OIT",
+     "exercise": "Arpejos em três oitavas",
+     "pdfPage": 6,
+     "pageEnd": 15,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B3_CROMATICA",
+     "exercise": "Escala cromática",
+     "pdfPage": 16,
+     "pageEnd": null,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    },
+    {
+     "lessonId": "OP1B3_MUDANCAS",
+     "exercise": "Exercícios para mudar de posição",
+     "pdfPage": 17,
+     "pageEnd": 28,
+     "verification": "VERIFIED_PDF_PAGE",
+     "applications": []
+    }
+   ]
   },
   {
    "id": "SEVCIK_OP1_B4",

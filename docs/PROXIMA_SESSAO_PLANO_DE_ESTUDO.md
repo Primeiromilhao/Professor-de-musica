@@ -1,5 +1,16 @@
 # Próxima sessão — «Plano de estudo» a partir da partitura
 
+> **Estado (9 dez. 2026) — V1 feita e testada.** Feito:
+> - botão «📋 Plano de estudo» → partitura → «a música inteira» ou «só um trecho» (o trecho exclui o resto);
+> - `violin_annotator/plan.py` e `POST /api/plano`: tonalidade, escala e oitavas (abre `escalas.html` já configurado),
+>   posições, mudanças, extensões, arpejos, cromatismos, cordas dobradas, notas rápidas, ligaduras longas e cruzamentos;
+> - relatório mão esquerda / arco / postura e passos com «porquê» e a página exacta verificada, com «Ver só este exercício»;
+> - novas lições indexadas por OCR: Ševčík Op. 1 L2 (posições 2–7) e L3 (mudanças, arpejos, cromática).
+>
+> Falta: recortar uma ZONA dentro da página; indexar Kreutzer, Galamian, Flesch, Op. 8 e Op. 9 (PDFs não estão no acervo);
+> fontes da Internet em domínio público.
+
+
 > Pedido do Bruno (9 dez. 2026), registado para a próxima sessão de desenvolvimento.
 > **Objectivo:** estudar excertos e obras **com método**. O HERMES recebe a música que o aluno quer tocar,
 > analisa o que ela exige e entrega um plano com **só o material necessário**: a lição exacta, a página exacta,

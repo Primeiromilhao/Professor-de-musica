@@ -68,6 +68,7 @@
       '<div class="hsv-zoom"><button type="button" id="hsv-zout" aria-label="Reduzir">−</button>' +
       '<button type="button" id="hsv-zfit">Ajustar</button><button type="button" id="hsv-zin" aria-label="Ampliar">+</button></div>' +
       '<div class="hsv-actions"><button type="button" id="hsv-sel" aria-pressed="false">✂ Seleccionar trecho</button>' +
+      '<button type="button" id="hsv-plan">📋 Plano de estudo</button>' +
       '<button type="button" id="hsv-fing" class="hsv-primary">🎻 Fazer dedilhado</button>' +
       '<button type="button" id="hsv-dl">⬇ Baixar PDF</button></div></div>' +
       '<div id="hsv-selbar" class="hsv-selbar" hidden><span id="hsv-seltxt"></span>' +
@@ -86,6 +87,10 @@
       '<option value="mudancas">só quando muda</option></select></label>' +
       '<button type="button" id="hsv-go" class="hsv-primary">Gerar propostas</button>' +
       '<span id="hsv-fstatus" class="hsv-fstatus" aria-live="polite"></span></div>' +
+      '<div id="hsv-ppanel" class="hsv-fpanel" hidden><b>Plano de estudo — analisar:</b>' +
+      '<button type="button" class="hsv-primary" data-pm="inteira">A música inteira</button>' +
+      '<button type="button" data-pm="trecho">Só um trecho</button>' +
+      '<span id="hsv-pstatus" class="hsv-fstatus" aria-live="polite"></span></div>' +
       '<div id="hsv-valid" class="hsv-valid" hidden></div>' +
       '<main id="hsv-body" class="hsv-body" tabindex="0"></main>';
     document.body.appendChild(el);
@@ -101,6 +106,8 @@
     $("#hsv-go").onclick = runFingering;
     $("#hsv-range").onclick = function () { goto(st.page || 1); };
     $("#hsv-sel").onclick = function () { setSelecting(!st.selecting); };
+    $("#hsv-plan").onclick = function () { var p = $("#hsv-ppanel"); p.hidden = !p.hidden; };
+    el.querySelectorAll("[data-pm]").forEach(function (b) { b.onclick = function () { runPlan(b.dataset.pm); }; });
     $("#hsv-selclear").onclick = function () { st.selection = []; drawSelections(); updateSelBar(); };
     document.addEventListener("keydown", function (e) {
       if (el.hidden || !st) return;
@@ -140,6 +147,8 @@
     $("#hsv-fing").hidden = opts.allowFingering === false;
     $("#hsv-sel").hidden = opts.allowFingering === false;
     $("#hsv-fpanel").hidden = true;
+    $("#hsv-ppanel").hidden = !opts.planMode;
+    $("#hsv-pstatus").textContent = opts.planMode ? "Carregue a partitura e escolha: a música inteira ou só um trecho." : "";
     $("#hsv-valid").hidden = true;
     $("#hsv-fstatus").textContent = "";
     $("#hsv-pages").value = "";
@@ -508,6 +517,30 @@
         ? "O motor de dedilhado não está ligado. Veja «🎻 Fazer dedilhado» no topo → «Como ligar o motor»."
         : "Falhou: " + (e && e.message ? e.message : e);
     }).then(function () { go.disabled = false; });
+  }
+
+  // Plano de estudo: «música inteira» ou «só o trecho» (com trecho, SÓ o trecho é analisado)
+  function runPlan(mode) {
+    var ps = $("#hsv-pstatus"), ver = st && st.versions.original;
+    if (!ver) { ps.textContent = "Carregue primeiro a partitura."; return; }
+    if (mode === "trecho" && !st.selection.length) {
+      if (st.view !== "original") show("original");
+      setSelecting(true);
+      ps.textContent = "Marque o trecho arrastando sobre a partitura e carregue outra vez em «Só um trecho».";
+      return;
+    }
+    if (!window.HERMES_PLANO) { ps.textContent = "Módulo do plano indisponível."; return; }
+    ps.innerHTML = '<span class="hd-spin"></span> A analisar ' + (mode === "trecho" ? "o trecho" : "a música") + "…";
+    setSelecting(false);
+    var sel = mode === "trecho" ? st.selection.slice() : null, mySt = st;
+    currentBlob(ver).then(function (b) {
+      var f = b.name ? b : new File([b], ver.name || "partitura.pdf", { type: b.type || "application/pdf" });
+      return window.HERMES_PLANO.run({ file: f, trecho: sel, title: st.opts.title });
+    }).then(function (ok) { if (st === mySt) ps.textContent = ok ? "Plano gerado." : ""; })
+      .catch(function (e) {
+        ps.textContent = String(e && e.message) === "sem servidor"
+          ? "O motor não está ligado (veja «🎻 Fazer dedilhado» → «Como ligar o motor»)." : "Falhou: " + (e && e.message || e);
+      });
   }
 
   window.HERMES_VIEWER = { open: open, close: close, isOpen: function () { return !!st; } };

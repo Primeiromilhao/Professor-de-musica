@@ -8,6 +8,16 @@
    causas prováveis e próximos passos. Primeira meta: **«Aquecimento Paganini»** (24 Caprichos), com
    pré-requisitos e métodos por capricho. Tem decisões pendentes do Bruno (§6).
 
+## Modo económico (pedido do Bruno)
+- Fazer os dois pedidos em **incrementos pequenos e verificáveis**, reutilizando o código existente; sem
+  reescritas grandes; relatórios curtos.
+- Ordem: 1.º o Plano de estudo (trecho → análise → lições exactas que já existem); 2.º o professor que ouve
+  (começar por notas erradas, desafinadas e baixas).
+- **Tarefas de pesquisa que podem ir para o GPT** (o Bruno cola o pedido no GPT e devolve o resultado como dados):
+  ordem pedagógica dos 24 Caprichos com fontes; pré-requisitos de cada capricho; índice exercício → página
+  dos métodos (Ševčík Op. 8/9, Kreutzer, Galamian/Flesch) com a edição usada. O Claude verifica esses dados
+  contra os PDFs antes de os usar: nada entra sem evidência.
+
 ## Projecto
 - Site público: `hermes.html` (GitHub Pages publica o ramo `main`); `index.html` só encaminha para `hermes.html`.
 - Motor Python: `violin_annotator/` (OMR → dedilhado/arcadas → PDF anotado), servidor em `violin_annotator/server.py`.

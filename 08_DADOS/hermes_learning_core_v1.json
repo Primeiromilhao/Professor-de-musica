@@ -1,0 +1,27 @@
+{
+  "schemaVersion":"1.0",
+  "id":"HERMES_LEARNING_CORE",
+  "principle":"problema -> competencia -> ferramenta -> transferencia -> evidencia -> manutencao",
+  "modes":["aluno","professor"],
+  "levels":["L1","L2","L3","L4","L5"],
+  "competencies":[
+    {"id":"CVC_AFINACAO","name":"Afinação","domain":"ouvido_mao_esquerda","maintenance":"3 min/dia"},
+    {"id":"CVC_RITMO","name":"Ritmo","domain":"ouvido_coordenacao","maintenance":"3 min/dia"},
+    {"id":"CVC_MUDANCA_POSICAO","name":"Mudança de posição","domain":"mao_esquerda","maintenance":"5 min/semana"},
+    {"id":"CVC_INDEPENDENCIA","name":"Independência dos dedos","domain":"mao_esquerda","maintenance":"4 min/semana"},
+    {"id":"CVC_EXTENSOES","name":"Extensões","domain":"mao_esquerda","maintenance":"3 min/semana"},
+    {"id":"CVC_CORDAS_DUPLAS","name":"Cordas duplas","domain":"mao_esquerda","maintenance":"5 min/semana"},
+    {"id":"CVC_ARCO","name":"Arco e articulação","domain":"mao_direita","maintenance":"5 min/semana"},
+    {"id":"CVC_COORDENACAO","name":"Coordenação","domain":"integracao","maintenance":"5 min/semana"},
+    {"id":"CVC_VELOCIDADE","name":"Velocidade","domain":"integracao","maintenance":"4 min/semana"},
+    {"id":"CVC_MUSICALIDADE","name":"Musicalidade","domain":"musica","maintenance":"5 min/semana"}
+  ],
+  "mastery":["exposicao","compreensao","lento_controlado","musical","transferencia","consistencia","automatizacao","dominio"],
+  "lesson":{"defaultMinutes":30,"blocks":[{"name":"Diagnóstico","minutes":3},{"name":"CVC","minutes":5},{"name":"Ševčík","minutes":7},{"name":"Complemento","minutes":5},{"name":"Repertório","minutes":7},{"name":"Verificação","minutes":3}],"rule":"se o gargalo mudar, a aula muda"},
+  "transfer":{"required":true,"prompt":"Depois do exercício, voltar ao trecho musical e provar a transferência."},
+  "maintenance":{"enabled":true,"rule":"competência dominada não desaparece; entra em manutenção"},
+  "provenance":{"statuses":["VERIFICADO","DOMÍNIO_PÚBLICO","EDIÇÃO_IDENTIFICADA","PÁGINA_CONFIRMADA","MAPEAMENTO_PEDAGÓGICO","NÃO_VERIFICADO"],"neverInventPage":true},
+  "assessment":{"localOnly":true,"currentAudio":["pitch","stability","presence"],"next":["rhythm","onset","duration","tempo","articulation","passage_accuracy"]},
+  "teacherMode":{"enabled":true,"view":["competencias","historico","gargalos","prescricoes","obras","transferencia"]},
+  "carcassiCorrection":"Carcassi é método de guitarra; para violino, a referência de sistema de escalas é Carl Flesch."
+}

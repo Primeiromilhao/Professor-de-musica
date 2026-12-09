@@ -31,7 +31,9 @@
   }
 
   // Caminho local (mesma origem) para PDFs do próprio repositório: evita download forçado e CORS.
-  function localPath(url) { return String(url || "").replace(REPO_RAW, ""); }
+  // Aceita "https://raw.githubusercontent.com/…/main/x.pdf", "/x.pdf" ou "x.pdf" e devolve "x.pdf":
+  // no GitHub Pages o site vive em /Professor-de-musica/, por isso um caminho começado por "/" daria 404.
+  function localPath(url) { return String(url || "").replace(REPO_RAW, "").replace(/^\/+/, ""); }
 
   function methodInfo(id) {
     var lv = (db && db.levels) || [];

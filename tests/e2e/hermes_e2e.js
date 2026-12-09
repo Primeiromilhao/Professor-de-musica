@@ -51,6 +51,12 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     await p.waitForTimeout(400);
     check("nav_laboratorio_abre", await p.$eval("#hermes-micro-lab", (e) => e.classList.contains("open")).catch(() => false), p._errors.join(" | "));
 
+    // 1b. Escalas (trabalho do main): o menu leva à página de estudo de escalas
+    await p.goto(BASE + "/"); await p.waitForTimeout(400);
+    await p.click('.hv-nav button[data-view="escalas"]');
+    await p.waitForURL(/escalas\.html$/, { timeout: 10000 });
+    check("menu_escalas_abre_pagina", (await p.title()).includes("Escalas"), await p.title());
+
     // 2. Estudos: caderno Ševčík abre DENTRO do HERMES (sem download, sem sair da página)
     await p.goto(BASE + "/"); await p.waitForTimeout(500);
     const before = p.url();

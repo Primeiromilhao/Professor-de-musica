@@ -298,4 +298,4 @@ def test_browser_end_to_end(tmp_path):
     rows = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
     failed = [x for x in rows if not x["ok"]]
     assert rows and not failed, failed or r.stderr[-2000:]
-    assert len(rows) >= 25
+    assert len(rows) >= 26

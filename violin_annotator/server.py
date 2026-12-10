@@ -19,6 +19,7 @@ import base64
 import email.parser
 import email.policy
 import json
+import re
 import os
 import threading
 import urllib.parse
@@ -30,6 +31,8 @@ from .fingering import PROFILES
 from .service import process, process_plan
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / ".hermes_dados"                 # progresso do aluno (fora do git)
+LIB_DIR = ROOT / "03_REPERTORIO" / "ESCOLA"       # partituras carregadas (fora do git)
 MAX_UPLOAD = 80 * 1024 * 1024
 _SLOTS = threading.BoundedSemaphore(int(os.environ.get("DEDILHADO_PARALELO", "2")))
 
@@ -73,6 +76,14 @@ class Handler(SimpleHTTPRequestHandler):
         path = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
         if "/." in path or path.startswith(self.BLOCKED):
             return self._json(404, {"erro": "não encontrado"})
+        if path == "/api/estado":
+            return self._json(200, {"ok": True, "omr": True, "versao": "hermes-repo"})
+        if path == "/api/progresso":
+            f = DATA_DIR / "progresso.json"
+            return self._json(200, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})
+        if path == "/api/biblioteca":
+            ids = sorted(p.stem for p in LIB_DIR.glob("*.pdf")) if LIB_DIR.exists() else []
+            return self._json(200, {"ok": True, "ids": ids})
         if path == "/api/saude":
             return self._json(200, {"ok": True, "perfis": {k: p.description for k, p in PROFILES.items()}})
         if path == "/":
@@ -81,7 +92,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path not in ("/api/dedilhado", "/api/plano", "/api/avaliar"):
+        if parsed.path not in ("/api/dedilhado", "/api/plano", "/api/avaliar", "/api/progresso", "/api/biblioteca", "/api/omr"):
             return self._json(404, {"erro": "rota desconhecida"})
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0:
@@ -90,6 +101,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(413, {"erro": "ficheiro demasiado grande (máximo 80 MB)"})
         body = self.rfile.read(length)
         ctype = self.headers.get("Content-Type", "")
+        if parsed.path in ("/api/progresso", "/api/biblioteca", "/api/omr"):
+            return self._extra_post(parsed, body)
         q = {k: v[0] for k, v in urllib.parse.parse_qs(parsed.query).items()}
         if ctype.startswith("multipart/form-data"):
             files, fields = parse_multipart(body, ctype)
@@ -145,6 +158,34 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(res.pdf)
 
+    def _extra_post(self, parsed, body: bytes):
+        """Rotas da Escola/Partituras: progresso (JSON), biblioteca de partituras (PDF) e leitura de um trecho (OMR)."""
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(parsed.query).items()}
+        if parsed.path == "/api/progresso":
+            try:
+                data = json.loads(body.decode("utf-8"))
+                assert isinstance(data, dict) and len(body) < 2_000_000
+            except Exception:
+                return self._json(400, {"ok": False, "erro": "progresso inválido"})
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            (DATA_DIR / "progresso.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            return self._json(200, {"ok": True})
+        if parsed.path == "/api/biblioteca":
+            pid = re.sub(r"[^A-Za-z0-9_\-]", "_", q.get("id", ""))[:80]
+            if not pid or not body.startswith(b"%PDF"):
+                return self._json(400, {"ok": False, "erro": "envie um PDF e um id"})
+            LIB_DIR.mkdir(parents=True, exist_ok=True)
+            (LIB_DIR / f"{pid}.pdf").write_bytes(body)
+            return self._json(200, {"ok": True, "id": pid})
+        # /api/omr: {"img": "data:image/png;base64,…"} -> MusicXML das notas do trecho
+        try:
+            from .omr_api import omr_image
+            img = json.loads(body.decode("utf-8")).get("img", "")
+            with _SLOTS:
+                return self._json(200, omr_image(img))
+        except Exception as exc:
+            return self._json(200, {"ok": False, "erro": f"Falhou a leitura ({exc.__class__.__name__}: {exc})"})
+
     def _json(self, code: int, obj: dict):
         data = json.dumps(obj, ensure_ascii=False).encode()
         self.send_response(code)
@@ -154,7 +195,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def log_message(self, fmt, *args):
-        if "/api/" in (args[0] if args else ""):
+        if "/api/" in str(args[0] if args else ""):
             super().log_message(fmt, *args)
 
 

@@ -132,6 +132,8 @@ def test_hermes_html_references_existing_files():
     html = (ROOT / "hermes.html").read_text(encoding="utf-8-sig")
     refs = re.findall(r'(?:src|href)="([^"?]+)', html)
     for r in refs:
+        if r.startswith(("http://", "https://")):
+            continue                     # bibliotecas externas (ex.: Tone.js na CDN)
         assert (ROOT / r).exists(), r
     for needed in ("hermes_score_viewer.js", "hermes_study_store.js", "hermes_dedilhado.js", "hermes_study_progression_ui.js"):
         assert needed in html
@@ -533,3 +535,26 @@ def test_plan_and_evaluate_apis(api):
     assert ev["ok"] and ev["summary"]["wrong"] == 1
     bad = post("/api/avaliar", [("ficheiro", b"nada", "g.wav", "audio/wav"), ("esperado", b"[]", None, None)])
     assert not bad["ok"] and bad["mensagem"]
+
+
+def test_school_routes_progress_library_and_omr(api, tmp_path, monkeypatch):
+    import base64
+    import violin_annotator.server as srv
+    monkeypatch.setattr(srv, "DATA_DIR", tmp_path / "dados")
+    monkeypatch.setattr(srv, "LIB_DIR", tmp_path / "lib")
+    def call(path, data=None, ctype="application/json"):
+        req = urllib.request.Request(api + path, data=data, method="POST" if data is not None else "GET",
+                                     headers={"Content-Type": ctype} if data is not None else {})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.load(r)
+    assert call("/api/estado")["omr"] is True
+    assert call("/api/progresso", json.dumps({"nivel": "N1", "atualizado": "x"}).encode())["ok"]
+    assert call("/api/progresso")["nivel"] == "N1"
+    assert call("/api/biblioteca?id=paganini_16", (FIX / "g_major_scale.pdf").read_bytes(), "application/pdf")["ok"]
+    assert "paganini_16" in call("/api/biblioteca")["ids"]
+    with pytest.raises(urllib.error.HTTPError) as e:
+        call("/api/biblioteca?id=x", b"nao e pdf", "application/pdf")
+    assert e.value.code == 400
+    png = pymupdf.open(str(FIX / "g_major_scale.pdf"))[0].get_pixmap(dpi=150, clip=pymupdf.Rect(30, 40, 580, 170)).tobytes("png")
+    r = call("/api/omr", json.dumps({"img": "data:image/png;base64," + base64.b64encode(png).decode()}).encode())
+    assert r["ok"] and "<score-partwise" in r["xml"] and r["xml"].count("<note") >= 20

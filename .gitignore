@@ -25,3 +25,7 @@ saida/
 # lançadores do motor (versionados)
 !INICIAR_HERMES.bat
 .venv/
+
+# dados locais do servidor do HERMES (progresso e partituras carregadas)
+.hermes_dados/
+03_REPERTORIO/ESCOLA/

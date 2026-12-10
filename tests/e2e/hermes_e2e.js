@@ -45,8 +45,9 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     let p = await fresh(ctx, BASE + "/");
     check("pagina_carrega_sem_erros", p._errors.length === 0, p._errors.join(" | "));
     await p.click('.hv-nav button[data-view="plan"]');
-    check("nav_plano_abre", await p.isVisible("#hsp"), "");
-    await p.click("#hsp-close");
+    await p.waitForSelector("#hes", { timeout: 10000 }).catch(() => {});
+    check("nav_plano_abre_escola", await p.isVisible("#hes"), "");
+    await p.evaluate(() => window.HERMES_ESCOLA && window.HERMES_ESCOLA.close());
     await p.click('.hv-nav button[data-view="labs"]');
     await p.waitForTimeout(400);
     check("nav_laboratorio_abre", await p.$eval("#hermes-micro-lab", (e) => e.classList.contains("open")).catch(() => false), p._errors.join(" | "));

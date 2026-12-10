@@ -285,7 +285,11 @@ class _Static(http.server.SimpleHTTPRequestHandler):
 
 
 @pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
-def test_browser_end_to_end(tmp_path):
+def test_browser_end_to_end(tmp_path, monkeypatch):
+    import violin_annotator.server as srvmod
+    # a biblioteca e o progresso do E2E não podem ficar nas pastas reais (senão a corrida seguinte já tem partitura)
+    monkeypatch.setattr(srvmod, "LIB_DIR", tmp_path / "lib")
+    monkeypatch.setattr(srvmod, "DATA_DIR", tmp_path / "dados")
     srv = make_server("127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
@@ -445,7 +449,7 @@ def test_escalas_loop_keeps_every_note_and_restarts_on_time(tmp_path, cfg):
     threading.Thread(target=static.serve_forever, daemon=True).start()
     try:
         r = subprocess.run(["node", str(ROOT / "tests/e2e/escalas_loop.js"), f"http://127.0.0.1:{static.server_port}",
-                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"]), json.dumps(cfg), "16000"],
+                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"]), json.dumps(cfg), "16000" if cfg["bpm"] > 100 else "26000"],
                            capture_output=True, text=True, timeout=120)
     finally:
         static.shutdown()

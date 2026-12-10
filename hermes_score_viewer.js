@@ -134,6 +134,8 @@
       cur: 1, scale: null, page: opts.page || null, pageEnd: opts.pageEnd || null, token: 0,
       selecting: false, selection: [] };
     if (opts.original) st.versions.original = opts.original;
+    st.urlPdf = opts.original && opts.original.url ? opts.original.url : null;   // 10/12: livros lidos de antemão
+    if (st.urlPdf) fetch("/api/livro?pdf=" + encodeURIComponent(st.urlPdf) + "&p=" + (opts.page || 1)).catch(function () {});
     if (opts.annotated) addVersion("anotado", Object.assign({ label: "Com dedilhado" }, opts.annotated));
     (opts.variants || []).forEach(function (v) { addVersion(v.id, v); });
     $("#hsv-title").textContent = opts.title || "Partitura";
@@ -167,7 +169,7 @@
       if (st !== mine || st.versions.original || (r && r[0]) || !opts.storeKey) return r;
       var id = idServidor(opts.storeKey);
       return fetch("/api/biblioteca", { cache: "no-store" }).then(function (x) { return x.ok ? x.json() : {}; }).then(function (b) {
-        if ((b.ids || []).indexOf(id) >= 0) st.versions.original = { url: "03_REPERTORIO/ESCOLA/" + id + ".pdf", name: id + ".pdf", kind: "pdf" };
+        if ((b.ids || []).indexOf(id) >= 0) { st.versions.original = { url: "03_REPERTORIO/ESCOLA/" + id + ".pdf", name: id + ".pdf", kind: "pdf" }; st.urlPdf = st.versions.original.url; }
         return r;
       }).catch(function () { return r; });
     });
@@ -582,7 +584,7 @@
     if (!window.HermesEstudo) { alert("O módulo de estudo não carregou."); return; }
     setSelecting(false);
     window.HermesEstudo.abrir({
-      doc: st.doc, sel: sel, titulo: st.opts.title, chave: st.opts.storeKey || st.opts.title,
+      doc: st.doc, sel: sel, titulo: st.opts.title, url: st.urlPdf, chave: st.opts.storeKey || st.opts.title,
       dentro: $("#hv-viewer") || document.body,
       onDedilhado: st.opts.allowFingering === false ? null : function () {
         if (!st.selection.some(function (s) { return s === sel; }) && (sel.x1 - sel.x0) < 1) st.selection.push(sel);

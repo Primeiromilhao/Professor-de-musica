@@ -279,11 +279,30 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudfl
 let doc=null,meta=null,zoom=1.3,rets=[],nRet=0;
 async function abrirPDF(buf,m){
   if(!window.pdfjsLib){alert("O leitor de PDF não carregou (sem internet?).");return;}
+  const copia=buf&&buf.slice?buf.slice(0):buf;   // o pdf.js fica com o original (transfere-o para o worker)
   try{doc=await pdfjsLib.getDocument({data:buf}).promise;}catch(e){estado("Este ficheiro não é um PDF válido: "+esc(e.message),"erro");return;}
   meta=m;rets=[];nRet=0;
   $("#pt-obra-titulo").textContent=m.obra||"Partitura";
   $("#pt-obra-fonte").textContent=[m.desc,m.editor,m.fonte,doc.numPages+" página(s)"].filter(Boolean).join(" · ");
   irPara("leitor");desenharPaginas();
+  ligarCentral(copia,m);
+}
+// 10/12 (Bruno: «uma área única para todos os PDF»): guarda o PDF no Hermes e abre-o na área central de estudo
+async function ligarCentral(buf,m){
+  const fonte=$("#pt-obra-fonte");if(!fonte)return;
+  const antigo=document.getElementById("pt-central");if(antigo)antigo.remove();
+  const b=document.createElement("button");b.id="pt-central";b.className="pt-primario";b.type="button";
+  b.textContent="🎻 Estudar na área central do Hermes (áudio, metrónomo, trechos, dedilhado, gravar)";
+  fonte.after(b);
+  b.onclick=async()=>{
+    b.disabled=true;b.textContent="⏳ a guardar no Hermes…";
+    try{
+      const nome=(m.obra||"partitura").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_-]+/g,"_").slice(0,50)||"partitura";
+      const r=await fetch("/api/biblioteca?id="+encodeURIComponent(nome),{method:"POST",headers:{"Content-Type":"application/pdf"},body:buf});
+      const j=await r.json();if(!j.ok)throw new Error(j.erro||"falhou");
+      location.href="hermes.html?abrir="+encodeURIComponent(j.url)+"&titulo="+encodeURIComponent(m.obra||nome);
+    }catch(e){b.disabled=false;b.textContent="🎻 Estudar na área central do Hermes";alert("Não consegui guardar no Hermes: "+e.message+" (no tablet use https://192.168.1.248:8443).");}
+  };
 }
 let obsPag=null,geracao=0;
 async function desenharPaginas(){

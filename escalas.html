@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES — Estudo de Escalas</title>
-<link rel="stylesheet" href="hermes_escalas.css?v=2">
+<link rel="stylesheet" href="hermes_escalas.css?v=3">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_escalas.js?v=4"></script>
+<script src="hermes_escalas.js?v=6"></script>
 </head>
 <body>
 <header class="topo nao-imprimir">
@@ -40,19 +40,42 @@
       <label><input type="checkbox" id="metronomo"> Metrónomo</label>
       <label><input type="checkbox" id="bordao"> Bordão na tónica</label>
     </div>
+    <div class="bloco"><span class="rotulo">Estudar trecho</span>
+      <div class="chips">
+        <button type="button" class="chip bt-sel">✂ Seleccionar trecho</button>
+        <button type="button" class="chip bt-limpar">🧹 Limpar trechos</button>
+        <span id="trechos-n" class="info"></span>
+      </div>
+      <p class="info">Toque na 1.ª nota e na última do trecho. Pode juntar vários — tocam na ordem, em loop, até Parar.</p>
+    </div>
+    <div class="bloco"><span class="rotulo">Dedilhado</span>
+      <div class="chips">
+        <button type="button" class="chip bt-ded" data-op="1">Opção A</button>
+        <button type="button" class="chip bt-ded" data-op="2">Opção B</button>
+      </div>
+      <p class="info">Analisa o(s) trecho(s) seleccionado(s) ou a escala inteira. A: posições baixas e cordas soltas · B: na mesma corda, sobe de posição.</p>
+    </div>
     <div class="acoes">
       <button type="button" id="tocar" class="tocar">▶ Tocar</button>
+      <button type="button" class="chip bt-parar">■ Parar</button>
+      <button type="button" class="chip bt-inicio">⏮ Do início</button>
       <button type="button" id="tela-abrir" class="chip">⛶ Ecrã inteiro</button>
       <button type="button" id="imprimir" class="chip">Imprimir / PDF</button>
     </div>
     <p id="estado" class="estado"></p>
     <p class="creditos">Som: gravações de violino da Philharmonia Orchestra (tonejs-instruments, CC BY 3.0).
-      Barra de espaço = tocar / parar.</p>
+      Barra de espaço = tocar / pausar · Esc = parar.</p>
   </section>
 
   <section id="palco" class="palco">
     <div class="barra-tela">
       <button type="button" id="tela-tocar" class="tocar">▶ Tocar</button>
+      <button type="button" class="chip bt-parar">■ Parar</button>
+      <button type="button" class="chip bt-inicio">⏮</button>
+      <button type="button" class="chip bt-sel">✂ Trecho</button>
+      <button type="button" class="chip bt-limpar">🧹</button>
+      <button type="button" class="chip bt-ded" data-op="1">Ded. A</button>
+      <button type="button" class="chip bt-ded" data-op="2">Ded. B</button>
       <button type="button" id="tela-loop" class="chip">⟳ Loop</button>
       <button type="button" id="tela-sair" class="fechar" title="Sair do ecrã inteiro">✕</button>
     </div>

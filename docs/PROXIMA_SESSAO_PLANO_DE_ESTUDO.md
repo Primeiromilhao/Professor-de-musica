@@ -115,3 +115,12 @@ professor avalia.
 «Subo uma foto de uma passagem, escolho *Trecho*, selecciono a passagem → recebo um relatório (mão
 esquerda, arco, postura, escala) e uma lista ordenada de exercícios. Cada um abre **só o exercício** (ou a
 página, quando o estudo inteiro é necessário), com a razão. No fim volto à passagem.»
+
+## Estado (10 dez. 2026) — só o exercício pedido
+- `tools/build_exercise_zones.py` → `08_DADOS/exercise_zones.json`: zona de cada exercício numerado dentro da página
+  (pautas + número do cabeçalho por OCR; só quando o n+1 também foi confirmado). Cobertura actual: Op. 1 L. 2 = 12
+  exercícios, L. 3 = 2, Op. 2 P. 1 = 0 (variantes de arco ainda por numerar → `PENDING`).
+- O Plano indica «Comece pelo n.º X» só quando a zona é mesmo a primeira da secção; o visualizador mostra só esse
+  recorte, com «Mostrar página inteira» e «Como estudar» (nota do acervo).
+- Falta: subir a cobertura do OCR; escolher o exercício pelo conteúdo do trecho (não só o primeiro); instruções
+  impressas do Ševčík por exercício.

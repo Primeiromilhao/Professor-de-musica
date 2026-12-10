@@ -562,3 +562,51 @@ def test_school_routes_progress_library_and_omr(api, tmp_path, monkeypatch):
     png = pymupdf.open(str(FIX / "g_major_scale.pdf"))[0].get_pixmap(dpi=150, clip=pymupdf.Rect(30, 40, 580, 170)).tobytes("png")
     r = call("/api/omr", json.dumps({"img": "data:image/png;base64," + base64.b64encode(png).decode()}).encode())
     assert r["ok"] and "<score-partwise" in r["xml"] and r["xml"].count("<note") >= 20
+
+
+# ---------------------------------------------------------------- Professor que ouve: violino REAL, bom vs ruim
+
+def test_professor_ouve_violino_real_bom_e_ruim(tmp_path):
+    if shutil.which("npm") is None or shutil.which("ffmpeg") is None:
+        pytest.skip("sem npm/ffmpeg")
+    r = subprocess.run(["npm", "pack", "tonejs-instrument-violin-mp3@1.1.1", "--silent"], cwd=tmp_path,
+                       capture_output=True, text=True, timeout=180)
+    tgz = list(tmp_path.glob("*.tgz"))
+    if r.returncode or not tgz:
+        pytest.skip("sem acesso ao registo npm para as amostras de violino")
+    subprocess.run(["tar", "xzf", tgz[0].name], cwd=tmp_path, check=True)
+    subprocess.run([sys.executable, str(ROOT / "tests/violino_real.py"), str(tmp_path / "package") + "/", str(tmp_path)],
+                   check=True, timeout=300)
+    from violin_annotator.evaluate import evaluate
+    exp = json.loads((tmp_path / "esperado.json").read_text())
+    bom = evaluate((tmp_path / "violinista_bom.wav").read_bytes(), exp)
+    assert bom["summary"]["in_tune"] == 15 and not bom["trends"] and not bom["rhythm"]["irregular_notes"]
+    ruim = evaluate((tmp_path / "violinista_ruim.wav").read_bytes(), exp)
+    s = ruim["summary"]
+    assert s["wrong"] == 1 and s["missing"] == 1 and s["out_of_tune"] >= 1
+    rows = {(n["name"], n["status"]) for n in ruim["notes"]}
+    assert ("F#5", "errada") in rows and ("C5", "em falta") in rows
+    e4 = next(n for n in ruim["notes"] if n["name"] == "E4")
+    assert 35 <= e4["cents"] <= 60                                        # Mi4 +45 cents
+    assert any(t["group"].startswith("dedo 3") and t["direction"] == "baixo" for t in ruim["trends"])
+    assert ruim["rhythm"]["irregular_notes"] >= 2
+
+
+# ---------------------------------------------------------------- Só o exercício pedido (zona dentro da página)
+
+def test_zonas_de_exercicio_coerentes_e_usadas_no_plano():
+    z = json.loads((ROOT / "08_DADOS/exercise_zones.json").read_text(encoding="utf-8"))["pdfs"]
+    for pdf, zones in z.items():
+        assert (ROOT / pdf).exists()
+        ns = [x["n"] for x in zones]
+        assert ns == sorted(set(ns))
+        for x in zones:
+            assert 0 <= x["y0"] < 1 and 0 < x["y1"] <= 1
+            assert x.get("pageEnd", x["page"]) >= x["page"]
+            if "pageEnd" not in x:
+                assert x["y1"] > x["y0"]
+    # n.º 24 do Op. 1 L. 2 começa no topo da p. 29 (confirmado visualmente: «24. Exercises in the 1st and 4th Positions»)
+    assert {"n": 24, "page": 29, "y0": 0.022, "y1": 0.741} in z["methods/Sevcik_Op1_Book2.pdf"]
+    from violin_annotator.plan import _first_exercise
+    assert _first_exercise("methods/Sevcik_Op1_Book2.pdf", 29, 35)["n"] == 24
+    assert _first_exercise("methods/Sevcik_Op2_Part1.pdf", 15, 20) is None          # sem zona: página inteira

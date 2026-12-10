@@ -44,8 +44,12 @@
     return '<li class="hpl-step"><b>' + esc(p.methodLabel) + " · " + esc(p.exercise) + "</b><span>Porquê: " + esc(p.why) +
       (p.where ? " — " + esc(p.where) : "") + " · PDF p. " + esc(p.page) + (p.pageEnd ? "–" + esc(p.pageEnd) : "") +
       (p.verification === "VERIFIED_PDF_PAGE" ? " · página verificada" : "") + "</span>" +
+      (p.zone ? "<span><b>Comece pelo n.º " + esc(p.zone.n) + "</b> (o primeiro desta secção, p. " + esc(p.zone.page) +
+        "): o HERMES mostra só esse exercício.</span>" : "") +
+      (p.how ? "<span>Como estudar: " + esc(p.how) + " <small>(nota do acervo HERMES)</small></span>" : "") +
       '<button type="button" class="hpl-btn" data-lesson="' + esc(p.lessonId) + '" data-method="' + esc(p.method) +
-      '">📖 Ver só este exercício</button></li>';
+      '" data-zone="' + esc(p.zone ? JSON.stringify(p.zone) : "") + '" data-how="' + esc(p.how || "") +
+      '">📖 ' + (p.zone ? "Ver só o n.º " + esc(p.zone.n) : "Ver este exercício") + "</button></li>";
   }
 
   function render(r) {
@@ -80,7 +84,8 @@
         var T = window.HERMES_TRAINING_UI;
         if (!T) return;
         if (b.dataset.method === "HERMES_SEVCIK") T.openCustomBook(b.dataset.lesson);
-        else T.openLesson(b.dataset.method, b.dataset.lesson, { sessionTitle: "Plano de estudo" });
+        else T.openLesson(b.dataset.method, b.dataset.lesson, { sessionTitle: "Plano de estudo",
+          zone: b.dataset.zone ? JSON.parse(b.dataset.zone) : null, how: b.dataset.how || null });
       };
     });
     var bp = o.querySelector('[data-act="partitura"]');

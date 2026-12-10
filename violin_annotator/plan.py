@@ -45,6 +45,22 @@ def _db() -> dict:
     return json.loads(DB_PATH.read_text(encoding="utf-8"))
 
 
+ZONES_PATH = DB_PATH.parent / "exercise_zones.json"
+
+
+def _first_exercise(source: str, page, page_end):
+    """Primeiro exercício numerado (zona confirmada por OCR) dentro das páginas da lição, ou None."""
+    try:
+        zones = json.loads(ZONES_PATH.read_text(encoding="utf-8"))["pdfs"].get(source.lstrip("/"), [])
+    except (OSError, ValueError, KeyError):
+        return None
+    if not page:
+        return None
+    # só quando é mesmo o 1.º da secção: começa no topo da 1.ª página da lição (senão há exercícios antes não lidos)
+    first = [z for z in zones if z["page"] == page and z["y0"] < 0.1]
+    return first[0] if first else None
+
+
 def _lesson_index(db: dict) -> dict:
     out = {}
     for mid, info in db["methodLessons"].items():
@@ -66,7 +82,9 @@ def _rec(idx: dict, lesson_id: str, area: str, why: str, where: str) -> dict:
     return {"area": area, "status": "OK", "lessonId": lesson_id, "method": l["method"], "methodLabel": l["methodLabel"],
             "exercise": l["exercise"], "source": l["source"].lstrip("/"), "page": l.get("pdfPage"),
             "pageEnd": l.get("pageEnd"), "why": why, "where": where,
-            "verification": (l.get("verification") or {}).get("status", "LIVRO_HERMES" if l.get("book") else None)}
+            "verification": (l.get("verification") or {}).get("status", "LIVRO_HERMES" if l.get("book") else None),
+            "how": l.get("study"), "zone": None if l.get("book") else _first_exercise(l["source"], l.get("pdfPage"),
+                                                                                     l.get("pageEnd"))}
 
 
 def _where(notes) -> str:

@@ -1,0 +1,104 @@
+{
+ "_fonte": "tools/build_exercise_zones.py — pautas detectadas + número do cabeçalho lido por OCR; só zonas com o exercício seguinte (n+1) também confirmado. y0/y1 em fracção da altura (y0 na página inicial, y1 na página final).",
+ "_data": "2026-12-10",
+ "pdfs": {
+  "methods/Sevcik_Op1_Book2.pdf": [
+   {
+    "n": 4,
+    "page": 3,
+    "y0": 0.021,
+    "y1": 1.0
+   },
+   {
+    "n": 5,
+    "page": 4,
+    "y0": 0.022,
+    "y1": 0.347,
+    "pageEnd": 5
+   },
+   {
+    "n": 13,
+    "page": 16,
+    "y0": 0.022,
+    "y1": 0.247,
+    "pageEnd": 17
+   },
+   {
+    "n": 18,
+    "page": 21,
+    "y0": 0.729,
+    "y1": 1.0,
+    "pageEnd": 22
+   },
+   {
+    "n": 19,
+    "page": 23,
+    "y0": 0.023,
+    "y1": 1.0,
+    "pageEnd": 24
+   },
+   {
+    "n": 23,
+    "page": 28,
+    "y0": 0.022,
+    "y1": 1.0
+   },
+   {
+    "n": 24,
+    "page": 29,
+    "y0": 0.022,
+    "y1": 0.741
+   },
+   {
+    "n": 25,
+    "page": 29,
+    "y0": 0.741,
+    "y1": 0.329,
+    "pageEnd": 30
+   },
+   {
+    "n": 26,
+    "page": 30,
+    "y0": 0.329,
+    "y1": 0.613,
+    "pageEnd": 31
+   },
+   {
+    "n": 27,
+    "page": 31,
+    "y0": 0.613,
+    "y1": 1.0,
+    "pageEnd": 32
+   },
+   {
+    "n": 28,
+    "page": 33,
+    "y0": 0.022,
+    "y1": 1.0,
+    "pageEnd": 34
+   },
+   {
+    "n": 33,
+    "page": 39,
+    "y0": 0.445,
+    "y1": 1.0,
+    "pageEnd": 40
+   }
+  ],
+  "methods/Sevcik_Op1_Book3.pdf": [
+   {
+    "n": 3,
+    "page": 5,
+    "y0": 0.031,
+    "y1": 1.0
+   },
+   {
+    "n": 4,
+    "page": 6,
+    "y0": 0.04,
+    "y1": 1.0
+   }
+  ],
+  "methods/Sevcik_Op2_Part1.pdf": []
+ }
+}

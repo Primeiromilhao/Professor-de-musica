@@ -82,7 +82,9 @@
       subtitle: pageRange(lesson) + (ver.status === "VERIFIED_PDF_PAGE" ? " · página verificada no PDF" : "") +
         (ctx && ctx.sessionTitle ? " · para: " + ctx.sessionTitle : ""),
       original: { url: localPath(info.source), name: info.source.split("/").pop(), kind: "pdf" },
-      page: start, pageEnd: lesson.pageEnd || null, rangeLabel: "Lição: " + pageRange(lesson),
+      page: ctx && ctx.zone ? ctx.zone.page : start, pageEnd: ctx && ctx.zone ? (ctx.zone.pageEnd || ctx.zone.page) : (lesson.pageEnd || null),
+      rangeLabel: ctx && ctx.zone ? "Só o exercício n.º " + ctx.zone.n : "Lição: " + pageRange(lesson),
+      zone: ctx && ctx.zone || null, how: ctx && ctx.how || null,
       returnLabel: ctx ? "Voltar à sessão" : "Voltar ao HERMES",
       context: ctx || {}, allowUpload: false,
       onClose: ctx && ctx.onReturn

@@ -59,3 +59,4 @@ body.hsv-lock{overflow:hidden}
 .hsv-props legend{font-weight:700;font-size:12px;padding:0 4px}
 .hsv-props label{display:flex;gap:4px;align-items:center;font-weight:600}
 .hsv-desc{margin:0 0 6px;font-size:13px;color:#4a5753}
+.hsv-how{margin:0;padding:8px 16px;background:#fff8e1;border-bottom:1px solid #f0d98a;font-size:.92rem;line-height:1.4}

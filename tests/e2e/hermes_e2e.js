@@ -201,7 +201,7 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     await p.waitForSelector("#hpl:not([hidden])", { timeout: 300000 });
     const ptxt = await p.textContent("#hpl");
     check("plano_relatorio_maos_e_postura", ptxt.includes("Mão esquerda") && ptxt.includes("Mão direita / arco") && ptxt.includes("Postura / ombro"), "");
-    check("plano_exercicios_exactos", ptxt.includes("5.ª posição") && ptxt.includes("Ver só este exercício"), ptxt.slice(0, 200));
+    check("plano_exercicios_exactos", ptxt.includes("5.ª posição") && /Ver (só o n\.º \d+|este exercício)/.test(ptxt), ptxt.slice(0, 200));
     await p.screenshot({ path: path.join(OUT, "e2e_plano.png"), fullPage: true });
     await p.click('[data-lesson="OP1B2_POS5"]');
     await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 });

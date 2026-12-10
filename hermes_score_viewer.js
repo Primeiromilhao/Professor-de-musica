@@ -64,7 +64,8 @@
       '<div class="hsv-nav"><button type="button" id="hsv-prev" aria-label="Página anterior">‹</button>' +
       '<label>p. <input id="hsv-page" type="number" min="1" value="1" inputmode="numeric"> / <span id="hsv-count">–</span></label>' +
       '<button type="button" id="hsv-next" aria-label="Página seguinte">›</button>' +
-      '<button type="button" id="hsv-range" class="hsv-chip" hidden></button></div>' +
+      '<button type="button" id="hsv-range" class="hsv-chip" hidden></button>' +
+      '<button type="button" id="hsv-full" class="hsv-chip" hidden aria-pressed="false">Mostrar página inteira</button></div>' +
       '<div class="hsv-zoom"><button type="button" id="hsv-zout" aria-label="Reduzir">−</button>' +
       '<button type="button" id="hsv-zfit">Ajustar</button><button type="button" id="hsv-zin" aria-label="Ampliar">+</button></div>' +
       '<div class="hsv-actions"><button type="button" id="hsv-sel" aria-pressed="false">✂ Seleccionar trecho</button>' +
@@ -132,7 +133,7 @@
     opts = opts || {};
     st = { opts: opts, versions: {}, order: ["original"], view: "original", doc: null, pages: [],
       cur: 1, scale: null, page: opts.page || null, pageEnd: opts.pageEnd || null, token: 0,
-      selecting: false, selection: [] };
+      selecting: false, selection: [], zone: opts.zone || null, full: false };
     if (opts.original) st.versions.original = opts.original;
     st.urlPdf = opts.original && opts.original.url ? opts.original.url : null;   // 10/12: livros lidos de antemão
     if (st.urlPdf) fetch("/api/livro?pdf=" + encodeURIComponent(st.urlPdf) + "&p=" + (opts.page || 1)).catch(function () {});
@@ -141,6 +142,23 @@
     $("#hsv-title").textContent = opts.title || "Partitura";
     $("#hsv-sub").textContent = opts.subtitle || "";
     $("#hsv-back span").textContent = opts.returnLabel || "Voltar ao HERMES";
+    var fb = $("#hsv-full");
+    fb.hidden = !st.zone;
+    fb.textContent = "Mostrar página inteira"; fb.setAttribute("aria-pressed", "false");
+    fb.onclick = function () {
+      st.full = !st.full;
+      fb.textContent = st.full ? "Só o exercício n.º " + st.zone.n : "Mostrar página inteira";
+      fb.setAttribute("aria-pressed", String(st.full));
+      if (st.doc) layoutPages(st.doc.numPages).then(function () { goto(st.page || 1, true); });
+    };
+    var hw = $("#hsv-how");
+    if (hw) hw.remove();
+    if (opts.how) {
+      hw = document.createElement("p");
+      hw.id = "hsv-how"; hw.className = "hsv-how";
+      hw.innerHTML = "<b>Como estudar" + (st.zone ? " o n.º " + esc(st.zone.n) : "") + ":</b> " + esc(opts.how);
+      $(".hsv-bar").insertAdjacentElement("afterend", hw);
+    }
     var rb = $("#hsv-range");
     if (st.page) {
       rb.hidden = false;
@@ -278,6 +296,16 @@
         wrap.dataset.page = i;
         wrap.style.width = Math.floor(vp.width * st.scale) + "px";
         wrap.style.height = Math.floor(vp.height * st.scale) + "px";
+        var z = st.zone && !st.full ? st.zone : null, zl = z ? (z.pageEnd || z.page) : 0;
+        if (z) {                                   // só o exercício pedido: recorta a(s) página(s) da zona
+          if (i < z.page || i > zl) wrap.style.display = "none";
+          else {
+            var t = i === z.page ? z.y0 : 0, b = i === zl ? z.y1 : 1;
+            wrap.dataset.clipTop = t;
+            wrap.style.height = Math.floor(vp.height * st.scale * (b - t)) + "px";
+            wrap.style.overflow = "hidden";
+          }
+        }
         wrap.innerHTML = '<span class="hsv-pnum">' + i + "</span>";
         body.appendChild(wrap);
         st.pages.push(wrap);
@@ -312,6 +340,7 @@
         if (tok !== st.token) return;
         var old = wrap.querySelector("canvas");
         if (old) old.remove();
+        if (wrap.dataset.clipTop) c.style.marginTop = -Math.round(parseFloat(wrap.dataset.clipTop) * vp.height / dpr) + "px";
         wrap.insertBefore(c, wrap.firstChild);
       });
     }).catch(function () { wrap.dataset.rendered = ""; });
@@ -332,9 +361,14 @@
     if (!st || !st.pages.length) return;
     var top = body.scrollTop + body.clientHeight * 0.3;
     var cur = 1;
-    for (var i = 0; i < st.pages.length; i++) { if (st.pages[i].offsetTop <= top) cur = i + 1; }
+    for (var i = 0; i < st.pages.length; i++) { if (st.pages[i].offsetParent && pageTop(st.pages[i]) <= top) cur = i + 1; }
     st.cur = cur;
     $("#hsv-page").value = cur;
+  }
+
+  function pageTop(el) {                  // posição da página dentro da área que rola (independente do offsetParent)
+    var body = $("#hsv-body");
+    return el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
   }
 
   function goto(n, instant) {
@@ -342,7 +376,7 @@
     n = Math.max(1, Math.min(st.pages.length, n));
     st.cur = n;
     $("#hsv-page").value = n;
-    $("#hsv-body").scrollTo({ top: st.pages[n - 1].offsetTop - 8, behavior: instant ? "auto" : "smooth" });
+    $("#hsv-body").scrollTo({ top: pageTop(st.pages[n - 1]) - 8, behavior: instant ? "auto" : "smooth" });
     renderPage(n);
   }
 

@@ -163,6 +163,8 @@ def evaluate(audio: bytes, expected: list[dict]) -> dict:
             status = "afinada"
         if status != "errada":
             dev_by_group[f"dedo {e.get('finger')} na corda {e.get('string')}"].append(cents)
+            if e.get("finger"):                     # o mesmo dedo em várias cordas (forma da mão)
+                dev_by_group[f"dedo {e.get('finger')} (todas as cordas)"].append(cents)
             if "b" in e["name"][1:2]:
                 dev_by_group["notas com bemol"].append(cents)
             if "#" in e["name"]:
@@ -181,6 +183,9 @@ def evaluate(audio: bytes, expected: list[dict]) -> dict:
                 trends.append({"group": g, "mean_cents": round(mean), "notes": len(devs),
                                "direction": "baixo" if mean < 0 else "alto"})
     trends.sort(key=lambda t: -abs(t["mean_cents"]))
+    per_string = {t["group"].split(" na corda")[0] for t in trends if " na corda " in t["group"]}
+    trends = [t for t in trends if not (t["group"].endswith("(todas as cordas)") and
+                                         t["group"].split(" (")[0] in per_string)]
 
     causes = []
     for t in trends:
@@ -196,6 +201,10 @@ def evaluate(audio: bytes, expected: list[dict]) -> dict:
         elif g.startswith("dedo 4") and d == "baixo":
             causes.append(f"{g[0].upper() + g[1:]} tende a ficar baixo {why}. Hipótese: 4.º dedo curto ou mão recuada; "
                           "trazer a mão um pouco à frente e o pulso alinhado, sem esticar só o dedo.")
+        elif g.endswith("(todas as cordas)"):
+            causes.append(f"{g[0].upper() + g[1:]}: tendência para {d} {why}. Hipótese: o espaço entre os dedos "
+                          "(a «moldura» da mão) não está estável; afinar esse dedo contra uma corda solta ou a oitava, "
+                          "em todas as cordas, devagar.")
         elif g == "chegada de mudança de posição":
             causes.append(f"Notas de chegada de mudança tendem a ficar {d}s {why}. Hipótese: a mudança não "
                           "termina no sítio; estudar a mudança devagar com o dedo-guia (Ševčík Op. 1 L. 3).")
@@ -209,7 +218,7 @@ def evaluate(audio: bytes, expected: list[dict]) -> dict:
     rhythm = None
     if len(durs) >= 4:
         ratio = np.median([a / b for a, b in durs if b > 0])
-        irregular = sum(1 for a, b in durs if b > 0 and not 0.6 <= (a / b) / ratio <= 1.6)
+        irregular = sum(1 for a, b in durs if b > 0 and not 0.7 <= (a / b) / ratio <= 1.4)
         rhythm = {"tempo_ratio": round(float(ratio), 2), "irregular_notes": irregular,
                   "note": "andamento mais lento que o escrito" if ratio > 1.25 else
                           ("mais rápido que o escrito" if ratio < 0.8 else "andamento próximo do escrito")}

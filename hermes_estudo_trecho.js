@@ -39,6 +39,8 @@
     fechar();
     var k = chaveDe(o), guardado = lerGuardado(k) || {};
     var t = { img: null, notas: guardado.notas || null, tom: guardado.tom || null, audio: guardado.audio || null };
+    // 10/12: PDF que está no servidor (livros da Escola): usa a página lida de antemão
+    if (o.url && !/^(blob|data):/.test(o.url)) t.livro = { url: o.url, pagina: o.sel.pagina, sel: { x0: o.sel.x0, x1: o.sel.x1, y0: o.sel.y0, y1: o.sel.y1 } };
     painel = document.createElement("div");
     painel.className = "he-painel";
     painel.setAttribute("role", "dialog");
@@ -86,7 +88,8 @@
   }
   function esperado(t) {
     var bpm = (t.audio && +t.audio.bpm) || 60, spb = 60 / bpm;
-    return (t.notas || []).filter(function (e) { return e.midi && e.midi.length; }).map(function (e) {
+    var A = window.HermesTrechoAudio, lista = A && A.tocaveis && t.audio ? A.tocaveis(t) : (t.notas || []);   // a versão que está a estudar
+    return lista.filter(function (e) { return e.midi && e.midi.length; }).map(function (e) {
       var m = e.midi[e.midi.length - 1];   // voz de cima
       return { midi: m, name: nomeMidi(m), seconds: Math.round(e.d * spb * 1000) / 1000, measure: e.m + 1 };
     });

@@ -117,7 +117,7 @@
   var CRIT = { aprovado: 85, quase: 70, maxErradas: 5 };   // % de notas afinadas; % máx. de notas erradas
 
   // ---------- progresso (servidor: o mesmo no tablet e no telemóvel; cópia local se não houver servidor) ----------
-  var KEY = "hermes:escola:v1", P = null, BIB = {};
+  var KEY = "hermes:escola:v1", P = null, BIB = {}, LIDAS = {};
   function vazio() { return { nivel: "N0", aquecimento: {}, provas: [], aprovados: {}, paginas: {} }; }
   function carregar() {
     try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { P = null; }
@@ -127,6 +127,8 @@
         .then(function (s) { if (s && s.atualizado && (!P.atualizado || s.atualizado > P.atualizado)) P = Object.assign(vazio(), s); }).catch(function () {}),
       fetch("/api/biblioteca", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (b) { BIB = {}; (b.ids || []).forEach(function (i) { BIB[i] = true; }); }).catch(function () {})
+        .then(function () { return fetch("/api/livros", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }); })
+        .then(function (l) { LIDAS = {}; ((l && l.livros) || []).forEach(function (x) { LIDAS[x.pdf] = x; }); }).catch(function () {})
     ]);
   }
   function guardar() {
@@ -232,8 +234,8 @@
             : ult ? '<span class="hes-selo ' + (ult.resultado === "quase" ? "quase" : "nao") + '">Última: ' + ult.pct + '% — ' + (ult.resultado === "quase" ? "quase" : "ainda não") + '</span>' : '<span class="hes-selo">Por fazer</span>') +
           '</div><div class="hes-botoes">' + botaoAbrir(it, "prova", p) + '</div></div>';
       }).join("") + '</div>';
-    // 5 · evolução
-    h += evolucao() + '<div class="hes-bloco hes-fontes"><h4>Fontes da ordem dos caprichos</h4><ul>' +
+    // 5 · evolução ; 6 · o meu repertório (todos os PDFs que o Bruno junta — 10/12)
+    h += evolucao() + repertorio() + '<div class="hes-bloco hes-fontes"><h4>Fontes da ordem dos caprichos</h4><ul>' +
       FONTES.map(function (f) { return '<li><a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a></li>'; }).join("") +
       '</ul><p class="hes-nota">Não existe ordem oficial; os níveis 3–5 são proposta do HERMES e o professor pode mudar.</p></div>';
     h += '</section></div>';
@@ -291,6 +293,12 @@
       if (i >= 0) l.splice(i, 1); else l.push(b.dataset.id);
       guardar(); desenhar(); return;
     }
+    if (a === "repert") {
+      var u = "03_REPERTORIO/ESCOLA/" + b.dataset.f + ".pdf";
+      if (window.HERMES_VIEWER) window.HERMES_VIEWER.open({ title: b.dataset.f.replace(/^IMSLP\d+-PMLP\d+-/, "").replace(/_/g, " "),
+        original: { url: u, name: b.dataset.f + ".pdf", kind: "pdf" }, allowUpload: false, returnLabel: "Voltar à Escola", storeKey: "escola:rep:" + b.dataset.f });
+      return;
+    }
     if (a === "abrir") {
       var id = b.dataset.id, it = itemPorId(id) || {}, f = fonte(it);
       if (!f.url || !window.HERMES_VIEWER) return;
@@ -305,6 +313,9 @@
       var o = P.paginas[inp.dataset.pagObra] = P.paginas[inp.dataset.pagObra] || {};
       o[inp.dataset.pagItem] = Math.max(1, +inp.value || 1); guardar(); desenhar(); return;
     }
+    if (inp.dataset.upLivre && inp.files && inp.files[0]) {
+      inp.dataset.up = inp.files[0].name.replace(/\.pdf$/i, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60) || "partitura";
+    }
     if (inp.dataset.up && inp.files && inp.files[0]) {
       var lab = inp.closest("label"); lab.firstChild.textContent = "⏳ A guardar…";
       fetch("/api/biblioteca?id=" + encodeURIComponent(inp.dataset.up), { method: "POST", headers: { "Content-Type": "application/pdf" }, body: inp.files[0] })
@@ -312,6 +323,22 @@
         .then(function (j) { if (!j.ok) throw new Error(j.erro || "falhou"); BIB[inp.dataset.up] = true; desenhar(); })
         .catch(function (x) { lab.firstChild.textContent = "Falhou: " + (x.message || x) + " — tentar outra vez"; });
     }
+  }
+
+  function repertorio() {
+    var conhecidos = function (i) { return OBRAS[i] || /^paganini_c\d\d$/.test(i); };
+    var meus = Object.keys(BIB).filter(function (i) { return !conhecidos(i); }).sort();
+    return '<div class="hes-bloco"><h4>6 · O meu repertório</h4>' +
+      '<p class="hes-nota">Concertos, estudos e músicas que juntou. Todos abrem na área de estudo: áudio, metrónomo, trechos, variações de ritmo e arcada, dedilhado e gravação com avaliação. ' +
+      'O HERMES lê cada página uma vez; depois o áudio de qualquer trecho é imediato.</p>' +
+      (meus.length ? meus.map(function (i) {
+        var url = "03_REPERTORIO/ESCOLA/" + i + ".pdf", L = LIDAS[url];
+        var est = L ? (L.lidas >= L.paginas ? "✓ todas as páginas lidas" : L.lidas + " de " + L.paginas + " páginas lidas") : "";
+        return '<div class="hes-cartao"><div class="hes-tit"><b>' + esc(i.replace(/^IMSLP\d+-PMLP\d+-/, "").replace(/_/g, " ")) + '</b>' +
+          (est ? '<span class="hes-selo">' + esc(est) + '</span>' : "") + '</div><div class="hes-botoes">' +
+          '<button type="button" class="hes-btn" data-a="repert" data-f="' + esc(i) + '">📖 Abrir e estudar</button></div></div>';
+      }).join("") : '<p class="hes-nota">Ainda não juntou nenhuma partitura.</p>') +
+      '<label class="hes-btn sec hes-up">➕ Juntar um PDF (concerto, estudo, música)<input type="file" accept="application/pdf,.pdf" data-up-livre="1" hidden></label></div>';
   }
 
   // chamado pelo painel do trecho quando a gravação foi avaliada
@@ -331,6 +358,18 @@
       return { resultado: res, pct: pct, erradas: err, titulo: ctx.titulo, nivelAgora: nivel(P.nivel) };
     });
   }
+
+  // 10/12: hermes.html?abrir=<pdf>&p=<página>&titulo=… abre o PDF na área central de estudo
+  (function () {
+    var q = new URLSearchParams(location.search), u = q.get("abrir");
+    if (!u || !/\.pdf$/i.test(u) || /^[a-z]+:/i.test(u) || u.indexOf("..") >= 0) return;
+    var tenta = function (n) {
+      if (!window.HERMES_VIEWER) { if (n < 40) setTimeout(function () { tenta(n + 1); }, 250); return; }
+      window.HERMES_VIEWER.open({ title: q.get("titulo") || u.split("/").pop(), original: { url: u, name: u.split("/").pop(), kind: "pdf" },
+        page: +q.get("p") || 1, allowUpload: false });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tenta(0); }); else tenta(0);
+  })();
 
   window.HERMES_ESCOLA = { open: abrir, close: fechar, registarProva: registarProva, criterio: CRIT, _niveis: NIVEIS };
 })();

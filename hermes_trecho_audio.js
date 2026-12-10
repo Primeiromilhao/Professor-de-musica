@@ -108,6 +108,8 @@ function htmlAnalise(a){
   if(a.duplas)passos.push("<b>Cordas duplas, uma voz de cada vez.</b> Ouça e toque só a <b>voz de cima</b>; depois só a <b>voz de baixo</b>; só então as duas juntas, devagar, a procurar o intervalo limpo ("+dup+").");
   if(a.saltos)passos.push("<b>Saltos.</b> Isole cada salto grande: ouça a nota de chegada, faça a mudança lenta com o dedo a deslizar, e só depois em tempo.");
   passos.push("<b>Metrónomo.</b> Comece a ♩ = "+a.bpmIni+" (valores mais rápidos: "+a.valor+"). Quando sair 3 vezes seguidas limpo, suba 4 bpm.");
+  passos.push("<b>Isolar e variar.</b> Em «Variar o estudo»: isole os compassos difíceis; depois estude-os com ritmo pontuado (longa–curta e curta–longa) e com arcadas diferentes (separado, 2, 4 e 8 notas por arco, martelé). Cada variação limpa torna o trecho mais seguro.");
+  passos.push("<b>Gravar e ser avaliado.</b> No fim, em «🎙 Gravar e o HERMES ouvir», grave a versão que está a estudar: o Hermes diz que notas saíram erradas ou desafinadas e o que fazer a seguir.");
   passos.push("<b>Tocar junto.</b> Com «repetir» ligado, toque junto com o áudio do Hermes até a sua afinação e ritmo coincidirem com a referência.");
   return '<div class="au-analise"><h4>Análise do trecho</h4><dl>'+f.map(([k,v])=>"<dt>"+k+"</dt><dd>"+v+"</dd>").join("")+"</dl>"+
     (a.suspeito?'<p class="au-aviso">⚠ Algumas notas ficaram abaixo do Sol3 (impossível no violino): a leitura errou nessas notas — corrija-as em baixo.</p>':"")+
@@ -132,6 +134,33 @@ function prepararSom(){
   return somPronto;
 }
 
+/* ---------- 10/12: variações de estudo (isolar compassos, ritmos, arcadas) ---------- */
+const RITMOS={escrito:"como está escrito",lc:"pontuado: longa–curta",cl:"pontuado: curta–longa",tres:"grupos de 3 (acento a cada 3)",lento:"notas longas (tudo em semínimas)"};
+const ARCOS={escrito:"como está escrito",separado:"tudo separado (détaché)",l2:"2 notas por arco",l4:"4 notas por arco",l8:"8 notas por arco",stacc:"martelé / staccato"};
+function compassosDe(ev){return [...new Set(ev.map(e=>e.m))];}
+function tocaveis(t){
+  const cfg=t.audio||{},todos=t.notas||[];const ms=compassosDe(todos);
+  const de=Math.max(1,Math.min(ms.length,+cfg.de||1)),ate=Math.max(de,Math.min(ms.length,+cfg.ate||ms.length));
+  const quero=new Set(ms.slice(de-1,ate));
+  let ev=todos.filter(e=>quero.has(e.m)).map(e=>({m:e.m,t:e.t,d:e.d,midi:e.midi.slice(),i:todos.indexOf(e)}));
+  if(!ev.length)return ev;
+  const t0=Math.floor(Math.min(...ev.map(e=>e.t)));ev.forEach(e=>e.t-=t0);
+  const r=cfg.ritmo||"escrito";
+  if(r==="lento"){let x=0;ev.forEach(e=>{e.t=x;e.d=1;x+=1;});}
+  else if(r==="lc"||r==="cl"){
+    for(let k=0;k+1<ev.length;k+=2){const a=ev[k],b=ev[k+1];
+      if(Math.abs(a.d-b.d)<1e-6&&Math.abs(b.t-(a.t+a.d))<1e-6&&a.d<=1){const f=r==="lc"?1.5:0.5;b.t=a.t+a.d*f;b.d=a.d*(2-f);a.d=a.d*f;}else k--;}
+  }
+  const arco=cfg.arco||"escrito",n={l2:2,l4:4,l8:8}[arco]||1;
+  ev.forEach((e,k)=>{
+    e.grupo=Math.floor(k/n);e.inicio=k%n===0;
+    e.dur=arco==="stacc"?0.42:arco==="separado"?0.86:n>1?1.0:0.97;
+    e.vel=(r==="tres"&&k%3===0)?0.95:arco==="stacc"?0.85:(n>1?(e.inicio?0.8:0.62):0.75);
+  });
+  ev.de=de;ev.ate=ate;ev.total=ms.length;
+  return ev;
+}
+
 /* ---------- leitor de um trecho ---------- */
 let ativo=null;
 function parar(){Tone.Transport.stop();Tone.Transport.cancel();Tone.Transport.loop=false;if(violino)violino.releaseAll();if(pedal)pedal.triggerRelease();
@@ -145,6 +174,9 @@ function montar(box,t,salvar){
   const porComp={};ev.forEach((e,i)=>{(porComp[e.m]=porComp[e.m]||[]).push(i);});
   const cfg=t.audio=Object.assign({bpm:+t.bpm||a.bpmIni,metro:true,loop:true,contagem:true,vol:-6,vozes:"ambas",pedal:false},t.audio||{});
   const temDuplas=ev.some(e=>e.midi.length>1);
+  const nComp=compassosDe(ev).length,play=tocaveis(t),marca={};
+  if(cfg.arco&&cfg.arco!=="escrito")play.forEach(p=>{if(p.inicio||cfg.arco==="separado"||cfg.arco==="stacc")marca[p.i]=(p.grupo%2===0)?"⊓":"∨";});
+  const dentro=new Set(play.map(p=>p.i));
   box.innerHTML=(box.dataset.analise==="1"?htmlAnalise(a):"")+
     '<div class="au-barra"><button class="au-tocar pt-primario">▶ Tocar</button>'+
     '<label>♩ = <input class="au-bpm" type="number" min="20" max="240" value="'+cfg.bpm+'"></label><input class="au-bpm-r" type="range" min="20" max="240" value="'+cfg.bpm+'" aria-label="Andamento">'+
@@ -155,15 +187,65 @@ function montar(box,t,salvar){
     '<label><input class="au-cont" type="checkbox"'+(cfg.contagem?" checked":"")+'> contagem</label>'+
     '<label><input class="au-pedal" type="checkbox"'+(cfg.pedal?" checked":"")+'> nota pedal ('+esc(nomePc(a.tom.pc))+')</label>'+
     (temDuplas?'<label>vozes <select class="au-vozes"><option value="ambas">as duas juntas</option><option value="cima">só a voz de cima</option><option value="baixo">só a voz de baixo</option></select></label>':"")+
+    '</div><div class="au-barra au-var"><b>Variar o estudo:</b>'+
+    '<label>ritmo <select class="au-ritmo">'+Object.entries(RITMOS).map(([k,v])=>'<option value="'+k+'"'+(cfg.ritmo===k?" selected":"")+'>'+v+'</option>').join("")+'</select></label>'+
+    '<label>arcada <select class="au-arco">'+Object.entries(ARCOS).map(([k,v])=>'<option value="'+k+'"'+(cfg.arco===k?" selected":"")+'>'+v+'</option>').join("")+'</select></label>'+
+    '<label>isolar compassos <input class="au-de" type="number" min="1" max="'+nComp+'" value="'+(cfg.de||1)+'"> a <input class="au-ate" type="number" min="1" max="'+nComp+'" value="'+(cfg.ate||nComp)+'"></label>'+
+    '</div><div class="au-barra">'+
     '<button class="au-ref" title="Tocar a tónica para afinar">🎯 nota de referência</button>'+
     '<span class="au-info">lá = 440 Hz · '+esc(a.tom.nome)+' · '+ev.length+' notas</span><button class="au-reler" title="Ler outra vez">↻ reler</button></div>'+
-    '<div class="au-notas">'+Object.keys(porComp).map((m,k)=>'<span class="comp"><b>'+(k+1)+'</b>'+porComp[m].map(i=>'<span class="na" data-i="'+i+'">'+ev[i].midi.map(nomeMidi).join("+")+"</span>").join("")+"</span>").join("")+'</div>'+
+    '<div class="au-notas">'+Object.keys(porComp).map((m,k)=>'<span class="comp"><b>'+(k+1)+'</b>'+porComp[m].map(i=>'<span class="na'+(dentro.has(i)?"":" fora")+'" data-i="'+i+'">'+(marca[i]?'<i class="arco">'+marca[i]+'</i>':"")+ev[i].midi.map(nomeMidi).join("+")+"</span>").join("")+"</span>").join("")+'</div>'+
     '<div class="au-edit"><small>Confira as notas com a partitura. Para corrigir: toque numa nota e use</small> <button data-a="up">▲ meio-tom</button><button data-a="down">▼ meio-tom</button><button data-a="oct+">▲ 8.ª</button><button data-a="oct-">▼ 8.ª</button><button data-a="del">✕ apagar</button></div>';
   const sv=box.querySelector(".au-vozes");if(sv)sv.value=cfg.vozes;
 }
 
+/* 10/12: livros da Escola lidos de antemão pelo servidor (página inteira + caixa de cada compasso).
+   O trecho seleccionado = os compassos que caem dentro da selecção -> áudio imediato. */
+function cortarPagina(xml,caixas,s){
+  const escolhe=lim=>{const r=[];(caixas||[]).forEach((b,i)=>{if(!b)return;
+    const ox=Math.max(0,Math.min(b[2],s.x1)-Math.max(b[0],s.x0))/Math.max(1e-6,b[2]-b[0]);
+    const oy=Math.max(0,Math.min(b[3],s.y1)-Math.max(b[1],s.y0))/Math.max(1e-6,b[3]-b[1]);
+    if(ox>=lim[0]&&oy>=lim[1])r.push(i);});return r;};
+  let sel=escolhe([0.5,0.35]);if(!sel.length)sel=escolhe([0.15,0.15]);
+  if(!sel.length)return null;
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  const partes=[...doc.querySelectorAll("part")];if(!partes.length)return null;
+  partes.slice(1).forEach(p=>p.remove());
+  const meds=[...partes[0].querySelectorAll(":scope > measure")];
+  const ult={};
+  for(let i=0;i<sel[0];i++){const a=meds[i].querySelector(":scope > attributes");if(a)for(const c of a.children)ult[c.tagName]=c.cloneNode(true);}
+  meds.forEach((m,i)=>{if(!sel.includes(i))m.remove();});
+  const prim=meds[sel[0]];let at=prim.querySelector(":scope > attributes");
+  if(!at){at=doc.createElementNS(null,"attributes");prim.insertBefore(at,prim.firstChild);}
+  ["divisions","key","time","staves","clef"].forEach(tag=>{if(!at.querySelector(":scope > "+tag)&&ult[tag])at.appendChild(ult[tag]);});
+  const ordem=["footnote","level","divisions","key","time","staves","part-symbol","instruments","clef","staff-details","transpose","directive","measure-style"];
+  [...at.children].sort((a,b)=>ordem.indexOf(a.tagName)-ordem.indexOf(b.tagName)).forEach(c=>at.appendChild(c));
+  return {xml:new XMLSerializer().serializeToString(doc),compassos:sel.length};
+}
+const dormir=ms=>new Promise(r=>setTimeout(r,ms));
+async function lerDoLivro(box){
+  const L=box._t.livro,u="/api/livro?pdf="+encodeURIComponent(L.url)+"&p="+L.pagina;let n=0,falhas=0;
+  for(;;){
+    if(!document.body.contains(box))return "fechado";
+    let j;try{j=await (await fetch(u,{cache:"no-store"})).json();}catch(e){if(++falhas>30)return null;await dormir(5000);continue;}
+    if(j.pronto){const c=cortarPagina(j.xml,j.compassos,L.sel);return c?{xml:c.xml,id:"livro:"+L.url+":"+L.pagina}:"vazio";}
+    if(!j.ok)return null;
+    box.innerHTML='<span class="au-espera">⏳ '+(j.a_ler?"O Hermes está a ler esta página do livro":"Esta página está na fila de leitura ("+j.fila+".ª)")+
+      '… (2 a 4 min, só desta vez: depois todos os trechos desta página ficam com áudio imediato) · '+(++n*5)+' s</span>';
+    await dormir(5000);
+  }
+}
+
 async function lerNotas(box){
   const t=box._t;
+  if(t.livro&&await temServidor()){
+    const r=await lerDoLivro(box);
+    if(r==="fechado")return false;
+    if(r==="vazio"){box.innerHTML='<div class="selo aviso">Não encontrei compassos dentro da selecção. Marque a pauta inteira, de lado a lado.</div> <button class="au-ler">Tentar outra vez</button>';return false;}
+    if(r){const ev=lerMusicXML(r.xml);t.tom=ev.tom;t.notas=ev.slice();t.omr=r.id;box._salvar();
+      if(ev.length){montar(box,t,box._salvar);return true;}}
+    // se o livro falhar, lê o recorte como antes
+  }
   if(!await temServidor()){box.innerHTML='<div class="selo aviso">O áudio e a análise do trecho precisam do Hermes do PC: no tablet/telemóvel use <b>https://192.168.1.248:8443</b> (Wi-Fi de casa); no PC, <b>ABRIR_PARTITURAS.bat</b>.</div>';return false;}
   box.innerHTML='<span class="au-espera">⏳ O Hermes está a ler as notas do trecho… (1 a 3 minutos; pode continuar a ver a partitura)</span>';
   try{
@@ -189,11 +271,12 @@ async function tocar(box){
   try{await garantirSom(b);}catch(e){b.textContent="▶ Tocar";alert("Não consegui carregar as gravações de violino (sem internet?).");return;}
   violino.volume.value=cfg.vol;
   Tone.Transport.bpm.value=cfg.bpm;
-  const spb=60/cfg.bpm,pre=cfg.contagem?4:0,ev=t.notas;
+  const spb=60/cfg.bpm,pre=cfg.contagem?4:0,ev=tocaveis(t);
+  if(!ev.length){b.textContent="▶ Tocar";return;}
   const fim=Math.ceil(Math.max(...ev.map(e=>e.t+e.d)));
   const voz=e=>cfg.vozes==="cima"?[e.midi[e.midi.length-1]]:cfg.vozes==="baixo"?[e.midi[0]]:e.midi;
-  ev.forEach((e,i)=>{Tone.Transport.schedule(time=>{
-      const ns=voz(e);ns.forEach(m=>violino.triggerAttackRelease(Tone.Frequency(m,"midi").toFrequency(),Math.max(0.08,e.d*spb*0.97),time,ns.length>1?0.6:0.75));
+  ev.forEach(e=>{const i=e.i;Tone.Transport.schedule(time=>{
+      const ns=voz(e);ns.forEach(m=>violino.triggerAttackRelease(Tone.Frequency(m,"midi").toFrequency(),Math.max(0.06,e.d*spb*e.dur),time,ns.length>1?e.vel*0.8:e.vel));
       Tone.Draw.schedule(()=>{box.querySelectorAll(".na.toca").forEach(x=>x.classList.remove("toca"));const el=box.querySelector('.na[data-i="'+i+'"]');if(el)el.classList.add("toca");},time);
     },(pre+e.t)*spb);});
   if(cfg.metro||pre){for(let k=0;k<pre+fim;k++){if(k>=pre&&!cfg.metro)break;Tone.Transport.schedule(time=>clique.triggerAttackRelease(k%4===0?"C6":"G5","32n",time,k<pre?0.9:0.5),k*spb);}}
@@ -229,6 +312,13 @@ document.addEventListener("change",e=>{
   if(e.target.matches(".au-cont"))c.contagem=e.target.checked;
   if(e.target.matches(".au-pedal"))c.pedal=e.target.checked;
   if(e.target.matches(".au-vozes"))c.vozes=e.target.value;
+  if(e.target.matches(".au-ritmo,.au-arco,.au-de,.au-ate")){
+    if(e.target.matches(".au-ritmo"))c.ritmo=e.target.value;
+    if(e.target.matches(".au-arco"))c.arco=e.target.value;
+    if(e.target.matches(".au-de"))c.de=+e.target.value||1;
+    if(e.target.matches(".au-ate"))c.ate=+e.target.value||1;
+    if(c.ate&&c.de&&c.ate<c.de)c.ate=c.de;
+    const tocava=ativo&&ativo.box===box;parar();box._salvar();montar(box,t,box._salvar);if(tocava)tocar(box);return;}
   if(e.target.matches(".au-vol")){c.vol=+e.target.value;if(violino)violino.volume.value=c.vol;box._salvar();return;}
   box._salvar();
   if(ativo&&ativo.box===box){parar();tocar(box);}
@@ -238,5 +328,5 @@ document.addEventListener("input",e=>{
   if(e.target.matches(".au-vol")&&violino){violino.volume.value=+e.target.value;}
 });
 
-window.HermesTrechoAudio={montar,lerMusicXML,lerNotas,analisar,tonalidade,parar,temServidor};
+window.HermesTrechoAudio={montar,lerMusicXML,lerNotas,cortarPagina,tocaveis,analisar,tonalidade,parar,temServidor};
 })();

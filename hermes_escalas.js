@@ -8,6 +8,7 @@
 (function () {
   "use strict";
   const VF = Vex.Flow;
+  const $$ = (q) => Array.from(document.querySelectorAll(q));
 
   // ------------------------------------------------------------------ teoria
   const LETRAS = ["C", "D", "E", "F", "G", "A", "B"];
@@ -344,11 +345,11 @@
           if (c === "FIM") {
             const sn = fazer(p.ultima, k === 0.5 ? "w" : "h");
             vfNotas.push(sn);
-            eventos.push({ midi: p.ultima.midi, nota: sn, dur: beat * (k === 0.5 ? 4 : 2), fim: true, tonica: p.s });
+            eventos.push({ midi: p.ultima.midi, nota: sn, dur: beat * (k === 0.5 ? 4 : 2), fim: true, tonica: p.s, corda: p.s.corda });
           } else {
             c.forEach((tempo) => {
               const g = tempo.map((n) => fazer(n, fig.dur));
-              g.forEach((sn, j) => { vfNotas.push(sn); eventos.push({ midi: tempo[j].midi, nota: sn, dur: durNota }); });
+              g.forEach((sn, j) => { vfNotas.push(sn); eventos.push({ midi: tempo[j].midi, nota: sn, dur: durNota, corda: p.s.corda }); });
               grupos.push(g);
             });
           }
@@ -367,7 +368,12 @@
       });
       y += 10;
     });
-    eventos.forEach((ev) => { ev.el = elementoDe(ev.nota); });
+    eventos.forEach((ev, i) => {
+      ev.el = elementoDe(ev.nota);
+      if (ev.el) { ev.el.style.cursor = "pointer"; ev.el.addEventListener("click", () => clicarNota(i)); }
+    });
+    trechos = []; primeiraSel = null; pintarTrechos();
+    if (dedOpcao) desenharDedilhado();
   }
 
   function elementoDe(nota) {
@@ -402,8 +408,9 @@
 
   function estado(t) { $("#estado").textContent = t; }
   function botoesTocar() {
-    const txt = aTocar ? "■ Parar" : "▶ Tocar";
-    ["#tocar", "#tela-tocar"].forEach((s) => { const b = $(s); b.textContent = txt; b.disabled = !pronto; b.classList.toggle("parar", aTocar); });
+    const txt = !aTocar ? "▶ Tocar" : pausado ? "▶ Continuar" : "⏸ Pausar";
+    ["#tocar", "#tela-tocar"].forEach((s) => { const b = $(s); b.textContent = txt; b.disabled = !pronto; b.classList.toggle("parar", aTocar && !pausado); });
+    $$(".bt-parar, .bt-inicio").forEach((b) => { b.disabled = !aTocar; });
   }
 
   let marcada = null;
@@ -413,62 +420,224 @@
     if (marcada) marcada.classList.add("atual");
   }
 
-  /* Reprodução.
-   * Cada passagem agenda TODAS as suas notas com a hora exacta de áudio no instante em que começa
-   * (tm + deslocamento). A repetição seguinte começa exactamente quando a última nota termina:
-   * acabou a última nota, conta-se o seu valor e recomeça-se de imediato, sem pausa extra.
-   * (O loop do Tone.Transport com loopStart/loopEnd perdia as primeiras notas de cada repetição.) */
+  /* Reprodução (10/12, Bruno: «se eu parar, ele não para»).
+   * Antes cada passagem agendava as notas directamente no relógio de áudio e o Parar não as conseguia cancelar.
+   * Agora CADA nota é um evento do Tone.Transport: Parar cancela tudo na hora, Pausar congela no sítio e
+   * Continuar segue de onde ficou; «⏮ Do início» recomeça. Com trechos seleccionados, só esses tocam, em loop. */
+  let pausado = false;
+  function sequencia() {
+    if (!trechos.length) return eventos;
+    const out = [];
+    trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) out.push(eventos[i]); });
+    return out;
+  }
   async function tocar() {
     if (!pronto) return;
     await Tone.start();
     parar();
     const T = Tone.Transport;
     const beat = 60 / cfg.bpm;
+    const comTrechos = trechos.length > 0;
+    const repetir = cfg.repetir || comTrechos;            // trechos ficam SEMPRE em loop até Parar
     let t = 0.15;
     if (cfg.contagem) {
       for (let i = 0; i < 4; i++) T.schedule((tm) => clique.triggerAttackRelease(i === 0 ? "C7" : "G6", 0.03, tm), t + i * beat);
       t += 4 * beat;
     }
     const inicio = t;
-    // deslocamentos dentro de uma passagem
+    const seq = sequencia();
     let off = 0;
-    const plano = eventos.map((ev, i) => {
-      const x = { ev: ev, off: off, bordao: cfg.bordao && (i === 0 || eventos[i - 1].fim) };
-      off += ev.dur;
+    const plano = seq.map((ev, i) => {
+      // nota final de secção dentro de um trecho: só o valor normal (o loop não fica à espera)
+      const dur = comTrechos && ev.fim ? beat : ev.dur;
+      const x = { ev, off, dur, bordao: cfg.bordao && (i === 0 || seq[i - 1].fim) };
+      off += dur;
       return x;
     });
-    const duracao = off;                                  // fim exacto da última nota
-    const passagem = (tm) => {
-      plano.forEach((x) => {
-        const ev = x.ev, quando = tm + x.off;
-        violino.triggerAttackRelease(Tone.Frequency(ev.midi, "midi").toFrequency(), ev.dur * (ev.fim ? 1 : 1.04), quando, ev.fim ? 0.75 : 0.8);
-        Tone.Draw.schedule(() => marcar(ev), quando);
-        if (x.bordao) bordao.triggerAttack(Tone.Frequency(ev.midi, "midi").toFrequency(), quando);
+    const duracao = off;
+    const agendar = (quando, fn) => (repetir ? T.scheduleRepeat(fn, duracao, quando) : T.schedule(fn, quando));
+    plano.forEach((x) => {
+      agendar(inicio + x.off, (tm) => {
+        violino.triggerAttackRelease(Tone.Frequency(x.ev.midi, "midi").toFrequency(), x.dur * (x.ev.fim ? 1 : 1.04), tm, x.ev.fim ? 0.75 : 0.8);
+        Tone.Draw.schedule(() => marcar(x.ev), tm);
+        if (x.bordao) bordao.triggerAttack(Tone.Frequency(x.ev.midi, "midi").toFrequency(), tm);
       });
-      if (cfg.metronomo) for (let b = 0, i = 0; b < duracao - 1e-6; b += beat, i++) {
-        clique.triggerAttackRelease(i % 4 === 0 ? "C7" : "G6", 0.03, tm + b);
-      }
-      if (!cfg.repetir) Tone.Draw.schedule(() => parar(), tm + duracao);
-    };
-    if (cfg.repetir) T.scheduleRepeat(passagem, duracao, inicio);
-    else T.scheduleOnce(passagem, inicio);
+    });
+    if (cfg.metronomo) for (let b = 0, i = 0; b < duracao - 1e-6; b += beat, i++) {
+      const forte = i % 4 === 0;
+      agendar(inicio + b, (tm) => clique.triggerAttackRelease(forte ? "C7" : "G6", 0.03, tm));
+    }
+    if (!repetir) T.schedule((tm) => Tone.Draw.schedule(() => parar(), tm), inicio + duracao);
     T.start();
-    aTocar = true;
+    aTocar = true; pausado = false;
     botoesTocar();
-    estado(cfg.repetir ? "A tocar em repetição até carregar em Parar — toque junto." : "A tocar — toque junto.");
+    estado(comTrechos ? `A tocar SÓ o(s) ${trechos.length} trecho(s) seleccionado(s), em loop — Parar para sair.`
+                      : repetir ? "A tocar em repetição até carregar em Parar — toque junto." : "A tocar — toque junto.");
+  }
+
+  function pausar() {                                     // congela no sítio (Continuar segue daqui)
+    if (!aTocar || pausado) return;
+    Tone.Transport.pause();
+    if (violino) violino.releaseAll();
+    if (bordao) bordao.triggerRelease();
+    pausado = true;
+    botoesTocar();
+    estado("Em pausa — «▶ Continuar» segue daqui; «⏮ Do início» recomeça.");
+  }
+  function continuar() {
+    if (!pausado) return;
+    Tone.Transport.start();
+    pausado = false;
+    botoesTocar();
+    estado("A tocar — toque junto.");
   }
 
   function parar() {
     const T = Tone.Transport;
     T.stop(); T.cancel(0); T.loop = false;
-    if (violino) violino.releaseAll();                    // também cancela as notas já agendadas
+    if (violino) violino.releaseAll();
     if (bordao) bordao.triggerRelease();
-    if (clique || bordao) criarAuxiliares();              // descarta cliques/bordões agendados
+    if (clique || bordao) criarAuxiliares();
     marcar(null);
     if (aTocar) estado("Parado.");
-    aTocar = false;
+    aTocar = false; pausado = false;
     botoesTocar();
   }
+
+  // ------------------------------------------------------------------ trechos (10/12, Bruno)
+  // «✂ Seleccionar trecho»: toque na 1.ª nota e na última — o trecho fica marcado. Pode juntar vários: tocam na
+  // ordem em que os seleccionou, sempre em loop, até Parar. «🧹 Limpar trechos» volta à escala inteira.
+  let trechos = [], selecionando = false, primeiraSel = null;
+  function clicarNota(i) {
+    if (!selecionando) return;
+    if (primeiraSel === null) {
+      primeiraSel = i;
+      pintarTrechos();
+      estado("Agora toque na ÚLTIMA nota do trecho.");
+      return;
+    }
+    trechos.push({ a: primeiraSel, b: i });
+    primeiraSel = null;
+    const estava = aTocar && !pausado;
+    pintarTrechos();
+    estado(`Trecho ${trechos.length} marcado. Toque noutra nota para juntar outro trecho, ou em «▶ Tocar».`);
+    if (dedOpcao) desenharDedilhado();
+    if (estava) tocar();
+  }
+  function pintarTrechos() {
+    eventos.forEach((ev) => ev.el && ev.el.classList.remove("trecho", "trecho-ini"));
+    trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) eventos[i].el && eventos[i].el.classList.add("trecho"); });
+    if (primeiraSel !== null && eventos[primeiraSel].el) eventos[primeiraSel].el.classList.add("trecho-ini");
+    const n = $("#trechos-n"); if (n) n.textContent = trechos.length ? `${trechos.length} trecho(s) seleccionado(s)` : "";
+    $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", selecionando));
+  }
+  function alternarSelecao() {
+    selecionando = !selecionando; primeiraSel = null;
+    if (selecionando && aTocar && !pausado) pausar();
+    pintarTrechos();
+    estado(selecionando ? "Seleccionar trecho: toque na PRIMEIRA nota do trecho." : "Selecção terminada.");
+  }
+  function limparTrechos() {
+    const estava = aTocar && !pausado;
+    trechos = []; primeiraSel = null; selecionando = false;
+    pintarTrechos();
+    if (dedOpcao) desenharDedilhado();
+    estado("Trechos limpos — volta a tocar a escala inteira.");
+    if (estava) tocar(); else parar();
+  }
+
+  // ------------------------------------------------------------------ dedilhado (10/12, Bruno: 2 opções)
+  // O motor analisa o trecho (ou a escala inteira) e escolhe corda/posição/dedo por programação dinâmica:
+  //   Opção A — posições baixas, cordas soltas permitidas, poucas mudanças de posição (dedilhado «escolar»).
+  //   Opção B — sem cordas soltas, fica mais tempo na mesma corda, sobe de posição (estilo Flesch/Galamian).
+  const CORDAS_V = [{ n: "G", m: 55 }, { n: "D", m: 62 }, { n: "A", m: 69 }, { n: "E", m: 76 }];
+  const BASE_POS = [0, 1, 3, 5, 7, 8, 10, 12, 13, 15];     // meio-tom do 1.º dedo em cada posição (1.ª a 9.ª)
+  const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  let dedOpcao = 0;
+  function candidatos(ev) {
+    const out = [];
+    CORDAS_V.forEach((c, si) => {
+      if (ev.corda && ev.corda !== c.n) return;
+      const off = ev.midi - c.m;
+      if (off < 0 || off > 21) return;
+      if (off === 0) out.push({ s: si, f: 0, p: 0 });
+      for (let p = 1; p < BASE_POS.length; p++) {
+        for (let f = 1; f <= 4; f++) {
+          // 1.ª posição na corda Sol: Lá/Lá♭ = 1 · Si/Si♭ = 2 · Dó/Dó♯ = 3 · Ré = 4 (meio-tons 1–2, 3–4, 5–6, 7–8)
+          const lo = BASE_POS[p] + 2 * (f - 1);
+          if (off >= lo && off <= lo + 1) out.push({ s: si, f, p });
+        }
+      }
+    });
+    return out.length ? out : [{ s: 0, f: 0, p: 0, impossivel: true }];
+  }
+  function custo(c, op) {
+    if (op === 1) return c.f === 0 ? 0.4 : c.p * 0.9;
+    return c.f === 0 ? 6 : c.p * 0.15;
+  }
+  function transicao(a, b, mesmaNota, op) {
+    let k = 0;
+    if (a.f && b.f && a.p !== b.p) k += 3 + Math.abs(a.p - b.p) * (op === 1 ? 1 : 0.5);   // mudança de posição
+    k += Math.abs(a.s - b.s) * (op === 1 ? 0.6 : 2.5);                                    // cruzar cordas
+    if (!mesmaNota && a.f && a.f === b.f && a.s === b.s) k += 2.5;                         // mesmo dedo seguido
+    return k;
+  }
+  function dedilhar(seq, op) {
+    if (!seq.length) return [];
+    const C = seq.map(candidatos);
+    let melhor = C[0].map((c) => ({ v: custo(c, op), de: -1 }));
+    const hist = [melhor];
+    for (let i = 1; i < seq.length; i++) {
+      const mesma = seq[i].midi === seq[i - 1].midi;
+      melhor = C[i].map((c) => {
+        let v = Infinity, de = 0;
+        C[i - 1].forEach((a, j) => { const x = hist[i - 1][j].v + transicao(a, c, mesma, op); if (x < v) { v = x; de = j; } });
+        return { v: v + custo(c, op), de };
+      });
+      hist.push(melhor);
+    }
+    let j = hist[hist.length - 1].reduce((b, x, k, arr) => (x.v < arr[b].v ? k : b), 0);
+    const res = [];
+    for (let i = seq.length - 1; i >= 0; i--) { res[i] = C[i][j]; j = hist[i][j].de; }
+    return res;
+  }
+  function desenharDedilhado() {
+    const svg = $("#partitura svg");
+    if (!svg) return;
+    const velho = svg.querySelector("#dedilhado"); if (velho) velho.remove();
+    $$(".bt-ded").forEach((b) => b.classList.toggle("ativo", Number(b.dataset.op) === dedOpcao));
+    if (!dedOpcao) return;
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.id = "dedilhado";
+    const grupos = trechos.length
+      ? trechos.map((t) => eventos.slice(Math.min(t.a, t.b), Math.max(t.a, t.b) + 1))
+      : [eventos];
+    grupos.forEach((seq) => {
+      const res = dedilhar(seq, dedOpcao);
+      let posAnt = -1, cordaAnt = -1;
+      seq.forEach((ev, i) => {
+        const c = res[i];
+        if (!ev.el || !c) return;
+        let bb; try { bb = ev.el.getBBox(); } catch (e) { return; }
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", bb.x + bb.width / 2); t.setAttribute("y", bb.y - 4);
+        t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "13");
+        t.setAttribute("font-family", "Georgia, serif"); t.setAttribute("font-weight", "700");
+        t.setAttribute("fill", dedOpcao === 1 ? "#1b5e20" : "#0d47a1");
+        let txt = c.impossivel ? "?" : String(c.f);
+        if (c.f && c.p !== posAnt) txt += " " + ROMANO[c.p];                     // posição quando muda
+        if (c.s !== cordaAnt && (dedOpcao === 2 || c.f === 0)) txt += " " + ["Sol", "Ré", "Lá", "Mi"][c.s];
+        t.textContent = txt;
+        g.appendChild(t);
+        if (c.f) posAnt = c.p;
+        cordaAnt = c.s;
+      });
+    });
+    svg.appendChild(g);
+    estado(dedOpcao === 1 ? "Dedilhado — Opção A: posições baixas, cordas soltas, poucas mudanças (número = dedo, romano = posição)."
+                          : "Dedilhado — Opção B: sem cordas soltas, mais na mesma corda, sobe de posição (estilo Flesch/Galamian).");
+  }
+  function escolherDedilhado(op) { dedOpcao = dedOpcao === op ? 0 : op; desenharDedilhado(); if (!dedOpcao) estado("Dedilhado escondido."); }
 
   function mudou() {
     guardar();
@@ -492,9 +661,14 @@
 
   // ------------------------------------------------------------------ arranque
   function ligar() {
-    const alternar = () => (aTocar ? parar() : tocar());
+    const alternar = () => (!aTocar ? tocar() : pausado ? continuar() : pausar());
     $("#tocar").onclick = alternar;
     $("#tela-tocar").onclick = alternar;
+    $$(".bt-parar").forEach((b) => { b.onclick = parar; });
+    $$(".bt-inicio").forEach((b) => { b.onclick = () => tocar(); });
+    $$(".bt-sel").forEach((b) => { b.onclick = alternarSelecao; });
+    $$(".bt-limpar").forEach((b) => { b.onclick = limparTrechos; });
+    $$(".bt-ded").forEach((b) => { b.onclick = () => escolherDedilhado(Number(b.dataset.op)); });
     $("#tela-loop").onclick = () => { cfg.repetir = !cfg.repetir; mudou(); };
     $("#tela-sair").onclick = sairTela;
     $("#tela-abrir").onclick = telaInteira;
@@ -509,6 +683,7 @@
     $("#imprimir").onclick = () => window.print();
     document.addEventListener("keydown", (e) => {
       if (e.code === "Space" && !/INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); document.activeElement.blur(); alternar(); }
+      if (e.code === "Escape" && aTocar) parar();
       if (e.code === "Escape" && $("#palco").classList.contains("cheio")) sairTela();
     });
     estado("A carregar as gravações de violino…");
@@ -518,6 +693,10 @@
     desenharPartitura();
   }
 
-  window.HermesEscalas = { gerarNotas, armacao, oitavasPossiveis, relativaMenor, secoes, cfg };
+  window.HermesEscalas = { gerarNotas, armacao, oitavasPossiveis, relativaMenor, secoes, cfg,
+    tocar, pausar, continuar, parar, clicarNota, alternarSelecao, limparTrechos, escolherDedilhado, dedilhar,
+    estadoTeste: () => ({ aTocar, pausado, trechos: trechos.slice(), seq: sequencia().length, eventos: eventos.length,
+                          agendados: Tone.Transport._timeline ? Tone.Transport._timeline.length : null,
+                          transport: Tone.Transport.state, dedilhado: $$("#dedilhado text").map((t) => t.textContent) }) };
   document.addEventListener("DOMContentLoaded", ligar);
 })();

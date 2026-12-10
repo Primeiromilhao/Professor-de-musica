@@ -61,3 +61,10 @@ body { background: var(--fundo); color: var(--tinta); font: 14px/1.45 system-ui,
   .folha { box-shadow: none; height: auto; width: 100%; }
   @page { size: A4; margin: 8mm; }
 }
+
+/* 10/12: trechos seleccionados e dedilhado */
+#partitura .trecho, #partitura .trecho * { fill: #1565c0 !important; stroke: #1565c0 !important; }
+#partitura .trecho-ini, #partitura .trecho-ini * { fill: #ef6c00 !important; stroke: #ef6c00 !important; }
+#partitura .atual.trecho, #partitura .atual.trecho * { fill: var(--ativo) !important; stroke: var(--ativo) !important; }
+.chip.bt-sel.ativo { background: #1565c0; border-color: #1565c0; }
+@media print { #dedilhado { display: inline; } }

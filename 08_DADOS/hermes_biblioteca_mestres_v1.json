@@ -405,8 +405,8 @@
     "L1",
     "L2"
    ],
-   "localPdf": null,
-   "status": "SEM_PDF_LOCAL",
+   "localPdf": "methods/Sevcik_Op1_Book1.pdf",
+   "status": "PDF_LOCAL",
    "exercises": [
     {
      "lessonId": "OP1B1_01",

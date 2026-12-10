@@ -72,6 +72,7 @@
       '<button type="button" id="hsv-fing" class="hsv-primary">🎻 Fazer dedilhado</button>' +
       '<button type="button" id="hsv-dl">⬇ Baixar PDF</button></div></div>' +
       '<div id="hsv-selbar" class="hsv-selbar" hidden><span id="hsv-seltxt"></span>' +
+      '<div id="hsv-selacts" class="hsv-selacts"></div>' +
       '<button type="button" id="hsv-selclear">Limpar selecção</button></div>' +
       '<div id="hsv-fpanel" class="hsv-fpanel" hidden>' +
       '<label>O que anotar <select id="hsv-pages"><option value="">Página inteira (todas as páginas)</option>' +
@@ -160,7 +161,19 @@
       st.versions.original ? null : S.getScore(opts.storeKey, "original"),
       S.listVariants ? S.listVariants(opts.storeKey) : Promise.resolve([])
     ]) : Promise.resolve([null, []]);
+    // 10/12: partituras juntadas no tablet/telemóvel ficam no SERVIDOR (03_REPERTORIO/ESCOLA) e aparecem em todos
+    var mine = st;
+    pre = pre.then(function (r) {
+      if (st !== mine || st.versions.original || (r && r[0]) || !opts.storeKey) return r;
+      var id = idServidor(opts.storeKey);
+      return fetch("/api/biblioteca", { cache: "no-store" }).then(function (x) { return x.ok ? x.json() : {}; }).then(function (b) {
+        if ((b.ids || []).indexOf(id) >= 0) st.versions.original = { url: "03_REPERTORIO/ESCOLA/" + id + ".pdf", name: id + ".pdf", kind: "pdf" };
+        return r;
+      }).catch(function () { return r; });
+    });
     return pre.then(function (r) {
+      if (st !== mine) return;              // fechado (ou outra partitura aberta) enquanto carregava
+      r = r || [null, []];
       if (r[0]) st.versions.original = { blob: r[0].blob, name: r[0].meta.name, kind: r[0].meta.kind || "pdf", stored: true };
       (r[1] || []).forEach(function (rec) {
         if (!st.versions[rec.id]) addVersion(rec.id, { blob: rec.blob, name: rec.meta.name, info: rec.meta.info,
@@ -171,6 +184,8 @@
       return show(want && st.versions[want] ? want : (st.versions.original ? "original" : (first || "original")));
     });
   }
+
+  function idServidor(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60); }
 
   function close() {
     var el = $("#hv-viewer");
@@ -291,7 +306,7 @@
       c.style.width = Math.floor(vp.width / dpr) + "px";
       c.style.height = Math.floor(vp.height / dpr) + "px";
       c.setAttribute("aria-label", "Página " + i);
-      return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+      return pg.render({ canvasContext: c.getContext("2d"), viewport: vp, intent: "print" }).promise.then(function () {
         if (tok !== st.token) return;
         var old = wrap.querySelector("canvas");
         if (old) old.remove();
@@ -354,6 +369,20 @@
     $("#hsv-seltxt").textContent = st.selecting
       ? "Arraste sobre a partitura para marcar o trecho" + (n ? " — " + n + " marcado(s)." : ".") + " Pode marcar mais do que um."
       : n + " trecho(s) seleccionado(s). O motor analisa a música inteira e anota só o trecho.";
+    // 09/12 (Bruno: «seleciono o trecho e não acontece nada»): logo a seguir a marcar, as ACÇÕES do trecho.
+    var acts = $("#hsv-selacts");
+    if (acts) {
+      var h = "";
+      st.selection.forEach(function (s, i) {
+        h += '<button type="button" data-estudar="' + i + '">🎯 ' + (n > 1 ? "Estudar trecho " + (i + 1) : "Analisar e preparar estudo") + "</button>";
+      });
+      if (n) h += '<button type="button" class="hsv-sec" data-acao="ded">🎻 Dedilhado e arcadas</button>';
+      if (st.doc && st.view === "original") h += '<button type="button" class="hsv-sec" data-acao="pagina">🎵 Estudar a página ' + (st.cur || 1) + " inteira</button>";
+      acts.innerHTML = h;
+      acts.querySelectorAll("[data-estudar]").forEach(function (b) { b.onclick = function () { estudar(st.selection[+b.dataset.estudar]); }; });
+      acts.querySelectorAll("[data-acao=ded]").forEach(function (b) { b.onclick = dedilharSel; });
+      acts.querySelectorAll("[data-acao=pagina]").forEach(function (b) { b.onclick = function () { estudar({ pagina: st.cur || 1, x0: 0, x1: 1, y0: 0, y1: 1 }); }; });
+    }
     var opt = $("#hsv-pages option[value=sel]");
     opt.hidden = !n;
     opt.textContent = "Só o trecho seleccionado (" + n + ")";
@@ -421,7 +450,7 @@
     var body = $("#hsv-body");
     body.innerHTML = '<div class="hsv-empty"><h3>Primeiro, a partitura</h3>' +
       "<p>Carregue a partitura da música (PDF ou fotografia). Depois pode ver, seleccionar o trecho e pedir o dedilhado. " +
-      "Fica guardada só neste navegador; o original nunca é alterado.</p>" +
+      "Fica guardada no HERMES (aparece no tablet, no telemóvel e no PC); o original nunca é alterado.</p>" +
       (o.allowUpload !== false ? '<label class="hsv-upload"><input type="file" id="hsv-file" accept="application/pdf,.pdf,image/*">' +
         "<b>Carregar a partitura</b><span>PDF ou fotografia</span></label>" : "") +
       (o.external ? '<p class="hsv-ext">Fonte externa: <a href="' + esc(o.external.url) + '" target="_blank" rel="noopener">' +
@@ -437,6 +466,10 @@
     st.selection = [];
     if (st.opts.storeKey && window.HERMES_STORE) {
       window.HERMES_STORE.putScore(st.opts.storeKey, "original", file, { name: file.name, kind: kind }).catch(function () {});
+    }
+    if (st.opts.storeKey && kind === "pdf") {   // também no servidor: fica no tablet E no telemóvel
+      fetch("/api/biblioteca?id=" + encodeURIComponent(idServidor(st.opts.storeKey)), { method: "POST",
+        headers: { "Content-Type": "application/pdf" }, body: file }).catch(function () {});
     }
     show("original");
   }
@@ -543,5 +576,31 @@
       });
   }
 
-  window.HERMES_VIEWER = { open: open, close: close, isOpen: function () { return !!st; } };
+  // 09/12: estudo do trecho na mesma aba (análise, como estudar, áudio, vozes, nota pedal)
+  function estudar(sel) {
+    if (!st || !st.doc || !sel) return;
+    if (!window.HermesEstudo) { alert("O módulo de estudo não carregou."); return; }
+    setSelecting(false);
+    window.HermesEstudo.abrir({
+      doc: st.doc, sel: sel, titulo: st.opts.title, chave: st.opts.storeKey || st.opts.title,
+      dentro: $("#hv-viewer") || document.body,
+      onDedilhado: st.opts.allowFingering === false ? null : function () {
+        if (!st.selection.some(function (s) { return s === sel; }) && (sel.x1 - sel.x0) < 1) st.selection.push(sel);
+        dedilharSel();
+      },
+      onPlano: window.HERMES_PLANO ? function () {
+        if (!st.selection.length) st.selection.push(sel);
+        $("#hsv-ppanel").hidden = false; runPlan("trecho");
+      } : null
+    });
+  }
+
+  function dedilharSel() {
+    if (!st) return;
+    $("#hsv-fpanel").hidden = false;
+    if (st.selection.length) $("#hsv-pages").value = "sel";
+    runFingering();
+  }
+
+  window.HERMES_VIEWER = { open: open, close: close, isOpen: function () { return !!st; }, estudar: function (s) { estudar(s); } };
 })();

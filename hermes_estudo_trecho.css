@@ -1,0 +1,45 @@
+/* HERMES · Estudo do trecho (painel dentro do visualizador) + controlos de áudio */
+.he-painel{position:fixed;inset:0;z-index:20500;background:#f4f6f5;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#17211f}
+.he-cab{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;border-bottom:1px solid #d9e2df}
+.he-cab h3{margin:0;font-size:17px}.he-cab small{color:#5d6b67}
+.he-voltar{border:1px solid #cfd9d6;background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+.he-corpo{flex:1;overflow:auto;padding:14px 16px 40px;max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box}
+.he-img{margin:0 0 12px;background:#fff;border:1px solid #d9e2df;border-radius:10px;padding:8px;text-align:center}
+.he-img img{max-width:100%;height:auto}
+.he-carregar{padding:30px;color:#5d6b67}
+.he-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.he-acoes button{border:1px solid #176b61;color:#176b61;background:#fff;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+.he-audio{background:#fff;border:1px solid #d9e2df;border-radius:10px;padding:12px 14px}
+
+/* seleção no visualizador: ações logo a seguir a marcar */
+.hsv-selacts{display:flex;flex-wrap:wrap;gap:6px}
+.hsv-selacts button{border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer;border:1px solid #176b61;background:#176b61;color:#fff}
+.hsv-selacts button.hsv-sec{background:#fff;color:#176b61}
+
+/* controlos de áudio (partilhados com partituras.html) */
+.pt-audio .pt-primario,.he-audio .pt-primario{background:#176b61;color:#fff;border:1px solid #176b61;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.au-barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin:6px 0}
+.au-barra button{border:1px solid #cfd9d6;background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer}
+.au-barra input[type=number]{width:62px;padding:4px;border:1px solid #cfd9d6;border-radius:6px}
+.au-barra input[type=range]{width:130px}
+.au-barra select{padding:4px;border-radius:6px;border:1px solid #cfd9d6}
+.au-info{color:#5d6b67;font-size:13px}
+.au-notas{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.au-notas .comp{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;padding:2px 6px;border:1px solid #d9e2df;border-radius:8px;background:#f7faf9}
+.au-notas .comp b{color:#5d6b67;font-size:11px;margin-right:3px}
+.au-notas .na{padding:2px 6px;border-radius:5px;cursor:pointer;background:#fff;border:1px solid transparent}
+.au-notas .na.sel{border-color:#c47f17}
+.au-notas .na.toca{background:#176b61;color:#fff}
+.au-edit{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.au-edit button{font-size:12px;padding:5px 9px;border:1px solid #cfd9d6;background:#fff;border-radius:6px}
+.au-espera{color:#5d6b67;display:block;padding:10px 0}
+.au-analise h4{margin:4px 0 6px;font-size:15px}
+.au-analise dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
+.au-analise dt{color:#5d6b67}.au-analise dd{margin:0}
+.au-analise ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5}
+.au-analise li{margin-bottom:5px}
+.au-aviso{background:#fff3cd;border:1px solid #f0d58a;border-radius:8px;padding:6px 10px;font-size:13px}
+.pt-audio .selo,.he-audio .selo{padding:8px 10px;border-radius:8px;font-size:14px;margin:6px 0}
+.pt-audio .selo.erro,.he-audio .selo.erro{background:#fde8e8;border:1px solid #f3b4b4}
+.pt-audio .selo.aviso,.he-audio .selo.aviso{background:#fff3cd;border:1px solid #f0d58a}
+@media (max-width:640px){.au-barra input[type=range]{width:100px}.he-corpo{padding:10px}}

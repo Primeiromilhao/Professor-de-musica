@@ -299,15 +299,27 @@ async function desenharPaginas(){
   }
   desenharRets();
 }
+// 10/12: no tablet, se o ecrã for para segundo plano a meio do desenho, a página ficava em branco para sempre
+// (já marcada como «feita»). Agora: limite de tempo; se falhar, desmarca e volta a tentar quando o ecrã regressar.
 async function renderPag(div){
-  const pg=await doc.getPage(+div.dataset.p);const vp=pg.getViewport({scale:zoom});
-  const cv=document.createElement("canvas");cv.width=vp.width*devicePixelRatio;cv.height=vp.height*devicePixelRatio;cv.style.width=vp.width+"px";cv.style.height=vp.height+"px";
-  div.prepend(cv);await pg.render({canvasContext:cv.getContext("2d"),viewport:pg.getViewport({scale:zoom*devicePixelRatio})}).promise;
+  const limite=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error("lento")),ms))]);
+  try{
+    const pg=await limite(doc.getPage(+div.dataset.p),15000);const vp=pg.getViewport({scale:zoom});
+    const cv=document.createElement("canvas");cv.width=vp.width*devicePixelRatio;cv.height=vp.height*devicePixelRatio;cv.style.width=vp.width+"px";cv.style.height=vp.height+"px";
+    div.querySelectorAll("canvas").forEach(c=>c.remove());div.prepend(cv);
+    await limite(pg.render({canvasContext:cv.getContext("2d"),viewport:pg.getViewport({scale:zoom*devicePixelRatio}),intent:"print"}).promise,30000);
+    div.dataset.ok=1;
+  }catch(e){delete div.dataset.feito;console.warn("Hermes: página "+div.dataset.p+" por desenhar —",e&&e.message);}
 }
+function redesenharEmFalta(){
+  document.querySelectorAll(".pt-pag").forEach(d=>{if(d.dataset.feito&&!d.dataset.ok){delete d.dataset.feito;}
+    if(!d.dataset.feito&&obsPag){obsPag.unobserve(d);obsPag.observe(d);}});
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(redesenharEmFalta,300);});
 function ligarSelecao(div){
   let ini=null,el=null;
-  div.addEventListener("pointerdown",e=>{if(e.target.closest(".pt-ret"))return;const r=div.getBoundingClientRect();ini={x:e.clientX-r.left,y:e.clientY-r.top};
-    el=document.createElement("div");el.className="pt-ret";div.appendChild(el);div.setPointerCapture(e.pointerId);});
+  div.addEventListener("pointerdown",e=>{if(e.target.closest(".pt-ret"))return;if(e.pointerType!=="mouse"&&!document.body.classList.contains("pt-marcar"))return;e.preventDefault();const r=div.getBoundingClientRect();ini={x:e.clientX-r.left,y:e.clientY-r.top};
+    el=document.createElement("div");el.className="pt-ret";div.appendChild(el);try{div.setPointerCapture(e.pointerId);}catch(_){} });
   div.addEventListener("pointermove",e=>{if(!ini)return;const r=div.getBoundingClientRect();const x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top));
     Object.assign(el.style,{left:Math.min(x,ini.x)+"px",top:Math.min(y,ini.y)+"px",width:Math.abs(x-ini.x)+"px",height:Math.abs(y-ini.y)+"px"});});
   div.addEventListener("pointerup",()=>{if(!ini)return;const r=div.getBoundingClientRect();const w=parseFloat(el.style.width||0),h=parseFloat(el.style.height||0);
@@ -328,7 +340,7 @@ $("#pt-usar").onclick=async()=>{
   const btn=$("#pt-usar");btn.disabled=true;btn.textContent="A recortar…";
   const ord=rets.slice().sort((a,b)=>a.p-b.p||a.y-b.y);const trechos=[];
   for(const t of ord){const pg=await doc.getPage(t.p);const vp=pg.getViewport({scale:300/72});const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
-    await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+    await pg.render({canvasContext:cv.getContext("2d"),viewport:vp,intent:"print"}).promise;
     const c2=document.createElement("canvas");c2.width=Math.round(t.w*vp.width);c2.height=Math.round(t.h*vp.height);
     c2.getContext("2d").drawImage(cv,t.x*vp.width,t.y*vp.height,c2.width,c2.height,0,0,c2.width,c2.height);
     trechos.push({img:c2.toDataURL("image/jpeg",0.9),pagina:t.p,tecnicas:[],tom:"",bpm:"",nota:""});}
@@ -399,11 +411,15 @@ function mostrarTrechos(){
   $("#pt-plano-titulo").textContent="Plano de estudo · "+plano.obra;
   const tons=["","C","G","D","A","E","B","F#","Db","Ab","Eb","Bb","F","Am","Em","Bm","F#m","C#m","Gm","Dm","Cm","Fm","Bbm","Ebm"];
   $("#pt-trechos").innerHTML='<div class="linha">Nível do aluno: <select id="pt-nivel">'+Object.keys(NIVEIS).map(n=>'<option value="'+n+'"'+(plano.nivel===n?" selected":"")+">"+({base:"Base",intermedio:"Intermédio",avancado:"Avançado",solista:"Solista"}[n])+"</option>").join("")+"</select></div>"+
-    plano.trechos.map((t,i)=>'<div class="pt-trecho" data-i="'+i+'"><div><h4>Trecho '+(i+1)+' <small>· página '+t.pagina+'</small></h4><img src="'+t.img+'" alt="Trecho '+(i+1)+'"><div class="pt-audio" data-i="'+i+'"></div></div><div>'+
+    plano.trechos.map((t,i)=>'<div class="pt-trecho" data-i="'+i+'"><div><h4>Trecho '+(i+1)+' <small>· página '+t.pagina+'</small></h4><img src="'+t.img+'" alt="Trecho '+(i+1)+'"><div class="pt-audio" data-analise="1" data-i="'+i+'"></div></div><div>'+
       '<b>O que este trecho pede?</b><div class="pt-tec">'+TECNICAS.map(x=>'<label><input type="checkbox" value="'+x.k+'"'+(t.tecnicas.includes(x.k)?" checked":"")+"> "+x.n+"</label>").join("")+"</div>"+
       '<div class="linha">Tonalidade <select data-campo="tom">'+tons.map(x=>'<option'+(t.tom===x?" selected":"")+">"+x+"</option>").join("")+'</select> Andamento final (BPM) <input type="number" data-campo="bpm" min="30" max="240" value="'+esc(t.bpm)+'" style="width:70px"></div>'+
       '<div class="linha"><input type="text" data-campo="nota" placeholder="Nota (ex.: compassos 12–20, mudança 1.ª→5.ª)" value="'+esc(t.nota)+'" style="flex:1"></div></div></div>').join("");
-  if(window.HermesTrechoAudio){HermesTrechoAudio.parar();document.querySelectorAll(".pt-audio").forEach(box=>HermesTrechoAudio.montar(box,plano.trechos[+box.dataset.i],()=>guardar(plano)));}
+  if(window.HermesTrechoAudio){HermesTrechoAudio.parar();const caixas=[...document.querySelectorAll(".pt-audio")];
+    caixas.forEach(box=>HermesTrechoAudio.montar(box,plano.trechos[+box.dataset.i],()=>guardar(plano)));
+    // 10/12 (Bruno: «seleciono o trecho e já me dá a análise»): lê as notas sozinho, um trecho de cada vez
+    caixas.filter(box=>{const t=plano.trechos[+box.dataset.i];return t&&!(t.notas&&t.notas.length);})
+      .reduce((fila,box)=>fila.then(()=>document.body.contains(box)?HermesTrechoAudio.lerNotas(box):null).catch(()=>null),Promise.resolve());}
   listarGuardados();
 }
 $("#pt-trechos").addEventListener("change",e=>{if(!plano||e.target.closest(".pt-audio"))return;
@@ -475,3 +491,8 @@ document.querySelectorAll(".pt-passos button").forEach(b=>b.onclick=()=>irPara(b
 const q0=new URLSearchParams(location.search).get("q");if(q0){$("#pt-q").value=q0;pesquisar(q0);}
 window.HermesPartituras={getPlano:()=>plano,guardar,abrirPDF,acharCompositor,traduzir,fonetico,lerFicheiros,classificar};
 })();
+
+/* 09/12 (tablet): «✂ Marcar trecho» liga o modo de marcar — o dedo desenha o trecho em vez de deslizar a página */
+(function(){const b=document.getElementById("pt-marcar");if(!b)return;
+  b.addEventListener("click",()=>{const on=!document.body.classList.contains("pt-marcar");document.body.classList.toggle("pt-marcar",on);
+    b.setAttribute("aria-pressed",on);b.textContent=on?"✓ A marcar — arraste sobre a pauta (toque aqui para parar)":"✂ Marcar trecho";});})();

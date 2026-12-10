@@ -1,0 +1,336 @@
+/* HERMES · Escola Paganini — plano de evolução por níveis (10/12/2026).
+   Regra da escola (pedido do Bruno): 1.º o aquecimento Paganini; ao lado, os métodos base (escalas, dedos,
+   mudanças, arco, cordas duplas) que preparam esse Paganini; para subir de nível faz-se uma PROVA: grava-se o
+   trecho, o HERMES ouve e diz se passa, se está quase ou se ainda não. Depois de Paganini, Wieniawski.
+   Cada item abre a partitura no HERMES (visualizador); aí selecciona-se o trecho → «Analisar e preparar estudo».
+   Ordem dos caprichos: não há ordem oficial (o próprio Paganini não os ordenou por dificuldade). Níveis 1–2 seguem
+   o que R. Barton Pine e J. Fischer apontam como mais acessíveis (13, 14, 16, 20); o resto é proposta do HERMES,
+   ajustável pelo professor. */
+(function () {
+  "use strict";
+
+  var LOCAL = {   // PDFs que já estão no HERMES
+    op1l1: "methods/Sevcik_Op1_Book1.pdf", op1l2: "methods/Sevcik_Op1_Book2.pdf", op1l3: "methods/Sevcik_Op1_Book3.pdf",
+    op1l4: "methods/Sevcik_Op1_Book4.pdf", op2p1: "methods/Sevcik_Op2_Part1.pdf", op2p2: "methods/Sevcik_Op2_Part2.pdf",
+    wohl: "methods/Wohlfahrt_Op45_Book1.pdf", arco: "methods/hermes/sevcik/HERMES_Sevcik_Arco_Base.pdf",
+    tercas: "methods/hermes/sevcik/HERMES_Sevcik_Duplas_Tercas.pdf", sextas: "methods/hermes/sevcik/HERMES_Sevcik_Duplas_Sextas.pdf",
+    oitavas: "methods/hermes/sevcik/HERMES_Sevcik_Duplas_Oitavas.pdf", decimas: "methods/hermes/sevcik/HERMES_Sevcik_Duplas_Decimas.pdf",
+    quartas: "methods/hermes/sevcik/HERMES_Sevcik_Duplas_Quartas.pdf"
+  };
+  // Partituras que o aluno junta (IMSLP pede verificação humana: descarrega-se uma vez e guarda-se no HERMES)
+  var OBRAS = {
+    paganini_op1: { nome: "Paganini — 24 Caprichos Op. 1 (volume completo)", onde: "https://imslp.org/wiki/24_Caprices_for_Solo_Violin,_Op.1_(Paganini,_Niccol%C3%B2)" },
+    kreutzer_42: { nome: "Kreutzer — 42 Estudos", onde: "https://imslp.org/wiki/42_%C3%89tudes_ou_caprices_(Kreutzer,_Rodolphe)" },
+    rode_24: { nome: "Rode — 24 Caprichos", onde: "https://imslp.org/wiki/24_Caprices_for_Violin_(Rode,_Pierre)" },
+    dont_35: { nome: "Dont — 24 Estudos e Caprichos Op. 35", onde: "https://imslp.org/wiki/24_%C3%89tudes_et_caprices,_Op.35_(Dont,_Jakob)" },
+    schradieck_1: { nome: "Schradieck — Escola de Técnica, Livro 1", onde: "https://imslp.org/wiki/The_School_of_Violin_Technics_(Schradieck,_Henry)" },
+    flesch_escalas: { nome: "Flesch — Sistema de Escalas (ou Galamian)", onde: "" },
+    sevcik_op8: { nome: "Ševčík Op. 8 — Mudanças de posição", onde: "https://imslp.org/wiki/Changes_of_Position_and_Preparatory_Scale_Studies,_Op.8_(%C5%A0ev%C4%8D%C3%ADk,_Otakar)" },
+    sevcik_op9: { nome: "Ševčík Op. 9 — Cordas duplas", onde: "https://imslp.org/wiki/Preparatory_Studies_in_Double-Stopping,_Op.9_(%C5%A0ev%C4%8D%C3%ADk,_Otakar)" },
+    wieniawski_10: { nome: "Wieniawski — L'École moderne Op. 10", onde: "https://imslp.org/wiki/L'%C3%89cole_moderne,_Op.10_(Wieniawski,_Henryk)" },
+    wieniawski_22: { nome: "Wieniawski — Concerto n.º 2 Op. 22", onde: "https://imslp.org/wiki/Violin_Concerto_No.2,_Op.22_(Wieniawski,_Henryk)" }
+  };
+  function cap(n, foco, como) {
+    return { id: "c" + n, tipo: "peca", titulo: "Paganini — Capricho n.º " + n, obra: ["paganini_c" + (n < 10 ? "0" : "") + n, "paganini_op1"],
+      capricho: n, foco: foco, como: como };
+  }
+  var AQ_BASE = [
+    { id: "esc", tipo: "aquecimento", min: 8, titulo: "Escala de 3 oitavas + arpejos (tonalidade da peça do nível)", escalas: true, obra: ["flesch_escalas"],
+      como: "Lenta, com nota pedal; depois 2, 3 e 4 notas por arco. Afinar cada nota com a corda solta." },
+    { id: "s11", tipo: "aquecimento", min: 6, titulo: "Ševčík Op. 1, Livro 1 — independência dos dedos", local: "op1l1",
+      como: "Dedos que não tocam ficam pousados. Sem tensão no polegar. ♩=60, depois subir 4 bpm." },
+    { id: "s13", tipo: "aquecimento", min: 6, titulo: "Ševčík Op. 1, Livro 3 — mudanças de posição", local: "op1l3",
+      como: "Ouvir a nota de chegada antes de mudar; deslizar no dedo antigo; o polegar acompanha a mão." },
+    { id: "s21", tipo: "aquecimento", min: 8, titulo: "Ševčík Op. 2, Parte 1 — arcadas (détaché, martelé, staccato)", local: "op2p1",
+      como: "Uma variante por dia, sempre na mesma nota de partida; som limpo antes de velocidade." }
+  ];
+  var NIVEIS = [
+    { id: "N0", nome: "Fundação para Paganini", objetivo: "Mão esquerda segura em todas as posições, golpes de arco básicos e escalas de 3 oitavas afinadas.",
+      aquecimentoPaganini: "c16",
+      aquecimento: AQ_BASE.concat([{ id: "schr", tipo: "aquecimento", min: 6, titulo: "Schradieck, Livro 1 — agilidade", obra: ["schradieck_1"],
+        como: "Muito lento e legato; dedos a cair com peso, levantar rápido." }]),
+      metodos: [
+        { id: "wohl", tipo: "metodo", titulo: "Wohlfahrt Op. 45 — estudos de base", local: "wohl", como: "Um estudo por semana; ler, dedilhar e gravar." },
+        { id: "k2", tipo: "metodo", titulo: "Kreutzer — Estudo n.º 2 (variantes de arco)", obra: ["kreutzer_42"], como: "Détaché no meio do arco; depois martelé e staccato, como as variantes do Ševčík Op. 2." },
+        { id: "arco", tipo: "metodo", titulo: "Ševčík — Arco base (HERMES)", local: "arco", como: "Distribuição do arco e ponto de contacto; espelho para ver o arco paralelo." }
+      ],
+      pecas: [], prova: [{ ref: "k2", titulo: "Kreutzer n.º 2 — primeira página", criterio: "detache" }] },
+    { id: "N1", nome: "Primeiros Caprichos", objetivo: "Tocar os Caprichos 16 e 20 limpos e afinados (os mais acessíveis segundo Barton Pine e J. Fischer).",
+      aquecimentoPaganini: "c16",
+      aquecimento: AQ_BASE,
+      metodos: [
+        { id: "op1l4", tipo: "metodo", titulo: "Ševčík Op. 1, Livro 4 — cordas duplas (para o Capricho 20)", local: "op1l4", como: "Primeiro cada voz sozinha, depois juntas; afinar a 6.ª/3.ª com o bordão de ré." },
+        { id: "op2p1b", tipo: "metodo", titulo: "Ševčík Op. 2, Parte 1 — détaché rápido (para o Capricho 16)", local: "op2p1", como: "Arco curto no meio; mudança de corda com o pulso, não com o braço." }
+      ],
+      pecas: [cap(16, "détaché rápido, cruzamento de cordas, sol menor", "Por frases de 2 compassos; ritmos (pontuado e ao contrário); subir o metrónomo 4 bpm por dia."),
+        cap(20, "melodia sobre bordão de ré (cordas duplas), depois secção rápida", "Ouvir a voz de cima sozinha; depois com o bordão; afinação pela ressonância da corda ré.")],
+      prova: [{ ref: "c16", titulo: "Capricho 16 — primeira página" }, { ref: "c20", titulo: "Capricho 20 — 1.ª secção" }] },
+    { id: "N2", nome: "Cordas duplas e acordes", objetivo: "Terças cromáticas (Capricho 13) e acordes de 3–4 notas (Capricho 14).",
+      aquecimentoPaganini: "c20", aquecimento: AQ_BASE,
+      metodos: [
+        { id: "tercas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: terças (HERMES)", local: "tercas", como: "Dedo de baixo pousado como guia; afinar a terça e só depois andar." },
+        { id: "sextas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: sextas (HERMES)", local: "sextas", como: "Mão em bloco; ouvir a voz de baixo." },
+        { id: "op9", tipo: "metodo", titulo: "Ševčík Op. 9 — cordas duplas preparatórias", obra: ["sevcik_op9"], como: "Um exercício por dia, lento, sem vibrato." }
+      ],
+      pecas: [cap(13, "terças cromáticas descendentes («riso do diabo»)", "Terças de duas em duas, com paragem; depois deslizar mantendo a forma da mão."),
+        cap(14, "acordes de 3 e 4 notas, marcha", "Acorde quebrado 2+2, chegar com o arco já na corda; pulso e mão rodam com o acorde.")],
+      prova: [{ ref: "c13", titulo: "Capricho 13 — primeira página" }, { ref: "c14", titulo: "Capricho 14 — primeira página" }] },
+    { id: "N3", nome: "Arpejos, oitavas e ricochete", objetivo: "Ricochete em arpejo (1), oitavas (3), cordas duplas de «caça» (9).",
+      aquecimentoPaganini: "c13", aquecimento: AQ_BASE,
+      metodos: [
+        { id: "oitavas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: oitavas (HERMES)", local: "oitavas", como: "1.º e 4.º dedos em bloco; afinar pela nota de baixo." },
+        { id: "op2p2", tipo: "metodo", titulo: "Ševčík Op. 2, Parte 2 — arcadas avançadas (ricochete)", local: "op2p2", como: "Deixar o arco saltar sozinho; controlar a altura do salto com o peso do braço." },
+        { id: "dont", tipo: "metodo", titulo: "Dont Op. 35 — estudos preparatórios", obra: ["dont_35"], como: "O estudo que treina a técnica do capricho do nível." },
+        { id: "rode", tipo: "metodo", titulo: "Rode — 24 Caprichos", obra: ["rode_24"], como: "Um por quinzena: afinação e som em posições altas." }
+      ],
+      pecas: [cap(1, "arpejos em ricochete pelas 4 cordas", "Primeiro os acordes parados; depois arpejo legato; por fim o ricochete."),
+        cap(3, "oitavas (início e fim)", "Oitavas lentas com bordão; mudanças com o 1.º dedo a guiar."),
+        cap(9, "«A caça»: cordas duplas que imitam flauta e trompa", "Cada voz sozinha; depois juntas, com a voz de cima a cantar.")],
+      prova: [{ ref: "c1", titulo: "Capricho 1 — primeira página" }, { ref: "c9", titulo: "Capricho 9 — primeira página" }] },
+    { id: "N4", nome: "Velocidade e virtuosismo", objetivo: "Escalas e arpejos rápidos (5), oitavas e corridas (17), variações (24), saltos (2), 23.",
+      aquecimentoPaganini: "c1", aquecimento: AQ_BASE,
+      metodos: [
+        { id: "decimas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: décimas (HERMES)", local: "decimas", como: "Extensão a partir do 1.º dedo; não puxar a mão para trás." },
+        { id: "op8", tipo: "metodo", titulo: "Ševčík Op. 8 — mudanças de posição", obra: ["sevcik_op8"], como: "Mudanças rápidas e limpas, sem glissando audível." }
+      ],
+      pecas: [cap(5, "arpejos e escalas rápidas; secção central em spiccato/ricochete", "Por blocos de 8 notas, com paragem; depois juntar."),
+        cap(17, "corridas rápidas; oitavas na secção central", "Escalas cromáticas lentas com o mesmo dedilhado."),
+        cap(24, "tema e variações: pizzicato de mão esquerda, oitavas, décimas, ricochete", "Uma variação por semana; tema sempre como aquecimento."),
+        cap(2, "saltos de corda e legato largo", "Saltos lentos com o arco a preparar a corda."), cap(23, "oitavas e secção rápida", "Oitavas lentas e depois a secção em blocos.")],
+      prova: [{ ref: "c5", titulo: "Capricho 5 — primeira página" }, { ref: "c17", titulo: "Capricho 17 — primeira página" }, { ref: "c24", titulo: "Capricho 24 — tema e 3 variações" }] },
+    { id: "N5", nome: "Caprichos de concerto", objetivo: "Os restantes caprichos (4, 6, 7, 8, 10, 11, 12, 15, 18, 19, 21, 22) em rotação.",
+      aquecimentoPaganini: "c24", aquecimento: AQ_BASE,
+      metodos: [{ id: "quartas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: quartas (HERMES)", local: "quartas", como: "Quartas são as mais difíceis de afinar: dedo plano sobre as duas cordas." }],
+      pecas: [4, 6, 7, 8, 10, 11, 12, 15, 18, 19, 21, 22].map(function (n) { return cap(n, "conforme o capricho (ver análise do trecho)", "Seleccionar o trecho difícil → «Analisar e preparar estudo»."); }),
+      prova: [{ ref: "c6", titulo: "Capricho 6 — primeira página" }, { ref: "c18", titulo: "Capricho 18 — primeira página" }] },
+    { id: "N6", nome: "Wieniawski", objetivo: "Depois de Paganini aprovado: L'École moderne e o Concerto n.º 2, com Paganini como aquecimento diário.",
+      aquecimentoPaganini: "c24", aquecimento: AQ_BASE,
+      metodos: [{ id: "w10", tipo: "metodo", titulo: "Wieniawski — L'École moderne Op. 10", obra: ["wieniawski_10"], como: "O n.º 1 prepara o golpe de arco de vários caprichos." }],
+      pecas: [{ id: "w22", tipo: "peca", titulo: "Wieniawski — Concerto n.º 2 Op. 22", obra: ["wieniawski_22"], foco: "repertório de concerto", como: "1.º andamento por secções; cada passagem difícil vira trecho de estudo." }],
+      prova: [{ ref: "w22", titulo: "Concerto n.º 2 — exposição" }] }
+  ];
+  var FONTES = [
+    ["Wikipedia — 24 Caprichos (sem ordem de dificuldade)", "https://en.wikipedia.org/wiki/24_Caprices_for_Solo_Violin_(Paganini)"],
+    ["Violinist.com — entrevista a Rachel Barton Pine (13, 14, 16, 20 entre os mais acessíveis)", "https://www.violinist.com/blog/laurie/201010/11702"],
+    ["Violinist.com — Julia Fischer sobre os caprichos", "https://www.violinist.com/blog/laurie/20176/21223"]
+  ];
+  var CRIT = { aprovado: 85, quase: 70, maxErradas: 5 };   // % de notas afinadas; % máx. de notas erradas
+
+  // ---------- progresso (servidor: o mesmo no tablet e no telemóvel; cópia local se não houver servidor) ----------
+  var KEY = "hermes:escola:v1", P = null, BIB = {};
+  function vazio() { return { nivel: "N0", aquecimento: {}, provas: [], aprovados: {}, paginas: {} }; }
+  function carregar() {
+    try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { P = null; }
+    P = Object.assign(vazio(), P || {});
+    return Promise.all([
+      fetch("/api/progresso", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (s) { if (s && s.atualizado && (!P.atualizado || s.atualizado > P.atualizado)) P = Object.assign(vazio(), s); }).catch(function () {}),
+      fetch("/api/biblioteca", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (b) { BIB = {}; (b.ids || []).forEach(function (i) { BIB[i] = true; }); }).catch(function () {})
+    ]);
+  }
+  function guardar() {
+    P.atualizado = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    fetch("/api/progresso", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(P) }).catch(function () {});
+  }
+  function hoje() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function nivel(id) { return NIVEIS.filter(function (n) { return n.id === id; })[0] || NIVEIS[0]; }
+  function itemPorId(id) {
+    for (var i = 0; i < NIVEIS.length; i++) {
+      var n = NIVEIS[i], todos = n.aquecimento.concat(n.metodos, n.pecas);
+      for (var j = 0; j < todos.length; j++) if (todos[j].id === id) return todos[j];
+    }
+    var m = /^c(\d+)$/.exec(id); return m ? cap(+m[1], "", "") : null;
+  }
+  // onde está a partitura deste item: {url, pagina} ou {falta: obraId}
+  function fonte(it) {
+    if (it.local) return { url: LOCAL[it.local], pagina: 1 };
+    var obras = it.obra || [];
+    for (var i = 0; i < obras.length; i++) {
+      if (BIB[obras[i]]) {
+        var pg = (P.paginas[obras[i]] || {})[it.ref || it.id];
+        var precisaPagina = obras[i] === "paganini_op1" && !pg;
+        return { url: "03_REPERTORIO/ESCOLA/" + obras[i] + ".pdf", pagina: pg || 1, obra: obras[i], precisaPagina: precisaPagina };
+      }
+    }
+    return { falta: obras[obras.length - 1] || null };
+  }
+
+  // ---------- interface ----------
+  var el = null, sel = null;
+  function abrir(nv, secao) {
+    carregar().then(function () {
+      if (!el) {
+        el = document.createElement("div"); el.id = "hes"; el.className = "hes-overlay";
+        document.body.appendChild(el);
+        el.addEventListener("click", clique);
+        el.addEventListener("change", mudanca);
+      }
+      el.hidden = false;
+      sel = nv || sel || P.nivel;
+      desenhar();
+      if (secao === "prova") { var pv = el.querySelector(".hes-prova"); if (pv) pv.scrollIntoView({ block: "start" }); }
+    });
+  }
+  function fechar() { if (el) el.hidden = true; }
+
+  function estadoNivel(n) {
+    var prov = n.prova || [];
+    var ok = prov.filter(function (p) { return P.aprovados[p.ref]; }).length;
+    return { ok: ok, total: prov.length, aprovado: prov.length > 0 && ok === prov.length };
+  }
+  function desbloqueado(n) {
+    var i = NIVEIS.indexOf(n);
+    return i === 0 || estadoNivel(NIVEIS[i - 1]).aprovado || NIVEIS.indexOf(nivel(P.nivel)) >= i;
+  }
+
+  function desenhar() {
+    var n = nivel(sel), en = estadoNivel(n), atual = nivel(P.nivel);
+    var feitos = P.aquecimento[hoje()] || [];
+    var h = '<div class="hes-painel"><header class="hes-cab"><div><small>HERMES · ESCOLA PAGANINI</small>' +
+      '<h2>Plano de evolução</h2><p>O seu nível: <b>' + esc(atual.id + " · " + atual.nome) + '</b>. Regra da escola: 1.º aquecimento Paganini, ' +
+      'com os métodos base ao lado; para subir de nível, faz a prova e o HERMES ouve.</p></div>' +
+      '<button type="button" class="hes-fechar" data-a="fechar">Fechar</button></header>' +
+      '<nav class="hes-niveis">' + NIVEIS.map(function (x) {
+        var e = estadoNivel(x), lock = !desbloqueado(x);
+        return '<button type="button" data-a="nivel" data-n="' + x.id + '" class="' + (x.id === sel ? "ativo " : "") + (e.aprovado ? "feito " : "") + (lock ? "fechado" : "") + '">' +
+          '<b>' + x.id.replace("N", "Nível ") + (e.aprovado ? " ✓" : lock ? " 🔒" : "") + '</b><span>' + esc(x.nome) + '</span></button>';
+      }).join("") + '</nav>' +
+      '<section class="hes-corpo">' +
+      '<div class="hes-objetivo"><h3>' + esc(n.id.replace("N", "Nível ") + " — " + n.nome) + '</h3><p>' + esc(n.objetivo) + '</p>' +
+      (desbloqueado(n) ? "" : '<p class="hes-aviso">🔒 Este nível abre quando passar a prova do nível anterior. Pode ver o conteúdo e já ir estudando.</p>') +
+      '<div class="hes-barra"><span style="width:' + Math.round(100 * en.ok / Math.max(1, en.total)) + '%"></span></div>' +
+      '<small>Prova: ' + en.ok + ' de ' + en.total + ' peças aprovadas</small></div>';
+
+    // 1 · aquecimento
+    var aq = (n.aquecimentoPaganini ? [Object.assign({}, itemPorId(n.aquecimentoPaganini), { id: "aqp_" + n.aquecimentoPaganini, tipo: "aquecimento", min: 10,
+      titulo: "Aquecimento Paganini — " + itemPorId(n.aquecimentoPaganini).titulo.replace("Paganini — ", ""),
+      como: "Lento (metade do andamento), com afinação perfeita; é o aquecimento, não o estudo do dia.", ref: n.aquecimentoPaganini })] : []).concat(n.aquecimento);
+    var minutos = aq.reduce(function (s, x) { return s + (x.min || 0); }, 0);
+    var feitosN = aq.filter(function (x) { return feitos.indexOf(x.id) >= 0; }).length;
+    h += '<div class="hes-bloco"><h4>1 · Aquecimento de hoje <small>(' + minutos + ' min · ' + feitosN + '/' + aq.length + ' feito' + (feitosN === aq.length ? " — parabéns!" : "") + ')</small></h4>' +
+      '<p class="hes-nota">Pela ordem. Toque em «Abrir partitura»; para estudar um pedaço, «✂ Seleccionar trecho» → «🎯 Analisar e preparar estudo».</p>' +
+      aq.map(function (it, i) { return cartao(it, i + 1, feitos.indexOf(it.id) >= 0); }).join("") + '</div>';
+    // 2 · métodos
+    h += '<div class="hes-bloco"><h4>2 · Métodos base deste nível</h4>' + n.metodos.map(function (it) { return cartao(it); }).join("") + '</div>';
+    // 3 · peças
+    if (n.pecas.length) h += '<div class="hes-bloco"><h4>3 · Peças do nível</h4>' + n.pecas.map(function (it) { return cartao(it); }).join("") + '</div>';
+    // 4 · prova
+    h += '<div class="hes-bloco hes-prova"><h4>4 · Prova para passar de nível</h4>' +
+      '<p class="hes-nota">Como funciona: abra a peça → «✂ Seleccionar trecho» (o trecho da prova) → «🎯 Analisar e preparar estudo» → ' +
+      'em baixo, «🎙 Gravar para a prova». O HERMES ouve: <b>aprovado</b> com ≥' + CRIT.aprovado + '% das notas afinadas e ≤' + CRIT.maxErradas +
+      '% de notas erradas; <b>quase</b> a partir de ' + CRIT.quase + '%. Em cordas duplas só a voz de cima é avaliada (por agora).</p>' +
+      '<p class="hes-nota">Ainda não sabe em que nível começar? <button type="button" class="hes-btn sec" data-a="nivelamento">🎙 Prova de nivelamento inicial</button></p>' +
+      n.prova.map(function (p) {
+        var it = itemPorId(p.ref) || { id: p.ref, titulo: p.titulo }, ts = P.provas.filter(function (x) { return x.ref === p.ref; });
+        var ult = ts[ts.length - 1];
+        return '<div class="hes-cartao ' + (P.aprovados[p.ref] ? "ok" : "") + '"><div class="hes-tit"><b>' + esc(p.titulo) + '</b>' +
+          (P.aprovados[p.ref] ? '<span class="hes-selo ok">✓ Aprovado em ' + esc(P.aprovados[p.ref]) + '</span>'
+            : ult ? '<span class="hes-selo ' + (ult.resultado === "quase" ? "quase" : "nao") + '">Última: ' + ult.pct + '% — ' + (ult.resultado === "quase" ? "quase" : "ainda não") + '</span>' : '<span class="hes-selo">Por fazer</span>') +
+          '</div><div class="hes-botoes">' + botaoAbrir(it, "prova", p) + '</div></div>';
+      }).join("") + '</div>';
+    // 5 · evolução
+    h += evolucao() + '<div class="hes-bloco hes-fontes"><h4>Fontes da ordem dos caprichos</h4><ul>' +
+      FONTES.map(function (f) { return '<li><a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a></li>'; }).join("") +
+      '</ul><p class="hes-nota">Não existe ordem oficial; os níveis 3–5 são proposta do HERMES e o professor pode mudar.</p></div>';
+    h += '</section></div>';
+    el.innerHTML = h;
+  }
+
+  function cartao(it, num, feito) {
+    var f = fonte(it);
+    return '<div class="hes-cartao' + (feito ? " ok" : "") + '"><div class="hes-tit">' + (num ? '<span class="hes-num">' + num + '</span>' : "") +
+      '<b>' + esc(it.titulo) + '</b>' + (it.min ? '<span class="hes-min">' + it.min + ' min</span>' : "") + '</div>' +
+      (it.foco ? '<p class="hes-foco">Técnica: ' + esc(it.foco) + '</p>' : "") +
+      (it.como ? '<p class="hes-como">Como estudar: ' + esc(it.como) + '</p>' : "") +
+      '<div class="hes-botoes">' + botaoAbrir(it) +
+      (it.escalas ? '<a class="hes-btn sec" href="escalas.html">🎼 Escalas do HERMES (áudio e loop)</a>' : "") +
+      (it.tipo === "aquecimento" ? '<button type="button" class="hes-btn ' + (feito ? "feito" : "sec") + '" data-a="feito" data-id="' + it.id + '">' + (feito ? "✓ Feito hoje" : "Marcar como feito hoje") + '</button>' : "") +
+      '</div>' + (f.precisaPagina ? paginaInput(f.obra, it) : "") + '</div>';
+  }
+  function paginaInput(obra, it) {
+    return '<label class="hes-pag">Página onde começa no volume: <input type="number" min="1" data-pag-obra="' + obra + '" data-pag-item="' + (it.ref || it.id) + '" placeholder="ex.: 12"></label>';
+  }
+  function botaoAbrir(it, modo, prova) {
+    var f = fonte(it.ref ? itemPorId(it.ref) : it);
+    if (f.url) return '<button type="button" class="hes-btn" data-a="abrir" data-id="' + (it.ref || it.id) + '"' + (modo ? ' data-prova="' + prova.ref + '" data-pt="' + esc(prova.titulo) + '"' : "") + '>' +
+      (modo ? "🎓 Fazer a prova" : "📖 Abrir partitura") + (f.precisaPagina ? " (p. 1)" : "") + '</button>';
+    var o = OBRAS[f.falta] || { nome: "esta partitura", onde: "" };
+    return '<span class="hes-falta">Ainda não está no HERMES: <b>' + esc(o.nome) + '</b></span>' +
+      '<label class="hes-btn sec hes-up">➕ Juntar o PDF ao HERMES<input type="file" accept="application/pdf,.pdf" data-up="' + f.falta + '" hidden></label>' +
+      (o.onde ? '<a class="hes-btn sec" href="' + o.onde + '" target="_blank" rel="noopener">Onde descarregar</a>' : "");
+  }
+
+  function evolucao() {
+    var dias = [], d = new Date();
+    for (var i = 13; i >= 0; i--) { var x = new Date(d); x.setDate(d.getDate() - i); var k = x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); dias.push([k, (P.aquecimento[k] || []).length]); }
+    var ativos = dias.filter(function (x) { return x[1] > 0; }).length;
+    var porPeca = {};
+    P.provas.forEach(function (p) { (porPeca[p.ref] = porPeca[p.ref] || []).push(p); });
+    var linhas = Object.keys(porPeca).map(function (r) {
+      var l = porPeca[r], a = l[0].pct, b = l[l.length - 1].pct, t = l.length < 2 ? "1.ª gravação" : b > a + 2 ? "↑ a evoluir (+" + (b - a) + ")" : b < a - 2 ? "↓ a descer (" + (b - a) + ")" : "→ estável";
+      return '<tr><td>' + esc((itemPorId(r) || { titulo: r }).titulo) + '</td><td>' + l.length + '</td><td>' + l.map(function (x) { return x.pct + "%"; }).join(" · ") + '</td><td>' + t + '</td></tr>';
+    }).join("");
+    return '<div class="hes-bloco"><h4>5 · A minha evolução</h4>' +
+      '<p>Aquecimento feito em <b>' + ativos + ' dos últimos 14 dias</b>' + (ativos >= 10 ? " — constância de atleta 💪" : ativos >= 5 ? " — bom, falta constância" : " — o atleta não pára: todos os dias") + '.</p>' +
+      '<div class="hes-dias">' + dias.map(function (x) { return '<span class="' + (x[1] ? "on" : "") + '" title="' + x[0] + '">' + x[0].slice(8) + '</span>'; }).join("") + '</div>' +
+      (linhas ? '<table class="hes-tab"><tr><th>Peça</th><th>Gravações</th><th>Notas afinadas</th><th>Tendência</th></tr>' + linhas + '</table>' : '<p class="hes-nota">Ainda sem gravações de prova.</p>') + '</div>';
+  }
+
+  function clique(e) {
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    var a = b.dataset.a;
+    if (a === "fechar") return fechar();
+    if (a === "nivelamento") { fechar(); var pn = document.getElementById("hermes-placement-panel"); if (pn) pn.scrollIntoView({ behavior: "smooth" }); return; }
+    if (a === "nivel") { sel = b.dataset.n; desenhar(); el.querySelector(".hes-corpo").scrollTop = 0; return; }
+    if (a === "feito") {
+      var k = hoje(), l = P.aquecimento[k] = P.aquecimento[k] || [], i = l.indexOf(b.dataset.id);
+      if (i >= 0) l.splice(i, 1); else l.push(b.dataset.id);
+      guardar(); desenhar(); return;
+    }
+    if (a === "abrir") {
+      var id = b.dataset.id, it = itemPorId(id) || {}, f = fonte(it);
+      if (!f.url || !window.HERMES_VIEWER) return;
+      window.HERMES_ESCOLA_PROVA = b.dataset.prova ? { ref: b.dataset.prova, titulo: b.dataset.pt, nivel: sel } : null;
+      window.HERMES_VIEWER.open({ title: b.dataset.prova ? "Prova · " + b.dataset.pt : it.titulo, original: { url: f.url, name: f.url.split("/").pop(), kind: "pdf" },
+        page: f.pagina, allowUpload: false, returnLabel: "Voltar à Escola", storeKey: "escola:" + id });
+    }
+  }
+  function mudanca(e) {
+    var inp = e.target;
+    if (inp.dataset.pagObra) {
+      var o = P.paginas[inp.dataset.pagObra] = P.paginas[inp.dataset.pagObra] || {};
+      o[inp.dataset.pagItem] = Math.max(1, +inp.value || 1); guardar(); desenhar(); return;
+    }
+    if (inp.dataset.up && inp.files && inp.files[0]) {
+      var lab = inp.closest("label"); lab.firstChild.textContent = "⏳ A guardar…";
+      fetch("/api/biblioteca?id=" + encodeURIComponent(inp.dataset.up), { method: "POST", headers: { "Content-Type": "application/pdf" }, body: inp.files[0] })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(j.erro || "falhou"); BIB[inp.dataset.up] = true; desenhar(); })
+        .catch(function (x) { lab.firstChild.textContent = "Falhou: " + (x.message || x) + " — tentar outra vez"; });
+    }
+  }
+
+  // chamado pelo painel do trecho quando a gravação foi avaliada
+  function registarProva(r) {
+    var ctx = window.HERMES_ESCOLA_PROVA; if (!ctx || !r || !r.summary) return null;
+    var s = r.summary, tot = Math.max(1, s.expected);
+    var pct = Math.round(100 * s.in_tune / tot), err = Math.round(100 * s.wrong / tot);
+    var res = pct >= CRIT.aprovado && err <= CRIT.maxErradas ? "aprovado" : pct >= CRIT.quase ? "quase" : "nao";
+    return carregar().then(function () {
+      P.provas.push({ data: hoje(), ref: ctx.ref, nivel: ctx.nivel, pct: pct, erradas: err, resultado: res });
+      if (res === "aprovado") {
+        P.aprovados[ctx.ref] = P.aprovados[ctx.ref] || hoje();
+        var n = nivel(ctx.nivel), i = NIVEIS.indexOf(n);
+        if (estadoNivel(n).aprovado && NIVEIS[i + 1] && NIVEIS.indexOf(nivel(P.nivel)) <= i) P.nivel = NIVEIS[i + 1].id;
+      }
+      guardar(); if (el && !el.hidden) desenhar();
+      return { resultado: res, pct: pct, erradas: err, titulo: ctx.titulo, nivelAgora: nivel(P.nivel) };
+    });
+  }
+
+  window.HERMES_ESCOLA = { open: abrir, close: fechar, registarProva: registarProva, criterio: CRIT, _niveis: NIVEIS };
+})();

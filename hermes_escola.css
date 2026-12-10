@@ -1,0 +1,59 @@
+/* HERMES · Escola Paganini */
+.hes-overlay{position:fixed;inset:0;z-index:15000;background:rgba(10,30,28,.55);display:flex;align-items:stretch;justify-content:center;padding:12px;font-family:inherit}
+.hes-overlay[hidden]{display:none}
+.hes-painel{background:#f7f5ef;border-radius:16px;width:100%;max-width:1100px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hes-cab{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:16px 20px;background:#0f3d38;color:#fff}
+.hes-cab small{letter-spacing:.08em;opacity:.75;font-size:12px}
+.hes-cab h2{margin:2px 0 4px;font-size:22px}
+.hes-cab p{margin:0;font-size:14px;opacity:.9;line-height:1.4}
+.hes-fechar{background:#fff;color:#0f3d38;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;flex:none}
+.hes-niveis{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;background:#e8e3d6;flex:none}
+.hes-niveis button{flex:none;min-width:130px;text-align:left;border:2px solid transparent;background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.hes-niveis button b{font-size:14px;color:#0f3d38}
+.hes-niveis button span{font-size:12px;color:#555}
+.hes-niveis button.ativo{border-color:#176b61;box-shadow:0 2px 8px rgba(23,107,97,.25)}
+.hes-niveis button.feito{background:#e3f4ec}
+.hes-niveis button.fechado{opacity:.7}
+.hes-corpo{overflow-y:auto;padding:16px 18px 40px;-webkit-overflow-scrolling:touch}
+.hes-objetivo{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.hes-objetivo h3{margin:0 0 4px;color:#0f3d38}
+.hes-objetivo p{margin:0 0 8px}
+.hes-aviso{background:#fff4d6;border-radius:8px;padding:8px 10px}
+.hes-barra{height:10px;background:#e6e6e6;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.hes-barra span{display:block;height:100%;background:#176b61}
+.hes-bloco{margin:18px 0}
+.hes-bloco h4{margin:0 0 6px;font-size:17px;color:#0f3d38}
+.hes-bloco h4 small{font-weight:400;color:#555;font-size:13px}
+.hes-nota{font-size:13px;color:#555;margin:2px 0 10px;line-height:1.4}
+.hes-cartao{background:#fff;border:1px solid #e2ddd0;border-radius:12px;padding:12px 14px;margin:8px 0}
+.hes-cartao.ok{border-color:#58b08f;background:#f2fbf6}
+.hes-tit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hes-tit b{font-size:15px}
+.hes-num{background:#0f3d38;color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.hes-min{font-size:12px;background:#eee;border-radius:10px;padding:2px 8px;color:#444}
+.hes-foco,.hes-como{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:#333}
+.hes-como{color:#176b61}
+.hes-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.hes-btn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;background:#176b61;color:#fff;text-decoration:none;min-height:44px;box-sizing:border-box}
+.hes-btn.sec{background:#eef3f1;color:#0f3d38;border:1px solid #c9dcd6}
+.hes-btn.feito{background:#58b08f;color:#fff}
+.hes-falta{font-size:13px;color:#8a5a00;width:100%}
+.hes-up{position:relative}
+.hes-pag{display:block;margin-top:8px;font-size:13px}
+.hes-pag input{width:80px;padding:6px;border-radius:8px;border:1px solid #ccc;font-size:15px}
+.hes-selo{font-size:12px;border-radius:10px;padding:2px 8px;background:#eee}
+.hes-selo.ok{background:#58b08f;color:#fff}.hes-selo.quase{background:#f2c14e}.hes-selo.nao{background:#f3b3a6}
+.hes-dias{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}
+.hes-dias span{width:30px;height:30px;border-radius:6px;background:#e6e6e6;font-size:11px;display:flex;align-items:center;justify-content:center;color:#666}
+.hes-dias span.on{background:#58b08f;color:#fff}
+.hes-tab{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+.hes-tab th,.hes-tab td{padding:6px 8px;border-bottom:1px solid #eee;text-align:left}
+.hes-fontes ul{margin:4px 0;padding-left:18px;font-size:13px}
+/* prova dentro do painel do trecho */
+.he-prova{margin-top:14px;background:#fff;border:2px solid #176b61;border-radius:12px;padding:12px 14px}
+.he-prova h4{margin:0 0 6px;color:#0f3d38}
+.he-prova .hes-btn{margin-right:6px}
+.he-prova .res{margin-top:10px;font-size:14px;line-height:1.45}
+.he-prova .res .grande{font-size:20px;font-weight:800;margin:4px 0}
+.he-prova .res ul{margin:4px 0 8px;padding-left:18px}
+@media (max-width:700px){.hes-overlay{padding:0}.hes-painel{border-radius:0}.hes-cab h2{font-size:19px}}

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES · Buscar partitura e plano de estudo</title>
-<link rel="stylesheet" href="hermes_partituras.css?v=3">
+<link rel="stylesheet" href="hermes_estudo_trecho.css?v=1">
+<link rel="stylesheet" href="hermes_partituras.css?v=4">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 </head>
@@ -46,8 +47,9 @@
         <span id="pt-n-trechos">0 trechos</span>
         <button id="pt-zoom-menos" title="Diminuir">−</button>
         <button id="pt-zoom-mais" title="Aumentar">+</button>
+        <button id="pt-marcar" class="pt-primario" aria-pressed="false">✂ Marcar trecho</button>
         <button id="pt-limpar">Limpar seleção</button>
-        <button id="pt-usar" class="pt-primario" disabled>Carregar só os trechos →</button>
+        <button id="pt-usar" class="pt-primario" disabled>🎯 Analisar e preparar estudo →</button>
       </div>
     </div>
     <p class="pt-dica">Arraste o rato por cima da partitura para marcar um trecho. Pode marcar vários, em várias páginas. Clique no ✕ de um trecho para o apagar.</p>
@@ -71,7 +73,7 @@
   </section>
 </main>
 
-<script src="hermes_partituras.js?v=5"></script>
-<script src="hermes_trecho_audio.js?v=1"></script>
+<script src="hermes_partituras.js?v=10"></script>
+<script src="hermes_trecho_audio.js?v=3"></script>
 </body>
 </html>

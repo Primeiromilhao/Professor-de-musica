@@ -459,14 +459,36 @@ def _string_lines(anns, melody, score) -> list[dict]:
 
 
 def _selection_filter(melody, score, selection):
-    """selection: [{"pagina": 1, "x0":…, "y0":…, "x1":…, "y1":…}] em fracções (0–1) da página."""
+    """selection: rectângulos [{"pagina": 1, "x0":…, "y0":…, "x1":…, "y1":…}] e/ou NOTAS isoladas
+    [{"pagina": 1, "x":…, "y":…}] (o aluno toca na nota: escolhe-se a cabeça de nota mais próxima), em fracções
+    (0–1) da página. A música inteira é sempre analisada; isto só decide o que se anota."""
     if not selection:
         return lambda n: True
     scale = {st.index: st.scale for st in score.staves}
-    rects = []
+
+    def frac(n):
+        w, h = score.page_sizes[n.page]
+        sc = scale.get(n.staff, 1.0)
+        return (n.x / sc) / w, (n.y / sc) / h
+
+    rects, picked = [], set()
     for r in selection:
         try:
             pg = int(r["pagina"]) - 1
+            if "x" in r and "y" in r:                       # nota isolada → a cabeça mais próxima (≤ 4 % da página)
+                px, py = float(r["x"]), float(r["y"])
+                best = None
+                for n in melody:
+                    if n.page != pg:
+                        continue
+                    fx, fy = frac(n)
+                    w, h = score.page_sizes[n.page]
+                    d = ((fx - px) * w) ** 2 + ((fy - py) * h) ** 2      # distância em pontos PDF
+                    if best is None or d < best[0]:
+                        best = (d, n.id, fx, fy)
+                if best and abs(best[2] - px) < 0.04 and abs(best[3] - py) < 0.04:
+                    picked.add(best[1])
+                continue
             x0, x1 = sorted((float(r["x0"]), float(r["x1"])))
             y0, y1 = sorted((float(r["y0"]), float(r["y1"])))
         except (KeyError, TypeError, ValueError) as exc:
@@ -474,9 +496,9 @@ def _selection_filter(melody, score, selection):
         rects.append((pg, x0, y0, x1, y1))
 
     def inside(n) -> bool:
-        w, h = score.page_sizes[n.page]
-        sc = scale.get(n.staff, 1.0)
-        fx, fy = (n.x / sc) / w, (n.y / sc) / h
+        if n.id in picked:
+            return True
+        fx, fy = frac(n)
         return any(pg == n.page and x0 <= fx <= x1 and y0 <= fy <= y1 for pg, x0, y0, x1, y1 in rects)
     return inside
 

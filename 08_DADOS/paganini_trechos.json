@@ -1,0 +1,308 @@
+{
+ "16": {
+  "capricho": 16,
+  "pdf": "repertorio/paganini/Capricho_16.pdf",
+  "tonalidade": [
+   -2,
+   "menor"
+  ],
+  "escada": [
+   52,
+   60,
+   69,
+   80,
+   92,
+   104,
+   116,
+   126,
+   138
+  ],
+  "linhasAnalisadas": 13,
+  "trechos": [
+   {
+    "pagina": 1,
+    "y0": 0.488,
+    "y1": 0.58,
+    "dificuldade": 32.0,
+    "compassos": "≈ c. 14–17",
+    "notas": 48,
+    "encontrado": [
+     "Posições até à 5.ª (compasso 16).",
+     "3 mudança(s) de posição (compassos 14–16): preparar o dedo-guia e chegar afinado.",
+     "Extensões da mão em 12 nota(s) (compassos 13–16).",
+     "Arpejos (10 grupos de saltos de terça/quarta no mesmo sentido).",
+     "Notas rápidas separadas (32; compassos 13–16): golpe curto e leve no meio do arco.",
+     "Muitos cruzamentos de corda (30): movimento do braço por níveis, não do pulso apenas."
+    ],
+    "exercicios": [
+     {
+      "lessonId": "OP2P1_06",
+      "method": "SEVCIK_OP2_P1",
+      "methodLabel": "Ševčík Op.2 — Parte 1",
+      "exercise": "Exercício 6 — Eighth-notes with 214 bowing variations",
+      "page": 15,
+      "pageEnd": 20,
+      "why": "notas rápidas separadas",
+      "how": "4 notas → 8 notas → BPM gradual → trecho.",
+      "zone": null,
+      "motivo": "arco"
+     },
+     {
+      "lessonId": "OP1B3_ARP3OIT",
+      "method": "SEVCIK_OP1_B3",
+      "methodLabel": "Ševčík Op.1 — Livro 3",
+      "exercise": "Arpejos em três oitavas",
+      "page": 6,
+      "pageEnd": 15,
+      "why": "passagens em arpejo",
+      "how": null,
+      "zone": {
+       "n": 4,
+       "page": 6,
+       "y0": 0.04,
+       "y1": 1.0
+      },
+      "motivo": "arpejo"
+     }
+    ],
+    "escala": {
+     "step": 1,
+     "kind": "escala",
+     "title": "Escala e arpejos de Sol menor (3 oitava(s))",
+     "link": "escalas.html?aba=completa&tonica=Bb&oitavas=3",
+     "why": "tonalidade da obra; âmbito de 34 meios-tons"
+    },
+    "id": "c16_t1",
+    "titulo": "Trecho 1 (≈ c. 14–17)",
+    "como": [
+     "Ler o trecho sem o violino: dedilhado (o da edição ou «🎻 Fazer dedilhado») e cordas marcados a lápis.",
+     "Mudanças: tocar só a nota de partida e a de chegada, deslizando no dedo antigo (dedo-guia) — ouvir a chegada antes de mudar.",
+     "Extensões: preparar a mão aberta antes do grupo; verificar a afinação do dedo esticado com a corda solta vizinha.",
+     "Arco: tocar o trecho em cordas soltas (mesmas cordas, mesmo arco) até o braço mudar de nível sem esforço.",
+     "Ritmos: pontuado (longa-curta) e ao contrário (curta-longa); depois grupos de 4 com paragem na 1.ª nota de cada grupo.",
+     "Metrónomo: começar em ♩=52; subir um degrau (60, 69, 80, 92, 104, 116, 126, 138) só depois de 3 repetições seguidas limpas. O andamento final fica com o professor.",
+     "Juntar: o compasso antes + o trecho + o compasso depois; só então a frase inteira."
+    ],
+    "todosExercicios": 5,
+    "pdfTrecho": "repertorio/paganini/trechos/c16_t1.pdf",
+    "pdfDedilhado": "repertorio/paganini/trechos/c16_t1_dedilhado.pdf",
+    "dedilhadoResumo": [
+     "ESTADO DO DEDILHADO: DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+     "PROPOSTA: Mais confortável — Mais confortável: menos mudanças, sem extensões, mão estável; a referência é só uma sugestão.",
+     "Ficheiro: Capricho_16.pdf  |  perfil de cálculo: confortavel",
+     "Notas lidas: 588 em 13 pentagramas; armação de clave: -2 (confiança 1.00); tempo: 168 bpm (presto)."
+    ]
+   },
+   {
+    "pagina": 1,
+    "y0": 0.654,
+    "y1": 0.745,
+    "dificuldade": 31.6,
+    "compassos": "≈ c. 22–26",
+    "notas": 45,
+    "encontrado": [
+     "Posições até à 7.ª (compasso 23).",
+     "4 mudança(s) de posição (compassos 23–24): preparar o dedo-guia e chegar afinado.",
+     "Extensões da mão em 2 nota(s) (compasso 23).",
+     "Arpejos (8 grupos de saltos de terça/quarta no mesmo sentido).",
+     "Cordas dobradas: 1× oitavas.",
+     "Notas rápidas separadas (36; compassos 21–25): golpe curto e leve no meio do arco.",
+     "Muitos cruzamentos de corda (22): movimento do braço por níveis, não do pulso apenas."
+    ],
+    "exercicios": [
+     {
+      "lessonId": "OP1B2_POS7",
+      "method": "SEVCIK_OP1_B2",
+      "methodLabel": "Ševčík Op.1 — Livro 2",
+      "exercise": "Exercícios na 7.ª posição",
+      "page": 46,
+      "pageEnd": 48,
+      "why": "a passagem chega à 7.ª posição",
+      "how": null,
+      "zone": null,
+      "motivo": "posicao"
+     },
+     {
+      "lessonId": "OP1B3_MUDANCAS",
+      "method": "SEVCIK_OP1_B3",
+      "methodLabel": "Ševčík Op.1 — Livro 3",
+      "exercise": "Exercícios para mudar de posição",
+      "page": 17,
+      "pageEnd": 28,
+      "why": "4 mudança(s) de posição",
+      "how": null,
+      "zone": null,
+      "motivo": "mudanca"
+     }
+    ],
+    "escala": {
+     "step": 1,
+     "kind": "escala",
+     "title": "Escala e arpejos de Sol menor (4 oitava(s))",
+     "link": "escalas.html?aba=completa&tonica=Bb&oitavas=4",
+     "why": "tonalidade da obra; âmbito de 39 meios-tons"
+    },
+    "id": "c16_t2",
+    "titulo": "Trecho 2 (≈ c. 22–26)",
+    "como": [
+     "Ler o trecho sem o violino: dedilhado (o da edição ou «🎻 Fazer dedilhado») e cordas marcados a lápis.",
+     "Mudanças: tocar só a nota de partida e a de chegada, deslizando no dedo antigo (dedo-guia) — ouvir a chegada antes de mudar.",
+     "Extensões: preparar a mão aberta antes do grupo; verificar a afinação do dedo esticado com a corda solta vizinha.",
+     "Arco: tocar o trecho em cordas soltas (mesmas cordas, mesmo arco) até o braço mudar de nível sem esforço.",
+     "Ritmos: pontuado (longa-curta) e ao contrário (curta-longa); depois grupos de 4 com paragem na 1.ª nota de cada grupo.",
+     "Metrónomo: começar em ♩=52; subir um degrau (60, 69, 80, 92, 104, 116, 126, 138) só depois de 3 repetições seguidas limpas. O andamento final fica com o professor.",
+     "Juntar: o compasso antes + o trecho + o compasso depois; só então a frase inteira."
+    ],
+    "todosExercicios": 6,
+    "pdfTrecho": "repertorio/paganini/trechos/c16_t2.pdf",
+    "pdfDedilhado": "repertorio/paganini/trechos/c16_t2_dedilhado.pdf",
+    "dedilhadoResumo": [
+     "ESTADO DO DEDILHADO: DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+     "PROPOSTA: Mais confortável — Mais confortável: menos mudanças, sem extensões, mão estável; a referência é só uma sugestão.",
+     "Ficheiro: Capricho_16.pdf  |  perfil de cálculo: confortavel",
+     "Notas lidas: 588 em 13 pentagramas; armação de clave: -2 (confiança 1.00); tempo: 168 bpm (presto)."
+    ]
+   },
+   {
+    "pagina": 2,
+    "y0": 0.454,
+    "y1": 0.599,
+    "dificuldade": 31.3,
+    "compassos": "≈ c. 41–44",
+    "notas": 46,
+    "encontrado": [
+     "Posições até à 6.ª (compassos 41–42).",
+     "3 mudança(s) de posição (compassos 40–42): preparar o dedo-guia e chegar afinado.",
+     "Extensões da mão em 12 nota(s) (compassos 40–43).",
+     "Arpejos (4 grupos de saltos de terça/quarta no mesmo sentido).",
+     "Notas rápidas separadas (35; compassos 40–43): golpe curto e leve no meio do arco.",
+     "Muitos cruzamentos de corda (21): movimento do braço por níveis, não do pulso apenas."
+    ],
+    "exercicios": [
+     {
+      "lessonId": "OP1B2_POS6",
+      "method": "SEVCIK_OP1_B2",
+      "methodLabel": "Ševčík Op.1 — Livro 2",
+      "exercise": "Exercícios na 6.ª posição",
+      "page": 42,
+      "pageEnd": 45,
+      "why": "a passagem chega à 6.ª posição",
+      "how": null,
+      "zone": null,
+      "motivo": "posicao"
+     },
+     {
+      "lessonId": "OP2P1_06",
+      "method": "SEVCIK_OP2_P1",
+      "methodLabel": "Ševčík Op.2 — Parte 1",
+      "exercise": "Exercício 6 — Eighth-notes with 214 bowing variations",
+      "page": 15,
+      "pageEnd": 20,
+      "why": "notas rápidas separadas",
+      "how": "4 notas → 8 notas → BPM gradual → trecho.",
+      "zone": null,
+      "motivo": "arco"
+     }
+    ],
+    "escala": {
+     "step": 1,
+     "kind": "escala",
+     "title": "Escala e arpejos de Sol menor (4 oitava(s))",
+     "link": "escalas.html?aba=completa&tonica=Bb&oitavas=4",
+     "why": "tonalidade da obra; âmbito de 38 meios-tons"
+    },
+    "id": "c16_t3",
+    "titulo": "Trecho 3 (≈ c. 41–44)",
+    "como": [
+     "Ler o trecho sem o violino: dedilhado (o da edição ou «🎻 Fazer dedilhado») e cordas marcados a lápis.",
+     "Mudanças: tocar só a nota de partida e a de chegada, deslizando no dedo antigo (dedo-guia) — ouvir a chegada antes de mudar.",
+     "Extensões: preparar a mão aberta antes do grupo; verificar a afinação do dedo esticado com a corda solta vizinha.",
+     "Arco: tocar o trecho em cordas soltas (mesmas cordas, mesmo arco) até o braço mudar de nível sem esforço.",
+     "Ritmos: pontuado (longa-curta) e ao contrário (curta-longa); depois grupos de 4 com paragem na 1.ª nota de cada grupo.",
+     "Metrónomo: começar em ♩=52; subir um degrau (60, 69, 80, 92, 104, 116, 126, 138) só depois de 3 repetições seguidas limpas. O andamento final fica com o professor.",
+     "Juntar: o compasso antes + o trecho + o compasso depois; só então a frase inteira."
+    ],
+    "todosExercicios": 5,
+    "pdfTrecho": "repertorio/paganini/trechos/c16_t3.pdf",
+    "pdfDedilhado": "repertorio/paganini/trechos/c16_t3_dedilhado.pdf",
+    "dedilhadoResumo": [
+     "ESTADO DO DEDILHADO: DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+     "PROPOSTA: Mais confortável — Mais confortável: menos mudanças, sem extensões, mão estável; a referência é só uma sugestão.",
+     "Ficheiro: Capricho_16.pdf  |  perfil de cálculo: confortavel",
+     "Notas lidas: 588 em 13 pentagramas; armação de clave: -2 (confiança 1.00); tempo: 168 bpm (presto)."
+    ]
+   },
+   {
+    "pagina": 2,
+    "y0": 0.712,
+    "y1": 0.857,
+    "dificuldade": 28.0,
+    "compassos": "≈ c. 49–52",
+    "notas": 44,
+    "encontrado": [
+     "Posições até à 6.ª (compasso 49).",
+     "3 mudança(s) de posição (compassos 49–51): preparar o dedo-guia e chegar afinado.",
+     "Extensões da mão em 6 nota(s) (compassos 48–51).",
+     "Cordas dobradas: 1× intervalos de 21 meios-tons.",
+     "Cordas dobradas: 1× intervalos de 2 meios-tons.",
+     "Notas rápidas separadas (30; compassos 48–51): golpe curto e leve no meio do arco.",
+     "Muitos cruzamentos de corda (20): movimento do braço por níveis, não do pulso apenas."
+    ],
+    "exercicios": [
+     {
+      "lessonId": "OP1B2_POS6",
+      "method": "SEVCIK_OP1_B2",
+      "methodLabel": "Ševčík Op.1 — Livro 2",
+      "exercise": "Exercícios na 6.ª posição",
+      "page": 42,
+      "pageEnd": 45,
+      "why": "a passagem chega à 6.ª posição",
+      "how": null,
+      "zone": null,
+      "motivo": "posicao"
+     },
+     {
+      "lessonId": "OP1B3_MUDANCAS",
+      "method": "SEVCIK_OP1_B3",
+      "methodLabel": "Ševčík Op.1 — Livro 3",
+      "exercise": "Exercícios para mudar de posição",
+      "page": 17,
+      "pageEnd": 28,
+      "why": "3 mudança(s) de posição",
+      "how": null,
+      "zone": null,
+      "motivo": "mudanca"
+     }
+    ],
+    "escala": {
+     "step": 1,
+     "kind": "escala",
+     "title": "Escala e arpejos de Sol menor (3 oitava(s))",
+     "link": "escalas.html?aba=completa&tonica=Bb&oitavas=3",
+     "why": "tonalidade da obra; âmbito de 36 meios-tons"
+    },
+    "id": "c16_t4",
+    "titulo": "Trecho 4 (≈ c. 49–52)",
+    "como": [
+     "Ler o trecho sem o violino: dedilhado (o da edição ou «🎻 Fazer dedilhado») e cordas marcados a lápis.",
+     "Mudanças: tocar só a nota de partida e a de chegada, deslizando no dedo antigo (dedo-guia) — ouvir a chegada antes de mudar.",
+     "Extensões: preparar a mão aberta antes do grupo; verificar a afinação do dedo esticado com a corda solta vizinha.",
+     "Arco: tocar o trecho em cordas soltas (mesmas cordas, mesmo arco) até o braço mudar de nível sem esforço.",
+     "Ritmos: pontuado (longa-curta) e ao contrário (curta-longa); depois grupos de 4 com paragem na 1.ª nota de cada grupo.",
+     "Metrónomo: começar em ♩=52; subir um degrau (60, 69, 80, 92, 104, 116, 126, 138) só depois de 3 repetições seguidas limpas. O andamento final fica com o professor.",
+     "Juntar: o compasso antes + o trecho + o compasso depois; só então a frase inteira."
+    ],
+    "todosExercicios": 4,
+    "pdfTrecho": "repertorio/paganini/trechos/c16_t4.pdf",
+    "pdfDedilhado": "repertorio/paganini/trechos/c16_t4_dedilhado.pdf",
+    "dedilhadoResumo": [
+     "ESTADO DO DEDILHADO: DEDILHADO PARCIALMENTE CORROBORADO POR REFERÊNCIA (não validado por professor)",
+     "PROPOSTA: Mais confortável — Mais confortável: menos mudanças, sem extensões, mão estável; a referência é só uma sugestão.",
+     "Ficheiro: Capricho_16.pdf  |  perfil de cálculo: confortavel",
+     "Notas lidas: 588 em 13 pentagramas; armação de clave: -2 (confiança 1.00); tempo: 168 bpm (presto)."
+    ]
+   }
+  ],
+  "metodo": "OMR + análise do Plano de estudo por linha; dificuldade = 3·mudanças + 2·(posição−1) + 0,5·extensões + 0,3·cruzamentos + 1,5·cordas duplas. Compassos aproximados (OMR)."
+ }
+}

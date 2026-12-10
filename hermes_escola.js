@@ -117,12 +117,17 @@
   var CRIT = { aprovado: 85, quase: 70, maxErradas: 5 };   // % de notas afinadas; % máx. de notas erradas
 
   // ---------- progresso (servidor: o mesmo no tablet e no telemóvel; cópia local se não houver servidor) ----------
-  var KEY = "hermes:escola:v1", P = null, BIB = {}, LIDAS = {};
-  function vazio() { return { nivel: "N0", aquecimento: {}, provas: [], aprovados: {}, paginas: {} }; }
+  var KEY = "hermes:escola:v1", P = null, BIB = {}, LIDAS = {}, PAG = {}, TRECHOS = {};
+  function vazio() { return { nivel: "N0", aquecimento: {}, provas: [], aprovados: {}, paginas: {}, trechos: {} }; }
   function carregar() {
     try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { P = null; }
     P = Object.assign(vazio(), P || {});
     return Promise.all([
+      // 24 Caprichos já dentro do HERMES (edição Carl Fischer 1912, domínio público) e os trechos preparados
+      fetch("08_DADOS/paganini_caprichos.json").then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) { PAG = {}; (d.caprichos || []).forEach(function (c) { PAG[c.capricho] = c; }); PAG._fonte = d.fonte; }).catch(function () {}),
+      fetch("08_DADOS/paganini_trechos.json").then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) { TRECHOS = d || {}; }).catch(function () {}),
       fetch("/api/progresso", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (s) { if (s && s.atualizado && (!P.atualizado || s.atualizado > P.atualizado)) P = Object.assign(vazio(), s); }).catch(function () {}),
       fetch("/api/biblioteca", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
@@ -139,6 +144,7 @@
   function hoje() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  function nomeNivel(id) { return id === "N0" ? "Iniciante" : id.replace("N", "Nível "); }
   function nivel(id) { return NIVEIS.filter(function (n) { return n.id === id; })[0] || NIVEIS[0]; }
   function itemPorId(id) {
     for (var i = 0; i < NIVEIS.length; i++) {
@@ -150,6 +156,7 @@
   // onde está a partitura deste item: {url, pagina} ou {falta: obraId}
   function fonte(it) {
     if (it.local) return { url: LOCAL[it.local], pagina: 1 };
+    if (it.capricho && PAG[it.capricho]) return { url: PAG[it.capricho].pdf, pagina: 1 };
     var obras = it.obra || [];
     for (var i = 0; i < obras.length; i++) {
       if (BIB[obras[i]]) {
@@ -199,10 +206,10 @@
       '<nav class="hes-niveis">' + NIVEIS.map(function (x) {
         var e = estadoNivel(x), lock = !desbloqueado(x);
         return '<button type="button" data-a="nivel" data-n="' + x.id + '" class="' + (x.id === sel ? "ativo " : "") + (e.aprovado ? "feito " : "") + (lock ? "fechado" : "") + '">' +
-          '<b>' + x.id.replace("N", "Nível ") + (e.aprovado ? " ✓" : lock ? " 🔒" : "") + '</b><span>' + esc(x.nome) + '</span></button>';
+          '<b>' + nomeNivel(x.id) + (e.aprovado ? " ✓" : lock ? " 🔒" : "") + '</b><span>' + esc(x.nome) + '</span></button>';
       }).join("") + '</nav>' +
       '<section class="hes-corpo">' +
-      '<div class="hes-objetivo"><h3>' + esc(n.id.replace("N", "Nível ") + " — " + n.nome) + '</h3><p>' + esc(n.objetivo) + '</p>' +
+      '<div class="hes-objetivo"><h3>' + esc(nomeNivel(n.id) + " — " + n.nome) + '</h3><p>' + esc(n.objetivo) + '</p>' +
       (desbloqueado(n) ? "" : '<p class="hes-aviso">🔒 Este nível abre quando passar a prova do nível anterior. Pode ver o conteúdo e já ir estudando.</p>') +
       '<div class="hes-barra"><span style="width:' + Math.round(100 * en.ok / Math.max(1, en.total)) + '%"></span></div>' +
       '<small>Prova: ' + en.ok + ' de ' + en.total + ' peças aprovadas</small></div>';
@@ -210,7 +217,8 @@
     // 1 · aquecimento
     var aq = (n.aquecimentoPaganini ? [Object.assign({}, itemPorId(n.aquecimentoPaganini), { id: "aqp_" + n.aquecimentoPaganini, tipo: "aquecimento", min: 10,
       titulo: "Aquecimento Paganini — " + itemPorId(n.aquecimentoPaganini).titulo.replace("Paganini — ", ""),
-      como: "Lento (metade do andamento), com afinação perfeita; é o aquecimento, não o estudo do dia.", ref: n.aquecimentoPaganini })] : []).concat(n.aquecimento);
+      como: "Por trechos: 1.º os trechos difíceis («🎯 Estudar trechos»: dedilhado sugerido, metrónomo, exercícios de apoio); " +
+        "quando estiverem dominados, junta-se a música inteira, devagar.", ref: n.aquecimentoPaganini })] : []).concat(n.aquecimento);
     var minutos = aq.reduce(function (s, x) { return s + (x.min || 0); }, 0);
     var feitosN = aq.filter(function (x) { return feitos.indexOf(x.id) >= 0; }).length;
     h += '<div class="hes-bloco"><h4>1 · Aquecimento de hoje <small>(' + minutos + ' min · ' + feitosN + '/' + aq.length + ' feito' + (feitosN === aq.length ? " — parabéns!" : "") + ')</small></h4>' +
@@ -248,7 +256,11 @@
       '<b>' + esc(it.titulo) + '</b>' + (it.min ? '<span class="hes-min">' + it.min + ' min</span>' : "") + '</div>' +
       (it.foco ? '<p class="hes-foco">Técnica: ' + esc(it.foco) + '</p>' : "") +
       (it.como ? '<p class="hes-como">Como estudar: ' + esc(it.como) + '</p>' : "") +
+      (it.capricho && PAG[it.capricho] && PAG[it.capricho].notaEditor ? '<p class="hes-como">Nota do editor (ed. Fischer 1912, p. ' +
+        PAG[it.capricho].notaEditor.pagina + '): ' + esc(PAG[it.capricho].notaEditor.texto) + '</p>' : "") +
       '<div class="hes-botoes">' + botaoAbrir(it) +
+      (it.capricho && TRECHOS[it.capricho] ? '<button type="button" class="hes-btn" data-a="trechos" data-c="' + it.capricho + '">🎯 Estudar trechos (' +
+        TRECHOS[it.capricho].trechos.length + ')</button>' : "") +
       (it.escalas ? '<a class="hes-btn sec" href="escalas.html">🎼 Escalas do HERMES (áudio e loop)</a>' : "") +
       (it.tipo === "aquecimento" ? '<button type="button" class="hes-btn ' + (feito ? "feito" : "sec") + '" data-a="feito" data-id="' + it.id + '">' + (feito ? "✓ Feito hoje" : "Marcar como feito hoje") + '</button>' : "") +
       '</div>' + (f.precisaPagina ? paginaInput(f.obra, it) : "") + '</div>';
@@ -259,11 +271,68 @@
   function botaoAbrir(it, modo, prova) {
     var f = fonte(it.ref ? itemPorId(it.ref) : it);
     if (f.url) return '<button type="button" class="hes-btn" data-a="abrir" data-id="' + (it.ref || it.id) + '"' + (modo ? ' data-prova="' + prova.ref + '" data-pt="' + esc(prova.titulo) + '"' : "") + '>' +
-      (modo ? "🎓 Fazer a prova" : "📖 Abrir partitura") + (f.precisaPagina ? " (p. 1)" : "") + '</button>';
+      (modo ? "🎓 Fazer a prova" : "📖 Ver partitura") + (f.precisaPagina ? " (p. 1)" : "") + '</button>';
     var o = OBRAS[f.falta] || { nome: "esta partitura", onde: "" };
     return '<span class="hes-falta">Ainda não está no HERMES: <b>' + esc(o.nome) + '</b></span>' +
       '<label class="hes-btn sec hes-up">➕ Juntar o PDF ao HERMES<input type="file" accept="application/pdf,.pdf" data-up="' + f.falta + '" hidden></label>' +
       (o.onde ? '<a class="hes-btn sec" href="' + o.onde + '" target="_blank" rel="noopener">Onde descarregar</a>' : "");
+  }
+
+  // ---------- trechos difíceis prontos a estudar (pedido do Bruno, 10/12) ----------
+  var trechosVer = null, metro = null;
+  function trechoPorId(id) { var d = TRECHOS[trechosVer]; return d && d.trechos.filter(function (t) { return t.id === id; })[0]; }
+  function iniciarMetro(bpm) {
+    pararMetro();
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var ctx = new AC(), prox = ctx.currentTime + 0.1, n = 0;
+    var tick = function () {
+      while (prox < ctx.currentTime + 0.2) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = n % 3 === 0 ? 1500 : 1000; g.gain.setValueAtTime(0.35, prox); g.gain.exponentialRampToValueAtTime(0.001, prox + 0.05);
+        o.connect(g); g.connect(ctx.destination); o.start(prox); o.stop(prox + 0.06);
+        prox += 60 / bpm; n++;
+      }
+    };
+    metro = { bpm: bpm, ctx: ctx, id: setInterval(tick, 50) }; tick();
+  }
+  function pararMetro() { if (metro) { clearInterval(metro.id); metro.ctx.close(); metro = null; } }
+  function desenharTrechos() {
+    var d = TRECHOS[trechosVer]; if (!d) return;
+    var feitos = d.trechos.filter(function (t) { return (P.trechos[t.id] || 0) >= d.escada.length; }).length;
+    var h = '<div class="hes-painel"><header class="hes-cab"><div><small>HERMES · ESCOLA PAGANINI</small>' +
+      '<h2>Capricho ' + trechosVer + ' — trechos difíceis</h2><p>1.º estudam-se estes trechos; quando os ' + d.trechos.length +
+      ' estiverem dominados, junta-se a música inteira. Trechos escolhidos pelo motor (OMR + análise técnica); o professor pode trocá-los.</p></div>' +
+      '<button type="button" class="hes-fechar" data-a="trechos-voltar">← Voltar à Escola</button></header><section class="hes-corpo">' +
+      '<div class="hes-objetivo"><div class="hes-barra"><span style="width:' + Math.round(100 * feitos / d.trechos.length) + '%"></span></div>' +
+      '<small>' + feitos + ' de ' + d.trechos.length + ' trechos no último degrau do metrónomo' +
+      (feitos === d.trechos.length ? ' — <b>agora monte a música inteira</b> («📖 Ver partitura»), devagar.' : '') + '</small></div>';
+    h += d.trechos.map(function (t, i) {
+      var grau = P.trechos[t.id] || 0;
+      return '<div class="hes-bloco hes-trecho"><h4>' + esc(t.titulo) + ' <small>· página ' + t.pagina + '</small></h4>' +
+        '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="t-ver" data-t="' + t.id + '">👁 Ver trecho</button>' +
+        '<button type="button" class="hes-btn" data-a="t-ded" data-t="' + t.id + '">🎻 Dedilhado sugerido</button></div>' +
+        '<p class="hes-foco">O que o torna difícil: ' + esc(t.encontrado.slice(0, 4).join(" ")) + '</p>' +
+        '<p class="hes-nota"><b>Exercícios para preparar este trecho</b> (só os ' + t.exercicios.length + ' que mais pesam):</p>' +
+        t.exercicios.map(function (e) {
+          return '<div class="hes-cartao"><div class="hes-tit"><b>' + esc(e.methodLabel + " · " + e.exercise) + '</b></div>' +
+            '<p class="hes-como">Porquê: ' + esc(e.why) + ' · PDF p. ' + esc(e.page) + (e.pageEnd ? "–" + esc(e.pageEnd) : "") + '</p>' +
+            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="t-ex" data-method="' + esc(e.method) + '" data-lesson="' + esc(e.lessonId) +
+            '" data-tt="' + esc(t.titulo) + '" data-zone="' + esc(e.zone ? JSON.stringify(e.zone) : "") + '" data-how="' + esc(e.how || "") + '">📖 ' +
+            (e.zone ? "Ver só o n.º " + esc(e.zone.n) : "Ver o exercício") + '</button></div></div>';
+        }).join("") +
+        '<p class="hes-nota"><b>Como estudar</b></p><ol class="hes-passos">' + t.como.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ol>' +
+        '<p class="hes-nota"><b>Metrónomo</b> (♩) — degrau actual: ' + (grau ? "♩=" + d.escada[grau - 1] + " dominado" : "começar") + '</p><div class="hes-metro">' +
+        d.escada.map(function (b, k) {
+          var on = metro && metro.bpm === b;
+          return '<button type="button" class="hes-btn ' + (k < grau ? "feito" : on ? "" : "sec") + '" data-a="metro" data-bpm="' + b + '">' + (on ? "■ " : "") + b + '</button>';
+        }).join("") + '</div>' +
+        (grau < d.escada.length ? '<button type="button" class="hes-btn" data-a="t-subir" data-t="' + t.id + '">✓ 3× limpo a ♩=' + d.escada[grau] + ' — subir</button>' :
+          '<span class="hes-selo ok">✓ Trecho dominado</span>') + '</div>';
+    }).join("");
+    h += '<div class="hes-bloco hes-fontes"><p class="hes-nota">Partitura: ' + esc((PAG._fonte || {}).edicao || "") + ' — <a href="' + esc((PAG._fonte || {}).url || "#") +
+      '" target="_blank" rel="noopener">fonte</a> (domínio público). ' + esc(d.metodo) + '</p></div></section></div>';
+    el.innerHTML = h;
+    el.querySelector(".hes-corpo").scrollTop = 0;
   }
 
   function evolucao() {
@@ -298,6 +367,27 @@
       if (window.HERMES_VIEWER) window.HERMES_VIEWER.open({ title: b.dataset.f.replace(/^IMSLP\d+-PMLP\d+-/, "").replace(/_/g, " "),
         original: { url: u, name: b.dataset.f + ".pdf", kind: "pdf" }, allowUpload: false, returnLabel: "Voltar à Escola", storeKey: "escola:rep:" + b.dataset.f });
       return;
+    }
+    if (a === "trechos") { trechosVer = +b.dataset.c; desenharTrechos(); return; }
+    if (a === "trechos-voltar") { trechosVer = null; pararMetro(); desenhar(); return; }
+    if (a === "t-ver" || a === "t-ded") {
+      var T = trechoPorId(b.dataset.t); if (!T || !window.HERMES_VIEWER) return;
+      window.HERMES_VIEWER.open({ title: "Capricho " + trechosVer + " · " + T.titulo, subtitle: "Edição Carl Fischer (1912) · trecho escolhido pelo HERMES",
+        original: { url: T.pdfTrecho, name: T.id + ".pdf", kind: "pdf" },
+        variants: [{ id: "dedilhado", label: "Dedilhado sugerido", url: T.pdfDedilhado, name: T.id + "_dedilhado.pdf", kind: "pdf" }],
+        show: a === "t-ded" ? "dedilhado" : "original", allowUpload: false, returnLabel: "Voltar aos trechos" });
+      return;
+    }
+    if (a === "t-ex") {
+      var TU = window.HERMES_TRAINING_UI; if (!TU) return;
+      TU.openLesson(b.dataset.method, b.dataset.lesson, { sessionTitle: "Capricho " + trechosVer + " · " + b.dataset.tt,
+        zone: b.dataset.zone ? JSON.parse(b.dataset.zone) : null, how: b.dataset.how || null });
+      return;
+    }
+    if (a === "metro") { var bpm = +b.dataset.bpm; if (metro && metro.bpm === bpm) pararMetro(); else iniciarMetro(bpm); desenharTrechos(); return; }
+    if (a === "t-subir") {
+      var tid = b.dataset.t, cur = P.trechos[tid] || 0, L = TRECHOS[trechosVer].escada;
+      P.trechos[tid] = Math.min(L.length, cur + 1); guardar(); desenharTrechos(); return;
     }
     if (a === "abrir") {
       var id = b.dataset.id, it = itemPorId(id) || {}, f = fonte(it);

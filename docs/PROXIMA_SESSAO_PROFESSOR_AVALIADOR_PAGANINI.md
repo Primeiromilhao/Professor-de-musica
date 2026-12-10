@@ -140,3 +140,15 @@ métodos → estudo → gravação → avaliação). A meta da escola pode mudar
 - Onde guardar as gravações (só no navegador, ou no servidor) e privacidade.
 - Fontes para a ordem pedagógica dos caprichos.
 - Como conciliar «avaliador = sistema» com a regra «o professor tem a autoridade» (proposta em §4).
+
+## Estado (10 dez. 2026) — Paganini dentro do HERMES, por trechos (nível Iniciante)
+- 24 Caprichos: edição Carl Fischer 1912 («Revised Edition», domínio público; Internet Archive
+  `24capricestogeth00paga`, ~350 dpi) separada em `repertorio/paganini/Capricho_NN.pdf` (`tools/build_paganini.py`).
+  A edição reordena por ordem de estudo: «Nº 1 (Nº 16)», «Nº 2 (Nº 5)»… → `08_DADOS/paganini_caprichos.json`
+  (`ordemFischer`). Esta ordem publicada serve de base aos níveis seguintes.
+- Iniciante = Capricho 16: «📖 Ver partitura» abre-o directamente; «🎯 Estudar trechos» → 4 trechos escolhidos pelo
+  motor (`tools/build_paganini_trechos.py 16`): dificuldades, dedilhado sugerido (PDF), 2 exercícios de apoio,
+  passos de estudo, escada de metrónomo com progresso. Regra: trechos primeiro, música inteira depois.
+- Falta: replicar para os outros níveis (correr o construtor para cada capricho); notas do editor dos outros
+  caprichos; andamento final de cada capricho (professor).
+- Dedilhado em notas isoladas: «☝ Seleccionar notas» no visualizador; o motor analisa tudo e anota só essas notas.

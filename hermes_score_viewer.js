@@ -69,6 +69,7 @@
       '<div class="hsv-zoom"><button type="button" id="hsv-zout" aria-label="Reduzir">−</button>' +
       '<button type="button" id="hsv-zfit">Ajustar</button><button type="button" id="hsv-zin" aria-label="Ampliar">+</button></div>' +
       '<div class="hsv-actions"><button type="button" id="hsv-sel" aria-pressed="false">✂ Seleccionar trecho</button>' +
+      '<button type="button" id="hsv-notas" aria-pressed="false">☝ Seleccionar notas</button>' +
       '<button type="button" id="hsv-plan">📋 Plano de estudo</button>' +
       '<button type="button" id="hsv-fing" class="hsv-primary">🎻 Fazer dedilhado</button>' +
       '<button type="button" id="hsv-dl">⬇ Baixar PDF</button></div></div>' +
@@ -107,7 +108,8 @@
     $("#hsv-fing").onclick = function () { var p = $("#hsv-fpanel"); p.hidden = !p.hidden; };
     $("#hsv-go").onclick = runFingering;
     $("#hsv-range").onclick = function () { goto(st.page || 1); };
-    $("#hsv-sel").onclick = function () { setSelecting(!st.selecting); };
+    $("#hsv-sel").onclick = function () { setSelecting(st.selecting === "trecho" ? false : "trecho"); };
+    $("#hsv-notas").onclick = function () { setSelecting(st.selecting === "notas" ? false : "notas"); };
     $("#hsv-plan").onclick = function () { var p = $("#hsv-ppanel"); p.hidden = !p.hidden; };
     el.querySelectorAll("[data-pm]").forEach(function (b) { b.onclick = function () { runPlan(b.dataset.pm); }; });
     $("#hsv-selclear").onclick = function () { st.selection = []; drawSelections(); updateSelBar(); };
@@ -167,6 +169,7 @@
     } else { rb.hidden = true; $("#hsv-pages option[value=range]").hidden = true; }
     $("#hsv-fing").hidden = opts.allowFingering === false;
     $("#hsv-sel").hidden = opts.allowFingering === false;
+    $("#hsv-notas").hidden = opts.allowFingering === false;
     $("#hsv-fpanel").hidden = true;
     $("#hsv-ppanel").hidden = !opts.planMode;
     $("#hsv-pstatus").textContent = opts.planMode ? "Carregue a partitura e escolha: a música inteira ou só um trecho." : "";
@@ -239,6 +242,7 @@
     $("#hsv-dl").disabled = !st.versions[st.view];
     $("#hsv-fing").disabled = !st.versions.original;
     $("#hsv-sel").disabled = !st.versions.original || st.view !== "original" || st.versions.original.kind === "image";
+    $("#hsv-notas").disabled = $("#hsv-sel").disabled;
     var v = st.view !== "original" && st.versions[st.view] && st.versions[st.view].info;
     var box = $("#hsv-valid");
     if (v && window.HermesDedilhado) {
@@ -390,29 +394,38 @@
   // ------------------------------------------------------------------ selecção de trecho
 
   function setSelecting(on) {
-    st.selecting = !!on && st.view === "original";
-    $("#hv-viewer").classList.toggle("hsv-selecting", st.selecting);
-    $("#hsv-sel").setAttribute("aria-pressed", st.selecting ? "true" : "false");
-    $("#hsv-sel").classList.toggle("hsv-on", st.selecting);
+    // «trecho» = arrastar um rectângulo; «notas» = tocar em notas isoladas (o dedilhado sai só nessas notas)
+    st.selecting = on && st.view === "original" ? (on === "notas" ? "notas" : "trecho") : false;
+    $("#hv-viewer").classList.toggle("hsv-selecting", !!st.selecting);
+    $("#hsv-sel").setAttribute("aria-pressed", st.selecting === "trecho" ? "true" : "false");
+    $("#hsv-sel").classList.toggle("hsv-on", st.selecting === "trecho");
+    $("#hsv-notas").setAttribute("aria-pressed", st.selecting === "notas" ? "true" : "false");
+    $("#hsv-notas").classList.toggle("hsv-on", st.selecting === "notas");
     updateSelBar();
   }
 
   function updateSelBar() {
     if (!st) return;
     var n = st.selection.length;
+    var nNotas = st.selection.filter(function (q) { return q.x != null; }).length, nRect = n - nNotas;
     var bar = $("#hsv-selbar");
     bar.hidden = !st.selecting && !n;
-    $("#hsv-seltxt").textContent = st.selecting
-      ? "Arraste sobre a partitura para marcar o trecho" + (n ? " — " + n + " marcado(s)." : ".") + " Pode marcar mais do que um."
-      : n + " trecho(s) seleccionado(s). O motor analisa a música inteira e anota só o trecho.";
+    $("#hsv-seltxt").textContent = st.selecting === "notas"
+      ? "Toque em cada nota que quer dedilhar" + (nNotas ? " — " + nNotas + " nota(s) marcada(s)." : ".") + " Toque outra vez para desmarcar."
+      : st.selecting
+      ? "Arraste sobre a partitura para marcar o trecho" + (nRect ? " — " + nRect + " marcado(s)." : ".") + " Pode marcar mais do que um."
+      : (nRect ? nRect + " trecho(s)" : "") + (nRect && nNotas ? " e " : "") + (nNotas ? nNotas + " nota(s)" : "") +
+        " seleccionado(s). O motor analisa a música inteira e anota só o que marcou.";
     // 09/12 (Bruno: «seleciono o trecho e não acontece nada»): logo a seguir a marcar, as ACÇÕES do trecho.
     var acts = $("#hsv-selacts");
     if (acts) {
       var h = "";
       st.selection.forEach(function (s, i) {
-        h += '<button type="button" data-estudar="' + i + '">🎯 ' + (n > 1 ? "Estudar trecho " + (i + 1) : "Analisar e preparar estudo") + "</button>";
+        if (s.x != null) return;            // notas isoladas: só dedilhado
+        h += '<button type="button" data-estudar="' + i + '">🎯 ' + (nRect > 1 ? "Estudar trecho " + (i + 1) : "Analisar e preparar estudo") + "</button>";
       });
-      if (n) h += '<button type="button" class="hsv-sec" data-acao="ded">🎻 Dedilhado e arcadas</button>';
+      if (nNotas) h += '<button type="button" data-acao="ded">🎻 Fazer dedilhado destas ' + nNotas + ' nota(s)</button>';
+      else if (n) h += '<button type="button" class="hsv-sec" data-acao="ded">🎻 Dedilhado e arcadas</button>';
       if (st.doc && st.view === "original") h += '<button type="button" class="hsv-sec" data-acao="pagina">🎵 Estudar a página ' + (st.cur || 1) + " inteira</button>";
       acts.innerHTML = h;
       acts.querySelectorAll("[data-estudar]").forEach(function (b) { b.onclick = function () { estudar(st.selection[+b.dataset.estudar]); }; });
@@ -421,7 +434,7 @@
     }
     var opt = $("#hsv-pages option[value=sel]");
     opt.hidden = !n;
-    opt.textContent = "Só o trecho seleccionado (" + n + ")";
+    opt.textContent = nNotas && !nRect ? "Só as notas marcadas (" + nNotas + ")" : "Só o que está seleccionado (" + n + ")";
     if (n) $("#hsv-pages").value = "sel";
     else if ($("#hsv-pages").value === "sel") $("#hsv-pages").value = "";
   }
@@ -432,6 +445,15 @@
       if (!st || !st.selecting) return;
       e.preventDefault();
       var r = wrap.getBoundingClientRect();
+      if (st.selecting === "notas") {        // tocar numa nota marca-a; tocar outra vez no marcador desmarca
+        var pg = parseInt(wrap.dataset.page, 10), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        var near = st.selection.findIndex(function (q) {
+          return q.x != null && q.pagina === pg && Math.abs((q.x - fx) * r.width) < 14 && Math.abs((q.y - fy) * r.height) < 14;
+        });
+        if (near >= 0) st.selection.splice(near, 1); else st.selection.push({ pagina: pg, x: fx, y: fy });
+        drawSelections(); updateSelBar();
+        return;
+      }
       start = { x: e.clientX - r.left, y: e.clientY - r.top };
       box = document.createElement("div");
       box.className = "hsv-selbox hsv-drawing";
@@ -470,6 +492,13 @@
       var w = st.pages[s.pagina - 1];
       if (!w) return;
       var b = document.createElement("div");
+      if (s.x != null) {                     // nota isolada
+        b.className = "hsv-selbox hsv-selnota";
+        b.style.left = (s.x * 100) + "%"; b.style.top = (s.y * 100) + "%";
+        b.innerHTML = "<span>" + (i + 1) + "</span>";
+        w.appendChild(b);
+        return;
+      }
       b.className = "hsv-selbox";
       b.style.left = (s.x0 * 100) + "%"; b.style.top = (s.y0 * 100) + "%";
       b.style.width = ((s.x1 - s.x0) * 100) + "%"; b.style.height = ((s.y1 - s.y0) * 100) + "%";

@@ -47,6 +47,18 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
     await p.click('.hv-nav button[data-view="plan"]');
     await p.waitForSelector("#hes", { timeout: 10000 }).catch(() => {});
     check("nav_plano_abre_escola", await p.isVisible("#hes"), "");
+    // Escola Paganini · Iniciante: Capricho 16 já dentro do HERMES, por trechos
+    await p.evaluate(() => window.HERMES_ESCOLA.open("N0"));
+    await p.waitForSelector('#hes [data-a="trechos"][data-c="16"]', { timeout: 10000 }).catch(() => {});
+    check("iniciante_capricho16_tem_trechos", !!(await p.$('#hes [data-a="trechos"][data-c="16"]')), "");
+    await p.click('#hes [data-a="trechos"][data-c="16"]').catch(() => {});
+    const nTre = await p.$$eval(".hes-trecho", (x) => x.length).catch(() => 0);
+    const nEx = await p.$$eval(".hes-trecho", (x) => x[0].querySelectorAll('[data-a="t-ex"]').length).catch(() => 0);
+    check("trechos_prontos_com_exercicios", nTre >= 3 && nEx >= 1 && nEx <= 2, `trechos=${nTre} exercicios=${nEx}`);
+    await p.click('.hes-trecho [data-a="t-ded"]').catch(() => {});
+    await p.waitForFunction(() => document.querySelectorAll("#hsv-body canvas").length > 0, null, { timeout: 20000 }).catch(() => {});
+    check("trecho_abre_com_dedilhado_sugerido", (await p.$$eval("#hsv-tabs button", (x) => x.map((e) => e.textContent))).includes("Dedilhado sugerido"), "");
+    await p.click("#hsv-back").catch(() => {});
     await p.evaluate(() => window.HERMES_ESCOLA && window.HERMES_ESCOLA.close());
     await p.click('.hv-nav button[data-view="labs"]');
     await p.waitForTimeout(400);

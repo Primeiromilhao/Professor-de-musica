@@ -57,3 +57,8 @@
 .he-prova .res .grande{font-size:20px;font-weight:800;margin:4px 0}
 .he-prova .res ul{margin:4px 0 8px;padding-left:18px}
 @media (max-width:700px){.hes-overlay{padding:0}.hes-painel{border-radius:0}.hes-cab h2{font-size:19px}}
+
+.hes-trecho h4 small{font-weight:400;opacity:.7}
+.hes-passos{margin:4px 0 10px 1.2em;padding:0;line-height:1.45}
+.hes-metro{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.hes-metro .hes-btn{min-width:52px}

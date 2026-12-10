@@ -1,0 +1,256 @@
+{
+ "fonte": {
+  "edicao": "Paganini — 24 Caprices (Revised Edition), Carl Fischer, New York, 1912",
+  "url": "https://archive.org/details/24capricestogeth00paga",
+  "digitalizacao": "University of Western Ontario (Internet Archive)",
+  "licenca": "Domínio público (publicado nos EUA em 1912)",
+  "ordem": "A edição reordena os caprichos por ordem de estudo; «ordemFischer» é essa ordem."
+ },
+ "caprichos": [
+  {
+   "capricho": 1,
+   "ordemFischer": 14,
+   "pdf": "repertorio/paganini/Capricho_01.pdf",
+   "paginasVolume": [
+    26,
+    27
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 2,
+   "ordemFischer": 19,
+   "pdf": "repertorio/paganini/Capricho_02.pdf",
+   "paginasVolume": [
+    34,
+    35
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 3,
+   "ordemFischer": 20,
+   "pdf": "repertorio/paganini/Capricho_03.pdf",
+   "paginasVolume": [
+    36,
+    37
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 4,
+   "ordemFischer": 22,
+   "pdf": "repertorio/paganini/Capricho_04.pdf",
+   "paginasVolume": [
+    39,
+    42
+   ],
+   "paginas": 4
+  },
+  {
+   "capricho": 5,
+   "ordemFischer": 2,
+   "pdf": "repertorio/paganini/Capricho_05.pdf",
+   "paginasVolume": [
+    3,
+    5
+   ],
+   "paginas": 3
+  },
+  {
+   "capricho": 6,
+   "ordemFischer": 16,
+   "pdf": "repertorio/paganini/Capricho_06.pdf",
+   "paginasVolume": [
+    30,
+    30
+   ],
+   "paginas": 1
+  },
+  {
+   "capricho": 7,
+   "ordemFischer": 8,
+   "pdf": "repertorio/paganini/Capricho_07.pdf",
+   "paginasVolume": [
+    15,
+    17
+   ],
+   "paginas": 3
+  },
+  {
+   "capricho": 8,
+   "ordemFischer": 13,
+   "pdf": "repertorio/paganini/Capricho_08.pdf",
+   "paginasVolume": [
+    24,
+    25
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 9,
+   "ordemFischer": 12,
+   "pdf": "repertorio/paganini/Capricho_09.pdf",
+   "paginasVolume": [
+    22,
+    23
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 10,
+   "ordemFischer": 4,
+   "pdf": "repertorio/paganini/Capricho_10.pdf",
+   "paginasVolume": [
+    8,
+    9
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 11,
+   "ordemFischer": 3,
+   "pdf": "repertorio/paganini/Capricho_11.pdf",
+   "paginasVolume": [
+    5,
+    7
+   ],
+   "paginas": 3
+  },
+  {
+   "capricho": 12,
+   "ordemFischer": 11,
+   "pdf": "repertorio/paganini/Capricho_12.pdf",
+   "paginasVolume": [
+    19,
+    21
+   ],
+   "paginas": 3
+  },
+  {
+   "capricho": 13,
+   "ordemFischer": 10,
+   "pdf": "repertorio/paganini/Capricho_13.pdf",
+   "paginasVolume": [
+    18,
+    18
+   ],
+   "paginas": 1
+  },
+  {
+   "capricho": 14,
+   "ordemFischer": 9,
+   "pdf": "repertorio/paganini/Capricho_14.pdf",
+   "paginasVolume": [
+    17,
+    17
+   ],
+   "paginas": 1
+  },
+  {
+   "capricho": 15,
+   "ordemFischer": 5,
+   "pdf": "repertorio/paganini/Capricho_15.pdf",
+   "paginasVolume": [
+    10,
+    11
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 16,
+   "ordemFischer": 1,
+   "pdf": "repertorio/paganini/Capricho_16.pdf",
+   "paginasVolume": [
+    2,
+    3
+   ],
+   "paginas": 2,
+   "notaEditor": {
+    "pagina": 2,
+    "texto": "Excepto nas notas marcadas (f), este capricho toca-se mezza voce do princípio ao fim. Usa-se só o meio do arco, apenas o necessário para pôr as cordas a vibrar. Por causa do andamento rápido é muito difícil fazer as notas acentuadas com a precisão necessária; a acentuação nunca pode atrapalhar o andamento. As várias arcadas fazem-se com a maior rapidez, mas também com clareza absoluta.",
+    "original": "With exception of the notes specially marked (f) this Caprice is to be played mezza voce throughout. Only so much of the middle of the bow is to be used as is necessary to set the strings into vibration. [...] Not only must the various bowings be executed with the greatest rapidity but with absolute distinctness as well."
+   }
+  },
+  {
+   "capricho": 17,
+   "ordemFischer": 23,
+   "pdf": "repertorio/paganini/Capricho_17.pdf",
+   "paginasVolume": [
+    42,
+    43
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 18,
+   "ordemFischer": 18,
+   "pdf": "repertorio/paganini/Capricho_18.pdf",
+   "paginasVolume": [
+    32,
+    33
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 19,
+   "ordemFischer": 17,
+   "pdf": "repertorio/paganini/Capricho_19.pdf",
+   "paginasVolume": [
+    31,
+    32
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 20,
+   "ordemFischer": 21,
+   "pdf": "repertorio/paganini/Capricho_20.pdf",
+   "paginasVolume": [
+    38,
+    38
+   ],
+   "paginas": 1
+  },
+  {
+   "capricho": 21,
+   "ordemFischer": 6,
+   "pdf": "repertorio/paganini/Capricho_21.pdf",
+   "paginasVolume": [
+    12,
+    13
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 22,
+   "ordemFischer": 7,
+   "pdf": "repertorio/paganini/Capricho_22.pdf",
+   "paginasVolume": [
+    14,
+    14
+   ],
+   "paginas": 1
+  },
+  {
+   "capricho": 23,
+   "ordemFischer": 15,
+   "pdf": "repertorio/paganini/Capricho_23.pdf",
+   "paginasVolume": [
+    28,
+    29
+   ],
+   "paginas": 2
+  },
+  {
+   "capricho": 24,
+   "ordemFischer": 24,
+   "pdf": "repertorio/paganini/Capricho_24.pdf",
+   "paginasVolume": [
+    44,
+    46
+   ],
+   "paginas": 3
+  }
+ ]
+}

@@ -610,3 +610,45 @@ def test_zonas_de_exercicio_coerentes_e_usadas_no_plano():
     from violin_annotator.plan import _first_exercise
     assert _first_exercise("methods/Sevcik_Op1_Book2.pdf", 29, 35)["n"] == 24
     assert _first_exercise("methods/Sevcik_Op2_Part1.pdf", 15, 20) is None          # sem zona: página inteira
+
+
+# ---------------------------------------------------------------- Escola Paganini: 24 Caprichos dentro do HERMES e trechos
+
+def test_paganini_24_caprichos_e_trechos_prontos():
+    import pymupdf
+    d = json.loads((ROOT / "08_DADOS/paganini_caprichos.json").read_text(encoding="utf-8"))
+    caps = {c["capricho"]: c for c in d["caprichos"]}
+    assert sorted(caps) == list(range(1, 25)) and "archive.org" in d["fonte"]["url"]
+    assert sorted(c["ordemFischer"] for c in caps.values()) == list(range(1, 25))
+    assert caps[16]["ordemFischer"] == 1 and caps[24]["ordemFischer"] == 24        # «Nº 1 (Nº 16)» na edição
+    for c in caps.values():
+        doc = pymupdf.open(ROOT / c["pdf"])
+        assert len(doc) == c["paginas"] >= 1
+    t = json.loads((ROOT / "08_DADOS/paganini_trechos.json").read_text(encoding="utf-8"))["16"]
+    db = json.loads((ROOT / "08_DADOS/hermes_training_database_v2.json").read_text(encoding="utf-8"))
+    lessons = {l["id"] for m in db["methodLessons"].values() for l in m["lessons"]}
+    assert t["tonalidade"] == [-2, "menor"] and 3 <= len(t["trechos"]) <= 5
+    for tr in t["trechos"]:
+        assert (ROOT / tr["pdfTrecho"]).exists() and (ROOT / tr["pdfDedilhado"]).exists()
+        assert 1 <= len(tr["exercicios"]) <= 2                                   # não saturar
+        assert all(e["lessonId"] in lessons for e in tr["exercicios"])
+        assert any("Metrónomo" in c for c in tr["como"]) and tr["encontrado"]
+        assert "armação de clave: -2" in " ".join(tr["dedilhadoResumo"])        # dedilhado em sol menor
+
+
+def test_dedilhado_so_nas_notas_tocadas():
+    """O aluno toca em notas isoladas: o motor analisa a música inteira e anota SÓ essas notas."""
+    from violin_annotator.omr import extract_score
+    from violin_annotator.service import parse_selection, process
+    pdf = ROOT / "tests/fixtures/wohlfahrt_no1_other_edition.pdf"
+    sc = extract_score(str(pdf))
+    scale = {s.index: s.scale for s in sc.staves}
+    ns = [n for n in sc.notes if n.chord_id is None]
+    pts = []
+    for n in (ns[10], ns[12], ns[40]):
+        w, h = sc.page_sizes[n.page]
+        pts.append({"pagina": n.page + 1, "x": (n.x / scale[n.staff]) / w + 0.004, "y": (n.y / scale[n.staff]) / h - 0.003})
+    assert parse_selection(pts)[0].keys() == {"pagina", "x", "y"}
+    r = process([("w.pdf", pdf.read_bytes(), "application/pdf")], trecho=pts, variantes=["confortavel"])
+    linha = next(l for l in r.variants[0]["summary"] if l.startswith("Trecho seleccionado"))
+    assert linha.startswith("Trecho seleccionado: 3 de ")

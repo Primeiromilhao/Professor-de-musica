@@ -107,7 +107,11 @@ def parse_selection(trecho) -> list[dict] | None:
     if isinstance(data, dict):
         data = [data]
     out = []
-    for r in data[:20]:
+    for r in data[:200]:
+        if "x" in r and "y" in r and "x0" not in r:            # nota isolada (o aluno tocou nessa nota)
+            out.append({"pagina": int(r["pagina"]), "x": min(1.0, max(0.0, float(r["x"]))),
+                        "y": min(1.0, max(0.0, float(r["y"])))})
+            continue
         r = {k: r[k] for k in ("pagina", "x0", "y0", "x1", "y1")}
         for k in ("x0", "y0", "x1", "y1"):
             r[k] = min(1.0, max(0.0, float(r[k])))
@@ -120,7 +124,7 @@ def parse_selection(trecho) -> list[dict] | None:
 
 def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", profile: str = "pedagogico",
             allow_private_urls=False, pages: str = "", variantes=None, epoca: str = "auto",
-            trecho=None, cordas: str = "todas") -> ServiceResult:
+            trecho=None, cordas: str = "todas", key_fifths: Optional[int] = None) -> ServiceResult:
     """files: lista de (nome, bytes, content-type). Ou ``url``. Devolve sempre um PDF."""
     files = files or []
     if profile not in PROFILES:
@@ -175,7 +179,7 @@ def process(files: list[tuple[str, bytes, str]] | None = None, url: str = "", pr
             src = Path(td) / f"{name}.pdf"
             src.write_bytes(pdf_bytes)
             plan = _variant_plan(variantes, epoca)
-            res = run(str(src), str(Path(td) / "saida"), profile=profile, pages=page_list,
+            res = run(str(src), str(Path(td) / "saida"), profile=profile, pages=page_list, key_fifths=key_fifths,
                       variants=plan or None, selection=selection,
                       string_mode="todas" if cordas != "mudancas" else "mudancas")
             out = Path(res.annotated_pdf).read_bytes()

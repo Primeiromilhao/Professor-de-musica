@@ -94,8 +94,9 @@ def _where(notes) -> str:
     return f"compasso {ms[0]}" if len(ms) == 1 else f"compassos {ms[0]}–{ms[-1]}"
 
 
-def analyze(pdf_path: str, selection: Optional[list[dict]] = None, tempo_bpm: Optional[int] = None) -> dict:
-    score = extract_score(pdf_path)
+def analyze(pdf_path: str, selection: Optional[list[dict]] = None, tempo_bpm: Optional[int] = None,
+            score=None, mode_hint: Optional[str] = None) -> dict:
+    score = score or extract_score(pdf_path)      # «score» já lido evita repetir o OMR (vários trechos da mesma obra)
     melody, chords = [], {}
     for n in score.notes:
         if n.chord_id is not None:
@@ -130,7 +131,7 @@ def analyze(pdf_path: str, selection: Optional[list[dict]] = None, tempo_bpm: Op
     major = (SHARP_KEYS[f] if f >= 0 else FLAT_KEYS[-f]) if -7 <= f <= 7 else "C"
     minor = MINOR_OF[major]
     last_pc = melody[-1].midi % 12
-    is_minor = last_pc == PC[minor] and last_pc != PC[major]
+    is_minor = (mode_hint == "menor") if mode_hint in ("maior", "menor") else (last_pc == PC[minor] and last_pc != PC[major])
     tonic = minor if is_minor else major
     lo, hi = min(n.midi for n in melody), max(n.midi for n in melody)
     octaves = max(1, min(4, round((hi - lo) / 12 + 0.49)))
@@ -138,7 +139,7 @@ def analyze(pdf_path: str, selection: Optional[list[dict]] = None, tempo_bpm: Op
     scale = {"label": key_label, "tonic": tonic, "mode": "menor" if is_minor else "maior", "octaves": octaves,
              "range": f"{midi_name(lo, f)}–{midi_name(hi, f)}",
              "link": f"escalas.html?aba=completa&tonica={major}&oitavas={octaves}",
-             "why": f"armação {f:+d}; última nota {midi_name(melody[-1].midi, f)}; âmbito de {hi - lo} meios-tons",
+             "why": ("tonalidade da obra" if mode_hint else f"armação {f:+d}; última nota {midi_name(melody[-1].midi, f)}") + f"; âmbito de {hi - lo} meios-tons",
              "note": "«Escala completa»: escala maior + arpejo + relativa menor (3 formas) + arpejos."}
 
     # --- mão esquerda: posições e mudanças ---

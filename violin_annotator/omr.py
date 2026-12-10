@@ -733,6 +733,11 @@ def extract_score(pdf_path: str, pages: list[int] | None = None, key_override: i
         bw = binarize(gray)
         bw = _mask_text_layer(page, bw, scale)
         staves, lines_mask = detect_staves(bw, pno, scale, len(staves_all))
+        # digitalizações com linhas onduladas (curvatura do papel): engrossar 2 px na vertical junta os segmentos;
+        # só se usa quando encontra mais pentagramas (os centros das linhas não mudam)
+        alt = detect_staves(cv2.dilate(bw, cv2.getStructuringElement(cv2.MORPH_RECT, (1, 5))), pno, scale, len(staves_all))
+        if len(alt[0]) > len(staves):
+            staves, lines_mask = alt
         if not staves:
             warnings.append(f"página {pno + 1}: nenhum pentagrama detectado")
             continue

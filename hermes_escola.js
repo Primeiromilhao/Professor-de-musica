@@ -3,9 +3,8 @@
    mudanças, arco, cordas duplas) que preparam esse Paganini; para subir de nível faz-se uma PROVA: grava-se o
    trecho, o HERMES ouve e diz se passa, se está quase ou se ainda não. Depois de Paganini, Wieniawski.
    Cada item abre a partitura no HERMES (visualizador); aí selecciona-se o trecho → «Analisar e preparar estudo».
-   Ordem dos caprichos: não há ordem oficial (o próprio Paganini não os ordenou por dificuldade). Níveis 1–2 seguem
-   o que R. Barton Pine e J. Fischer apontam como mais acessíveis (13, 14, 16, 20); o resto é proposta do HERMES,
-   ajustável pelo professor. */
+   Ordem dos caprichos: Paganini não os ordenou por dificuldade. Desde 10/12 os níveis seguem a ordem de estudo da
+   edição Carl Fischer (1912), «Nº 1 (Nº 16)», «Nº 2 (Nº 5)»…, ajustável pelo professor. */
 (function () {
   "use strict";
 
@@ -30,6 +29,34 @@
     wieniawski_10: { nome: "Wieniawski — L'École moderne Op. 10", onde: "https://imslp.org/wiki/L'%C3%89cole_moderne,_Op.10_(Wieniawski,_Henryk)" },
     wieniawski_22: { nome: "Wieniawski — Concerto n.º 2 Op. 22", onde: "https://imslp.org/wiki/Violin_Concerto_No.2,_Op.22_(Wieniawski,_Henryk)" }
   };
+  // técnica de cada capricho: o que já estava no HERMES + o que o editor da edição Fischer (1912) escreve antes de cada um
+  var DESC = {
+    16: ["détaché rápido, cruzamento de cordas, sol menor", "Por trechos; ritmos (pontuado e ao contrário); subir o metrónomo por degraus."],
+    5: ["arpejos rápidos; staccato lançado para cima e para baixo (ed. Fischer)", "Por blocos de 8 notas, com paragem; depois juntar."],
+    11: ["acordes de 3 notas (Andante) e Presto com arco firme e agarrado (ed. Fischer)", "Acordes parados, com a corda do meio a sustentar; depois o Presto por trechos."],
+    10: ["staccato volante, arco lançado (ed. Fischer)", "Staccato lento em cordas soltas; depois o trecho."],
+    15: ["staccato posato (ed. Fischer)", "Golpe parado e claro, nota a nota; depois o trecho."],
+    21: ["melodia Amoroso e staccato volante no Presto (ed. Fischer)", "Melodia com som cantado; o Presto por trechos."],
+    22: ["Marcato; no Minore, staccato volante e semicolcheias no meio do arco, saltadas (ed. Fischer)", "O golpe em cordas soltas; depois o trecho."],
+    7: ["Moderato assai (ver o que o motor encontrou em «Estudar trechos»)", "Por trechos, com dedo-guia nas mudanças."],
+    14: ["acordes de 3 e 4 notas, marcha", "Acorde quebrado 2+2, chegar com o arco já na corda; pulso e mão rodam com o acorde."],
+    13: ["terças cromáticas descendentes («riso do diabo»)", "Terças de duas em duas, com paragem; depois deslizar mantendo a forma da mão."],
+    12: ["Allegro sempre legato: mudanças de corda com precisão (ed. Fischer)", "Cruzamentos lentos com o braço por níveis."],
+    9: ["«A caça»: cordas duplas que imitam flauta e trompa", "Cada voz sozinha; depois juntas, com a voz de cima a cantar."],
+    8: ["cordas duplas com clareza e afinação perfeita (ed. Fischer)", "Cordas duplas lentas com bordão."],
+    1: ["arpejos em ricochete pelas 4 cordas", "Primeiro os acordes parados; depois arpejo legato; por fim o ricochete."],
+    23: ["oitavas e secção rápida", "Oitavas lentas e depois a secção em blocos."],
+    6: ["trilo/tremolo com melodia: força e independência dos dedos (ed. Fischer)", "Melodia sozinha; depois com o tremolo, devagar."],
+    19: ["acentos fortes; passagens na corda Sol (ed. Fischer)", "Corda Sol: mudanças com o mesmo dedo, devagar."],
+    18: ["«Corrente» na corda Sol; terças lançadas (ed. Fischer)", "Terças no meio do arco, leve e lançado."],
+    2: ["arco saltado no meio, só com o pulso; som claro nas mudanças de corda (ed. Fischer)", "Cruzamentos lentos; som claro em cada corda."],
+    3: ["oitavas (início e fim)", "Oitavas lentas com bordão; mudanças com o 1.º dedo a guiar."],
+    20: ["melodia sobre bordão de ré (cordas duplas), depois secção rápida", "Ouvir a voz de cima sozinha; depois com o bordão."],
+    4: ["acordes de 3 notas, Maestoso (ed. Fischer)", "Acordes sem levantar o arco; clareza e afinação."],
+    17: ["escalas cromáticas «pérola»; oitavas na secção central", "Escalas cromáticas lentas com o mesmo dedilhado."],
+    24: ["tema e variações: pizzicato de mão esquerda, oitavas, décimas, ricochete", "Uma variação por semana; tema sempre como aquecimento."]
+  };
+  function capD(n) { return cap(n, DESC[n][0], DESC[n][1]); }
   function cap(n, foco, como) {
     return { id: "c" + n, tipo: "peca", titulo: "Paganini — Capricho n.º " + n, obra: ["paganini_c" + (n < 10 ? "0" : "") + n, "paganini_op1"],
       capricho: n, foco: foco, como: como };
@@ -55,54 +82,47 @@
         { id: "arco", tipo: "metodo", titulo: "Ševčík — Arco base (HERMES)", local: "arco", como: "Distribuição do arco e ponto de contacto; espelho para ver o arco paralelo." }
       ],
       pecas: [], prova: [{ ref: "k2", titulo: "Kreutzer n.º 2 — primeira página", criterio: "detache" }] },
-    { id: "N1", nome: "Primeiros Caprichos", objetivo: "Tocar os Caprichos 16 e 20 limpos e afinados (os mais acessíveis segundo Barton Pine e J. Fischer).",
-      aquecimentoPaganini: "c16",
-      aquecimento: AQ_BASE,
+    // Níveis 1–5: ordem de estudo da edição Carl Fischer (1912) — «Nº 1 (Nº 16)», «Nº 2 (Nº 5)»… — cerca de 5 por nível
+    { id: "N1", nome: "Primeiros caprichos", objetivo: "Caprichos 5, 11, 10 e 15 (n.º 2–5 da edição Fischer): arpejos rápidos, acordes, staccato lançado e posato.",
+      aquecimentoPaganini: "c16", aquecimento: AQ_BASE,
       metodos: [
-        { id: "op1l4", tipo: "metodo", titulo: "Ševčík Op. 1, Livro 4 — cordas duplas (para o Capricho 20)", local: "op1l4", como: "Primeiro cada voz sozinha, depois juntas; afinar a 6.ª/3.ª com o bordão de ré." },
-        { id: "op2p1b", tipo: "metodo", titulo: "Ševčík Op. 2, Parte 1 — détaché rápido (para o Capricho 16)", local: "op2p1", como: "Arco curto no meio; mudança de corda com o pulso, não com o braço." }
+        { id: "op2p1b", tipo: "metodo", titulo: "Ševčík Op. 2, Parte 1 — golpes de arco (détaché, staccato)", local: "op2p1", como: "Arco curto no meio; mudança de corda com o pulso, não com o braço." },
+        { id: "op1l4", tipo: "metodo", titulo: "Ševčík Op. 1, Livro 4 — cordas duplas e acordes", local: "op1l4", como: "Primeiro cada voz sozinha, depois juntas; afinar com o bordão." }
       ],
-      pecas: [cap(16, "détaché rápido, cruzamento de cordas, sol menor", "Por frases de 2 compassos; ritmos (pontuado e ao contrário); subir o metrónomo 4 bpm por dia."),
-        cap(20, "melodia sobre bordão de ré (cordas duplas), depois secção rápida", "Ouvir a voz de cima sozinha; depois com o bordão; afinação pela ressonância da corda ré.")],
-      prova: [{ ref: "c16", titulo: "Capricho 16 — primeira página" }, { ref: "c20", titulo: "Capricho 20 — 1.ª secção" }] },
-    { id: "N2", nome: "Cordas duplas e acordes", objetivo: "Terças cromáticas (Capricho 13) e acordes de 3–4 notas (Capricho 14).",
-      aquecimentoPaganini: "c20", aquecimento: AQ_BASE,
+      pecas: [5, 11, 10, 15].map(capD),
+      prova: [{ ref: "c5", titulo: "Capricho 5 — trechos e 1.ª página" }, { ref: "c15", titulo: "Capricho 15 — trechos e 1.ª página" }] },
+    { id: "N2", nome: "Golpes lançados e cordas duplas", objetivo: "Caprichos 21, 22, 7, 14 e 13 (n.º 6–10 da edição Fischer).",
+      aquecimentoPaganini: "c5", aquecimento: AQ_BASE,
       metodos: [
         { id: "tercas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: terças (HERMES)", local: "tercas", como: "Dedo de baixo pousado como guia; afinar a terça e só depois andar." },
         { id: "sextas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: sextas (HERMES)", local: "sextas", como: "Mão em bloco; ouvir a voz de baixo." },
         { id: "op9", tipo: "metodo", titulo: "Ševčík Op. 9 — cordas duplas preparatórias", obra: ["sevcik_op9"], como: "Um exercício por dia, lento, sem vibrato." }
       ],
-      pecas: [cap(13, "terças cromáticas descendentes («riso do diabo»)", "Terças de duas em duas, com paragem; depois deslizar mantendo a forma da mão."),
-        cap(14, "acordes de 3 e 4 notas, marcha", "Acorde quebrado 2+2, chegar com o arco já na corda; pulso e mão rodam com o acorde.")],
-      prova: [{ ref: "c13", titulo: "Capricho 13 — primeira página" }, { ref: "c14", titulo: "Capricho 14 — primeira página" }] },
-    { id: "N3", nome: "Arpejos, oitavas e ricochete", objetivo: "Ricochete em arpejo (1), oitavas (3), cordas duplas de «caça» (9).",
-      aquecimentoPaganini: "c13", aquecimento: AQ_BASE,
+      pecas: [21, 22, 7, 14, 13].map(capD),
+      prova: [{ ref: "c14", titulo: "Capricho 14 — trechos e 1.ª página" }, { ref: "c13", titulo: "Capricho 13 — trechos e 1.ª página" }] },
+    { id: "N3", nome: "Legato, cordas duplas e arpejos", objetivo: "Caprichos 12, 9, 8, 1 e 23 (n.º 11–15 da edição Fischer).",
+      aquecimentoPaganini: "c21", aquecimento: AQ_BASE,
       metodos: [
         { id: "oitavas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: oitavas (HERMES)", local: "oitavas", como: "1.º e 4.º dedos em bloco; afinar pela nota de baixo." },
         { id: "op2p2", tipo: "metodo", titulo: "Ševčík Op. 2, Parte 2 — arcadas avançadas (ricochete)", local: "op2p2", como: "Deixar o arco saltar sozinho; controlar a altura do salto com o peso do braço." },
-        { id: "dont", tipo: "metodo", titulo: "Dont Op. 35 — estudos preparatórios", obra: ["dont_35"], como: "O estudo que treina a técnica do capricho do nível." },
-        { id: "rode", tipo: "metodo", titulo: "Rode — 24 Caprichos", obra: ["rode_24"], como: "Um por quinzena: afinação e som em posições altas." }
+        { id: "dont", tipo: "metodo", titulo: "Dont Op. 35 — estudos preparatórios", obra: ["dont_35"], como: "O estudo que treina a técnica do capricho do nível." }
       ],
-      pecas: [cap(1, "arpejos em ricochete pelas 4 cordas", "Primeiro os acordes parados; depois arpejo legato; por fim o ricochete."),
-        cap(3, "oitavas (início e fim)", "Oitavas lentas com bordão; mudanças com o 1.º dedo a guiar."),
-        cap(9, "«A caça»: cordas duplas que imitam flauta e trompa", "Cada voz sozinha; depois juntas, com a voz de cima a cantar.")],
-      prova: [{ ref: "c1", titulo: "Capricho 1 — primeira página" }, { ref: "c9", titulo: "Capricho 9 — primeira página" }] },
-    { id: "N4", nome: "Velocidade e virtuosismo", objetivo: "Escalas e arpejos rápidos (5), oitavas e corridas (17), variações (24), saltos (2), 23.",
-      aquecimentoPaganini: "c1", aquecimento: AQ_BASE,
+      pecas: [12, 9, 8, 1, 23].map(capD),
+      prova: [{ ref: "c9", titulo: "Capricho 9 — trechos e 1.ª página" }, { ref: "c1", titulo: "Capricho 1 — trechos e 1.ª página" }] },
+    { id: "N4", nome: "Corda Sol, oitavas e resistência", objetivo: "Caprichos 6, 19, 18, 2 e 3 (n.º 16–20 da edição Fischer).",
+      aquecimentoPaganini: "c12", aquecimento: AQ_BASE,
       metodos: [
         { id: "decimas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: décimas (HERMES)", local: "decimas", como: "Extensão a partir do 1.º dedo; não puxar a mão para trás." },
-        { id: "op8", tipo: "metodo", titulo: "Ševčík Op. 8 — mudanças de posição", obra: ["sevcik_op8"], como: "Mudanças rápidas e limpas, sem glissando audível." }
+        { id: "op8", tipo: "metodo", titulo: "Ševčík Op. 8 — mudanças de posição", obra: ["sevcik_op8"], como: "Mudanças rápidas e limpas, sem glissando audível." },
+        { id: "rode", tipo: "metodo", titulo: "Rode — 24 Caprichos", obra: ["rode_24"], como: "Um por quinzena: afinação e som em posições altas." }
       ],
-      pecas: [cap(5, "arpejos e escalas rápidas; secção central em spiccato/ricochete", "Por blocos de 8 notas, com paragem; depois juntar."),
-        cap(17, "corridas rápidas; oitavas na secção central", "Escalas cromáticas lentas com o mesmo dedilhado."),
-        cap(24, "tema e variações: pizzicato de mão esquerda, oitavas, décimas, ricochete", "Uma variação por semana; tema sempre como aquecimento."),
-        cap(2, "saltos de corda e legato largo", "Saltos lentos com o arco a preparar a corda."), cap(23, "oitavas e secção rápida", "Oitavas lentas e depois a secção em blocos.")],
-      prova: [{ ref: "c5", titulo: "Capricho 5 — primeira página" }, { ref: "c17", titulo: "Capricho 17 — primeira página" }, { ref: "c24", titulo: "Capricho 24 — tema e 3 variações" }] },
-    { id: "N5", nome: "Caprichos de concerto", objetivo: "Os restantes caprichos (4, 6, 7, 8, 10, 11, 12, 15, 18, 19, 21, 22) em rotação.",
-      aquecimentoPaganini: "c24", aquecimento: AQ_BASE,
+      pecas: [6, 19, 18, 2, 3].map(capD),
+      prova: [{ ref: "c6", titulo: "Capricho 6 — trechos e 1.ª página" }, { ref: "c3", titulo: "Capricho 3 — trechos e 1.ª página" }] },
+    { id: "N5", nome: "Caprichos de concerto", objetivo: "Caprichos 20, 4, 17 e 24 (n.º 21–24 da edição Fischer).",
+      aquecimentoPaganini: "c6", aquecimento: AQ_BASE,
       metodos: [{ id: "quartas", tipo: "metodo", titulo: "Ševčík — Cordas duplas: quartas (HERMES)", local: "quartas", como: "Quartas são as mais difíceis de afinar: dedo plano sobre as duas cordas." }],
-      pecas: [4, 6, 7, 8, 10, 11, 12, 15, 18, 19, 21, 22].map(function (n) { return cap(n, "conforme o capricho (ver análise do trecho)", "Seleccionar o trecho difícil → «Analisar e preparar estudo»."); }),
-      prova: [{ ref: "c6", titulo: "Capricho 6 — primeira página" }, { ref: "c18", titulo: "Capricho 18 — primeira página" }] },
+      pecas: [20, 4, 17, 24].map(capD),
+      prova: [{ ref: "c17", titulo: "Capricho 17 — trechos e 1.ª página" }, { ref: "c24", titulo: "Capricho 24 — tema e 3 variações" }] },
     { id: "N6", nome: "Wieniawski", objetivo: "Depois de Paganini aprovado: L'École moderne e o Concerto n.º 2, com Paganini como aquecimento diário.",
       aquecimentoPaganini: "c24", aquecimento: AQ_BASE,
       metodos: [{ id: "w10", tipo: "metodo", titulo: "Wieniawski — L'École moderne Op. 10", obra: ["wieniawski_10"], como: "O n.º 1 prepara o golpe de arco de vários caprichos." }],
@@ -110,6 +130,7 @@
       prova: [{ ref: "w22", titulo: "Concerto n.º 2 — exposição" }] }
   ];
   var FONTES = [
+    ["Paganini — 24 Caprices, Revised Edition, Carl Fischer 1912 (ordem de estudo usada nos níveis 1–5)", "https://archive.org/details/24capricestogeth00paga"],
     ["Wikipedia — 24 Caprichos (sem ordem de dificuldade)", "https://en.wikipedia.org/wiki/24_Caprices_for_Solo_Violin_(Paganini)"],
     ["Violinist.com — entrevista a Rachel Barton Pine (13, 14, 16, 20 entre os mais acessíveis)", "https://www.violinist.com/blog/laurie/201010/11702"],
     ["Violinist.com — Julia Fischer sobre os caprichos", "https://www.violinist.com/blog/laurie/20176/21223"]
@@ -245,7 +266,7 @@
     // 5 · evolução ; 6 · o meu repertório (todos os PDFs que o Bruno junta — 10/12)
     h += evolucao() + repertorio() + '<div class="hes-bloco hes-fontes"><h4>Fontes da ordem dos caprichos</h4><ul>' +
       FONTES.map(function (f) { return '<li><a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a></li>'; }).join("") +
-      '</ul><p class="hes-nota">Não existe ordem oficial; os níveis 3–5 são proposta do HERMES e o professor pode mudar.</p></div>';
+      '</ul><p class="hes-nota">Paganini não ordenou os caprichos; os níveis seguem a ordem de estudo da edição Fischer (1912). O professor pode mudar.</p></div>';
     h += '</section></div>';
     el.innerHTML = h;
   }

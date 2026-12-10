@@ -29,3 +29,4 @@ saida/
 # dados locais do servidor do HERMES (progresso e partituras carregadas)
 .hermes_dados/
 03_REPERTORIO/ESCOLA/
+08_DADOS/.trechos_*.json

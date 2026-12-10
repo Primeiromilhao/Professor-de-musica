@@ -137,22 +137,27 @@ def build(cap: int, n_trechos: int = 4) -> dict:
                                     for p in r["plan"] if p.get("kind") == "exercicio" and p.get("status") == "OK"],
                      "escala": next((p for p in r["plan"] if p.get("kind") == "escala"), None)})
     top = sorted(sorted(rows, key=lambda x: -x["dificuldade"])[:n_trechos], key=lambda x: (x["pagina"], x["y0"]))
+    # um só cálculo de dedilhado com todos os trechos (a música inteira dá o contexto; só os trechos são anotados)
+    src = (ROOT / pdf).read_bytes()
+    v = None
+    if top:
+        res = process([(Path(pdf).name, src, "application/pdf")], variantes=["confortavel"], key_fifths=fifths,
+                      trecho=[{"pagina": t["pagina"], "x0": 0, "x1": 1, "y0": t["y0"], "y1": t["y1"]} for t in top])
+        if res.ok:
+            v = res.variants[0] if res.variants else {"pdf": res.pdf, "summary": res.summary}
     for i, t in enumerate(top):
         t["id"] = f"c{cap}_t{i + 1}"
         t["titulo"] = f"Trecho {i + 1} ({t['compassos']})" if t["compassos"] else f"Trecho {i + 1}"
         t["como"] = steps_for(t["encontrado"])
         t["todosExercicios"] = len(t["exercicios"])
         t["exercicios"] = pick_exercises(t["encontrado"], t["exercicios"])
-        src = (ROOT / pdf).read_bytes()
         base = ROOT / "repertorio" / "paganini" / "trechos" / t["id"]
         band_pdf(src, t["pagina"], t["y0"], t["y1"], base.with_suffix(".pdf"))
-        res = process([(Path(pdf).name, src, "application/pdf")], variantes=["confortavel"], key_fifths=fifths,
-                      trecho=[{"pagina": t["pagina"], "x0": 0, "x1": 1, "y0": t["y0"], "y1": t["y1"]}])
-        v = res.variants[0] if res.variants else {"pdf": res.pdf, "summary": res.summary}
-        band_pdf(v["pdf"], t["pagina"], t["y0"], t["y1"], base.parent / (t["id"] + "_dedilhado.pdf"))
         t["pdfTrecho"] = f"repertorio/paganini/trechos/{t['id']}.pdf"
-        t["pdfDedilhado"] = f"repertorio/paganini/trechos/{t['id']}_dedilhado.pdf"
-        t["dedilhadoResumo"] = (v.get("summary") or [])[:4]
+        if v:
+            band_pdf(v["pdf"], t["pagina"], t["y0"], t["y1"], base.parent / (t["id"] + "_dedilhado.pdf"))
+            t["pdfDedilhado"] = f"repertorio/paganini/trechos/{t['id']}_dedilhado.pdf"
+            t["dedilhadoResumo"] = (v.get("summary") or [])[:4]
     return {"capricho": cap, "pdf": pdf, "tonalidade": KEYS[cap], "escada": LADDER,
             "linhasAnalisadas": len(rows), "trechos": top,
             "metodo": "OMR + análise do Plano de estudo por linha; dificuldade = 3·mudanças + 2·(posição−1) + "
@@ -160,11 +165,21 @@ def build(cap: int, n_trechos: int = 4) -> dict:
 
 
 if __name__ == "__main__":
-    cap = int(sys.argv[1])
+    # uso: build_paganini_trechos.py 16 [5 11 ...]  — vários caprichos seguidos; cada um é gravado logo a seguir
     out = ROOT / "08_DADOS" / "paganini_trechos.json"
+    for a in sys.argv[1:]:
+        cap = int(a)
+        try:
+            r = build(cap)
+        except Exception as exc:                       # um capricho que o OMR não lê não pára o lote
+            print(cap, "FALHOU:", exc, flush=True)
+            continue
+        part = ROOT / "08_DADOS" / f".trechos_{cap}.json"
+        part.write_text(json.dumps(r, ensure_ascii=False), "utf-8")
+        print(cap, "ok", [(t["id"], t["dificuldade"], t["compassos"], [e["lessonId"] for e in t["exercicios"]])
+                         for t in r["trechos"]], flush=True)
+    # juntar as partes gravadas (seguro com vários lotes em paralelo)
     data = json.loads(out.read_text("utf-8")) if out.exists() else {}
-    data[str(cap)] = build(cap, int(sys.argv[2]) if len(sys.argv) > 2 else 4)
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
-    for t in data[str(cap)]["trechos"]:
-        print(t["id"], t["pagina"], t["y0"], t["y1"], t["dificuldade"], t["compassos"],
-              [e["lessonId"] for e in t["exercicios"]])
+    for part in sorted((ROOT / "08_DADOS").glob(".trechos_*.json")):
+        data[part.stem.split("_")[1]] = json.loads(part.read_text("utf-8"))
+    out.write_text(json.dumps(dict(sorted(data.items(), key=lambda kv: int(kv[0]))), ensure_ascii=False, indent=1), "utf-8")

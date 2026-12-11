@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES — Estudo de Escalas</title>
-<link rel="stylesheet" href="hermes_escalas.css?v=3">
+<link rel="stylesheet" href="hermes_escalas.css?v=5">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_escalas.js?v=6"></script>
+<script src="hermes_escalas.js?v=8"></script>
 </head>
 <body>
 <header class="topo nao-imprimir">
@@ -40,13 +40,25 @@
       <label><input type="checkbox" id="metronomo"> Metrónomo</label>
       <label><input type="checkbox" id="bordao"> Bordão na tónica</label>
     </div>
+    <div class="bloco" id="bloco-pedal"><span class="rotulo">Pedal / diapasão</span>
+      <div id="pedais" class="chips"></div>
+      <div class="chips pedal-ajustes">
+        <span id="pedal-oit" class="chips"></span>
+        <label class="pedal-vol">Volume <input type="range" id="pedal-vol" min="-36" max="-6" step="1"></label>
+      </div>
+      <p id="pedal-estado" class="info">Som contínuo para afinar contra ele, a tocar ou não a escala. Toque de novo para desligar.</p>
+    </div>
     <div class="bloco"><span class="rotulo">Estudar trecho</span>
       <div class="chips">
-        <button type="button" class="chip bt-sel">✂ Seleccionar trecho</button>
+        <button type="button" class="chip bt-sel" data-modo="trecho">✂ Trecho (1.ª e última)</button>
+        <button type="button" class="chip bt-sel" data-modo="nota">☝ Nota a nota (saltos)</button>
         <button type="button" class="chip bt-limpar">🧹 Limpar trechos</button>
+        <label class="chip-lbl"><input type="checkbox" id="idaVolta"> ⇄ Ida e volta (sobe e desce)</label>
         <span id="trechos-n" class="info"></span>
       </div>
-      <p class="info">Toque na 1.ª nota e na última do trecho. Pode juntar vários — tocam na ordem, em loop, até Parar.</p>
+      <p class="info">✂ Trecho: toque na 1.ª nota e na última. ☝ Nota a nota: toque em cada nota que quer, por qualquer ordem
+        (saltos, notas de cordas diferentes) — toca exactamente pela ordem em que as tocou. Pode juntar os dois. Tudo em loop até Parar.
+        ⇄ Ida e volta: toca a selecção e depois de trás para a frente (Ré Mi Fá Sol · Sol Fá Mi Ré).</p>
     </div>
     <div class="bloco"><span class="rotulo">Dedilhado</span>
       <div class="chips">
@@ -72,7 +84,9 @@
       <button type="button" id="tela-tocar" class="tocar">▶ Tocar</button>
       <button type="button" class="chip bt-parar">■ Parar</button>
       <button type="button" class="chip bt-inicio">⏮</button>
-      <button type="button" class="chip bt-sel">✂ Trecho</button>
+      <button type="button" class="chip bt-sel" data-modo="trecho">✂ Trecho</button>
+      <button type="button" class="chip bt-sel" data-modo="nota">☝ Notas</button>
+      <button type="button" id="tela-ida" class="chip">⇄</button>
       <button type="button" class="chip bt-limpar">🧹</button>
       <button type="button" class="chip bt-ded" data-op="1">Ded. A</button>
       <button type="button" class="chip bt-ded" data-op="2">Ded. B</button>

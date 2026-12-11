@@ -135,7 +135,8 @@
     completa: { titulo: "Escala completa", tipos: [] },
   };
   const cfg = { aba: "maior", tipo: "maior", tonica: "G", oitavas: 3, corda: "", figura: 2, bpm: 60,
-                repetir: true, metronomo: false, contagem: true, bordao: false };
+                repetir: true, metronomo: false, contagem: true, bordao: false,
+                idaVolta: false, pedal: "", pedalOit: 3, pedalVol: -18, ded: 0, trechosGuardados: null };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_escalas_cfg") || "{}")); } catch (e) {}
   // abrir directamente uma escala pedida pelo Plano de estudo: ?aba=…&tipo=…&tonica=…&oitavas=…
   try {
@@ -219,6 +220,7 @@
     $("#bpm").value = cfg.bpm; $("#bpm-num").textContent = cfg.bpm;
     ["repetir", "metronomo", "contagem", "bordao"].forEach((k) => { $("#" + k).checked = !!cfg[k]; });
     $("#tela-loop").classList.toggle("ativo", !!cfg.repetir);
+    $("#idaVolta").checked = !!cfg.idaVolta; $("#tela-ida").classList.toggle("ativo", !!cfg.idaVolta);
   }
 
   // ------------------------------------------------------------------ partitura (VexFlow) numa folha A4
@@ -372,9 +374,14 @@
       ev.el = elementoDe(ev.nota);
       if (ev.el) { ev.el.style.cursor = "pointer"; ev.el.addEventListener("click", () => clicarNota(i)); }
     });
-    trechos = []; primeiraSel = null; pintarTrechos();
+    // trechos guardados (11/12, Bruno: ao voltar à página fica tudo como estava) — só se for a mesma escala
+    const g = cfg.trechosGuardados;
+    trechos = g && g.sig === assinatura() ? g.lista.filter((t) => t.a < eventos.length && t.b < eventos.length) : [];
+    primeiraSel = null; pintarTrechos();
     if (dedOpcao) desenharDedilhado();
   }
+  function assinatura() { return [cfg.aba, cfg.tipo, cfg.tonica, cfg.oitavas, cfg.corda, cfg.figura].join("|"); }
+  function guardarTrechos() { cfg.trechosGuardados = trechos.length ? { sig: assinatura(), lista: trechos.slice() } : null; guardar(); }
 
   function elementoDe(nota) {
     try { const e = nota.getSVGElement && nota.getSVGElement(); if (e) return e; } catch (e) {}
@@ -429,7 +436,7 @@
     if (!trechos.length) return eventos;
     const out = [];
     trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) out.push(eventos[i]); });
-    return out;
+    return cfg.idaVolta ? out.concat(out.slice().reverse()) : out;
   }
   async function tocar() {
     if (!pronto) return;
@@ -471,7 +478,7 @@
     T.start();
     aTocar = true; pausado = false;
     botoesTocar();
-    estado(comTrechos ? `A tocar SÓ o(s) ${trechos.length} trecho(s) seleccionado(s), em loop — Parar para sair.`
+    estado(comTrechos ? `A tocar SÓ a selecção (${seq.length} notas${cfg.idaVolta ? ", ida e volta" : ""}), em loop — Parar para sair.`
                       : repetir ? "A tocar em repetição até carregar em Parar — toque junto." : "A tocar — toque junto.");
   }
 
@@ -507,9 +514,19 @@
   // ------------------------------------------------------------------ trechos (10/12, Bruno)
   // «✂ Seleccionar trecho»: toque na 1.ª nota e na última — o trecho fica marcado. Pode juntar vários: tocam na
   // ordem em que os seleccionou, sempre em loop, até Parar. «🧹 Limpar trechos» volta à escala inteira.
-  let trechos = [], selecionando = false, primeiraSel = null;
+  // 11/12 (Bruno): «☝ Nota a nota» — cada toque junta UMA nota, pela ordem em que é tocada (saltos, cordas
+  // diferentes). Uma nota solta é um trecho com a = b. «⇄ Ida e volta»: a selecção e depois ao contrário.
+  let trechos = [], selecionando = false, primeiraSel = null, modoSel = "trecho";
   function clicarNota(i) {
     if (!selecionando) return;
+    if (modoSel === "nota") {
+      trechos.push({ a: i, b: i });
+      guardarTrechos();
+      pintarTrechos();
+      if (dedOpcao) desenharDedilhado();
+      estado(`${trechos.length} escolha(s). Continue a tocar nas notas, pela ordem que quer estudar, ou carregue em «▶ Tocar».`);
+      return;
+    }
     if (primeiraSel === null) {
       primeiraSel = i;
       pintarTrechos();
@@ -517,6 +534,7 @@
       return;
     }
     trechos.push({ a: primeiraSel, b: i });
+    guardarTrechos();
     primeiraSel = null;
     const estava = aTocar && !pausado;
     pintarTrechos();
@@ -529,17 +547,31 @@
     trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) eventos[i].el && eventos[i].el.classList.add("trecho"); });
     if (primeiraSel !== null && eventos[primeiraSel].el) eventos[primeiraSel].el.classList.add("trecho-ini");
     const n = $("#trechos-n"); if (n) n.textContent = trechos.length ? `${trechos.length} trecho(s) seleccionado(s)` : "";
-    $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", selecionando));
+    $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", selecionando && (b.dataset.modo || "trecho") === modoSel));
+    // número de ordem por cima do início de cada escolha (ajuda a ver os saltos)
+    $$("#partitura .ordem-sel").forEach((e) => e.parentNode.removeChild(e));
+    trechos.forEach((t, k) => {
+      const el = eventos[t.a] && eventos[t.a].el; if (!el || !el.getBBox) return;
+      try {
+        const bb = el.getBBox(), tx = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tx.setAttribute("x", bb.x + bb.width / 2); tx.setAttribute("y", bb.y - 4); tx.setAttribute("class", "ordem-sel");
+        tx.setAttribute("text-anchor", "middle"); tx.textContent = k + 1; el.parentNode.appendChild(tx);
+      } catch (e) {}
+    });
   }
-  function alternarSelecao() {
-    selecionando = !selecionando; primeiraSel = null;
+  function alternarSelecao(modo) {
+    modo = modo === "nota" ? "nota" : "trecho";
+    selecionando = !(selecionando && modoSel === modo); modoSel = modo; primeiraSel = null;
     if (selecionando && aTocar && !pausado) pausar();
     pintarTrechos();
-    estado(selecionando ? "Seleccionar trecho: toque na PRIMEIRA nota do trecho." : "Selecção terminada.");
+    estado(!selecionando ? "Selecção terminada."
+      : modo === "nota" ? "Nota a nota: toque em cada nota, pela ordem que quer estudar (pode saltar e mudar de corda)."
+      : "Seleccionar trecho: toque na PRIMEIRA nota do trecho.");
   }
   function limparTrechos() {
     const estava = aTocar && !pausado;
     trechos = []; primeiraSel = null; selecionando = false;
+    guardarTrechos();
     pintarTrechos();
     if (dedOpcao) desenharDedilhado();
     estado("Trechos limpos — volta a tocar a escala inteira.");
@@ -553,7 +585,7 @@
   const CORDAS_V = [{ n: "G", m: 55 }, { n: "D", m: 62 }, { n: "A", m: 69 }, { n: "E", m: 76 }];
   const BASE_POS = [0, 1, 3, 5, 7, 8, 10, 12, 13, 15];     // meio-tom do 1.º dedo em cada posição (1.ª a 9.ª)
   const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
-  let dedOpcao = 0;
+  let dedOpcao = [1, 2].includes(cfg.ded) ? cfg.ded : 0;
   function candidatos(ev) {
     const out = [];
     CORDAS_V.forEach((c, si) => {
@@ -637,14 +669,75 @@
     estado(dedOpcao === 1 ? "Dedilhado — Opção A: posições baixas, cordas soltas, poucas mudanças (número = dedo, romano = posição)."
                           : "Dedilhado — Opção B: sem cordas soltas, mais na mesma corda, sobe de posição (estilo Flesch/Galamian).");
   }
-  function escolherDedilhado(op) { dedOpcao = dedOpcao === op ? 0 : op; desenharDedilhado(); if (!dedOpcao) estado("Dedilhado escondido."); }
+  function escolherDedilhado(op) { dedOpcao = dedOpcao === op ? 0 : op; cfg.ded = dedOpcao; guardar(); desenharDedilhado(); if (!dedOpcao) estado("Dedilhado escondido."); }
+
+  // ------------------------------------------------------------------ pedal / diapasão (11/12, Bruno)
+  // Som contínuo, independente da escala: Lá 440 (diapasão), as 7 notas naturais ou a tónica da escala.
+  // A escolha fica guardada; ao voltar à página o pedal religa-se no primeiro toque (o navegador não deixa
+  // começar som sem um gesto do utilizador).
+  const PEDAIS = [["diap", "🎼 Lá 440 (diapasão)"]].concat(LETRAS.map((l) => [l, NOME_PT[l]])).concat([["tonica", "Tónica da escala"]]);
+  let pedalSom = null, pedalLigado = false;
+  function midiPedal() {
+    if (cfg.pedal === "diap") return 69;
+    const oit = Number(cfg.pedalOit) === 4 ? 4 : 3;
+    const pc = cfg.pedal === "tonica" ? pcDe(cfg.tonica) : NAT[LETRAS.indexOf(cfg.pedal)];
+    return 12 * (oit + 1) + pc;
+  }
+  function nomePedal() {
+    if (cfg.pedal === "diap") return "Lá 440 Hz (diapasão)";
+    const n = cfg.pedal === "tonica" ? nomePT(cfg.tonica) : NOME_PT[cfg.pedal];
+    return n + (Number(cfg.pedalOit) === 4 ? " médio" : " grave") + (cfg.pedal === "tonica" ? " (tónica)" : "");
+  }
+  function criarPedal() {
+    if (pedalSom) pedalSom.dispose();
+    const vol = new Tone.Volume(Number(cfg.pedalVol)).toDestination();
+    if (cfg.pedal === "diap") {
+      pedalSom = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.08, decay: 0, sustain: 1, release: 0.3 } });
+      pedalSom.connect(vol);
+    } else {
+      const filtro = new Tone.Filter(1100, "lowpass").connect(vol);
+      pedalSom = new Tone.Synth({ oscillator: { type: "fatsawtooth", count: 3, spread: 12 },
+                                  envelope: { attack: 0.4, decay: 0, sustain: 1, release: 0.6 }, volume: -8 });
+      pedalSom.connect(filtro);
+    }
+    pedalSom._vol = vol;
+  }
+  async function ligarPedal() {
+    if (!cfg.pedal || !window.Tone) return;
+    try { await Tone.start(); } catch (e) {}
+    criarPedal();
+    pedalSom.triggerAttack(Tone.Frequency(midiPedal(), "midi").toFrequency());
+    pedalLigado = true; desenharPedal();
+  }
+  function desligarPedal() {
+    if (pedalSom) { try { pedalSom.triggerRelease(); } catch (e) {} const s = pedalSom; setTimeout(() => s.dispose(), 900); pedalSom = null; }
+    pedalLigado = false; desenharPedal();
+  }
+  function escolherPedal(k) {
+    if (cfg.pedal === k && pedalLigado) { cfg.pedal = ""; guardar(); desligarPedal(); return; }
+    cfg.pedal = k; guardar(); desligarPedal(); ligarPedal();
+  }
+  function desenharPedal() {
+    const el = $("#pedais"); if (!el) return;
+    botoes(el, PEDAIS.map(([k, t]) => [k, k === "tonica" ? `Tónica (${nomePT(cfg.tonica)})` : t]), pedalLigado ? cfg.pedal : "", escolherPedal);
+    botoes($("#pedal-oit"), [[3, "Grave"], [4, "Médio"]], Number(cfg.pedalOit), (k) => {
+      cfg.pedalOit = Number(k); guardar(); if (pedalLigado && cfg.pedal !== "diap") { desligarPedal(); ligarPedal(); } else desenharPedal();
+    });
+    $("#pedal-vol").value = cfg.pedalVol;
+    $("#pedal-estado").textContent = pedalLigado ? `🔊 Pedal: ${nomePedal()} — toque de novo para desligar.`
+      : cfg.pedal ? `Pedal guardado (${nomePedal()}): toque em qualquer sítio da página para o religar.`
+      : "Som contínuo para afinar contra ele, a tocar ou não a escala. Toque de novo para desligar.";
+    $("#bloco-pedal").classList.toggle("pedal-on", pedalLigado);
+  }
 
   function mudou() {
     guardar();
+    if (pedalLigado && cfg.pedal === "tonica") { desligarPedal(); ligarPedal(); }
     const estava = aTocar;
     parar();
     desenharControlos();
     desenharPartitura();
+    desenharPedal();
     if (estava) tocar();
   }
 
@@ -666,7 +759,10 @@
     $("#tela-tocar").onclick = alternar;
     $$(".bt-parar").forEach((b) => { b.onclick = parar; });
     $$(".bt-inicio").forEach((b) => { b.onclick = () => tocar(); });
-    $$(".bt-sel").forEach((b) => { b.onclick = alternarSelecao; });
+    $$(".bt-sel").forEach((b) => { b.onclick = () => alternarSelecao(b.dataset.modo); });
+    const ida = () => { cfg.idaVolta = !cfg.idaVolta; guardar(); $("#idaVolta").checked = cfg.idaVolta; $("#tela-ida").classList.toggle("ativo", cfg.idaVolta);
+      if (aTocar && !pausado) tocar(); estado(cfg.idaVolta ? "Ida e volta: a selecção e depois de trás para a frente." : "Só de ida."); };
+    $("#idaVolta").onchange = ida; $("#tela-ida").onclick = ida;
     $$(".bt-limpar").forEach((b) => { b.onclick = limparTrechos; });
     $$(".bt-ded").forEach((b) => { b.onclick = () => escolherDedilhado(Number(b.dataset.op)); });
     $("#tela-loop").onclick = () => { cfg.repetir = !cfg.repetir; mudou(); };
@@ -686,15 +782,27 @@
       if (e.code === "Escape" && aTocar) parar();
       if (e.code === "Escape" && $("#palco").classList.contains("cheio")) sairTela();
     });
+    $("#pedal-vol").oninput = (e) => { cfg.pedalVol = Number(e.target.value); if (pedalSom) pedalSom._vol.volume.rampTo(cfg.pedalVol, 0.1); };
+    $("#pedal-vol").onchange = guardar;
+    // ao voltar: o pedal guardado religa-se no primeiro toque; a posição da página é reposta
+    if (cfg.pedal) document.addEventListener("pointerdown", function religar(e) {
+      document.removeEventListener("pointerdown", religar, true);
+      if (!pedalLigado && cfg.pedal && !(e.target.closest && e.target.closest("#pedais"))) ligarPedal();
+    }, true);
+    const pos = () => { try { sessionStorage.setItem("hermes_escalas_scroll", String(window.scrollY)); } catch (e) {} };
+    window.addEventListener("pagehide", pos);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pos(); });
     estado("A carregar as gravações de violino…");
     botoesTocar();
     prepararSom();
     desenharControlos();
     desenharPartitura();
+    desenharPedal();
+    try { const y = Number(sessionStorage.getItem("hermes_escalas_scroll")); if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y)); } catch (e) {}
   }
 
   window.HermesEscalas = { gerarNotas, armacao, oitavasPossiveis, relativaMenor, secoes, cfg,
-    tocar, pausar, continuar, parar, clicarNota, alternarSelecao, limparTrechos, escolherDedilhado, dedilhar,
+    tocar, pausar, continuar, parar, clicarNota, escolherPedal, desligarPedal, midiPedal, pedalLigado: () => pedalLigado, alternarSelecao, limparTrechos, escolherDedilhado, dedilhar,
     estadoTeste: () => ({ aTocar, pausado, trechos: trechos.slice(), seq: sequencia().length, eventos: eventos.length,
                           agendados: Tone.Transport._timeline ? Tone.Transport._timeline.length : null,
                           transport: Tone.Transport.state, dedilhado: $$("#dedilhado text").map((t) => t.textContent) }) };

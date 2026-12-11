@@ -68,3 +68,11 @@ body { background: var(--fundo); color: var(--tinta); font: 14px/1.45 system-ui,
 #partitura .atual.trecho, #partitura .atual.trecho * { fill: var(--ativo) !important; stroke: var(--ativo) !important; }
 .chip.bt-sel.ativo { background: #1565c0; border-color: #1565c0; }
 @media print { #dedilhado { display: inline; } }
+
+/* Pedal / diapasão (11/12) */
+#bloco-pedal.pedal-on { outline: 2px solid #2e7d5b; outline-offset: 4px; border-radius: 10px; }
+.pedal-ajustes { align-items: center; margin-top: 6px; }
+.pedal-vol { display: inline-flex; align-items: center; gap: 6px; font-size: .9em; }
+.pedal-vol input { width: 120px; }
+#partitura .ordem-sel { font: bold 11px sans-serif; fill: #ef6c00; }
+.chip-lbl { display: inline-flex; align-items: center; gap: 4px; font-size: .9em; }

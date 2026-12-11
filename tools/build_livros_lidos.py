@@ -133,6 +133,12 @@ def main():
                 continue
             root = ler_mxl(mx[0])
             cx = caixas(root)
+            try:  # o layout do Audiveris desvia as caixas (≈11 %): encostá-las às pautas e barras reais do PDF
+                from acertar_caixas import acertar
+                novo, _ = acertar(doc, p, cx)
+                cx = novo or cx
+            except Exception:
+                pass
             (destino / f"p{p}.json").write_text(json.dumps({"xml": reduzir(root), "compassos": cx}, ensure_ascii=False),
                                                  encoding="utf-8")
             print(f"{pdf.name} p{p}: {sum(1 for c in cx if c)} compassos", flush=True)

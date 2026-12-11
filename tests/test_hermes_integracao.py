@@ -687,7 +687,10 @@ def test_livros_lidos_caixas_batem_com_compassos():
         assert n == len(j["compassos"]), f
         if "fonte" in j:
             exactas += 1
-            assert "Mutopia" in j["fonte"] and j["acerto"] >= 0.75, f
+            # edição digital (Mutopia) encaixada, ou transcrição HERMES conferida na partitura (texto em 08_DADOS/transcricoes)
+            assert ("Mutopia" in j["fonte"] and j["acerto"] >= 0.75) or \
+                (j["fonte"].startswith("transcrição HERMES") and
+                 (ROOT / "08_DADOS" / "transcricoes" / (f.parent.name + ".txt")).exists()), f
     assert exactas >= 3
 
 
@@ -791,3 +794,32 @@ def test_escalas_flesch_arcadas_e_mudancas(tmp_path):
     m = d["mudanca"]
     assert [(x["k"], x["dedo"], x["pos"]) for x in m[:3]] == [("a/3", 1, 1), ("d/4", 2, 3), ("a/3", 1, 1)]
     assert m[0]["gl"] == {"fim": 60} and d["mudancaSom"]["gliss"] >= 2
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
+def test_capricho16_cada_pauta_da_os_seus_compassos_com_notas_conferidas():
+    """11/12 (Bruno): no Capricho 16 faltavam notas e havia notas erradas, e o trecho seleccionado não batia
+    com a pauta (caixas dos compassos desviadas). Cada pauta seleccionada dá agora exactamente os seus
+    compassos, com a transcrição conferida na partitura e os nomes escritos como na partitura."""
+    static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", str(ROOT / "tests/e2e/capricho16_trechos.js"), f"http://127.0.0.1:{static.server_port}"],
+                           capture_output=True, text=True, timeout=120)
+    finally:
+        static.shutdown()
+    d = json.loads([l for l in r.stdout.splitlines() if l.startswith("{")][0])
+    assert not d["errors"], d["errors"]
+    s = d["sistemas"]
+    esperado = [(1, list(range(i, i + 4))) for i in range(1, 33, 4)] + \
+               [(2, list(range(i, i + 4))) for i in range(1, 25, 4)] + [(2, [25, 26, 27, 28, 29])]
+    assert [(x["pagina"], [int(n) for n in x["compassos"]]) for x in s] == esperado
+    assert all(x["fonte"].startswith("transcrição HERMES") for x in s)
+    # c. 1: Lá5 (não Sol5) e Fá♯ escrito como Fá♯
+    assert s[0]["nomes"][:12] == ["Sol4", "Si♭4", "Ré5", "Sol5", "Lá5", "Si♭5", "Fá♯5", "Lá5", "Sol5", "Ré5", "Si♭4", "Sol4"]
+    # c. 25 (p. 1): Dó♭5; c. 26 em 8va
+    assert s[6]["nomes"][3] == "Dó♭5" and s[6]["nomes"][14:16] == ["Mi6", "Sol♭6"]
+    # p. 2, c. 1–3: a armação (2 bemóis) vale: Mi♭6 e o arpejo de Mi♭ Maior
+    assert s[8]["nomes"][1] == "Mi♭6" and s[8]["nomes"][24:28] == ["Mi♭4", "Sol4", "Sol4", "Si♭4"]
+    # final: acorde Sol3+Ré4+Si♭4 e Sol5
+    assert s[-1]["nomes"][-2:] == ["Sol3+Ré4+Si♭4", "Sol5"]

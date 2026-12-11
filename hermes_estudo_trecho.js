@@ -12,7 +12,9 @@
 
   function chaveDe(o) { var s = o.sel; return "he:" + (o.chave || o.titulo || "") + ":" + s.pagina + ":" + [s.x0, s.x1, s.y0, s.y1].map(function (v) { return v.toFixed(3); }).join(","); }
   function lerGuardado(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
-  function guardar(k, t) { try { localStorage.setItem(k, JSON.stringify({ notas: t.notas, tom: t.tom, audio: t.audio })); } catch (e) {} }
+  // versão dos dados publicados (08_DADOS/livros_lidos): ao mudar, as notas guardadas dos livros são lidas de novo
+  var VER_DADOS = "2026-12-11";
+  function guardar(k, t) { try { localStorage.setItem(k, JSON.stringify({ notas: t.notas, tom: t.tom, audio: t.audio, ver: VER_DADOS })); } catch (e) {} }
 
   function recortar(doc, s) {
     return doc.getPage(s.pagina).then(function (pg) {
@@ -41,6 +43,7 @@
     var t = { img: null, notas: guardado.notas || null, tom: guardado.tom || null, audio: guardado.audio || null };
     // 10/12: PDF que está no servidor (livros da Escola): usa a página lida de antemão
     if (o.url && !/^(blob|data):/.test(o.url)) t.livro = { url: o.url, pagina: o.sel.pagina, sel: { x0: o.sel.x0, x1: o.sel.x1, y0: o.sel.y0, y1: o.sel.y1 } };
+    if (t.livro && guardado.ver !== VER_DADOS) { t.notas = null; t.tom = null; }   // notas corrigidas desde a última vez
     painel = document.createElement("div");
     painel.className = "he-painel";
     painel.setAttribute("role", "dialog");

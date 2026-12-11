@@ -12,6 +12,9 @@ let NOMES=SUST;
 const nomePc=pc=>NOMES[((pc%12)+12)%12];
 const nomeMidi=m=>nomePc(m)+(Math.floor(m/12)-1);
 const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const SOLF={C:"Dó",D:"Ré",E:"Mi",F:"Fá",G:"Sol",A:"Lá",B:"Si"},ALT={"-2":"𝄫","-1":"♭","0":"","1":"♯","2":"𝄪"};
+/* nome escrito na partitura (Fá♯5, Dó♭5), não deduzido do número MIDI */
+const nomeEv=(e,m)=>(e.nm&&e.nm[m])||nomeMidi(m);
 let servidor=null;
 async function temServidor(){if(servidor===true)return true;
   try{const r=await fetch("/api/estado",{cache:"no-store"});servidor=r.ok&&!!(await r.json()).omr;}catch(e){servidor=false;}return servidor;}
@@ -57,7 +60,9 @@ function lerMusicXML(xml){
           const lq=aj==="u"?kUlt*u:ini/div*f,start=t0+lq,len=Math.max(aj==="u"?u:dur/div*f,0.125);
           const ties=[...el.querySelectorAll("tie")];
           if(ties.some(x=>x.getAttribute("type")==="stop")&&ligadas[midi]){ligadas[midi].d+=len;}
-          else{let e=ev.find(x=>Math.abs(x.t-start)<1e-6&&x.m===mi);if(!e){e={m:mi,t:start,d:len,midi:[],n:num,lt:Math.round(lq*1000)/1000};if(aj)e.aj=aj;ev.push(e);}if(!e.midi.includes(midi))e.midi.push(midi);e.d=Math.max(e.d,len);ligadas[midi]=e;}
+          else{let e=ev.find(x=>Math.abs(x.t-start)<1e-6&&x.m===mi);if(!e){e={m:mi,t:start,d:len,midi:[],n:num,lt:Math.round(lq*1000)/1000};if(aj)e.aj=aj;ev.push(e);}if(!e.midi.includes(midi))e.midi.push(midi);e.d=Math.max(e.d,len);ligadas[midi]=e;
+            const st=p.querySelector("step").textContent,al=Math.round(+((p.querySelector("alter")||{}).textContent||0));
+            (e.nm=e.nm||{})[midi]=SOLF[st]+(ALT[al]||"")+p.querySelector("octave").textContent;}
           if(!ties.some(x=>x.getAttribute("type")==="start"))delete ligadas[midi];
         }
         if(!acorde&&!graca){ultimoInicio=t;t+=dur;}
@@ -224,7 +229,7 @@ function montar(box,t,salvar){
     '</div><div class="au-barra">'+
     '<button class="au-ref" title="Tocar a tónica para afinar">🎯 nota de referência</button>'+
     '<span class="au-info">lá = 440 Hz · '+esc(a.tom.nome)+' · '+ev.length+' notas</span><button class="au-reler" title="Ler outra vez">↻ reler</button></div>'+
-    (t.fonte?'<div class="selo ok au-fonte">✔ Notas e ritmo exactos de uma edição digital ('+esc(t.fonte)+') nos compassos que o Hermes encaixou com segurança; os outros vêm da leitura automática.</div>':"")+'<div class="au-notas">'+Object.keys(porComp).map((m,k)=>{const aj=ev[porComp[m][0]].aj;return '<span class="comp'+(aj?" aj":"")+'"'+(aj?' title="'+(aj==="u"?"Ritmo ajustado: o compasso lido não somava a fórmula de compasso; as notas foram tocadas iguais.":"Compasso duvidoso: a leitura não soma a fórmula de compasso (faltam ou sobram notas); foi esticado para manter o pulso.")+'"':"")+'><b>'+(k+1)+(aj?"⚠":"")+'</b>'+porComp[m].map(i=>'<span class="na'+(dentro.has(i)?"":" fora")+(ev[i].midi.some(x=>x<55)?" susp":"")+(ev[i].cor?" corr":"")+'" data-i="'+i+'">'+(marca[i]?'<i class="arco">'+marca[i]+'</i>':"")+ev[i].midi.map(nomeMidi).join("+")+"</span>").join("")+"</span>";}).join("")+'</div>'+
+    (t.fonte?'<div class="selo ok au-fonte">'+(/^transcrição HERMES/i.test(t.fonte)?'✔ Notas e ritmo conferidos na partitura, compasso a compasso ('+esc(t.fonte)+').':'✔ Notas e ritmo exactos de uma edição digital ('+esc(t.fonte)+') nos compassos que o Hermes encaixou com segurança; os outros vêm da leitura automática.')+'</div>':"")+'<div class="au-notas">'+Object.keys(porComp).map((m,k)=>{const aj=ev[porComp[m][0]].aj;return '<span class="comp'+(aj?" aj":"")+'"'+(aj?' title="'+(aj==="u"?"Ritmo ajustado: o compasso lido não somava a fórmula de compasso; as notas foram tocadas iguais.":"Compasso duvidoso: a leitura não soma a fórmula de compasso (faltam ou sobram notas); foi esticado para manter o pulso.")+'"':"")+'><b>'+(k+1)+(aj?"⚠":"")+'</b>'+porComp[m].map(i=>'<span class="na'+(dentro.has(i)?"":" fora")+(ev[i].midi.some(x=>x<55)?" susp":"")+(ev[i].cor?" corr":"")+'" data-i="'+i+'">'+(marca[i]?'<i class="arco">'+marca[i]+'</i>':"")+ev[i].midi.map(m=>nomeEv(ev[i],m)).join("+")+"</span>").join("")+"</span>";}).join("")+'</div>'+
     (nAj||nSusp?'<div class="selo aviso au-aviso">Leitura automática de uma digitalização antiga: '+(nAj?nAj+' compasso(s) com ⚠ não somavam o compasso e foram acertados para o pulso não variar. ':"")+(nSusp?'Notas a vermelho estão abaixo do Sol grave do violino (erro de leitura). ':"")+'Compare com a partitura e corrija: o Hermes guarda a correcção para essa página.</div>':"")+
     '<div class="au-edit"><small>Confira as notas com a partitura. Para corrigir: toque numa nota e use</small> <button data-a="up">▲ meio-tom</button><button data-a="down">▼ meio-tom</button><button data-a="oct+">▲ 8.ª</button><button data-a="oct-">▼ 8.ª</button><button data-a="del">✕ apagar</button>'+
     (/^pub:/.test(t.omr||"")?' <button class="au-cor" title="Copia as correcções deste aparelho para enviar ao Claude, que as publica para todos">📤 Enviar correcções ('+corConta()+')</button>':"")+'</div>';

@@ -132,6 +132,46 @@ def licoes(pag, notas, fonte_nota, grupos=None):
     return out
 
 
+# Ševčík Op. 1 — início de cada exercício: n.º -> (página do PDF, altura na página 0..1).
+# Lido nos PDFs do HERMES (números impressos sobre a pauta), verificado à vista em 11/12/2026.
+SV_B2 = {1: (1, .12), 2: (2, 0), 3: (2, .66), 4: (3, 0), 5: (4, 0), 6: (5, .34), 7: (7, .66), 8: (9, 0), 9: (11, 0),
+         10: (12, 0), 11: (13, .37), 12: (15, 0), 13: (16, 0), 14: (17, .24), 15: (18, .19), 16: (19, 0), 17: (20, 0),
+         18: (21, .74), 19: (23, 0), 20: (25, 0), 21: (26, .37), 22: (27, .39), 23: (28, 0), 24: (29, 0), 25: (29, .74),
+         26: (30, .33), 27: (31, .62), 28: (33, 0), 29: (35, 0), 30: (36, .44), 31: (37, .49), 32: (38, .29),
+         33: (39, .44), 34: (41, 0), 35: (42, 0), 36: (43, 0), 37: (44, .29), 38: (45, 0), 39: (46, 0), 40: (47, .29),
+         41: (48, 0)}
+SV_B2_G = [("2.ª posição", 1, 3), ("1.ª e 2.ª posições", 4, 6), ("Todas as tonalidades", 7, 7),
+           ("Arpejos de acordes", 8, 8), ("Escala cromática", 9, 9), ("Cordas duplas em todas as tonalidades", 10, 10),
+           ("Acordes", 11, 11), ("3.ª posição", 12, 15), ("1.ª e 3.ª posições", 16, 20), ("4.ª posição", 21, 23),
+           ("1.ª e 4.ª posições", 24, 24), ("2.ª e 4.ª posições", 25, 29), ("5.ª posição", 30, 34),
+           ("6.ª posição", 35, 38), ("7.ª posição", 39, 41)]
+SV_B3 = {1: (1, .16), 2: (2, .49), 3: (5, 0), 4: (6, 0), 5: (7, 0), 6: (9, .71), 7: (12, .39), 8: (16, 0), 9: (17, 0),
+         10: (21, 0), 11: (21, .79), 12: (23, .79), 13: (27, 0), 14: (28, 0)}
+SV_B3_G = [("Escalas numa corda", 1, 1), ("Escalas em três oitavas", 2, 2), ("Arpejos numa corda", 3, 3),
+           ("Arpejos em três oitavas", 4, 7), ("Escala cromática", 8, 8), ("Mudanças de posição", 9, 14)]
+SV_B4 = {1: (1, .09), 2: (3, .41), 3: (6, .71), 4: (9, .81), 5: (13, 0), 6: (15, 0), 7: (17, 0), 8: (19, 0), 9: (21, 0),
+         10: (21, .79), 11: (24, 0), 12: (26, .52), 13: (29, 0), 14: (29, .72), 15: (30, .41), 16: (31, .6), 17: (33, 0),
+         18: (35, 0), 19: (36, 0), 20: (37, 0), 21: (39, 0), 22: (40, .37), 23: (41, 0)}
+SV_B4_G = [("Oitavas", 1, 4), ("Terceiras", 5, 9), ("Sextas", 10, 11), ("Décimas e outras cordas duplas", 12, 18),
+           ("Pizzicato da mão esquerda", 19, 20), ("Harmónicos", 21, 22), ("Escalas em harmónicos", 23, 23)]
+
+
+def licoes_zona(mapa, grupos, n_paginas):
+    """Cada exercício vai do seu início até ao início do seguinte (página e altura)."""
+    out, ns = [], sorted(mapa)
+    for k, n in enumerate(ns):
+        p, y0 = mapa[n]
+        if k + 1 < len(ns):
+            p2, y2 = mapa[ns[k + 1]]
+            fim, y1 = (p2 - 1, 1) if y2 == 0 else (p2, y2)
+        else:
+            fim, y1 = n_paginas, 1
+        x = {"n": n, "pagina": p, "paginaFim": fim, "y0": y0, "y1": y1,
+             "grupo": next(g[0] for g in grupos if g[1] <= n <= g[2])}
+        out.append(x)
+    return out
+
+
 METODOS = [
     {
         "id": "sevcik", "nome": "Ševčík", "base": True, "autor": "Otakar Ševčík (1852–1934)",
@@ -156,6 +196,11 @@ METODOS = [
                      "Livro 3 em paralelo com o Livro 2 (mudanças numa corda). Livro 4 quando as posições estiverem firmes. "
                      "Op. 2 ao lado do Op. 1, todos os dias, uma variação.",
         "seqFonte": "strings_sev",
+        "licoesLivros": [
+            {"livro": 0, "titulo": "Op. 1, Livro 2", "licoes": licoes_zona(SV_B2, SV_B2_G, 48)},
+            {"livro": 1, "titulo": "Op. 1, Livro 3", "licoes": licoes_zona(SV_B3, SV_B3_G, 28)},
+            {"livro": 2, "titulo": "Op. 1, Livro 4", "licoes": licoes_zona(SV_B4, SV_B4_G, 43)},
+        ],
         "liga": [
             ["Kreutzer n.º 2 e 3", "As variantes de arco do n.º 2 são do tipo Op. 2.", "singer"],
             ["Fiorillo n.º 5 e 15", "Winn manda estudar o Op. 2 (Parte 2, secções III–IV no n.º 15).", "winn"],
@@ -304,6 +349,17 @@ def ls(n, pag, fim, nome):
     return {"metodo": "sevcik", "titulo": f"Ševčík Op. 2 n.º {n}", "sub": nome, "pdf": S2_PDF, "pagina": pag, "paginaFim": fim}
 
 
+SV_PDF = {2: ("methods/Sevcik_Op1_Book2.pdf", SV_B2, SV_B2_G, 48), 3: ("methods/Sevcik_Op1_Book3.pdf", SV_B3, SV_B3_G, 28),
+          4: ("methods/Sevcik_Op1_Book4.pdf", SV_B4, SV_B4_G, 43)}
+
+
+def lsv(livro, n):
+    pdf, mapa, grupos, npag = SV_PDF[livro]
+    z = next(x for x in licoes_zona(mapa, grupos, npag) if x["n"] == n)
+    return {"metodo": "sevcik", "titulo": f"Ševčík Op. 1 L.{livro} n.º {n}", "sub": z["grupo"], "pdf": pdf,
+            "pagina": z["pagina"], "paginaFim": z["paginaFim"], "y0": z["y0"], "y1": z["y1"]}
+
+
 COMBINACOES = [
     {"id": "arco_semicolcheias", "titulo": "Arco — semicolcheias com variantes de arcada",
      "licoes": [
@@ -327,8 +383,14 @@ COMBINACOES = [
      "licoes": [
          dict(lf(33), porque="Arpejos com arco largo no terço superior.", fonte="winn"),
          dict(lk(12), porque="Winn: se os arpejos do Fiorillo 33 custarem, rever o Kreutzer 12.", fonte="winn"),
-     ],
-     "pendente": "Ševčík: sem exercício exacto com fonte — PENDENTE (os mapas de páginas do Op. 1 ainda não estão feitos)."},
+         dict(lsv(3, 4), porque="Arpejos em três oitavas: a mão esquerda e as mudanças dos arpejos, isoladas.", fonte="proposta"),
+     ]},
+    {"id": "mudancas", "titulo": "Mudanças de posição",
+     "licoes": [
+         dict(lk(11), porque="Estudo de mudanças de posição; o editor pede o deslizar leve e rápido.", fonte="singer"),
+         dict(lsv(3, 9), porque="Exercícios de mudança de posição (título do próprio Ševčík): o mesmo movimento, isolado.", fonte="proposta"),
+         dict(lsv(3, 1), porque="Escalas numa corda: mudanças pela corda toda, com afinação.", fonte="proposta"),
+     ]},
 ]
 
 

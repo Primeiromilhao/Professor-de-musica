@@ -703,3 +703,17 @@ def test_combinacoes_licao_exacta():
             assert 1 <= L["pagina"] <= L["paginaFim"] <= n, (c["id"], L["titulo"])
             assert L["fonte"] == "proposta" or L["fonte"] in g["fontes"], L
             assert 0 <= L.get("y0", 0) < L.get("y1", 1) <= 1
+
+
+def test_sevcik_op1_exercicios_por_zona():
+    """Ševčík Op. 1: cada exercício tem zona dentro do PDF e os n.º seguem 1..N por livro."""
+    import fitz
+    g = json.loads((ROOT / "08_DADOS" / "metodos_guia.json").read_text(encoding="utf-8"))
+    sv = next(m for m in g["metodos"] if m["id"] == "sevcik")
+    assert len(sv["licoesLivros"]) == 3
+    for LL in sv["licoesLivros"]:
+        n = fitz.open(ROOT / sv["livros"][LL["livro"]]["pdf"]).page_count
+        assert [l["n"] for l in LL["licoes"]] == list(range(1, len(LL["licoes"]) + 1))
+        for l in LL["licoes"]:
+            assert 1 <= l["pagina"] <= l["paginaFim"] <= n
+            assert l["pagina"] < l["paginaFim"] or l["y0"] < l["y1"]

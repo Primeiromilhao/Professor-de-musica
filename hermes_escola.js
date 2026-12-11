@@ -432,6 +432,14 @@
       }).join("") + (m.falta ? '<p class="hes-falta">' + esc(m.falta) + fonteTxt(m.fonteFalta) + '</p>' : "") + '</div>' +
         '<div class="hes-bloco"><h4>Como estudar</h4><ul class="hes-passos">' + m.como.map(function (c) { return "<li>" + esc(c[0]) + fonteTxt(c[1]) + "</li>"; }).join("") + '</ul>' +
         '<p class="hes-nota"><b>Sequência:</b> ' + esc(m.sequencia) + fonteTxt(m.seqFonte) + '</p></div>';
+      (m.licoesLivros || []).forEach(function (LL) {          // Ševčík: exercícios por livro, só a zona do exercício
+        var ultg = null;
+        h += '<div class="hes-bloco"><h4>Exercícios — ' + esc(LL.titulo) + '</h4>' + LL.licoes.map(function (l) {
+          var cab = l.grupo !== ultg ? '<p class="hes-nota"><b>' + esc(l.grupo) + '</b></p>' : ""; ultg = l.grupo;
+          return cab + '<button type="button" class="hes-btn sec hes-ex" data-a="m-pdf" data-m="' + m.id + '" data-i="' + LL.livro + '" data-p="' + l.pagina +
+            '" data-f="' + l.paginaFim + '" data-y0="' + l.y0 + '" data-y1="' + l.y1 + '" data-n="' + l.n + '">n.º ' + l.n + '</button>';
+        }).join("") + '</div>';
+      });
       if (m.licoes) {
         var ult = null;
         h += '<div class="hes-bloco"><h4>Lições' + (m.licoesTitulo ? " — " + esc(m.licoesTitulo) : "") + '</h4>' + m.licoes.map(function (l, k) {
@@ -477,8 +485,8 @@
       var M = GUIA.metodos.filter(function (x) { return x.id === b.dataset.m; })[0], Lv = M && M.livros[+b.dataset.i];
       if (!Lv || !window.HERMES_VIEWER) return;
       var pz = +b.dataset.p || 1, fz = +b.dataset.f || pz;
-      window.HERMES_VIEWER.open({ title: M.nome + (b.dataset.n ? " · n.º " + b.dataset.n : " · " + Lv.titulo), original: { url: Lv.pdf, name: Lv.pdf.split("/").pop(), kind: "pdf" },
-        page: pz, pageEnd: b.dataset.n ? fz : null, zone: b.dataset.n ? { n: b.dataset.n, page: pz, pageEnd: fz, y0: 0, y1: 1 } : null,
+      window.HERMES_VIEWER.open({ title: M.nome + (b.dataset.n ? (M.livros.length > 1 ? " " + Lv.titulo.split(" — ")[0] : "") + " · n.º " + b.dataset.n : " · " + Lv.titulo), original: { url: Lv.pdf, name: Lv.pdf.split("/").pop(), kind: "pdf" },
+        page: pz, pageEnd: b.dataset.n ? fz : null, zone: b.dataset.n ? { n: b.dataset.n, page: pz, pageEnd: fz, y0: +(b.dataset.y0 || 0), y1: b.dataset.y1 ? +b.dataset.y1 : 1 } : null,
         allowUpload: false, returnLabel: "Voltar aos métodos", storeKey: "metodo:" + M.id });
       return;
     }

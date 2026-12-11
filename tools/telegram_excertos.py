@@ -22,6 +22,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+from fractions import Fraction
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -33,12 +34,13 @@ MODELO = "claude-opus-5-5"
 # ------------------------------------------------------------------ formato dos compassos (o mesmo do site)
 NOTA = re.compile(r"^[A-G](#|b)?[0-9]$")
 DURACOES = {1, 2, 3, 4, 6, 8, 12, 16}            # semicolcheias que o site sabe desenhar
+TERCINA = Fraction(2, 3)                         # ":t" = semicolcheia de tercina (3 no lugar de 2)
 ARMACOES = {"C", "G", "D", "A", "E", "B", "F#", "C#", "F", "Bb", "Eb", "Ab", "Db", "Gb", "Cb"}
 
 
-def duracao_compasso(txt: str) -> int:
+def duracao_compasso(txt: str) -> Fraction:
     """Soma das durações (em semicolcheias) de um compasso; erro se houver algo que o site não lê."""
-    total, gracas_pendentes = 0, 0
+    total, gracas_pendentes = Fraction(0), 0
     for tok in txt.split():
         if tok.startswith("~"):
             if not NOTA.match(tok[1:]):
@@ -47,8 +49,14 @@ def duracao_compasso(txt: str) -> int:
             continue
         tok = tok[:-1] if tok.endswith("-") else tok
         corpo, _, d = tok.partition(":")
-        dur = int(d) if d else 1
-        if dur not in DURACOES:
+        if d == "t":
+            dur = TERCINA
+        else:
+            try:
+                dur = int(d) if d else 1
+            except ValueError:
+                raise ValueError(f"duração «{d}» inválida em «{tok}»") from None
+        if dur not in DURACOES and dur != TERCINA:
             raise ValueError(f"duração {dur} não suportada em «{tok}»")
         if corpo != "r":
             for n in corpo.split("+"):
@@ -169,7 +177,8 @@ Responde só com um objecto JSON (sem texto à volta), com estes campos:
    pausa = "r:N"; acorde = "G3+D4"; apogiatura (nota pequena) = "~X" imediatamente antes da nota principal;
    "-" no fim de uma nota = ligada (prolongação) à seguinte;
    cada compasso tem de somar exactamente o tamanho do compasso (2/4 = 8 semicolcheias), excepto anacruse ou fim;
-   se houver 8va, escreve as notas uma oitava acima; tercinas não existem neste formato: aproxima e diz em "duvidas";
+   se houver 8va, escreve as notas uma oitava acima; tercina de semicolcheias = ":t" (sempre em grupos de 3; seis = uma semínima);
+   outras tercinas não existem neste formato: aproxima e diz em "duvidas";
  "duvidas": lista curta (português europeu) de leituras incertas, com o número do compasso.
 Exemplo de compasso em 2/4: "~C5 ~D5 C5 B4 C5 E5 G5 Bb5 G5 E5" (duas apogiaturas e oito semicolcheias)."""
 

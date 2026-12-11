@@ -1,5 +1,5 @@
 {
- "nota": "Banco de excertos particulares do Bruno. Cada excerto é transcrito pelo Claude a partir da foto que o Bruno envia e conferido nota a nota na foto. Formato de cada compasso: semicolcheia por omissão; «:N» = N semicolcheias; «~X» = apogiatura (nota de graça) antes da nota seguinte; «A+B» = acorde; «r» = pausa; «-» no fim = ligada à nota seguinte (prolonga o som).",
+ "nota": "Banco de excertos particulares do Bruno. Cada excerto é transcrito pelo Claude a partir da foto que o Bruno envia e conferido nota a nota na foto. Formato de cada compasso: semicolcheia por omissão; «:N» = N semicolcheias; «:t» = semicolcheia de tercina (3 no tempo de 2); «~X» = apogiatura (nota de graça) antes da nota seguinte; «A+B» = acorde; «r» = pausa; «-» no fim = ligada à nota seguinte (prolonga o som).",
  "excertos": [
   {
    "id": "czardas_allegro_vivo",
@@ -7,7 +7,10 @@
    "compositor": "Vittorio Monti",
    "tonalidade": "Ré menor",
    "armacao": "F",
-   "tempo": [2, 4],
+   "tempo": [
+    2,
+    4
+   ],
    "bpm": 72,
    "bpmFinal": 144,
    "repeticao": true,
@@ -31,6 +34,128 @@
     "Bb5 A5 G5 F5 E5 D5 C#5 E5",
     "E5:2 D5:4 C#5:2",
     "D5:4 r:4"
+   ]
+  },
+  {
+   "id": "elgar_salut_damour_c48",
+   "titulo": "Salut d'Amour — c. 48–65",
+   "compositor": "Edward Elgar",
+   "tonalidade": "Mi Maior",
+   "armacao": "E",
+   "tempo": [
+    2,
+    4
+   ],
+   "bpm": 50,
+   "repeticao": false,
+   "imagem": "excertos/elgar_salut_damour_c48.jpg",
+   "fonte": "transcrição HERMES conferida na imagem enviada pelo Bruno (11/12/2026)",
+   "pedalTonica": "E",
+   "duvidas": [
+    "c. 65: a imagem é pequena — confirme as duas notas do meio (lidas Dó♮4 e Dó♯4)"
+   ],
+   "compassos": [
+    "F#5:2 E5:2 D#5:2 E5:2",
+    "F#5:4 F#5:4",
+    "F#5:6 G5:2",
+    "G#5:4 B4:2 G#5:2",
+    "F#5:2 E5:2 D#5:2 E5:2",
+    "C#6:4 C#6:4",
+    "C#6:4 D#6:2 E6:2",
+    "A6:2 F#6:4 E6:2",
+    "D6:2 C6:2 F#5:3 C#6:1",
+    "C#6:2 B5:4 G#5:2",
+    "F#5:2 E5:2 B4:3 C5:1",
+    "A5:2 F#5:4 E5:2",
+    "D5:2 C5:2 F#4:3 C#5:1",
+    "C#5:4 B4:2 G#4:2",
+    "F#4:2 E4:2 B3:3 C4:1",
+    "C#4:2 G#3:2 A3:2 B3:2",
+    "C#4:2 A4:2 G#4:2 F#4:2",
+    "E4:2 C4:2 C#4:2 D#4:2"
+   ]
+  },
+  {
+   "id": "vivaldi_primavera_c48",
+   "titulo": "A Primavera (I. Allegro) — c. 48–56",
+   "compositor": "Antonio Vivaldi",
+   "tonalidade": "Mi Maior",
+   "armacao": "E",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 50,
+   "bpmFinal": 100,
+   "repeticao": false,
+   "imagem": "excertos/vivaldi_primavera_c48.jpg",
+   "fonte": "transcrição HERMES conferida na imagem enviada pelo Bruno (11/12/2026)",
+   "pedalTonica": "E",
+   "duvidas": [
+    "c. 46–47 (tutti, fusas) ficaram de fora: o formato ainda não tem fusas — o excerto começa no Solo (c. 48)",
+    "c. 51, 3.º tempo: a 5.ª nota lida como Si♯5 (as outras do grupo repetem Ré♯6)",
+    "c. 55, 2.ª metade: lido Sol♯–Ré♯–Sol♯–Dó♯ (confirme se não é Si♯)"
+   ],
+   "compassos": [
+    "B5:t G#5:t B5:t E6:t B5:t E6:t B5:t G#5:t B5:t E6:t B5:t E6:t B5:t G#5:t B5:t D#6:t B5:t D#6:t B5:t G#5:t B5:t D#6:t B5:t D#6:t",
+    "C#6:4 r:4 C#6:t A#5:t C#6:t F#6:t C#6:t F#6:t C#6:t A#5:t C#6:t F#6:t C#6:t F#6:t",
+    "C#6:t A#5:t C#6:t E6:t C#6:t E6:t C#6:t A#5:t C#6:t E6:t C#6:t E6:t D#6:4 r:4",
+    "D#6:t B#5:t D#6:t G#6:t D#6:t G#6:t D#6:t B#5:t D#6:t G#6:t D#6:t G#6:t D#6:t B#5:t D#6:t F#6:t B#5:t F#6:t D#6:t B#5:t D#6:t F#6:t D#6:t F#6:t",
+    "E6:4 r:4 E6:t C#6:t E6:t G#6:t E6:t G#6:t E6:t C#6:t E6:t G#6:t E6:t G#6:t",
+    "D#6:t B5:t D#6:t G#6:t D#6:t G#6:t D#6:t B5:t D#6:t G#6:t D#6:t G#6:t C#6:t A5:t C#6:t F#6:t C#6:t F#6:t C#6:t A5:t C#6:t F#6:t C#6:t F#6:t",
+    "B5:t G#5:t B5:t E6:t B5:t E6:t B5:t G#5:t B5:t E6:t B5:t E6:t A5:t F#5:t A5:t D#6:t A5:t D#6:t A5:t F#5:t A5:t D#6:t A5:t D#6:t",
+    "G#5:t E5:t G#5:t C#6:t G#5:t C#6:t G#5:t E5:t G#5:t C#6:t G#5:t C#6:t G#5:t D#5:t G#5:t C#6:t G#5:t C#6:t G#5:t D#5:t G#5:t C#6:t G#5:t C#6:t",
+    "G#5:t D#5:t G#5:t B#5:t G#5:t B#5:t G#5:t D#5:t G#5:t B#5:t G#5:t B#5:t C#6:4 r:2 C#5:2"
+   ]
+  },
+  {
+   "id": "vivaldi_verao_presto_c38",
+   "titulo": "O Verão (III. Presto) — c. 38–64",
+   "compositor": "Antonio Vivaldi",
+   "tonalidade": "Sol menor",
+   "armacao": "Bb",
+   "tempo": [
+    3,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": false,
+   "imagem": "excertos/vivaldi_verao_presto_c38.jpg",
+   "fonte": "transcrição HERMES conferida na imagem enviada pelo Bruno (11/12/2026)",
+   "pedalTonica": "G",
+   "duvidas": [
+    "c. 40: depois da pausa lido Lá5–Lá5–Dó♯6 (confirme a 2.ª nota)",
+    "c. 51 e 53: o sustenido vale para o compasso todo — lido Sol♯4 e Dó♯4 repetidos (se a ideia for descer cromaticamente, faltaria um bequadro)",
+    "c. 57: o Mi5 não tem acidente — lido Mi♭5 pela armação; pela harmonia (Mi♮ no baixo) pode ser Mi♮5"
+   ],
+   "compassos": [
+    "D5 D4 E4 F4 G4 A4 B4 C#5 D5 A4 B4 C#5",
+    "D5 E5 F5 G5 A5 D5 E5 F5 G5 A5 Bb5 C#6",
+    "D6:4 r A5 A5 C#6 C#6 E6 E6 A6",
+    "A6 A5 D4 A5 G6 A5 D4 A5 F6 A5 D4 A5",
+    "E6 A5 D4 A5 F6 A5 D4 A5 G6 A5 D4 A5",
+    "A6 A5 D4 A5 G6 A5 D4 A5 F6 A5 D4 A5",
+    "D4+A5+E6:4 r D5 D5 F5 F5 A5 A5 D6",
+    "D6 D5 D4 D5 C6 D5 D4 D5 Bb5 D5 D4 D5",
+    "A5 D5 D4 D5 Bb5 D5 D4 D5 C#6 D5 D4 D5",
+    "D6 D5 D4 D5 C6 D5 D4 D5 Bb5 D5 D4 D5",
+    "D4+D5+A5:4 r A6 A6 G6 G6 F6 F6 Eb6",
+    "Eb6 D6 D6 C6 C6 Bb5 Bb5 A5 A5 G5 G5 F5",
+    "F5 E5 E5 D5 D5 C5 C5 Bb4 Bb4 A4 A4 G#4",
+    "A4:2 G#4:2 A4:2 G#4:2 A4:2 F4:2",
+    "G4:2 Eb4:2 F4:2 D4:2 Eb4:2 C#4:2",
+    "D4:2 C#4:2 D4:2 C#4:2 D4:2 C#4:2",
+    "D4:2 C#4:2 D4:2 C4:2 D4:2 C4:2",
+    "D4:2 D4:2 D4:2 D5:2 F5:2 A5:2",
+    "Bb5:2 D4:2 D4:2 D5:2 G5:2 Bb5:2",
+    "Bb5:2 E4:2 E4:2 Eb5:2 G5:2 Bb5:2",
+    "A5:2 F4:2 F4:2 C5:2 F5:2 A5:2",
+    "A5:2 D4:2 D4:2 D5:2 F5:2 A5:2",
+    "G5:2 Eb4:2 Eb4:2 Bb4:2 Eb5:2 G5:2",
+    "G5:2 C4:2 C4:2 C5:2 Eb5:2 G5:2",
+    "G5:2 D4:2 D4:2 B4:2 D5:2 G5:2",
+    "F5:2 D4:2 D4:2 B4:2 D5:2 F5:2",
+    "Eb5 Eb4 F4 G4 Ab4 B4 C5 D5 Eb5:2 r:2"
    ]
   }
  ]

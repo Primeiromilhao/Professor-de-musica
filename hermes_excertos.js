@@ -36,7 +36,7 @@
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_excertos_cfg") || "{}")); } catch (e) {}
   const guardar = () => { try { localStorage.setItem("hermes_excertos_cfg", JSON.stringify(cfg)); } catch (e) {} };
 
-  let BANCO = [], EX = null, notas = [], eventos = [], selA = null, escolhendo = false, modoSel = "grupo";
+  let TODOS = [], BANCO = [], EX = null, notas = [], eventos = [], selA = null, escolhendo = false, modoSel = "grupo";
   // 11/12 (Bruno): como nas Escalas — vários grupos de notas e/ou notas soltas, tocados pela ordem escolhida, em loop
   const grupos = () => { if (!EX) return []; let g = cfg.sel[EX.id]; if (g && !Array.isArray(g)) g = cfg.sel[EX.id] = [g]; return g || []; };
 
@@ -56,10 +56,11 @@
       let liga = false;
       if (tok.endsWith("-")) { liga = true; tok = tok.slice(0, -1); }
       const [corpo, d] = tok.split(":");
-      const dur = +(d || 1);
-      if (corpo === "r") { out.push({ pausa: true, dur, c: num }); return; }
+      const tri = d === "t";                      // semicolcheia de tercina: 3 no tempo de 2
+      const dur = tri ? 2 / 3 : +(d || 1);
+      if (corpo === "r") { out.push({ pausa: true, dur, tri, c: num }); return; }
       const ns = corpo.split("+").map(lerNota);
-      out.push({ ns, midi: ns.map((n) => n.midi), dur, gracas, liga, c: num });
+      out.push({ ns, midi: ns.map((n) => n.midi), dur, tri, gracas, liga, c: num });
       gracas = [];
     });
     return out;
@@ -101,7 +102,8 @@
     const sons = notas.filter((n) => !n.pausa);
     const info = aplicarArcada(sons);
     sons.forEach((n, i) => { n.arco = info[i]; n.i = i; });
-    const POR_LINHA = window.innerWidth < 700 ? 2 : 3, LW = 860, LH = 140;
+    const denso = comps.some((c) => c.length > 14);      // ex.: tercinas (24 notas por compasso) → menos compassos por linha
+    const POR_LINHA = window.innerWidth < 700 ? (denso ? 1 : 2) : (denso ? 2 : 3), LW = 860, LH = 140;
     const linhas = Math.ceil(comps.length / POR_LINHA);
     const H = 110 + linhas * LH;
     const r = new VF.Renderer(caixa, VF.Renderer.Backends.SVG);
@@ -130,7 +132,7 @@
       if (ci === comps.length - 1) st.setEndBarType(EX.repeticao ? VF.Barline.type.REPEAT_END : VF.Barline.type.END);
       st.setContext(ctx).draw();
       const vn = c.map((n) => {
-        const [d, dots] = DUR[n.dur] || ["16", 0];
+        const [d, dots] = n.tri ? ["16", 0] : DUR[n.dur] || ["16", 0];
         const sn = n.pausa ? new VF.StaveNote({ keys: ["b/4"], duration: d + "r", dots })
                            : new VF.StaveNote({ keys: n.ns.map((k) => k.chave), duration: d, dots, auto_stem: true });
         if (dots) VF.Dot.buildAndAttach([sn], { all: true });
@@ -151,6 +153,13 @@
         n.vf = sn;
         return sn;
       });
+      // tercinas: cada 3 notas ":t" seguidas formam um grupo (antes de as pôr na voz, para contar o tempo certo)
+      const tercinas = [];
+      for (let k = 0; k < c.length; ) {
+        if (c[k].tri && c[k + 1] && c[k + 1].tri && c[k + 2] && c[k + 2].tri) {
+          tercinas.push(new VF.Tuplet(vn.slice(k, k + 3), { num_notes: 3, notes_occupied: 2 })); k += 3;
+        } else k++;
+      }
       const voz = new VF.Voice({ num_beats: EX.tempo[0], beat_value: EX.tempo[1] }).setMode(VF.Voice.Mode.SOFT);
       voz.addTickables(vn);
       VF.Accidental.applyAccidentals([voz], EX.armacao || "C");
@@ -158,6 +167,7 @@
       new VF.Formatter().joinVoices([voz]).formatToStave([voz], st);
       voz.draw(ctx, st);
       beams.forEach((b) => b.setContext(ctx).draw());
+      tercinas.forEach((t) => t.setContext(ctx).draw());
     });
     // ligaduras de arco (por linha)
     let a0 = null;
@@ -376,7 +386,7 @@
         av.innerHTML = (pend ? "<b>🕓 Por conferir:</b> transcrição automática — ouça ao lado da foto antes de confiar. " : "") +
           (duv.length ? "Leituras incertas: " + duv.map((x) => String(x).replace(/[<&]/g, "")).join(" · ") : "");
       }
-      if (location.hash.slice(1) !== EX.id) history.replaceState(null, "", "#" + EX.id);
+      if (EX && location.hash.slice(1) !== EX.id) history.replaceState(null, "", "#" + EX.id);
       $("#foto").src = EX.imagem;
       $("#info-bpm").textContent = EX.bpmFinal ? `Começar devagar; subir aos poucos (só depois de 3 vezes limpas). Andamento da obra ≈ ♩ = ${EX.bpmFinal}.` : "";
     }
@@ -399,8 +409,10 @@
   }
 
   async function ligar() {
-    try { BANCO = (await (await fetch("08_DADOS/excertos/excertos.json", { cache: "no-store" })).json()).excertos || []; }
+    try { TODOS = (await (await fetch("08_DADOS/excertos/excertos.json", { cache: "no-store" })).json()).excertos || []; }
     catch (e) { estado("Não consegui abrir o banco de excertos."); return; }
+    filtrar();
+    ligarExcluir();
     $("#tocar").onclick = () => (aTocar ? parar() : tocar());
     $$(".bt-parar").forEach((b) => (b.onclick = parar));
     $("#menos").onclick = () => bpm(cfg.bpm - 2);
@@ -420,6 +432,47 @@
       document.addEventListener("pointerdown", () => ligarPedal(k), { once: true }); }
     if (window.Tone) prepararSom(); else estado("O motor de som não carregou (sem internet?).");
   }
+  // ---------------------------------------------------------------- excluir excertos (11/12, Bruno)
+  // Os excertos já estudados saem da lista. Fica guardado neste aparelho; «Repor» volta a mostrá-los.
+  const lerOcultos = () => { try { return JSON.parse(localStorage.getItem("hermes_excertos_ocultos") || "[]"); } catch (e) { return []; } };
+  const gravarOcultos = (l) => { try { localStorage.setItem("hermes_excertos_ocultos", JSON.stringify(l)); } catch (e) {} };
+  function filtrar() {
+    const oc = lerOcultos();
+    BANCO = TODOS.filter((e) => !oc.includes(e.id));
+  }
+  function painelExcluir() {
+    const pn = $("#excluir-painel"), oc = lerOcultos();
+    const linha = (e, ocultado) =>
+      `<label class="exc-item"><input type="checkbox" value="${e.id}"><img src="${e.imagem}" alt=""><span><b>${e.titulo.replace(/</g, "&lt;")}</b><br>` +
+      `<small>${e.compositor.replace(/</g, "&lt;")}${ocultado ? " · excluído" : ""}</small></span></label>`;
+    const vis = TODOS.filter((e) => !oc.includes(e.id)), esc = TODOS.filter((e) => oc.includes(e.id));
+    pn.innerHTML = (vis.length ? "<p class=\"info\">Marque os excertos que já não quer na lista:</p>" + vis.map((e) => linha(e, false)).join("") +
+        '<button type="button" class="chip exc-ok">🗑 Excluir os marcados</button> ' : "<p class=\"info\">Não há excertos na lista.</p>") +
+      '<button type="button" class="chip exc-fechar">Fechar</button>' +
+      (esc.length ? '<details class="exc-repor"><summary>Excluídos (' + esc.length + ") — repor</summary>" + esc.map((e) => linha(e, true)).join("") +
+        '<button type="button" class="chip exc-voltar">↩ Repor os marcados</button></details>' : "");
+    pn.hidden = false;
+    pn.querySelector(".exc-fechar").onclick = () => { pn.hidden = true; };
+    const marcados = (sel) => [...pn.querySelectorAll(sel + " input:checked")].map((i) => i.value);
+    const ok = pn.querySelector(".exc-ok");
+    if (ok) ok.onclick = () => {
+      const ids = [...pn.querySelectorAll(":scope > .exc-item input:checked")].map((i) => i.value);
+      if (!ids.length) { alert("Marque primeiro o excerto (ou os excertos) a excluir."); return; }
+      const nomes = TODOS.filter((e) => ids.includes(e.id)).map((e) => "• " + e.titulo).join("\n");
+      if (!confirm("Excluir da lista?\n\n" + nomes)) return;
+      gravarOcultos([...new Set(lerOcultos().concat(ids))]); depois();
+    };
+    const volta = pn.querySelector(".exc-voltar");
+    if (volta) volta.onclick = () => { const ids = marcados(".exc-repor"); gravarOcultos(lerOcultos().filter((x) => !ids.includes(x))); depois(); };
+    function depois() {
+      filtrar();
+      if (!BANCO.length) { parar(); EX = null; cfg.id = ""; guardar(); desenhar(); botoes(); $("#meta").textContent = "Não há excertos na lista."; }
+      else escolherExcerto(BANCO.some((e) => e.id === cfg.id) ? cfg.id : BANCO[0].id);
+      painelExcluir();
+    }
+  }
+  function ligarExcluir() { const b = $("#bt-excluir"); if (b) b.onclick = () => ($("#excluir-painel").hidden ? painelExcluir() : ($("#excluir-painel").hidden = true)); }
+
   window.HermesExcertos = { tocar, parar, plano, notas: () => notas, cfg, redesenhar: () => { desenhar(); botoes(); } };
   document.addEventListener("DOMContentLoaded", ligar);
 })();

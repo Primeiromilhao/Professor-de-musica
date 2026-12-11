@@ -729,3 +729,30 @@ def test_escola_pdfs_locais_existem():
     assert len(caminhos) >= 10
     falta = [c for c in caminhos if not (ROOT / c).is_file()]
     assert not falta, falta
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
+def test_escalas_notas_soltas_pela_ordem_com_ida_e_volta(tmp_path):
+    """Notas escolhidas «nota a nota» (saltos, fora de ordem) tocam pela ordem escolhida, depois de trás para a
+    frente, em loop (11/12, Bruno: Ré Mi Fá Sol · Sol Fá Mi Ré). Ida e volta vem ligado por defeito."""
+    assets = _escalas_assets(tmp_path)
+    if not assets:
+        pytest.skip("sem acesso ao registo npm para Tone.js/VexFlow")
+    cfg = {"aba": "maior", "tipo": "maior", "tonica": "G", "oitavas": 1, "figura": 2, "bpm": 240, "repetir": True,
+           "contagem": False, "metronomo": False, "bordao": False, "corda": "",
+           "trechosGuardados": {"sig": "maior|maior|G|1||2", "lista": [{"a": 4, "b": 4}, {"a": 1, "b": 1}, {"a": 6, "b": 6}]}}
+    static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", str(ROOT / "tests/e2e/escalas_loop.js"), f"http://127.0.0.1:{static.server_port}",
+                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"]), json.dumps(cfg), "6000"],
+                           capture_output=True, text=True, timeout=120)
+    finally:
+        static.shutdown()
+    data = json.loads([l for l in r.stdout.splitlines() if l.startswith("{")][0])
+    assert not data["errors"] and data["stopped"]
+    m = [n["m"] for n in data["notes"]]
+    ida = m[:3]
+    assert len(set(ida)) == 3 and ida != sorted(ida)                 # pela ordem escolhida, não a da escala
+    ciclo = ida + ida[::-1]
+    assert len(m) >= 12 and m[:12] == ciclo * 2                     # ida, volta, e recomeça

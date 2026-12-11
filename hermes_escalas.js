@@ -136,7 +136,7 @@
   };
   const cfg = { aba: "maior", tipo: "maior", tonica: "G", oitavas: 3, corda: "", figura: 2, bpm: 60,
                 repetir: true, metronomo: false, contagem: true, bordao: false,
-                idaVolta: false, pedal: "", pedalOit: 3, pedalVol: -18, ded: 0, trechosGuardados: null };
+                vaivem: true, pedal: "", pedalOit: 3, pedalVol: -18, ded: 0, trechosGuardados: null };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_escalas_cfg") || "{}")); } catch (e) {}
   // abrir directamente uma escala pedida pelo Plano de estudo: ?aba=…&tipo=…&tonica=…&oitavas=…
   try {
@@ -220,7 +220,7 @@
     $("#bpm").value = cfg.bpm; $("#bpm-num").textContent = cfg.bpm;
     ["repetir", "metronomo", "contagem", "bordao"].forEach((k) => { $("#" + k).checked = !!cfg[k]; });
     $("#tela-loop").classList.toggle("ativo", !!cfg.repetir);
-    $("#idaVolta").checked = !!cfg.idaVolta; $("#tela-ida").classList.toggle("ativo", !!cfg.idaVolta);
+    $("#idaVolta").checked = !!cfg.vaivem; $("#tela-ida").classList.toggle("ativo", !!cfg.vaivem); $("#bt-ida").classList.toggle("ativo", !!cfg.vaivem);
   }
 
   // ------------------------------------------------------------------ partitura (VexFlow) numa folha A4
@@ -436,7 +436,7 @@
     if (!trechos.length) return eventos;
     const out = [];
     trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) out.push(eventos[i]); });
-    return cfg.idaVolta ? out.concat(out.slice().reverse()) : out;
+    return cfg.vaivem ? out.concat(out.slice().reverse()) : out;
   }
   async function tocar() {
     if (!pronto) return;
@@ -478,7 +478,7 @@
     T.start();
     aTocar = true; pausado = false;
     botoesTocar();
-    estado(comTrechos ? `A tocar SÓ a selecção (${seq.length} notas${cfg.idaVolta ? ", ida e volta" : ""}), em loop — Parar para sair.`
+    estado(comTrechos ? `A tocar SÓ a selecção (${seq.length} notas${cfg.vaivem ? ", ida e volta" : ""}), em loop — Parar para sair.`
                       : repetir ? "A tocar em repetição até carregar em Parar — toque junto." : "A tocar — toque junto.");
   }
 
@@ -760,9 +760,9 @@
     $$(".bt-parar").forEach((b) => { b.onclick = parar; });
     $$(".bt-inicio").forEach((b) => { b.onclick = () => tocar(); });
     $$(".bt-sel").forEach((b) => { b.onclick = () => alternarSelecao(b.dataset.modo); });
-    const ida = () => { cfg.idaVolta = !cfg.idaVolta; guardar(); $("#idaVolta").checked = cfg.idaVolta; $("#tela-ida").classList.toggle("ativo", cfg.idaVolta);
-      if (aTocar && !pausado) tocar(); estado(cfg.idaVolta ? "Ida e volta: a selecção e depois de trás para a frente." : "Só de ida."); };
-    $("#idaVolta").onchange = ida; $("#tela-ida").onclick = ida;
+    const ida = () => { cfg.vaivem = !cfg.vaivem; guardar(); $("#idaVolta").checked = cfg.vaivem; $("#tela-ida").classList.toggle("ativo", cfg.vaivem); $("#bt-ida").classList.toggle("ativo", cfg.vaivem);
+      if (aTocar && !pausado) tocar(); estado(cfg.vaivem ? "Ida e volta: a selecção e depois de trás para a frente." : "Só de ida."); };
+    $("#idaVolta").onchange = ida; $("#tela-ida").onclick = ida; $("#bt-ida").onclick = ida;
     $$(".bt-limpar").forEach((b) => { b.onclick = limparTrechos; });
     $$(".bt-ded").forEach((b) => { b.onclick = () => escolherDedilhado(Number(b.dataset.op)); });
     $("#tela-loop").onclick = () => { cfg.repetir = !cfg.repetir; mudou(); };

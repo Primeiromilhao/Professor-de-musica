@@ -444,12 +444,18 @@
         if (s.x != null) return;            // notas isoladas: só dedilhado
         h += '<button type="button" data-estudar="' + i + '">🎯 ' + (nRect > 1 ? "Estudar trecho " + (i + 1) : "Analisar e preparar estudo") + "</button>";
       });
+      st.selection.forEach(function (s, i) {   // 11/12 (Bruno): o trecho vai para os Excertos (som como nas Escalas)
+        if (s.x != null || !window.HermesEstudo || !window.HermesEstudo.enviarExcerto) return;
+        h += '<button type="button" class="hsv-exc" data-excerto="' + i + '">📤 ' + (nRect > 1 ? "Trecho " + (i + 1) + " → Excertos" : "Enviar para os Excertos") + "</button>";
+      });
       if (nNotas) h += '<button type="button" data-acao="ded">🎻 Fazer dedilhado destas ' + nNotas + ' nota(s)</button>';
       else if (n) h += '<button type="button" class="hsv-sec" data-acao="ded">🎻 Dedilhado e arcadas</button>';
       if (st.doc && st.view === "original") h += '<button type="button" class="hsv-sec" data-acao="pagina">🎵 Estudar a página ' + (st.cur || 1) + " inteira</button>";
       acts.innerHTML = h;
       acts.querySelectorAll("[data-estudar]").forEach(function (b) { b.onclick = function () { estudar(st.selection[+b.dataset.estudar]); }; });
       acts.querySelectorAll("[data-acao=ded]").forEach(function (b) { b.onclick = dedilharSel; });
+      acts.querySelectorAll("[data-excerto]").forEach(function (b) { b.onclick = function () {
+        window.HermesEstudo.enviarExcerto(st.doc, st.selection[+b.dataset.excerto], st.opts.title); }; });
       acts.querySelectorAll("[data-acao=pagina]").forEach(function (b) { b.onclick = function () { estudar({ pagina: st.cur || 1, x0: 0, x1: 1, y0: 0, y1: 1 }); }; });
     }
     var opt = $("#hsv-pages option[value=sel]");

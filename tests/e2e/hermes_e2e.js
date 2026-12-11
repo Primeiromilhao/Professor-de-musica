@@ -103,9 +103,10 @@ const inkRatio = (p) => p.$eval("#hsv-body .hsv-page canvas", (c) => {
 
     // 4. Lição cujo PDF não está publicado: sem link quebrado
     await p.click('[data-session="R35-A"]');
-    const brokenLinks = await p.$$eval('[data-open-lesson="OP1B1_01"]', (x) => x.length);
+    // O Ševčík Op. 1, Livro 1 já está no acervo: a lição tem de abrir o PDF (antes era o exemplo de PDF em falta).
+    const links = await p.$$eval('[data-open-lesson="OP1B1_01"]', (x) => x.length);
     const warn = await p.textContent("#ht2-session");
-    check("licao_sem_pdf_nao_tem_link_quebrado", brokenLinks === 0 && warn.includes("PDF fora do acervo publicado"), `links=${brokenLinks}`);
+    check("licao_op1_livro1_abre_pdf", links >= 1 && !warn.includes("PDF fora do acervo publicado"), `links=${links}`);
     check("trecho_pendente_mostrado_honestamente", warn.includes("PENDING_SCORE_MAPPING"), "");
 
     // 5. Partitura da obra: carregar a edição do aluno, ver, fazer dedilhado, original vs anotado

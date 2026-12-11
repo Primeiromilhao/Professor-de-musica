@@ -718,3 +718,14 @@ def test_sevcik_op1_exercicios_por_zona():
         for l in LL["licoes"]:
             assert 1 <= l["pagina"] <= l["paginaFim"] <= n
             assert l["pagina"] < l["paginaFim"] or l["y0"] < l["y1"]
+
+
+def test_escola_pdfs_locais_existem():
+    """Todos os PDFs que a Escola abre (LOCAL em hermes_escola.js) estão no acervo publicado."""
+    import re
+    js = (ROOT / "hermes_escola.js").read_text(encoding="utf-8")
+    bloco = js[js.index("var LOCAL = {"):js.index("};", js.index("var LOCAL = {"))]
+    caminhos = re.findall(r'"(methods/[^"]+\.pdf)"', bloco)
+    assert len(caminhos) >= 10
+    falta = [c for c in caminhos if not (ROOT / c).is_file()]
+    assert not falta, falta

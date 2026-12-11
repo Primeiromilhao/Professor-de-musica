@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES — Estudo de Escalas</title>
-<link rel="stylesheet" href="hermes_escalas.css?v=6">
+<link rel="stylesheet" href="hermes_escalas.css?v=7">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="hermes_motor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_escalas.js?v=11"></script>
+<script src="hermes_escalas.js?v=12"></script>
 <script src="hermes_blocos.js?v=1"></script>
 </head>
 <body>
@@ -59,7 +59,8 @@
       <div class="chips">
         <button type="button" class="chip bt-sel" data-modo="trecho">✂ Trecho (1.ª e última)</button>
         <button type="button" class="chip bt-sel" data-modo="nota">☝ Nota a nota (saltos)</button>
-        <button type="button" class="chip bt-limpar">🧹 Limpar trechos</button>
+        <button type="button" class="chip bt-ultima">↩ Limpar última</button>
+        <button type="button" class="chip bt-limpar">🧹 Limpar tudo</button>
         <label class="chip-lbl"><input type="checkbox" id="idaVolta"> ⇄ Ida e volta (sobe e desce)</label>
         <span id="trechos-n" class="info"></span>
       </div>
@@ -95,7 +96,8 @@
       <button type="button" class="chip bt-sel" data-modo="trecho">✂ Trecho</button>
       <button type="button" class="chip bt-sel" data-modo="nota">☝ Notas</button>
       <button type="button" id="tela-ida" class="chip">⇄</button>
-      <button type="button" class="chip bt-limpar">🧹</button>
+      <button type="button" class="chip bt-ultima" title="Limpar a última escolha">↩</button>
+      <button type="button" class="chip bt-limpar" title="Limpar tudo">🧹</button>
       <button type="button" class="chip bt-ded" data-op="1">Ded. A</button>
       <button type="button" class="chip bt-ded" data-op="2">Ded. B</button>
       <button type="button" id="tela-loop" class="chip">⟳ Loop</button>

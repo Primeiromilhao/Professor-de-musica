@@ -1,0 +1,38 @@
+name: Excertos — entrada (fotos do bot Executor)
+# O bot Executor do PC (modo «🎻 Excertos Hermes») deixa a foto em 08_DADOS/excertos/entrada e faz push.
+# Aqui: transcrição automática (Claude), banco de excertos, imagem, commit no main e publicação do site.
+on:
+  push:
+    branches: ["main"]
+    paths: ["08_DADOS/excertos/entrada/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: excertos-entrada
+  cancel-in-progress: false
+jobs:
+  transcrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_AVISO_TOKEN: ${{ secrets.TELEGRAM_AVISO_TOKEN }}
+      TELEGRAM_DONO: ${{ secrets.TELEGRAM_DONO }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: pip install -q anthropic pymupdf
+      - name: Falta a chave do Claude
+        if: env.ANTHROPIC_API_KEY == ''
+        run: echo "Falta o segredo ANTHROPIC_API_KEY (ver docs/EXECUTOR_EXCERTOS.md) — as fotos ficam na entrada."
+      - name: Transcrever e publicar
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python tools/telegram_excertos.py --entrada

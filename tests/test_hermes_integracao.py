@@ -862,6 +862,7 @@ def test_excertos_czardas_toca_com_andamento_arcada_e_ritmo(tmp_path):
     soltas = principais(d["soltas"])
     assert [n["m"] for n in soltas[:4]] == d["soltasEsperado"] * 2 and min(n["d"] for n in soltas[:4]) > 0.25   # notas soltas
     assert d["selTexto"] == "2 escolha(s) · 2 nota(s)"
+    assert d["numeros"] == ["1", "2"] and d["depoisUltima"] == ["1 escolha(s) · 1 nota(s)", 1]   # números e «limpar última»
     # 11/12 (Bruno): minimizar as áreas que não se usam; fica o título com a escolha
     assert d["minimizado"] == {"chips": False, "resumo": "· Ligado 2"} and d["depoisRecarregar"]["chips"] is False
     # 11/12 (Bruno): botão do som, verde quando ligado
@@ -913,3 +914,49 @@ def test_telegram_excertos_adicionar_conferir_excluir(tmp_path, monkeypatch):
     # um desconhecido não mexe em nada
     T.tratar(tg, {**foto, "message": {**foto["message"], "from": {"id": 99}}}, "42", "11/12/2026")
     assert json.loads(banco.read_text(encoding="utf-8"))["excertos"] == [] and "privado" in tg.msgs[-1][0]
+
+
+def test_executor_entrega_foto_e_github_transcreve(tmp_path, monkeypatch):
+    """11/12 (Bruno): modo «Excertos Hermes» do bot Executor → foto na entrada (push) → o GitHub transcreve e publica."""
+    import importlib, sys
+    sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "integracoes")]
+    T = importlib.import_module("telegram_excertos")
+    X = importlib.import_module("executor_excertos")
+    # um «GitHub» local: repositório nu + clone com o banco de excertos
+    remoto, clone = tmp_path / "remoto.git", tmp_path / "clone"
+    run = lambda *a, cwd=None: subprocess.run(a, cwd=cwd, check=True, capture_output=True)
+    run("git", "init", "-q", "--bare", "-b", "main", str(remoto))
+    run("git", "clone", "-q", str(remoto), str(clone))
+    (clone / "08_DADOS/excertos").mkdir(parents=True)
+    (clone / "08_DADOS/excertos/excertos.json").write_text('{"nota": "", "excertos": []}', encoding="utf-8")
+    for k, v in (("user.name", "t"), ("user.email", "t@t")):
+        run("git", "config", k, v, cwd=clone)
+    run("git", "checkout", "-q", "-b", "main", cwd=clone)
+    run("git", "add", "-A", cwd=clone); run("git", "commit", "-qm", "i", cwd=clone); run("git", "push", "-q", "origin", "main", cwd=clone)
+    foto = tmp_path / "foto.jpg"; foto.write_bytes(b"\xff\xd8jpg")
+    monkeypatch.setenv("HERMES_REPO", str(clone))
+    msg = X.enviar_excerto(foto, "Czardas — Allegro vivo")
+    assert "Recebi o excerto «Czardas — Allegro vivo»" in msg
+    entrada = clone / "08_DADOS/excertos/entrada"
+    fotos = list(entrada.glob("*_czardas_allegro_vivo.jpg"))
+    assert len(fotos) == 1 and fotos[0].with_suffix(".txt").read_text(encoding="utf-8") == "Czardas — Allegro vivo"
+    log = subprocess.run(["git", "log", "--oneline", "main"], cwd=remoto, capture_output=True, text=True).stdout
+    assert "bot Executor" in log                                                   # chegou ao «GitHub»
+    # o workflow: transcreve (simulado), junta ao banco, apaga da entrada, publica e avisa
+    real = json.loads((ROOT / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))["excertos"][0]
+    legendas, avisos, publicados = [], [], []
+    def falso(dados, tipo, legenda=""):
+        legendas.append(legenda)
+        return {k: real[k] for k in ("titulo", "compositor", "tonalidade", "armacao", "tempo", "compassos")}
+    monkeypatch.setattr(T, "BANCO", clone / "08_DADOS/excertos/excertos.json")
+    monkeypatch.setattr(T, "RAIZ", clone); monkeypatch.setattr(T, "PASTA_IMG", clone / "excertos")
+    monkeypatch.setattr(T, "transcrever", falso)
+    monkeypatch.setattr(T, "publicar", lambda m: publicados.append(m))
+    monkeypatch.setattr(T, "avisar", lambda t, b=None: avisos.append((t, b)))
+    feitos = T.processar_entrada()
+    assert legendas == ["Czardas — Allegro vivo"] and len(feitos) == 1 and publicados
+    assert not list(entrada.glob("*.jpg")) and not list(entrada.glob("*.txt"))
+    banco = json.loads((clone / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))
+    assert banco["excertos"][0]["estado"] == "PENDING_CONFERENCIA"
+    assert (clone / banco["excertos"][0]["imagem"]).read_bytes() == b"\xff\xd8jpg"
+    assert avisos and avisos[0][1][0][0]["url"].endswith("#" + banco["excertos"][0]["id"])

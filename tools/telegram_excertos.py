@@ -429,5 +429,58 @@ class _SemResposta:
         return getattr(self.tg, n)
 
 
+# ------------------------------------------------------------------ caixa de entrada (fotos deixadas pelo bot Executor do PC)
+ENTRADA = BANCO.parent / "entrada"
+TIPOS = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".pdf": "application/pdf"}
+
+
+def avisar(texto: str, botoes=None) -> None:
+    """Mensagem para o Bruno pelo bot Executor (só sendMessage: não interfere com o Executor a ler as mensagens)."""
+    tok, dono = os.environ.get("TELEGRAM_AVISO_TOKEN"), os.environ.get("TELEGRAM_DONO")
+    if tok and dono:
+        try:
+            Telegram(tok).enviar(dono, texto, botoes)
+        except Exception as e:
+            print("aviso Telegram falhou:", e)
+
+
+def processar_entrada(entrada: Path | None = None) -> list[dict]:
+    """Transcreve cada imagem/PDF de 08_DADOS/excertos/entrada (nome opcional num .txt com o mesmo nome),
+    junta-a ao banco, apaga-a da entrada e publica. Devolve os excertos criados."""
+    entrada = entrada or BANCO.parent / "entrada"
+    hoje, feitos, mexidos = time.strftime("%d/%m/%Y"), [], 0
+    for f in sorted(entrada.glob("*")) if entrada.is_dir() else []:
+        tipo = TIPOS.get(f.suffix.lower())
+        if not tipo:
+            continue
+        nome_txt = f.with_suffix(".txt")
+        legenda = nome_txt.read_text(encoding="utf-8").strip() if nome_txt.exists() else ""
+        try:
+            dados = f.read_bytes()
+            ex = transcrever(dados, tipo, legenda)
+            banco = ler_banco()
+            e = adicionar(banco, ex, pdf_para_jpg(dados) if tipo == "application/pdf" else dados, hoje)
+            gravar_banco(banco)
+            feitos.append(e)
+        except Exception as erro:
+            avisar(f"❌ Excertos: não consegui ler «{esc(legenda or f.name)}»: {esc(str(erro))[:300]}")
+            print("falhou", f.name, erro)
+        f.unlink()
+        mexidos += 1
+        if nome_txt.exists():
+            nome_txt.unlink()
+    if mexidos:
+        publicar("Excertos: " + (", ".join(f"novo «{e['titulo']}»" for e in feitos) or "entrada sem excertos válidos"))
+    for e in feitos:
+        duv = "".join(f"\n• {esc(x)}" for x in e["duvidas"][:8])
+        avisar(f"🎻 <b>{esc(e['titulo'])}</b> já está nos Excertos ({len(e['compassos'])} compassos, por conferir)."
+               + (f"\n\nLeituras incertas:{duv}" if duv else ""),
+               [[{"text": "▶ Estudar agora", "url": f"{SITE}#{e['id']}"}]])
+    return feitos
+
+
 if __name__ == "__main__":
+    if "--entrada" in sys.argv:
+        processar_entrada()
+        sys.exit(0)
     sys.exit(main())

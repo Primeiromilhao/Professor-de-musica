@@ -74,7 +74,7 @@ body { background: var(--fundo); color: var(--tinta); font: 14px/1.45 system-ui,
 .pedal-ajustes { align-items: center; margin-top: 6px; }
 .pedal-vol { display: inline-flex; align-items: center; gap: 6px; font-size: .9em; }
 .pedal-vol input { width: 120px; }
-#partitura .ordem-sel { font: bold 11px sans-serif; fill: #ef6c00; }
+#partitura .ordem-sel { font: bold 15px sans-serif; fill: #d84315; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .chip-lbl { display: inline-flex; align-items: center; gap: 4px; font-size: .9em; }
 /* 12/12: modelo Flesch, arcadas e mudanças */
 #arcadas .chip, #posicoes .chip, #modelos .chip, #flpartes .chip { font-size: .9em; }

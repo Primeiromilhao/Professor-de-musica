@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES — Excertos particulares</title>
-<link rel="stylesheet" href="hermes_escalas.css?v=6">
+<link rel="stylesheet" href="hermes_escalas.css?v=7">
 <style>
   .lista-exc { display: flex; flex-wrap: wrap; gap: 6px; }
   .foto-exc { margin-top: 8px; }
@@ -24,7 +24,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="hermes_motor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_excertos.js?v=3"></script>
+<script src="hermes_excertos.js?v=4"></script>
 <script src="hermes_blocos.js?v=1"></script>
 </head>
 <body>
@@ -63,7 +63,8 @@
       <div class="chips">
         <button type="button" class="chip bt-sel" data-modo="grupo">✂ Grupo (1.ª e última)</button>
         <button type="button" class="chip bt-sel" data-modo="nota">☝ Nota a nota</button>
-        <button type="button" class="chip bt-limpar">🧹 Excerto inteiro</button>
+        <button type="button" class="chip bt-ultima">↩ Limpar última</button>
+        <button type="button" class="chip bt-limpar">🧹 Limpar tudo</button>
         <span class="sel-n info"></span>
       </div>
       <p class="info">✂ Grupo: toque na 1.ª e na última nota (pode marcar vários grupos). ☝ Nota a nota: toque em cada nota
@@ -76,9 +77,9 @@
     </div>
     <p id="estado" class="estado"></p>
     <details class="bloco"><summary><b>➕ Juntar um excerto novo</b></summary>
-      <p class="info">Tire uma foto nítida do excerto (pauta inteira, de frente) e mande-a ao Claude na conversa, com o nome da
-        música. O Claude transcreve nota a nota, confere na foto e publica aqui, com áudio, andamento e arcadas.
-        Sem a conferência, o excerto não entra (fica <b>PENDENTE</b>).</p></details>
+      <p class="info">No Telegram, no bot <b>Executor</b>, escolha o modo <b>🎻 Excertos Hermes (Escola)</b> e mande a foto
+        ou o PDF (o nome na legenda). Ou, na partitura, marque o trecho e carregue em <b>📤 Enviar para os Excertos</b>.
+        Em 2 a 4 minutos o excerto aparece aqui com 🕓 «por conferir»: ouça-o ao lado da foto antes de confiar.</p></details>
     <p class="creditos">Som: gravações de violino da Philharmonia Orchestra (tonejs-instruments, CC BY 3.0).
       Barra de espaço = tocar / parar.</p>
   </section>
@@ -88,6 +89,7 @@
       <button type="button" class="tocar bt-tocar2">▶ / ■</button>
       <button type="button" class="chip bt-sel" data-modo="grupo">✂ Grupo</button>
       <button type="button" class="chip bt-sel" data-modo="nota">☝ Notas</button>
+      <button type="button" class="chip bt-ultima">↩ Última</button>
       <button type="button" class="chip bt-limpar">🧹 Tudo</button>
       <span class="sel-n info"></span>
       <span id="estado-barra" class="info" style="flex-basis:100%;margin:0"></span>

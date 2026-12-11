@@ -839,6 +839,16 @@
     estado("Trechos limpos — volta a tocar a escala inteira.");
     if (estava) tocar(); else parar();
   }
+  // 11/12 (Bruno): «limpar última» — tira só a última escolha (ou a 1.ª nota de um trecho ainda por fechar)
+  function limparUltima() {
+    if (primeiraSel !== null) { primeiraSel = null; pintarTrechos(); estado("1.ª nota do trecho tirada."); return; }
+    if (!trechos.length) { estado("Não há escolhas para tirar."); return; }
+    const estava = aTocar && !pausado;
+    trechos.pop(); guardarTrechos(); pintarTrechos();
+    if (dedOpcao) desenharDedilhado();
+    estado(trechos.length ? `Última escolha tirada — ficam ${trechos.length}.` : "Sem escolhas — volta a tocar a escala inteira.");
+    if (estava) tocar();
+  }
 
   // ------------------------------------------------------------------ dedilhado (10/12, Bruno: 2 opções)
   // O motor analisa o trecho (ou a escala inteira) e escolhe corda/posição/dedo por programação dinâmica:
@@ -1026,6 +1036,7 @@
       if (aTocar && !pausado) tocar(); estado(cfg.vaivem ? "Ida e volta: a selecção e depois de trás para a frente." : "Só de ida."); };
     $("#idaVolta").onchange = ida; $("#tela-ida").onclick = ida; $("#bt-ida").onclick = ida;
     $$(".bt-limpar").forEach((b) => { b.onclick = limparTrechos; });
+    $$(".bt-ultima").forEach((b) => { b.onclick = limparUltima; });
     $$(".bt-ded").forEach((b) => { b.onclick = () => escolherDedilhado(Number(b.dataset.op)); });
     $("#tela-loop").onclick = () => { cfg.repetir = !cfg.repetir; mudou(); };
     $("#tela-sair").onclick = sairTela;

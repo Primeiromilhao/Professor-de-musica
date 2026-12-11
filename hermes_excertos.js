@@ -317,6 +317,17 @@
     gs.forEach((g) => notas.forEach((n) => { if (!n.pausa && n.el && n.i >= Math.min(g.a, g.b) && n.i <= Math.max(g.a, g.b)) n.el.classList.add("trecho"); }));
     if (selA !== null) { const n = notas.find((x) => x.i === selA); if (n && n.el) n.el.classList.add("trecho-ini"); }
     const nn = gs.reduce((s, g) => s + Math.abs(g.b - g.a) + 1, 0);
+    // 11/12 (Bruno): número de ordem por cima de cada escolha, para ver se saltou alguma nota
+    $$("#partitura .ordem-sel").forEach((e) => e.remove());
+    gs.forEach((g, k) => {
+      const n = notas.find((x) => x.i === g.a), el = n && n.el;
+      if (!el || !el.getBBox) return;
+      try {
+        const bb = el.getBBox(), tx = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tx.setAttribute("x", bb.x + bb.width / 2); tx.setAttribute("y", bb.y - 6); tx.setAttribute("class", "ordem-sel");
+        tx.setAttribute("text-anchor", "middle"); tx.textContent = k + 1; el.parentNode.appendChild(tx);
+      } catch (e) {}
+    });
     $$(".sel-n").forEach((e) => (e.textContent = gs.length ? `${gs.length} escolha(s) · ${nn} nota(s)` : ""));
     $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", escolhendo && b.dataset.modo === modoSel));
   }
@@ -326,6 +337,14 @@
     pintarSel();
     estado(!escolhendo ? "" : modo === "nota" ? "☝ Toque em cada nota que quer estudar (pode ser uma só, ou várias soltas)."
                                               : "✂ Toque na PRIMEIRA nota do grupo e depois na ÚLTIMA. Pode marcar vários grupos.");
+  }
+  function limparUltima() {
+    if (selA !== null) { selA = null; pintarSel(); estado("1.ª nota do grupo tirada."); return; }
+    const gs = grupos();
+    if (!gs.length) { estado("Não há escolhas para tirar."); return; }
+    gs.pop(); cfg.sel[EX.id] = gs; if (!gs.length) delete cfg.sel[EX.id]; guardar(); pintarSel();
+    estado(gs.length ? `Última escolha tirada — ficam ${gs.length}.` : "Sem escolhas — volta a tocar o excerto inteiro.");
+    if (aTocar) tocar();
   }
   function limparSel() {
     if (EX) delete cfg.sel[EX.id]; selA = null; guardar(); pintarSel();
@@ -390,6 +409,7 @@
     ["repetir", "contagem", "metronomo"].forEach((k) => { $("#" + k).onchange = (e) => { cfg[k] = e.target.checked; guardar(); if (aTocar) tocar(); }; });
     $$(".bt-sel").forEach((b) => (b.onclick = () => alternarSelecao(b.dataset.modo)));
     $$(".bt-limpar").forEach((b) => (b.onclick = limparSel));
+    $$(".bt-ultima").forEach((b) => (b.onclick = limparUltima));
     $$(".bt-tocar2").forEach((b) => (b.onclick = () => (aTocar ? parar() : tocar())));
     window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && (!EX || id !== EX.id)) escolherExcerto(id); });
     document.addEventListener("keydown", (e) => {

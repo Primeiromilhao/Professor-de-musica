@@ -19,8 +19,8 @@
   // 11/12 (Bruno): o trecho seleccionado vai para os Excertos particulares pelo bot do Telegram, que o transcreve
   // nota a nota e o publica com o mesmo som das Escalas. O site não guarda chaves: a imagem segue pela partilha do aparelho.
   function pedirExcerto(nome) {
-    return confirm("Adicionar este trecho aos Excertos (modelo escala)?\n\n" + nome + "\n\nDepois toque em «📤 Enviar pelo Telegram» e escolha o bot " +
-                   "HERMES. O bot lê as notas e o excerto aparece na página «Excertos particulares» (por conferir).");
+    return confirm("Adicionar este trecho aos Excertos (modelo escala)?\n\n" + nome + "\n\nDepois toque em «📤 Enviar pelo Telegram» e escolha a conversa com o " +
+                   "Executor (modo 🎻 Excertos Hermes). A Escola lê as notas e o excerto aparece na página «Excertos particulares» (por conferir).");
   }
   // mostra o trecho recortado e um botão para o partilhar (a partilha precisa de um toque fresco do Bruno)
   function mostrarEnvio(img, nome) {
@@ -33,7 +33,7 @@
       '<img alt="Trecho" src="' + img + '" style="max-width:100%;max-height:45vh;display:block;margin:0 auto 10px;border:1px solid #ddd">' +
       '<button type="button" class="he-envio-ok" style="background:#1f6f5c;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700">📤 Enviar pelo Telegram</button> ' +
       '<button type="button" class="he-envio-nao" style="padding:10px 16px;border-radius:8px;border:1px solid #ccc;background:#fff">Cancelar</button>' +
-      '<p style="font-size:13px;color:#666;margin:8px 0 0">Na partilha, escolha o Telegram → bot HERMES. O nome vai na legenda.</p></div>';
+      '<p style="font-size:13px;color:#666;margin:8px 0 0">Na partilha, escolha o Telegram → Executor (modo 🎻 Excertos Hermes). O nome vai na legenda.</p></div>';
     document.body.appendChild(d);
     d.querySelector(".he-envio-nao").onclick = function () { d.remove(); };
     d.querySelector(".he-envio-ok").onclick = function () {
@@ -45,7 +45,7 @@
         var a = document.createElement("a");          // PC sem partilha: guarda a imagem (só no clique do Bruno)
         a.href = URL.createObjectURL(b); a.download = ficheiro.name; document.body.appendChild(a); a.click(); a.remove();
         d.remove();
-        alert("Este aparelho não partilha ficheiros. A imagem do trecho foi guardada: envie-a ao bot HERMES no Telegram, " +
+        alert("Este aparelho não partilha ficheiros. A imagem do trecho foi guardada: envie-a ao Executor no Telegram (modo 🎻 Excertos Hermes), " +
               "com o nome na legenda: «" + nome + "».");
       });
     };

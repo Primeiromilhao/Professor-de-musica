@@ -67,6 +67,10 @@ P.triggerAttackRelease=function(n,d,t,v){window.__notes.push({m:Math.round(Tone.
   out.soltas = await p.evaluate(() => window.__notes);
   out.soltasEsperado = [sons[3], sons[20]];
   out.selTexto = await p.evaluate(() => document.querySelector(".sel-n").textContent);
+  out.numeros = await p.evaluate(() => [...document.querySelectorAll("#partitura .ordem-sel")].map((t) => t.textContent));
+  await p.evaluate(() => HermesExcertos.parar());
+  await p.click(".bt-ultima");
+  out.depoisUltima = await p.evaluate(() => [document.querySelector(".sel-n").textContent, document.querySelectorAll("#partitura .ordem-sel").length]);
   await p.evaluate(() => HermesExcertos.parar());
   // minimizar uma área: fica só o título com a escolha; continua minimizada depois de recarregar
   await p.click("#arcadas .chip:nth-child(3)");

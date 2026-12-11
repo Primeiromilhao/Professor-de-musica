@@ -57,6 +57,17 @@ P.triggerAttackRelease=function(n,d,t,v){window.__notes.push({m:Math.round(Tone.
   out.pedaco = await p.evaluate(() => window.__notes);
   out.pedacoEsperado = sons.slice(8, 12);
   await p.evaluate(() => HermesExcertos.parar());
+  // ☝ nota a nota: duas notas soltas, cada uma com pelo menos uma semínima, em loop
+  await p.click(".bt-limpar");
+  await p.click('.bt-sel[data-modo="nota"]');
+  for (const k of [3, 20]) await p.evaluate((k) => HermesExcertos.notas().filter((n) => !n.pausa)[k].el.dispatchEvent(new MouseEvent("click")), k);
+  await p.evaluate(() => { window.__notes = []; });
+  await p.evaluate(() => HermesExcertos.tocar());
+  await p.waitForTimeout(1800);
+  out.soltas = await p.evaluate(() => window.__notes);
+  out.soltasEsperado = [sons[3], sons[20]];
+  out.selTexto = await p.evaluate(() => document.querySelector(".sel-n").textContent);
+  await p.evaluate(() => HermesExcertos.parar());
   // minimizar uma área: fica só o título com a escolha; continua minimizada depois de recarregar
   await p.click("#arcadas .chip:nth-child(3)");
   const bloco = (await p.$("#arcadas")).evaluateHandle((e) => e.closest(".bloco"));

@@ -1,0 +1,41 @@
+name: Telegram — excertos particulares
+# O bot do Telegram do Bruno: recebe fotos/PDF de excertos, transcreve-os, guarda no banco e publica o site.
+# Corre de 5 em 5 minutos (cada execução fica ~4,5 minutos à escuta). Sem os segredos, não faz nada.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: telegram-excertos
+  cancel-in-progress: false
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_DONO: ${{ secrets.TELEGRAM_DONO }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DURACAO: "270"
+    steps:
+      - name: Sem segredos, nada a fazer
+        if: env.TELEGRAM_TOKEN == ''
+        run: echo "Falta o segredo TELEGRAM_TOKEN (ver docs/TELEGRAM_EXCERTOS.md)."
+      - uses: actions/checkout@v6
+        if: env.TELEGRAM_TOKEN != ''
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: env.TELEGRAM_TOKEN != ''
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        if: env.TELEGRAM_TOKEN != ''
+        run: pip install -q anthropic pymupdf
+      - name: Bot
+        if: env.TELEGRAM_TOKEN != ''
+        run: python tools/telegram_excertos.py

@@ -36,7 +36,9 @@
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_excertos_cfg") || "{}")); } catch (e) {}
   const guardar = () => { try { localStorage.setItem("hermes_excertos_cfg", JSON.stringify(cfg)); } catch (e) {} };
 
-  let BANCO = [], EX = null, notas = [], eventos = [], selA = null, escolhendo = false;
+  let BANCO = [], EX = null, notas = [], eventos = [], selA = null, escolhendo = false, modoSel = "grupo";
+  // 11/12 (Bruno): como nas Escalas — vários grupos de notas e/ou notas soltas, tocados pela ordem escolhida, em loop
+  const grupos = () => { if (!EX) return []; let g = cfg.sel[EX.id]; if (g && !Array.isArray(g)) g = cfg.sel[EX.id] = [g]; return g || []; };
 
   // ---------------------------------------------------------------- leitura de um compasso do banco
   function lerNota(t) {
@@ -217,16 +219,19 @@
     return d;
   }
   function plano() {
-    const d = duracoes();
-    let ini = 0, fim = notas.length - 1;
-    const s = cfg.sel[EX.id];
-    if (s) {
-      const ia = notas.findIndex((n) => n.i === Math.min(s.a, s.b)), ib = notas.findIndex((n) => n.i === Math.max(s.a, s.b));
-      if (ia >= 0 && ib >= 0) { ini = ia; fim = ib; }
-    }
-    const out = [];
+    const d = duracoes(), gs = grupos(), out = [];
     let off = 0;
-    for (let k = ini; k <= fim; k++) { out.push({ n: notas[k], off, dur: d[k] }); off += d[k]; }
+    const juntar = (pa, pb, so) => {
+      for (let k = pa; k <= pb; k++) {
+        const dur = so ? Math.max(d[k], 4) : d[k];        // nota solta: pelo menos uma semínima, para ouvir a afinação
+        out.push({ n: notas[k], off, dur }); off += dur;
+      }
+    };
+    if (!gs.length) juntar(0, notas.length - 1, false);
+    gs.forEach((g) => {
+      const pa = notas.findIndex((n) => n.i === Math.min(g.a, g.b)), pb = notas.findIndex((n) => n.i === Math.max(g.a, g.b));
+      if (pa >= 0 && pb >= 0) juntar(pa, pb, pa === pb);
+    });
     return { lista: out, total: off };
   }
   async function tocar() {
@@ -237,7 +242,7 @@
     inicio = Tone.now();
     const T = Tone.Transport, beat = 60 / cfg.bpm, sc = beat / 4;      // semicolcheia
     const { lista, total } = plano();
-    const comSel = !!cfg.sel[EX.id], repetir = cfg.repetir || comSel;
+    const comSel = grupos().length > 0, repetir = cfg.repetir || comSel;
     let t = 0.2;
     if (cfg.contagem) {
       for (let i = 0; i < EX.tempo[0] * 2; i++) T.schedule((tm) => clique.triggerAttackRelease(i % EX.tempo[0] === 0 ? "C7" : "G6", 0.03, tm), t + i * beat);
@@ -292,18 +297,37 @@
   // ---------------------------------------------------------------- estudar só um pedaço
   function clicarNota(i) {
     if (!escolhendo) return;
-    if (selA === null) { selA = i; pintarSel(); estado("Agora toque na ÚLTIMA nota do pedaço."); return; }
-    cfg.sel[EX.id] = { a: selA, b: i }; selA = null; escolhendo = false; guardar(); pintarSel();
-    estado("Pedaço escolhido — «▶ Tocar» toca só este pedaço, em loop.");
+    const gs = grupos();
+    if (modoSel === "nota") {
+      gs.push({ a: i, b: i }); cfg.sel[EX.id] = gs; guardar(); pintarSel();
+      estado(`${gs.length} escolha(s). Continue a tocar nas notas que quer estudar (pela ordem), ou em «▶ Tocar».`);
+      if (aTocar) tocar();
+      return;
+    }
+    if (selA === null) { selA = i; pintarSel(); estado("Agora toque na ÚLTIMA nota do grupo."); return; }
+    gs.push({ a: selA, b: i }); cfg.sel[EX.id] = gs; selA = null; guardar(); pintarSel();
+    estado(`Grupo ${gs.length} marcado. Toque noutra nota para juntar outro grupo, ou em «▶ Tocar» (loop).`);
     if (aTocar) tocar();
   }
   function pintarSel() {
-    const s = EX && cfg.sel[EX.id];
+    const gs = grupos();
     notas.forEach((n) => n.el && n.el.classList.remove("trecho", "trecho-ini"));
-    if (s) notas.forEach((n) => { if (!n.pausa && n.el && n.i >= Math.min(s.a, s.b) && n.i <= Math.max(s.a, s.b)) n.el.classList.add("trecho"); });
+    gs.forEach((g) => notas.forEach((n) => { if (!n.pausa && n.el && n.i >= Math.min(g.a, g.b) && n.i <= Math.max(g.a, g.b)) n.el.classList.add("trecho"); }));
     if (selA !== null) { const n = notas.find((x) => x.i === selA); if (n && n.el) n.el.classList.add("trecho-ini"); }
-    $("#sel-n").textContent = s ? `Pedaço: ${Math.abs(s.b - s.a) + 1} notas` : "";
-    $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", escolhendo));
+    const nn = gs.reduce((s, g) => s + Math.abs(g.b - g.a) + 1, 0);
+    $$(".sel-n").forEach((e) => (e.textContent = gs.length ? `${gs.length} escolha(s) · ${nn} nota(s)` : ""));
+    $$(".bt-sel").forEach((b) => b.classList.toggle("ativo", escolhendo && b.dataset.modo === modoSel));
+  }
+  function alternarSelecao(modo) {
+    escolhendo = !(escolhendo && modoSel === modo); modoSel = modo; selA = null;
+    if (escolhendo && aTocar) parar();
+    pintarSel();
+    estado(!escolhendo ? "" : modo === "nota" ? "☝ Toque em cada nota que quer estudar (pode ser uma só, ou várias soltas)."
+                                              : "✂ Toque na PRIMEIRA nota do grupo e depois na ÚLTIMA. Pode marcar vários grupos.");
+  }
+  function limparSel() {
+    if (EX) delete cfg.sel[EX.id]; selA = null; guardar(); pintarSel();
+    estado("Volta a tocar o excerto inteiro."); if (aTocar) tocar();
   }
 
   // ---------------------------------------------------------------- controlos
@@ -316,7 +340,7 @@
     });
   }
   function botoes() {
-    chips($("#excertos"), BANCO.map((e) => [e.id, e.titulo.split(" — ")[0] + " — " + e.compositor]), cfg.id, escolherExcerto);
+    chips($("#excertos"), BANCO.map((e) => [e.id, (e.estado === "PENDING_CONFERENCIA" ? "🕓 " : "") + e.titulo.split(" — ")[0] + " — " + e.compositor]), cfg.id, escolherExcerto);
     chips($("#arcadas"), Object.entries(ARCADAS).map(([k, v]) => [k, v.nome]), cfg.arco, (k) => { cfg.arco = k; mudou(); });
     chips($("#ritmos"), Object.entries(RITMOS).map(([k, v]) => [k, v.nome]), cfg.ritmo, (k) => { cfg.ritmo = k; mudou(); });
     chips($("#pedais"), [["diap", "🎼 Lá 440"], ["tonica", "Tónica (" + NOME[(EX && EX.pedalTonica) || "D"] + ")"]], cfg.pedal, ligarPedal);
@@ -324,6 +348,14 @@
     $("#info-ritmo").textContent = RITMOS[cfg.ritmo].txt;
     if (EX) {
       $("#meta").textContent = `${EX.compositor} · ${EX.tonalidade} · ${EX.tempo.join("/")} · ${EX.compassos.length} compassos · ${EX.fonte}`;
+      const av = $("#aviso-exc");
+      if (av) {
+        const pend = EX.estado === "PENDING_CONFERENCIA", duv = EX.duvidas || [];
+        av.hidden = !pend && !duv.length;
+        av.innerHTML = (pend ? "<b>🕓 Por conferir:</b> transcrição automática — ouça ao lado da foto antes de confiar. " : "") +
+          (duv.length ? "Leituras incertas: " + duv.map((x) => String(x).replace(/[<&]/g, "")).join(" · ") : "");
+      }
+      if (location.hash.slice(1) !== EX.id) history.replaceState(null, "", "#" + EX.id);
       $("#foto").src = EX.imagem;
       $("#info-bpm").textContent = EX.bpmFinal ? `Começar devagar; subir aos poucos (só depois de 3 vezes limpas). Andamento da obra ≈ ♩ = ${EX.bpmFinal}.` : "";
     }
@@ -333,9 +365,10 @@
   function mudou() { guardar(); const estava = aTocar; desenhar(); botoes(); if (estava) tocar(); }
   function escolherExcerto(id) {
     parar();
-    EX = BANCO.find((e) => e.id === id) || BANCO[0];
+    const antes = cfg.id;
+    EX = BANCO.find((e) => e.id === id) || BANCO.find((e) => e.id === cfg.id) || BANCO[0];
     cfg.id = EX ? EX.id : "";
-    if (!cfg.bpm) cfg.bpm = (EX && EX.bpm) || 60;
+    if (!cfg.bpm || antes !== cfg.id) cfg.bpm = (EX && EX.bpm) || 60;
     selA = null; escolhendo = false;
     guardar(); desenhar(); botoes();
   }
@@ -353,14 +386,14 @@
     $("#mais").onclick = () => bpm(cfg.bpm + 2);
     $("#bpm").oninput = (e) => bpm(+e.target.value);
     ["repetir", "contagem", "metronomo"].forEach((k) => { $("#" + k).onchange = (e) => { cfg[k] = e.target.checked; guardar(); if (aTocar) tocar(); }; });
-    $$(".bt-sel").forEach((b) => (b.onclick = () => { escolhendo = !escolhendo; selA = null; if (escolhendo && aTocar) parar(); pintarSel();
-      estado(escolhendo ? "Toque na PRIMEIRA nota do pedaço." : ""); }));
-    $$(".bt-limpar").forEach((b) => (b.onclick = () => { if (EX) delete cfg.sel[EX.id]; selA = null; escolhendo = false; guardar(); pintarSel();
-      estado("Volta a tocar o excerto inteiro."); if (aTocar) tocar(); }));
+    $$(".bt-sel").forEach((b) => (b.onclick = () => alternarSelecao(b.dataset.modo)));
+    $$(".bt-limpar").forEach((b) => (b.onclick = limparSel));
+    $$(".bt-tocar2").forEach((b) => (b.onclick = () => (aTocar ? parar() : tocar())));
+    window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && (!EX || id !== EX.id)) escolherExcerto(id); });
     document.addEventListener("keydown", (e) => {
       if (e.code === "Space" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); aTocar ? parar() : tocar(); }
     });
-    escolherExcerto(cfg.id);
+    escolherExcerto(decodeURIComponent(location.hash.slice(1)) || cfg.id);
     if (cfg.pedal) { const k = cfg.pedal; cfg.pedal = ""; botoes();   // o som só começa depois de um toque (regra dos navegadores)
       document.addEventListener("pointerdown", () => ligarPedal(k), { once: true }); }
     if (window.Tone) prepararSom(); else estado("O motor de som não carregou (sem internet?).");

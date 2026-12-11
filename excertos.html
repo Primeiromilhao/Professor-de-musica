@@ -10,11 +10,16 @@
   .foto-exc { margin-top: 8px; }
   .foto-exc img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
   .meta-exc { font-size: 13px; color: #555; margin: 4px 0 0; }
+  .barra-exc { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+               padding: 8px 10px; margin-bottom: 8px; background: rgba(255,253,247,.96); border-radius: 10px;
+               box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .barra-exc .tocar { padding: 8px 16px; font-size: 15px; }
+  #aviso-exc { background: #fff4d6; border-left: 3px solid #c98a00; padding: 6px 8px; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="hermes_motor.js?v=1"></script>
+<script src="hermes_motor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_excertos.js?v=1"></script>
+<script src="hermes_excertos.js?v=2"></script>
 <script src="hermes_blocos.js?v=1"></script>
 </head>
 <body>
@@ -28,6 +33,7 @@
   <section class="controlos nao-imprimir">
     <div class="bloco"><span class="rotulo">Excerto</span><div id="excertos" class="lista-exc chips"></div>
       <p id="meta" class="meta-exc"></p>
+      <p id="aviso-exc" class="info" hidden></p>
       <details class="foto-exc"><summary>📷 Ver a foto da partitura (original)</summary><img id="foto" alt="Foto do excerto"></details>
     </div>
     <div class="bloco"><span class="rotulo">Arcada (mão direita)</span><div id="arcadas" class="chips"></div><p id="info-arco" class="info"></p></div>
@@ -48,13 +54,16 @@
     </div>
     <div class="bloco"><span class="rotulo">Pedal / afinação</span><div id="pedais" class="chips"></div>
       <p class="info">Som contínuo para afinar contra ele enquanto toca. Toque de novo para desligar.</p></div>
-    <div class="bloco"><span class="rotulo">Estudar só um pedaço</span>
+    <div class="bloco"><span class="rotulo">Seleccionar notas</span>
       <div class="chips">
-        <button type="button" class="chip bt-sel">✂ Escolher (1.ª e última nota)</button>
+        <button type="button" class="chip bt-sel" data-modo="grupo">✂ Grupo (1.ª e última)</button>
+        <button type="button" class="chip bt-sel" data-modo="nota">☝ Nota a nota</button>
         <button type="button" class="chip bt-limpar">🧹 Excerto inteiro</button>
-        <span id="sel-n" class="info"></span>
+        <span class="sel-n info"></span>
       </div>
-      <p class="info">Toque em «✂ Escolher», depois na 1.ª nota e na última: só esse pedaço toca, em loop, até Parar.</p>
+      <p class="info">✂ Grupo: toque na 1.ª e na última nota (pode marcar vários grupos). ☝ Nota a nota: toque em cada nota
+        que quer — uma só ou várias soltas (cada nota solta dura pelo menos uma semínima, para ouvir a afinação).
+        Toca só o que escolheu, pela ordem, em loop. Os mesmos botões estão por cima da partitura.</p>
     </div>
     <div class="acoes">
       <button type="button" id="tocar" class="tocar" disabled>▶ Tocar</button>
@@ -70,6 +79,13 @@
   </section>
 
   <section id="palco" class="palco">
+    <div class="barra-exc nao-imprimir">
+      <button type="button" class="tocar bt-tocar2">▶ / ■</button>
+      <button type="button" class="chip bt-sel" data-modo="grupo">✂ Grupo</button>
+      <button type="button" class="chip bt-sel" data-modo="nota">☝ Notas</button>
+      <button type="button" class="chip bt-limpar">🧹 Tudo</button>
+      <span class="sel-n info"></span>
+    </div>
     <div id="folha" class="folha"><div id="partitura"></div></div>
   </section>
 </main>

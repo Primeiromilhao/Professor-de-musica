@@ -859,7 +859,57 @@ def test_excertos_czardas_toca_com_andamento_arcada_e_ritmo(tmp_path):
     assert d["sinais"] > 0
     pedaco = [n["m"] for n in principais(d["pedaco"])]
     assert pedaco[:8] == d["pedacoEsperado"] * 2                                            # só o pedaço, em loop
+    soltas = principais(d["soltas"])
+    assert [n["m"] for n in soltas[:4]] == d["soltasEsperado"] * 2 and min(n["d"] for n in soltas[:4]) > 0.25   # notas soltas
+    assert d["selTexto"] == "2 escolha(s) · 2 nota(s)"
     # 11/12 (Bruno): minimizar as áreas que não se usam; fica o título com a escolha
     assert d["minimizado"] == {"chips": False, "resumo": "· Ligado 2"} and d["depoisRecarregar"]["chips"] is False
-    # 11/12 (Bruno): botão do motor de som, verde quando ligado
-    assert "ligado" in d["motor"][0].split() and d["motor"][1] == "Motor ligado"
+    # 11/12 (Bruno): botão do som, verde quando ligado
+    assert "ligado" in d["motor"][0].split() and d["motor"][1] == "Som ligado"
+
+
+def test_telegram_excertos_adicionar_conferir_excluir(tmp_path, monkeypatch):
+    """11/12 (Bruno): pelo Telegram, uma foto vira excerto (por conferir), aparece nos botões e pode ser excluída."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import telegram_excertos as T
+    real = json.loads((ROOT / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))
+    assert all(not T.validar(e) for e in real["excertos"])                   # o banco publicado é válido
+    assert T.validar({**real["excertos"][0], "compassos": ["C5:8", "C5 D5", "C5:8"]})   # compasso curto no meio → erro
+    assert T.validar({**real["excertos"][0], "compassos": ["C5:4", "H5:4", "C5:8"]})
+    banco = tmp_path / "excertos.json"
+    banco.write_text(json.dumps({"nota": "", "excertos": []}), encoding="utf-8")
+    monkeypatch.setattr(T, "RAIZ", tmp_path); monkeypatch.setattr(T, "BANCO", banco)
+    monkeypatch.setattr(T, "PASTA_IMG", tmp_path / "excertos")
+    publicados = []
+    monkeypatch.setattr(T, "publicar", lambda msg: publicados.append(msg))
+    czardas = {k: v for k, v in real["excertos"][0].items() if k in
+               ("titulo", "compositor", "tonalidade", "armacao", "tempo", "bpm", "repeticao", "pedalTonica", "compassos")}
+    monkeypatch.setattr(T, "transcrever", lambda dados, tipo, legenda="": {**czardas, "duvidas": ["c. 1: ordem das apogiaturas"]})
+
+    class Fake:
+        def __init__(self): self.msgs = []
+        def chamar(self, metodo, **d): return None
+        def enviar(self, chat, texto, botoes=None): self.msgs.append((texto, botoes))
+        def baixar(self, fid): return b"\xff\xd8jpg"
+    tg = Fake()
+    eu = {"id": 42}
+    foto = {"update_id": 1, "message": {"chat": {"id": 7}, "from": eu, "photo": [{"file_id": "a"}], "caption": ""}}
+    T.tratar(tg, foto, "42", "11/12/2026")
+    b = json.loads(banco.read_text(encoding="utf-8"))
+    e = b["excertos"][0]
+    assert e["id"].startswith("czardas_allegro_vivo")
+    assert e["estado"] == "PENDING_CONFERENCIA" and "POR CONFERIR" in e["fonte"] and e["duvidas"]
+    assert (tmp_path / e["imagem"]).read_bytes() == b"\xff\xd8jpg" and publicados
+    texto, botoes = tg.msgs[-1]
+    assert "Leituras incertas" in texto and botoes[0][0]["url"].endswith("#" + e["id"])
+    cb = lambda dado: {"update_id": 2, "callback_query": {"id": "1", "data": dado, "from": eu, "message": {"chat": {"id": 7}}}}
+    T.tratar(tg, cb("ok:" + e["id"]), "42", "11/12/2026")
+    assert json.loads(banco.read_text(encoding="utf-8"))["excertos"][0]["estado"] == "CONFERIDO"
+    T.tratar(tg, cb("del"), "42", "11/12/2026")
+    assert tg.msgs[-1][1][0][0]["callback_data"] == "x:" + e["id"]
+    T.tratar(tg, cb("xs:" + e["id"]), "42", "11/12/2026")
+    assert json.loads(banco.read_text(encoding="utf-8"))["excertos"] == [] and not (tmp_path / e["imagem"]).exists()
+    # um desconhecido não mexe em nada
+    T.tratar(tg, {**foto, "message": {**foto["message"], "from": {"id": 99}}}, "42", "11/12/2026")
+    assert json.loads(banco.read_text(encoding="utf-8"))["excertos"] == [] and "privado" in tg.msgs[-1][0]

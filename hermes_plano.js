@@ -154,7 +154,7 @@
               " afinadas, " + s.wrong + " erradas, " + s.out_of_tune + " desafinadas, " + s.slightly_off + " baixas/altas" });
         }
       }).catch(function (e) {
-        st.textContent = String(e && e.message) === "sem servidor" ? "O motor não está ligado." : "Falhou: " + (e && e.message || e);
+        st.textContent = String(e && e.message) === "sem servidor" ? "O motor do HERMES no PC está desligado (veja o botão vermelho «Motor desligado»)." : "Falhou: " + (e && e.message || e);
       });
   }
 

@@ -657,7 +657,7 @@
     }).then(function (ok) { if (st === mySt) ps.textContent = ok ? "Plano gerado." : ""; })
       .catch(function (e) {
         ps.textContent = String(e && e.message) === "sem servidor"
-          ? "O motor não está ligado (veja «🎻 Fazer dedilhado» → «Como ligar o motor»)." : "Falhou: " + (e && e.message || e);
+          ? "O Plano de estudo precisa do motor do HERMES no PC, que está desligado (veja o botão vermelho «Motor desligado»). O áudio do trecho funciona sem ele: «✂ Seleccionar trecho»." : "Falhou: " + (e && e.message || e);
       });
   }
 

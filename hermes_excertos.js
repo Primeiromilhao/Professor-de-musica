@@ -187,7 +187,7 @@
   const URL_AMOSTRAS = "https://nbrosowsky.github.io/tonejs-instruments/samples/violin/";
   const AMOSTRAS = ["G3", "A3", "C4", "E4", "G4", "A4", "C5", "E5", "G5", "A5", "C6", "E6", "G6", "A6", "C7"];
   let violino = null, clique = null, pedal = null, pronto = false, aTocar = false, geracao = 0, inicio = 0;
-  function estado(t) { $("#estado").textContent = t; }
+  function estado(t) { $("#estado").textContent = t; const b = $("#estado-barra"); if (b) b.textContent = t; }
   function prepararSom() {
     const reverb = new Tone.Reverb({ decay: 2.4, preDelay: 0.02, wet: 0.22 }).toDestination();
     const eq = new Tone.EQ3({ low: -2, mid: 0, high: -3 }).connect(reverb);
@@ -296,9 +296,11 @@
 
   // ---------------------------------------------------------------- estudar só um pedaço
   function clicarNota(i) {
-    if (!escolhendo) return;
+    if (!escolhendo) { escolhendo = true; modoSel = "nota"; selA = null; }   // tocar numa nota já a escolhe (nota a nota)
     const gs = grupos();
     if (modoSel === "nota") {
+      const ja = gs.findIndex((g) => g.a === i && g.b === i);
+      if (ja >= 0) { gs.splice(ja, 1); cfg.sel[EX.id] = gs; guardar(); pintarSel(); estado(`Nota tirada. ${gs.length} escolha(s).`); if (aTocar) tocar(); return; }
       gs.push({ a: i, b: i }); cfg.sel[EX.id] = gs; guardar(); pintarSel();
       estado(`${gs.length} escolha(s). Continue a tocar nas notas que quer estudar (pela ordem), ou em «▶ Tocar».`);
       if (aTocar) tocar();

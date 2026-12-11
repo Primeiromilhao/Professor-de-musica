@@ -14,12 +14,17 @@
                padding: 8px 10px; margin-bottom: 8px; background: rgba(255,253,247,.96); border-radius: 10px;
                box-shadow: 0 1px 4px rgba(0,0,0,.15); }
   .barra-exc .tocar { padding: 8px 16px; font-size: 15px; }
+  /* 11/12: a partitura do excerto ocupa a largura e faz scroll; a barra das notas fica sempre por cima */
+  #palco { flex-direction: column; align-items: stretch; justify-content: flex-start; overflow: auto; }
+  #folha { height: auto; aspect-ratio: auto; width: 100%; max-width: 1000px; margin: 0 auto; padding: 6px 0 16px; flex: none; }
+  @media (max-width: 900px) { #palco { height: auto; overflow: visible; padding: 8px; } }
+  .sel-n:empty, #info-ritmo:empty, #estado-barra:empty { display: none; }
   #aviso-exc { background: #fff4d6; border-left: 3px solid #c98a00; padding: 6px 8px; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="hermes_motor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_excertos.js?v=2"></script>
+<script src="hermes_excertos.js?v=3"></script>
 <script src="hermes_blocos.js?v=1"></script>
 </head>
 <body>
@@ -63,7 +68,7 @@
       </div>
       <p class="info">✂ Grupo: toque na 1.ª e na última nota (pode marcar vários grupos). ☝ Nota a nota: toque em cada nota
         que quer — uma só ou várias soltas (cada nota solta dura pelo menos uma semínima, para ouvir a afinação).
-        Toca só o que escolheu, pela ordem, em loop. Os mesmos botões estão por cima da partitura.</p>
+        Também pode simplesmente tocar nas notas da partitura: cada toque escolhe (ou tira) essa nota. Toca só o que escolheu, pela ordem, em loop. Os mesmos botões estão por cima da partitura.</p>
     </div>
     <div class="acoes">
       <button type="button" id="tocar" class="tocar" disabled>▶ Tocar</button>
@@ -85,6 +90,7 @@
       <button type="button" class="chip bt-sel" data-modo="nota">☝ Notas</button>
       <button type="button" class="chip bt-limpar">🧹 Tudo</button>
       <span class="sel-n info"></span>
+      <span id="estado-barra" class="info" style="flex-basis:100%;margin:0"></span>
     </div>
     <div id="folha" class="folha"><div id="partitura"></div></div>
   </section>

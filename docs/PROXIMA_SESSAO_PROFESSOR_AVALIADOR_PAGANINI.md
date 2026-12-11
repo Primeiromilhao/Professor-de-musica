@@ -152,3 +152,12 @@ métodos → estudo → gravação → avaliação). A meta da escola pode mudar
 - Falta: replicar para os outros níveis (correr o construtor para cada capricho); notas do editor dos outros
   caprichos; andamento final de cada capricho (professor).
 - Dedilhado em notas isoladas: «☝ Seleccionar notas» no visualizador; o motor analisa tudo e anota só essas notas.
+
+## Estado em 11/12/2026 — área «Métodos»
+- Escola → «📚 Métodos»: Ševčík e Dounis (base da escola), Kreutzer, Fiorillo, Dont, Schradieck, Flesch, Galamian.
+  Dados em `08_DADOS/metodos_guia.json`, gerados por `tools/build_metodos_guia.py` (cada indicação com fonte; «proposta» = plano HERMES).
+- PDFs juntados (domínio público): Kreutzer (Singer), Fiorillo (Kross), Dont Op. 37 e 35, Schradieck Livro 1.
+  Páginas verificadas: Kreutzer 1–42, Fiorillo 1–36 (com o resumo de E. L. Winn, «How to Study Fiorillo», 1913), Dont Op. 37 1–24.
+- Em cada trecho do Paganini aparece o cartão Dounis ao lado do Ševčík.
+- PENDENTE: PDFs do Dounis (Op. 12, 20, 36) e do Flesch — o Bruno descarrega no IMSLP (aviso do site) e junta;
+  páginas do Dont Op. 35 e do Schradieck; ligações Dont 37 ↔ Kreutzer por técnica.

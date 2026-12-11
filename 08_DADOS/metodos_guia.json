@@ -1,0 +1,1004 @@
+{
+ "versao": "2026-12-11",
+ "principio": "A base da escola é Ševčík + Dounis. Cada indicação traz a fonte; «proposta» = plano do HERMES, a validar com o professor.",
+ "fontes": {
+  "singer": [
+   "Kreutzer, 42 Estudos, ed. Edmund Singer (Schirmer, vol. 230) — notas do editor no próprio PDF",
+   null
+  ],
+  "kross": [
+   "Fiorillo, 36 Estudos, ed. Emil Kross (Carl Fischer) — prefácio e notas no próprio PDF",
+   null
+  ],
+  "winn": [
+   "E. L. Winn, «How to Study Fiorillo» (Carl Fischer, 1913), domínio público",
+   "https://www.gutenberg.org/ebooks/65129"
+  ],
+  "dont37": [
+   "Dont Op. 37 — título do autor: «Preparatory Exercises to the Studies of R. Kreutzer and P. Rode»",
+   null
+  ],
+  "henle": [
+   "Henle HN 1176 — Dont Op. 37, exercícios preparatórios para Kreutzer e Rode",
+   "https://henle.de/24-Preparatory-Exercises-to-the-Studies-of-Kreutzer-and-Rode-for-Violin-solo-op.-37/HN-1176"
+  ],
+  "kaplunas": [
+   "D. Kaplunas, tese DMA (Univ. Georgia, 2008) — ordem sugerida para Dont Op. 35; a técnica, não a numeração, decide a ordem",
+   "https://getd.libs.uga.edu/pdfs/kaplunas_daniel_200805_dma.pdf"
+  ],
+  "vc_k2": [
+   "violinist.com — professores: o Kreutzer começa normalmente pelo n.º 2",
+   "https://www.violinist.com/discussion/archive/4158/"
+  ],
+  "vc_kgr": [
+   "violinist.com — agrupamento dos 42 Kreutzer (fundamentais, trilos, elaboração, polifonia)",
+   "https://www.violinist.com/discussion/thread.cfm?page=126"
+  ],
+  "strings_sev": [
+   "Strings Magazine — Ševčík: Op. 1 Vol. 1 com a 1.ª posição firme, Vol. 2 com as posições; Op. 8/9 como desvios",
+   "https://stringsmagazine.com/otakar-sevciks-pursuit-of-perfection-changed-how-violin-parts-are-played/"
+  ],
+  "vc_sev": [
+   "violinist.com — Ševčík: um exercício por semana, devagar; cerca de 5 exercícios / 20–30 min por dia",
+   "https://www.violinist.com/discussion/archive/14807/"
+  ],
+  "wiki_dounis": [
+   "Wikipedia — Demetrius Constantine Dounis",
+   "https://en.wikipedia.org/wiki/Demetrius_Constantine_Dounis"
+  ],
+  "vc_dounis": [
+   "violinist.com — como estudar Dounis (Daily Dozen; parar na tensão; distribuir pela semana)",
+   "https://www.violinist.com/discussion/thread.cfm?page=4901"
+  ],
+  "collins": [
+   "A. Collins — Dounis: os exercícios de mudança abrem o estudo, antes das escalas",
+   "https://anthonycollinsfilm.com/dounis/"
+  ],
+  "imslp_dounis": [
+   "IMSLP — obras de Dounis (Op. 12, 20, 36 em domínio público; descarregar aceitando o aviso do site)",
+   "https://imslp.org/wiki/Category:Dounis,_Demetrius_Constantine"
+  ],
+  "imslp_flesch": [
+   "IMSLP — Carl Flesch (Scale System)",
+   "https://imslp.org/wiki/Category:Flesch,_Carl"
+  ],
+  "flesch_gal": [
+   "ViolinSchool — Flesch diz o que estudar, Galamian como estudar (ritmos e arcadas variadas)",
+   "https://violinschool.com/?p=8013"
+  ],
+  "schr_vs": [
+   "ViolinSchool — Schradieck: não é para «acabar o livro» nem correr; misturar e variar os exercícios",
+   "https://www.violinschool.com/?p=7673"
+  ],
+  "progressao": [
+   "Progressão habitual: Wohlfahrt → Kayser → Mazas → Kreutzer → Fiorillo → Rode → Dont Op. 35 → Paganini",
+   "https://orchestrakingdom.com/etudes"
+  ]
+ },
+ "metodos": [
+  {
+   "id": "sevcik",
+   "nome": "Ševčík",
+   "base": true,
+   "autor": "Otakar Ševčík (1852–1934)",
+   "treina": "Mão esquerda (Op. 1: posições, mudanças, cordas duplas) e arco (Op. 2: golpes e variações). 1.ª rota de apoio da escola.",
+   "livros": [
+    {
+     "titulo": "Op. 1, Livro 2 — posições 2 a 7 e mudanças",
+     "pdf": "methods/Sevcik_Op1_Book2.pdf",
+     "metodo": "SEVCIK_OP1_B2"
+    },
+    {
+     "titulo": "Op. 1, Livro 3 — escalas numa corda, arpejos, cromática, mudanças",
+     "pdf": "methods/Sevcik_Op1_Book3.pdf",
+     "metodo": "SEVCIK_OP1_B3"
+    },
+    {
+     "titulo": "Op. 1, Livro 4 — cordas duplas, harmónicos, pizzicato",
+     "pdf": "methods/Sevcik_Op1_Book4.pdf",
+     "metodo": "SEVCIK_OP1_B4"
+    },
+    {
+     "titulo": "Op. 2, Parte 1 — escola do arco",
+     "pdf": "methods/Sevcik_Op2_Part1.pdf",
+     "metodo": "SEVCIK_OP2_P1"
+    },
+    {
+     "titulo": "Op. 2, Parte 2 — escola do arco (passagens de corda)",
+     "pdf": "methods/Sevcik_Op2_Part2.pdf"
+    }
+   ],
+   "falta": "Op. 1 Livro 1 (1.ª posição), Op. 8 (mudanças) e Op. 9 (cordas duplas preparatórias) — PDF por juntar.",
+   "como": [
+    [
+     "Um exercício por semana, devagar; no máximo cerca de 5 exercícios, 20–30 min por dia.",
+     "vc_sev"
+    ],
+    [
+     "Op. 1 Livro 1 quando a 1.ª posição estiver firme; Livro 2 à medida que aprende as posições; desviar para Op. 8 (mudanças) e Op. 9 (cordas duplas) quando for preciso.",
+     "strings_sev"
+    ],
+    [
+     "Não percorrer o livro às cegas: trabalhar famílias (posição, padrão, mudança, cordas duplas) e transferir para a música.",
+     null
+    ],
+    [
+     "Op. 2: uma variação de arco de cada vez; aplicar logo ao estudo ou ao trecho.",
+     null
+    ]
+   ],
+   "sequencia": "Op. 1: seguir a ordem do autor dentro de cada livro (Livro 2: 2.ª pos. → 1.ª–2.ª → 3.ª → 1.ª–3.ª → 1.ª–4.ª → 5.ª → 6.ª → 7.ª). Livro 3 em paralelo com o Livro 2 (mudanças numa corda). Livro 4 quando as posições estiverem firmes. Op. 2 ao lado do Op. 1, todos os dias, uma variação.",
+   "seqFonte": "strings_sev",
+   "liga": [
+    [
+     "Kreutzer n.º 2 e 3",
+     "As variantes de arco do n.º 2 são do tipo Op. 2.",
+     "singer"
+    ],
+    [
+     "Fiorillo n.º 5 e 15",
+     "Winn manda estudar o Op. 2 (Parte 2, secções III–IV no n.º 15).",
+     "winn"
+    ],
+    [
+     "Dounis (mudanças)",
+     "Op. 1 Livro 3 + Dounis: as duas bases da escola para mudança de posição.",
+     "proposta"
+    ],
+    [
+     "Schradieck",
+     "Schradieck (agilidade) + Op. 1 Livros 1–2 (afinação por posições) no mesmo dia.",
+     "proposta"
+    ]
+   ]
+  },
+  {
+   "id": "dounis",
+   "nome": "Dounis",
+   "base": true,
+   "autor": "Demetrius Constantine Dounis (1886–1954)",
+   "treina": "Mão esquerda pelo «como se faz»: mudanças de posição (ligar as posições), independência dos dedos, extensões; exercícios curtos e diários, para aquecer e para resolver problemas.",
+   "livros": [],
+   "falta": "Op. 12 «The Artist's Technique of Violin Playing» (1921), Op. 20 «Daily Dozen» (1925, 12 exercícios, 30–40 min) e Op. 36 «Change of Position Studies» (1947): estão no IMSLP em domínio público, atrás do aviso do site — o Bruno descarrega-os lá e junta-os ao HERMES. Até lá as lições ficam PENDENTES.",
+   "fonteFalta": "imslp_dounis",
+   "como": [
+    [
+     "Abrir o estudo com os exercícios de mudança de posição, antes das escalas.",
+     "collins"
+    ],
+    [
+     "Ideia central (Op. 12): todo o mecanismo da mudança está em saber ligar as posições.",
+     "wiki_dounis"
+    ],
+    [
+     "Daily Dozen: exercícios de mudança aos pares (A)/(B), alternados, devagar e com som forte.",
+     "vc_dounis"
+    ],
+    [
+     "Parar ao primeiro sinal de tensão; repartir os exercícios pela semana em vez de os fazer todos no mesmo dia.",
+     "vc_dounis"
+    ]
+   ],
+   "sequencia": "PENDENTE até haver os PDFs. Proposta inicial: Op. 20 (Daily Dozen) como rotina diária de aquecimento; Op. 36 e o capítulo de mudanças do Op. 12 quando o trecho tiver mudanças difíceis.",
+   "seqFonte": "proposta",
+   "liga": [
+    [
+     "Paganini (trechos com mudanças)",
+     "Indicar Dounis ao lado do Ševčík em cada trecho com mudanças de posição.",
+     "proposta"
+    ],
+    [
+     "Ševčík Op. 1 Livro 3",
+     "Mesma família (mudanças numa corda).",
+     "proposta"
+    ],
+    [
+     "Kreutzer n.º 11",
+     "Estudo de mudanças (nota do editor: deslizar leve e rápido).",
+     "proposta"
+    ]
+   ]
+  },
+  {
+   "id": "kreutzer",
+   "nome": "Kreutzer — 42 Estudos",
+   "autor": "Rodolphe Kreutzer (1766–1831), ed. E. Singer",
+   "treina": "O estudo «de base» do violino: arcadas, posições, trilos e cordas duplas.",
+   "livros": [
+    {
+     "titulo": "42 Estudos (ed. Singer, Schirmer)",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf"
+    }
+   ],
+   "como": [
+    [
+     "Não há ordem oficial; o mais comum é começar pelo n.º 2.",
+     "vc_k2"
+    ],
+    [
+     "Estudar por grupos: fundamentais 1–14, trilos 15–22, elaboração 23–31, polifonia 32–42.",
+     "vc_kgr"
+    ],
+    [
+     "Seguir as arcadas e notas do editor (Singer) escritas em cada estudo.",
+     "singer"
+    ],
+    [
+     "Antes do Kreutzer, o Dont Op. 37 prepara (é escrito para isso).",
+     "dont37"
+    ]
+   ],
+   "sequencia": "Começar no n.º 2 → 3 (mesmas arcadas) → 4 … e seguir dentro do grupo; o professor decide quando entra o n.º 1 (Adagio de notas longas) e quando saltar de grupo.",
+   "seqFonte": "vc_k2",
+   "grupos": [
+    {
+     "nome": "Fundamentais (arco e mão esquerda)",
+     "de": 1,
+     "ate": 14
+    },
+    {
+     "nome": "Trilos",
+     "de": 15,
+     "ate": 22
+    },
+    {
+     "nome": "Elaboração (posições e arcadas)",
+     "de": 23,
+     "ate": 31
+    },
+    {
+     "nome": "Polifonia (cordas duplas e acordes)",
+     "de": 32,
+     "ate": 42
+    }
+   ],
+   "licoes": [
+    {
+     "n": 1,
+     "pagina": 7,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 2,
+     "pagina": 8,
+     "nota": "Variantes de arco do editor: arco inteiro, talão, ponta, metade; staccato firme; arco saltado no meio.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 3,
+     "pagina": 9,
+     "nota": "Pode estudar-se com as mesmas arcadas do n.º 2.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 4,
+     "pagina": 10,
+     "nota": "Staccato: muito devagar no início, pulso solto, todas as notas iguais e o arco sem sair da corda.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 5,
+     "pagina": 11,
+     "nota": "Arco largo (broad stroke).",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 6,
+     "pagina": 12,
+     "nota": "Martelé firme perto da ponta; todas as notas iguais em força (mais pressão nas notas em arco para cima).",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 7,
+     "pagina": 13,
+     "nota": "Arcada como no n.º 6.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 8,
+     "pagina": 14,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 9,
+     "pagina": 16,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 10,
+     "pagina": 18,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 11,
+     "pagina": 20,
+     "nota": "Mudanças: deslizar leve e rápido, sem se ouvirem as notas intermédias.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 12,
+     "pagina": 21,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 13,
+     "pagina": 22,
+     "nota": "Manter os dedos pousados sempre que possível.",
+     "fonte": "singer",
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 14,
+     "pagina": 24,
+     "grupo": "Fundamentais (arco e mão esquerda)"
+    },
+    {
+     "n": 15,
+     "pagina": 26,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 16,
+     "pagina": 27,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 17,
+     "pagina": 28,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 18,
+     "pagina": 30,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 19,
+     "pagina": 32,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 20,
+     "pagina": 34,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 21,
+     "pagina": 35,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 22,
+     "pagina": 36,
+     "grupo": "Trilos"
+    },
+    {
+     "n": 23,
+     "pagina": 38,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 24,
+     "pagina": 40,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 25,
+     "pagina": 42,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 26,
+     "pagina": 44,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 27,
+     "pagina": 46,
+     "nota": "Metade superior do arco.",
+     "fonte": "singer",
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 28,
+     "pagina": 48,
+     "nota": "Staccato firme na ponta.",
+     "fonte": "singer",
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 29,
+     "pagina": 50,
+     "nota": "Tranquilo e muito igual.",
+     "fonte": "singer",
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 30,
+     "pagina": 52,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 31,
+     "pagina": 54,
+     "grupo": "Elaboração (posições e arcadas)"
+    },
+    {
+     "n": 32,
+     "pagina": 56,
+     "nota": "Primeiro com 2 arcos por compasso.",
+     "fonte": "singer",
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 33,
+     "pagina": 57,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 34,
+     "pagina": 58,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 35,
+     "pagina": 60,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 36,
+     "pagina": 62,
+     "nota": "Golpe muito firme na ponta.",
+     "fonte": "singer",
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 37,
+     "pagina": 64,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 38,
+     "pagina": 66,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 39,
+     "pagina": 68,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 40,
+     "pagina": 70,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 41,
+     "pagina": 71,
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    },
+    {
+     "n": 42,
+     "pagina": 72,
+     "nota": "Staccato leggiero.",
+     "fonte": "singer",
+     "grupo": "Polifonia (cordas duplas e acordes)"
+    }
+   ],
+   "liga": [
+    [
+     "Dont Op. 37",
+     "Exercícios preparatórios escritos para o Kreutzer.",
+     "dont37"
+    ],
+    [
+     "Fiorillo",
+     "Vem depois do Kreutzer; Fiorillo 18 ↔ Kreutzer 12 (cordas duplas); Fiorillo 8 ↔ Kreutzer 2.",
+     "winn"
+    ],
+    [
+     "Ševčík Op. 2",
+     "Variantes de arco para os estudos 2–7.",
+     "singer"
+    ]
+   ]
+  },
+  {
+   "id": "fiorillo",
+   "nome": "Fiorillo — 36 Estudos",
+   "autor": "Federigo Fiorillo (1755–1823), ed. E. Kross",
+   "treina": "Posições altas, cordas duplas, trilos, oitavas e décimas; estilo e som (adágios).",
+   "livros": [
+    {
+     "titulo": "36 Estudos (ed. Kross, Carl Fischer)",
+     "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf"
+    }
+   ],
+   "como": [
+    [
+     "Manter os dedos pousados (linhas pontilhadas da edição); o 1.º dedo serve de «sela» nas posições.",
+     "kross"
+    ],
+    [
+     "Nas mudanças, o dedo-guia desliza ao mesmo tempo.",
+     "kross"
+    ],
+    [
+     "Saber arcadas antes do Fiorillo (Kreutzer, Ševčík); o conteúdo do estudo manda.",
+     "winn"
+    ],
+    [
+     "Os estudos ligam-se uns aos outros; 17 e 18 costumam sair da ordem.",
+     "winn"
+    ]
+   ],
+   "sequencia": "Depois do Kreutzer. Ordem numérica com o conselho de Winn para cada estudo; cordas duplas (17–18, 29, 35) só com preparação.",
+   "seqFonte": "progressao",
+   "licoes": [
+    {
+     "n": 1,
+     "pagina": 5,
+     "nota": "Largo forte, a contar 4 muito devagar; som cheio e igual — bom para quem perde som na ponta.",
+     "fonte": "winn"
+    },
+    {
+     "n": 2,
+     "pagina": 6,
+     "nota": "Maestoso marcial: arco largo e acentos fortes; as duas primeiras notas com o arco todo.",
+     "fonte": "winn"
+    },
+    {
+     "n": 3,
+     "pagina": 7,
+     "nota": "Staccato em arco para cima (corrido e misto com legato), terço superior; braço livre.",
+     "fonte": "winn"
+    },
+    {
+     "n": 4,
+     "pagina": 8,
+     "nota": "Um dos mais úteis: golpe largo, ligeiramente destacado, metade inferior; cordas duplas e terças.",
+     "fonte": "winn"
+    },
+    {
+     "n": 5,
+     "pagina": 9,
+     "nota": "Estudar com o Ševčík, Escola do Arco (Op. 2): arcadas variadas sistemáticas.",
+     "fonte": "winn"
+    },
+    {
+     "n": 6,
+     "pagina": 10,
+     "nota": "Andante sciolto: notas leves no meio/metade superior, trilos acentuados; cuidado com a afinação.",
+     "fonte": "winn"
+    },
+    {
+     "n": 7,
+     "pagina": 11,
+     "nota": "Adagio: arco cheio, som largo e livre, grande dignidade; graduar crescendo e diminuendo.",
+     "fonte": "winn"
+    },
+    {
+     "n": 8,
+     "pagina": 12,
+     "nota": "Muito matizado; pode contar-se a 8. Juntar o Kreutzer n.º 2 e escalas lentas com crescendo/diminuendo.",
+     "fonte": "winn"
+    },
+    {
+     "n": 9,
+     "pagina": 12,
+     "nota": "Allegro no terço/metade superior, golpe largo e livre (não martelé).",
+     "fonte": "winn"
+    },
+    {
+     "n": 10,
+     "pagina": 14,
+     "nota": "Metade superior, forte; na 5.ª posição o 1.º dedo fica pousado — não o soltar nas posições altas.",
+     "fonte": "winn"
+    },
+    {
+     "n": 11,
+     "pagina": 15,
+     "nota": "Antebraço livre; trilo acentuado sem desigualar as notas; ler o compasso inteiro e pousar os dedos já.",
+     "fonte": "winn"
+    },
+    {
+     "n": 12,
+     "pagina": 16,
+     "nota": "Estudar com tempo de metrónomo (como se faz com o Rode).",
+     "fonte": "winn"
+    },
+    {
+     "n": 13,
+     "pagina": 18,
+     "nota": "Andante legato; portamento com valor nas mudanças de posição; fraseado.",
+     "fonte": "winn"
+    },
+    {
+     "n": 14,
+     "pagina": 20,
+     "nota": "Cantabile: cor e proporção do som (adagio nobre).",
+     "fonte": "winn"
+    },
+    {
+     "n": 15,
+     "pagina": 21,
+     "nota": "Como exercício diário: Ševčík Op. 2, Parte 2, secções III e IV (passagens por 2 e 3 cordas).",
+     "fonte": "winn"
+    },
+    {
+     "n": 16,
+     "pagina": 22,
+     "nota": "Ponta do arco, grupos acentuados, forte; pelas modulações, convém memorizar.",
+     "fonte": "winn"
+    },
+    {
+     "n": 17,
+     "pagina": 23,
+     "nota": "Adagio em cordas duplas; liga-se ao n.º 18 — os dois costumam estudar-se fora de ordem.",
+     "fonte": "winn"
+    },
+    {
+     "n": 18,
+     "pagina": 24,
+     "nota": "Cordas duplas: como o Kreutzer n.º 12, estuda-se anos com proveito. Não começar sem preparação (Kreutzer).",
+     "fonte": "winn"
+    },
+    {
+     "n": 19,
+     "pagina": 25,
+     "nota": "Spiccato leve no meio; com o crescendo, arco mais largo; corrida em staccato na ponta.",
+     "fonte": "winn"
+    },
+    {
+     "n": 20,
+     "pagina": 26,
+     "nota": "Passagens de corda nas posições (4 cordas): leve na ponta, braço todo no mesmo plano, ler adiante.",
+     "fonte": "winn"
+    },
+    {
+     "n": 21,
+     "pagina": 28,
+     "nota": "Legato leve na ponta; depois da 3.ª posição o polegar vai para debaixo do braço; afinação nas modulações.",
+     "fonte": "winn"
+    },
+    {
+     "n": 22,
+     "pagina": 29,
+     "nota": "Adagio belíssimo, útil para as Sonatas de Bach; polegar bem por baixo do braço.",
+     "fonte": "winn"
+    },
+    {
+     "n": 23,
+     "pagina": 30,
+     "nota": "Arcada frequente nos concertos: terço superior, pulso ondulante nas passagens de 2 cordas.",
+     "fonte": "winn"
+    },
+    {
+     "n": 24,
+     "pagina": 31,
+     "nota": "Staccato curto; posições com o 4.º dedo à frente, polegar e 1.º dedo soltos; oitavas na metade superior.",
+     "fonte": "winn"
+    },
+    {
+     "n": 25,
+     "pagina": 32,
+     "nota": "Fraseado e estilo; antes, escalas numa só corda (legato e posições); não carregar o arco nas posições altas.",
+     "fonte": "winn"
+    },
+    {
+     "n": 26,
+     "pagina": 32,
+     "nota": "Staccato vivo no terço superior; pulso e antebraço livres.",
+     "fonte": "winn"
+    },
+    {
+     "n": 27,
+     "pagina": 34,
+     "nota": "Não depressa: staccato leve no terço superior, arco sobre duas cordas; 2.ª posição logo.",
+     "fonte": "winn"
+    },
+    {
+     "n": 28,
+     "pagina": 36,
+     "nota": "Legato corrido na ponta, arco sobre duas cordas; se não sair, estudar em acordes e no meio do arco.",
+     "fonte": "winn"
+    },
+    {
+     "n": 29,
+     "pagina": 38,
+     "nota": "Cordas duplas: tema em legato puro, acompanhamento discreto; notas juntas quando escritas juntas.",
+     "fonte": "winn"
+    },
+    {
+     "n": 30,
+     "pagina": 40,
+     "nota": "Preparar com Schradieck e Ševčík; staccato curto no terço superior ou martelé no meio.",
+     "fonte": "winn"
+    },
+    {
+     "n": 31,
+     "pagina": 41,
+     "nota": "Arcadas variadas (staccato volante, spiccato, legato, grupos de 4, legato na ponta).",
+     "fonte": "winn"
+    },
+    {
+     "n": 32,
+     "pagina": 42,
+     "nota": "Som cantado com acompanhamento (como Bach e Paganini); baixo sempre a tempo.",
+     "fonte": "winn"
+    },
+    {
+     "n": 33,
+     "pagina": 43,
+     "nota": "Arco largo na parte superior, som ressonante; não diminuir a subir.",
+     "fonte": "winn"
+    },
+    {
+     "n": 34,
+     "pagina": 44,
+     "nota": "Três arcadas possíveis; estudar à parte a passagem da 6.ª posição; uma mudança de cada vez.",
+     "fonte": "winn"
+    },
+    {
+     "n": 35,
+     "pagina": 46,
+     "nota": "Cordas duplas: ler adiante, som cantado, tema à frente, dedos a cair juntos. Rever Kreutzer e Dont.",
+     "fonte": "winn"
+    },
+    {
+     "n": 36,
+     "pagina": 48,
+     "nota": "Acordes/arpejos: rever os estudos de acordes de Kreutzer; Ševčík Op. 2 para o pulso; Schradieck.",
+     "fonte": "winn"
+    }
+   ],
+   "liga": [
+    [
+     "Ševčík Op. 2",
+     "Fiorillo 5 e 15 (Parte 2, secções III–IV).",
+     "winn"
+    ],
+    [
+     "Kreutzer",
+     "Fiorillo 8 ↔ Kreutzer 2; Fiorillo 18 ↔ Kreutzer 12; 35–36 rever cordas duplas e acordes de Kreutzer.",
+     "winn"
+    ],
+    [
+     "Schradieck",
+     "Preparação do Fiorillo 30 e 36.",
+     "winn"
+    ]
+   ]
+  },
+  {
+   "id": "dont",
+   "nome": "Dont — Op. 37 e Op. 35",
+   "autor": "Jakob Dont (1815–1888)",
+   "treina": "Op. 37: preparação para Kreutzer e Rode. Op. 35: estudos avançados, ponte para Paganini.",
+   "livros": [
+    {
+     "titulo": "Op. 37 — 24 exercícios preparatórios",
+     "pdf": "methods/Dont_Op37.pdf"
+    },
+    {
+     "titulo": "Op. 35 — 24 estudos e caprichos",
+     "pdf": "methods/Dont_Op35.pdf"
+    }
+   ],
+   "como": [
+    [
+     "Op. 37 antes do Kreutzer: foi escrito como introdução aos estudos de Kreutzer e Rode.",
+     "henle"
+    ],
+    [
+     "As notas marcadas com «o» indicam onde pousar um dedo de preparação.",
+     "dont37"
+    ],
+    [
+     "Op. 35: a técnica de cada estudo, e não a numeração, decide a ordem.",
+     "kaplunas"
+    ]
+   ],
+   "sequencia": "Op. 37 pela ordem do livro, ao lado do Kreutzer. Op. 35 depois do Rode (ordem sugerida na tese de Kaplunas — PENDENTE de leitura).",
+   "seqFonte": "progressao",
+   "licoes": [
+    {
+     "n": 1,
+     "pagina": 2
+    },
+    {
+     "n": 2,
+     "pagina": 4
+    },
+    {
+     "n": 3,
+     "pagina": 5
+    },
+    {
+     "n": 4,
+     "pagina": 6
+    },
+    {
+     "n": 5,
+     "pagina": 7
+    },
+    {
+     "n": 6,
+     "pagina": 8
+    },
+    {
+     "n": 7,
+     "pagina": 9
+    },
+    {
+     "n": 8,
+     "pagina": 10
+    },
+    {
+     "n": 9,
+     "pagina": 12
+    },
+    {
+     "n": 10,
+     "pagina": 13
+    },
+    {
+     "n": 11,
+     "pagina": 14,
+     "nota": "Para praticar mordente e appoggiatura (nota do autor).",
+     "fonte": "dont37"
+    },
+    {
+     "n": 12,
+     "pagina": 16
+    },
+    {
+     "n": 13,
+     "pagina": 18
+    },
+    {
+     "n": 14,
+     "pagina": 20
+    },
+    {
+     "n": 15,
+     "pagina": 22
+    },
+    {
+     "n": 16,
+     "pagina": 24
+    },
+    {
+     "n": 17,
+     "pagina": 26
+    },
+    {
+     "n": 18,
+     "pagina": 28,
+     "nota": "Cordas duplas com arco marcado e destacado (nota do autor).",
+     "fonte": "dont37"
+    },
+    {
+     "n": 19,
+     "pagina": 30
+    },
+    {
+     "n": 20,
+     "pagina": 31
+    },
+    {
+     "n": 21,
+     "pagina": 32
+    },
+    {
+     "n": 22,
+     "pagina": 33
+    },
+    {
+     "n": 23,
+     "pagina": 34
+    },
+    {
+     "n": 24,
+     "pagina": 35
+    }
+   ],
+   "licoesTitulo": "Op. 37",
+   "liga": [
+    [
+     "Kreutzer",
+     "Op. 37 prepara o Kreutzer; casar cada um pelo tipo de técnica (PENDENTE).",
+     "henle"
+    ]
+   ]
+  },
+  {
+   "id": "schradieck",
+   "nome": "Schradieck — Escola da técnica",
+   "autor": "Henry Schradieck (1846–1918)",
+   "treina": "Agilidade e independência dos dedos da mão esquerda, nas várias posições.",
+   "livros": [
+    {
+     "titulo": "Livro 1 — exercícios para a agilidade nas posições",
+     "pdf": "methods/Schradieck_Tecnica_Livro1.pdf"
+    }
+   ],
+   "como": [
+    [
+     "Não é para «acabar o livro» nem tocar depressa: misturar e variar os exercícios.",
+     "schr_vs"
+    ],
+    [
+     "Tempo controlado e atenção a cada repetição (proposta HERMES: metrónomo lento, dedos a cair e a levantar ao mesmo tempo).",
+     "proposta"
+    ]
+   ],
+   "sequencia": "Livro 1 pela ordem; páginas de cada exercício PENDENTES.",
+   "seqFonte": null,
+   "liga": [
+    [
+     "Ševčík Op. 1",
+     "Schradieck (agilidade) + Ševčík (afinação por posições).",
+     "proposta"
+    ],
+    [
+     "Fiorillo 30 e 36",
+     "Winn usa Schradieck como preparação.",
+     "winn"
+    ]
+   ]
+  },
+  {
+   "id": "flesch",
+   "nome": "Flesch — Sistema de escalas",
+   "autor": "Carl Flesch (1873–1944)",
+   "treina": "Escalas e arpejos completos em todas as tonalidades, cordas duplas e harmónicos.",
+   "livros": [],
+   "falta": "PDF por juntar (está no IMSLP, atrás do aviso do site).",
+   "fonteFalta": "imslp_flesch",
+   "como": [
+    [
+     "Flesch diz o que estudar; Galamian, como (variar ritmos, arcadas, velocidades e dinâmicas).",
+     "flesch_gal"
+    ],
+    [
+     "Começar as escalas com arcos lentos, à procura de um som são; uma tonalidade por dia.",
+     null
+    ]
+   ],
+   "sequencia": "Uma tonalidade por dia (a da obra que está a estudar, quando houver).",
+   "seqFonte": null,
+   "liga": [
+    [
+     "Galamian",
+     "Os ritmos e arcadas do Galamian aplicam-se às escalas do Flesch.",
+     "flesch_gal"
+    ]
+   ]
+  },
+  {
+   "id": "galamian",
+   "nome": "Galamian",
+   "autor": "Ivan Galamian (1903–1981)",
+   "treina": "Princípios de estudo (mente → músculo), escalas com padrões de ritmo e arco.",
+   "livros": [],
+   "falta": "Livros com direitos de autor: não podem entrar no HERMES. Se o Bruno tiver o livro, junta-o para uso pessoal.",
+   "como": [
+    [
+     "Usar os padrões de ritmo e arco do Galamian sobre escalas (Flesch) e estudos.",
+     "flesch_gal"
+    ]
+   ],
+   "sequencia": "Sem PDF — PENDENTE.",
+   "seqFonte": null,
+   "liga": []
+  }
+ ]
+}

@@ -652,3 +652,23 @@ def test_dedilhado_so_nas_notas_tocadas():
     r = process([("w.pdf", pdf.read_bytes(), "application/pdf")], trecho=pts, variantes=["confortavel"])
     linha = next(l for l in r.variants[0]["summary"] if l.startswith("Trecho seleccionado"))
     assert linha.startswith("Trecho seleccionado: 3 de ")
+
+
+def test_metodos_guia_coerente():
+    """Área «Métodos»: PDFs existem, páginas das lições dentro do PDF e por ordem, fontes citadas existem."""
+    import json
+    import fitz
+    g = json.loads((ROOT / "08_DADOS" / "metodos_guia.json").read_text(encoding="utf-8"))
+    ids = {m["id"] for m in g["metodos"]}
+    assert {"sevcik", "dounis", "kreutzer", "fiorillo", "flesch", "galamian", "schradieck", "dont"} <= ids
+    assert all(m["base"] for m in g["metodos"] if m["id"] in ("sevcik", "dounis"))
+    for m in g["metodos"]:
+        for l in m["livros"]:
+            assert (ROOT / l["pdf"]).exists(), l["pdf"]
+        refs = [c[1] for c in m["como"]] + [x[2] for x in m.get("liga", [])] + [m.get("seqFonte"), m.get("fonteFalta")]
+        refs += [l.get("fonte") for l in m.get("licoes", [])]
+        assert all(r in (None, "proposta") or r in g["fontes"] for r in refs), m["id"]
+        if m.get("licoes"):
+            n = len(fitz.open(ROOT / m["livros"][0]["pdf"]))
+            pags = [l["pagina"] for l in m["licoes"]]
+            assert pags == sorted(pags) and pags[-1] <= n and [l["n"] for l in m["licoes"]] == list(range(1, len(pags) + 1))

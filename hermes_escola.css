@@ -62,3 +62,8 @@
 .hes-passos{margin:4px 0 10px 1.2em;padding:0;line-height:1.45}
 .hes-metro{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .hes-metro .hes-btn{min-width:52px}
+
+/* área «Métodos» (11/12/2026) */
+.hes-cab-bt { display: flex; gap: .5rem; align-items: flex-start; flex-wrap: wrap; }
+.hes-fonte { font-size: .8em; opacity: .75; }
+.hes-licao .hes-botoes { align-items: center; }

@@ -138,7 +138,7 @@
   var CRIT = { aprovado: 85, quase: 70, maxErradas: 5 };   // % de notas afinadas; % máx. de notas erradas
 
   // ---------- progresso (servidor: o mesmo no tablet e no telemóvel; cópia local se não houver servidor) ----------
-  var KEY = "hermes:escola:v1", P = null, BIB = {}, LIDAS = {}, PAG = {}, TRECHOS = {};
+  var KEY = "hermes:escola:v1", P = null, BIB = {}, LIDAS = {}, PAG = {}, TRECHOS = {}, GUIA = null;
   function vazio() { return { nivel: "N0", aquecimento: {}, provas: [], aprovados: {}, paginas: {}, trechos: {} }; }
   function carregar() {
     try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { P = null; }
@@ -149,6 +149,8 @@
         .then(function (d) { PAG = {}; (d.caprichos || []).forEach(function (c) { PAG[c.capricho] = c; }); PAG._fonte = d.fonte; }).catch(function () {}),
       fetch("08_DADOS/paganini_trechos.json").then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (d) { TRECHOS = d || {}; }).catch(function () {}),
+      fetch("08_DADOS/metodos_guia.json").then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { GUIA = d; }).catch(function () {}),
       fetch("/api/progresso", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (s) { if (s && s.atualizado && (!P.atualizado || s.atualizado > P.atualizado)) P = Object.assign(vazio(), s); }).catch(function () {}),
       fetch("/api/biblioteca", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; })
@@ -223,7 +225,8 @@
     var h = '<div class="hes-painel"><header class="hes-cab"><div><small>HERMES · ESCOLA PAGANINI</small>' +
       '<h2>Plano de evolução</h2><p>O seu nível: <b>' + esc(atual.id + " · " + atual.nome) + '</b>. Regra da escola: 1.º aquecimento Paganini, ' +
       'com os métodos base ao lado; para subir de nível, faz a prova e o HERMES ouve.</p></div>' +
-      '<button type="button" class="hes-fechar" data-a="fechar">Fechar</button></header>' +
+      '<div class="hes-cab-bt"><button type="button" class="hes-btn" data-a="metodos">📚 Métodos</button>' +
+      '<button type="button" class="hes-fechar" data-a="fechar">Fechar</button></div></header>' +
       '<nav class="hes-niveis">' + NIVEIS.map(function (x) {
         var e = estadoNivel(x), lock = !desbloqueado(x);
         return '<button type="button" data-a="nivel" data-n="' + x.id + '" class="' + (x.id === sel ? "ativo " : "") + (e.aprovado ? "feito " : "") + (lock ? "fechado" : "") + '">' +
@@ -340,7 +343,7 @@
             '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="t-ex" data-method="' + esc(e.method) + '" data-lesson="' + esc(e.lessonId) +
             '" data-tt="' + esc(t.titulo) + '" data-zone="' + esc(e.zone ? JSON.stringify(e.zone) : "") + '" data-how="' + esc(e.how || "") + '">📖 ' +
             (e.zone ? "Ver só o n.º " + esc(e.zone.n) : "Ver o exercício") + '</button></div></div>';
-        }).join("") +
+        }).join("") + cartaoDounis() +
         '<p class="hes-nota"><b>Como estudar</b></p><ol class="hes-passos">' + t.como.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ol>' +
         '<p class="hes-nota"><b>Metrónomo</b> (♩) — degrau actual: ' + (grau ? "♩=" + d.escada[grau - 1] + " dominado" : "começar") + '</p><div class="hes-metro">' +
         d.escada.map(function (b, k) {
@@ -372,6 +375,58 @@
       (linhas ? '<table class="hes-tab"><tr><th>Peça</th><th>Gravações</th><th>Notas afinadas</th><th>Tendência</th></tr>' + linhas + '</table>' : '<p class="hes-nota">Ainda sem gravações de prova.</p>') + '</div>';
   }
 
+  // ---------- área «Métodos» (pedido do Bruno, 11/12): como estudar cada método, sequência e ligações ----------
+  var metodoVer = null, voltarDe = null;
+  function fonteTxt(id) {
+    if (!id) return "";
+    if (id === "proposta") return '<span class="hes-selo">proposta HERMES</span>';
+    var f = GUIA && GUIA.fontes[id]; if (!f) return "";
+    return f[1] ? ' <a class="hes-fonte" href="' + esc(f[1]) + '" target="_blank" rel="noopener" title="' + esc(f[0]) + '">[fonte]</a>'
+      : ' <span class="hes-fonte" title="' + esc(f[0]) + '">[' + esc(f[0].split(" — ")[0]) + ']</span>';
+  }
+  function cartaoDounis() {
+    var m = GUIA && GUIA.metodos.filter(function (x) { return x.id === "dounis"; })[0]; if (!m) return "";
+    return '<div class="hes-cartao"><div class="hes-tit"><b>Dounis · mudanças de posição</b><span class="hes-selo">base da escola, com o Ševčík</span></div>' +
+      '<p class="hes-como">Antes do trecho: exercícios de mudança do Dounis (Daily Dozen (A)/(B), devagar, som forte; parar na tensão). PDF por juntar.</p>' +
+      '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="metodo" data-m="dounis" data-de="trechos">📚 Como estudar Dounis</button></div></div>';
+  }
+  function desenharMetodos() {
+    var G = GUIA; if (!G) { el.innerHTML = '<div class="hes-painel"><p>Guia dos métodos indisponível.</p></div>'; return; }
+    var m = metodoVer && G.metodos.filter(function (x) { return x.id === metodoVer; })[0];
+    var h = '<div class="hes-painel hes-metodos"><header class="hes-cab"><div><small>HERMES · MÉTODOS</small><h2>' + (m ? esc(m.nome) : "Métodos — como estudar") + '</h2>' +
+      '<p>' + esc(m ? m.treina : G.principio) + '</p></div><button type="button" class="hes-fechar" data-a="metodos-voltar">← ' +
+      (voltarDe === "trechos" ? "Voltar aos trechos" : m ? "Todos os métodos" : "Voltar à Escola") + '</button></header><section class="hes-corpo">';
+    if (!m) {
+      h += G.metodos.map(function (x) {
+        return '<div class="hes-cartao"><div class="hes-tit"><b>' + esc(x.nome) + '</b>' + (x.base ? '<span class="hes-selo ok">base da escola</span>' : "") +
+          (x.livros.length ? '<span class="hes-selo">PDF no HERMES</span>' : '<span class="hes-selo">PDF por juntar</span>') + '</div>' +
+          '<p class="hes-como">' + esc(x.treina) + '</p><div class="hes-botoes"><button type="button" class="hes-btn" data-a="metodo" data-m="' + x.id + '">Como estudar</button></div></div>';
+      }).join("");
+    } else {
+      h += '<div class="hes-bloco"><h4>Livros</h4>' + m.livros.map(function (l, i) {
+        return '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="m-pdf" data-m="' + m.id + '" data-i="' + i + '" data-p="1">📖 ' + esc(l.titulo) + '</button></div>';
+      }).join("") + (m.falta ? '<p class="hes-falta">' + esc(m.falta) + fonteTxt(m.fonteFalta) + '</p>' : "") + '</div>' +
+        '<div class="hes-bloco"><h4>Como estudar</h4><ul class="hes-passos">' + m.como.map(function (c) { return "<li>" + esc(c[0]) + fonteTxt(c[1]) + "</li>"; }).join("") + '</ul>' +
+        '<p class="hes-nota"><b>Sequência:</b> ' + esc(m.sequencia) + fonteTxt(m.seqFonte) + '</p></div>';
+      if (m.licoes) {
+        var ult = null;
+        h += '<div class="hes-bloco"><h4>Lições' + (m.licoesTitulo ? " — " + esc(m.licoesTitulo) : "") + '</h4>' + m.licoes.map(function (l, k) {
+          var cab = l.grupo && l.grupo !== ult ? '<p class="hes-nota"><b>' + esc(l.grupo) + '</b></p>' : ""; ult = l.grupo || ult;
+          var prox = m.licoes[k + 1];
+          return cab + '<div class="hes-cartao hes-licao"><div class="hes-tit"><b>N.º ' + l.n + '</b><small> · PDF p. ' + l.pagina + '</small></div>' +
+            (l.nota ? '<p class="hes-como">' + esc(l.nota) + fonteTxt(l.fonte) + '</p>' : "") +
+            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.pagina + '" data-n="' + l.n + '">📖 Abrir n.º ' + l.n + '</button>' +
+            (prox ? '<span class="hes-nota">depois: n.º ' + prox.n + '</span>' : "") + '</div></div>';
+        }).join("") + '</div>';
+      }
+      if (m.liga && m.liga.length) h += '<div class="hes-bloco"><h4>Estudar junto com</h4><ul class="hes-passos">' + m.liga.map(function (x) {
+        return "<li><b>" + esc(x[0]) + "</b> — " + esc(x[1]) + fonteTxt(x[2]) + "</li>";
+      }).join("") + '</ul></div>';
+    }
+    h += '</section></div>';
+    el.innerHTML = h; el.querySelector(".hes-corpo").scrollTop = 0;
+  }
+
   function clique(e) {
     var b = e.target.closest("[data-a]"); if (!b) return;
     var a = b.dataset.a;
@@ -387,6 +442,20 @@
       var u = "03_REPERTORIO/ESCOLA/" + b.dataset.f + ".pdf";
       if (window.HERMES_VIEWER) window.HERMES_VIEWER.open({ title: b.dataset.f.replace(/^IMSLP\d+-PMLP\d+-/, "").replace(/_/g, " "),
         original: { url: u, name: b.dataset.f + ".pdf", kind: "pdf" }, allowUpload: false, returnLabel: "Voltar à Escola", storeKey: "escola:rep:" + b.dataset.f });
+      return;
+    }
+    if (a === "metodos") { voltarDe = null; metodoVer = null; desenharMetodos(); return; }
+    if (a === "metodo") { if (b.dataset.de) { voltarDe = b.dataset.de; pararMetro(); } metodoVer = b.dataset.m; desenharMetodos(); return; }
+    if (a === "metodos-voltar") {
+      if (voltarDe === "trechos") { voltarDe = null; metodoVer = null; desenharTrechos(); return; }
+      if (metodoVer) { metodoVer = null; desenharMetodos(); return; }
+      desenhar(); return;
+    }
+    if (a === "m-pdf") {
+      var M = GUIA.metodos.filter(function (x) { return x.id === b.dataset.m; })[0], Lv = M && M.livros[+b.dataset.i];
+      if (!Lv || !window.HERMES_VIEWER) return;
+      window.HERMES_VIEWER.open({ title: M.nome + (b.dataset.n ? " · n.º " + b.dataset.n : " · " + Lv.titulo), original: { url: Lv.pdf, name: Lv.pdf.split("/").pop(), kind: "pdf" },
+        page: +b.dataset.p || 1, allowUpload: false, returnLabel: "Voltar aos métodos", storeKey: "metodo:" + M.id });
       return;
     }
     if (a === "trechos") { trechosVer = +b.dataset.c; desenharTrechos(); return; }

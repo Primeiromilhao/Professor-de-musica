@@ -48,6 +48,38 @@ FONTES = {
 K_PAG = {1: 7, 2: 8, 3: 9, 4: 10, 5: 11, 6: 12, 7: 13, 8: 14, 9: 16, 10: 18, 11: 20, 12: 21, 13: 22, 14: 24, 15: 26,
          16: 27, 17: 28, 18: 30, 19: 32, 20: 34, 21: 35, 22: 36, 23: 38, 24: 40, 25: 42, 26: 44, 27: 46, 28: 48, 29: 50,
          30: 52, 31: 54, 32: 56, 33: 57, 34: 58, 35: 60, 36: 62, 37: 64, 38: 66, 39: 68, 40: 70, 41: 71, 42: 72}
+# Onde começa o ESTUDO (não as variantes): alguns números da ed. Singer abrem com caixas de variantes
+# de arco/ritmo para praticar; o estudo começa na indicação de andamento. Verificado à vista em 11/12/2026.
+K_INI = {n: (p, 0) for n, p in K_PAG.items()}
+K_INI.update({1: (7, .12), 2: (8, .68), 3: (9, .46), 5: (11, .37), 8: (14, .24), 16: (27, .1), 19: (32, .16),
+              21: (35, .23), 22: (36, .13)})
+K_VAR = {2: (8, 0, .68), 5: (11, 0, .37), 8: (14, 0, .24), 19: (32, 0, .16), 21: (35, .19, .23), 22: (36, 0, .13)}
+
+
+def zonas_estudos(ini, var, n_paginas):
+    """Zona de cada estudo e das suas variantes: vai do seu início até à fronteira seguinte
+    (início de outro estudo ou de um bloco de variantes)."""
+    fronteiras = sorted(set(list(ini.values()) + [(v[0], v[1]) for v in var.values()]))
+
+    def ate(p, y):
+        nxt = next((b for b in fronteiras if b > (p, y)), None)
+        if nxt is None:
+            return n_paginas, 1
+        p2, y2 = nxt
+        return (p2 - 1, 1) if y2 <= 0.06 else (p2, y2)
+
+    out = {}
+    for n, (p, y0) in ini.items():
+        fim, y1 = ate(p, y0)
+        z = {"pagina": p, "paginaFim": fim, "y0": y0, "y1": y1}
+        if n in var:
+            vp, vy0, vy1 = var[n]
+            vf, vy1b = ate(vp, vy0)
+            z["variantes"] = {"pagina": vp, "paginaFim": vf, "y0": vy0, "y1": vy1b if vy1 is None else vy1}
+        out[n] = z
+    return out
+
+K_ZONA = zonas_estudos(K_INI, K_VAR, 76)
 K_NOTA = {
     2: "Variantes de arco do editor: arco inteiro, talão, ponta, metade; staccato firme; arco saltado no meio.",
     3: "Pode estudar-se com as mesmas arcadas do n.º 2.",
@@ -75,6 +107,16 @@ K_GRUPOS = [
 F_PAG = {1: 5, 2: 6, 3: 7, 4: 8, 5: 9, 6: 10, 7: 11, 8: 12, 9: 12, 10: 14, 11: 15, 12: 16, 13: 18, 14: 20, 15: 21,
          16: 22, 17: 23, 18: 24, 19: 25, 20: 26, 21: 28, 22: 29, 23: 30, 24: 31, 25: 32, 26: 32, 27: 34, 28: 36,
          29: 38, 30: 40, 31: 41, 32: 42, 33: 43, 34: 44, 35: 46, 36: 48}
+# Fiorillo (ed. Kross): onde começa cada estudo (muitos começam a meio da página, depois do texto).
+F_INI = {1: (5, .28), 2: (6, .31), 3: (7, .49), 4: (8, .17), 5: (9, .18), 6: (10, 0), 7: (11, 0), 8: (12, .17),
+         9: (12, .74), 10: (14, 0), 11: (15, 0.27), 12: (16, 0.48), 13: (18, 0.37), 14: (20, 0.53), 15: (21, 0.11),
+         16: (22, 0.1), 17: (23, 0.13), 18: (24, 0.15), 19: (25, 0), 20: (26, .15), 21: (28, .15), 22: (29, 0.23),
+         23: (30, 0.12), 24: (31, 0.08), 25: (32, 0.1), 26: (32, .71), 27: (34, 0), 28: (36, 0.1), 29: (38, 0),
+         30: (40, 0.12), 31: (41, .24), 32: (42, .07), 33: (43, .05), 34: (44, .12), 35: (46, .07), 36: (48, .14)}
+# variantes: n.º 2 — maneiras de fazer o trilo acompanhado; n.º 36 — 15 arpejos para tocar os acordes
+F_VAR = {2: (7, .19, .33), 36: (48, .34, None)}
+F_ZONA = zonas_estudos(F_INI, F_VAR, 52)
+F_ZONA[36]["variantes"].update(paginaFim=48, y1=1)
 F_NOTA = {
     1: "Largo forte, a contar 4 muito devagar; som cheio e igual — bom para quem perde som na ponta.",
     2: "Maestoso marcial: arco largo e acentos fortes; as duas primeiras notas com o arco todo.",
@@ -268,7 +310,7 @@ METODOS = [
                      "(Adagio de notas longas) e quando saltar de grupo.",
         "seqFonte": "vc_k2",
         "grupos": K_GRUPOS,
-        "licoes": licoes(K_PAG, K_NOTA, "singer", K_GRUPOS),
+        "licoes": [dict(x, **K_ZONA[x["n"]]) for x in licoes(K_PAG, K_NOTA, "singer", K_GRUPOS)],
         "liga": [
             ["Dont Op. 37", "Exercícios preparatórios escritos para o Kreutzer.", "dont37"],
             ["Fiorillo", "Vem depois do Kreutzer; Fiorillo 18 ↔ Kreutzer 12 (cordas duplas); Fiorillo 8 ↔ Kreutzer 2.", "winn"],
@@ -287,7 +329,7 @@ METODOS = [
         ],
         "sequencia": "Depois do Kreutzer. Ordem numérica com o conselho de Winn para cada estudo; cordas duplas (17–18, 29, 35) só com preparação.",
         "seqFonte": "progressao",
-        "licoes": licoes(F_PAG, F_NOTA, "winn"),
+        "licoes": [dict(x, **F_ZONA[x["n"]]) for x in licoes(F_PAG, F_NOTA, "winn")],
         "liga": [
             ["Ševčík Op. 2", "Fiorillo 5 e 15 (Parte 2, secções III–IV).", "winn"],
             ["Kreutzer", "Fiorillo 8 ↔ Kreutzer 2; Fiorillo 18 ↔ Kreutzer 12; 35–36 rever cordas duplas e acordes de Kreutzer.", "winn"],
@@ -356,15 +398,16 @@ F_PDF = "methods/Fiorillo_36_Estudos_Kross.pdf"
 S2_PDF = "methods/Sevcik_Op2_Part2.pdf"
 
 
-def lk(n, ate=None):
-    fim = ate or (K_PAG[n + 1] - 1 if n + 1 in K_PAG and K_PAG[n + 1] > K_PAG[n] else K_PAG[n])
-    return {"metodo": "kreutzer", "titulo": f"Kreutzer n.º {n}", "pdf": K_PDF, "pagina": K_PAG[n], "paginaFim": fim}
+def lk(n):
+    z = K_ZONA[n]
+    return {"metodo": "kreutzer", "titulo": f"Kreutzer n.º {n}", "pdf": K_PDF, "pagina": z["pagina"],
+            "paginaFim": z["paginaFim"], "y0": z["y0"], "y1": z["y1"]}
 
 
-def lf(n, y0=0, y1=1, ate=None):
-    fim = ate or (F_PAG[n + 1] - 1 if n + 1 in F_PAG and F_PAG[n + 1] > F_PAG[n] else F_PAG[n])
-    return {"metodo": "fiorillo", "titulo": f"Fiorillo n.º {n}", "pdf": F_PDF, "pagina": F_PAG[n], "paginaFim": fim,
-            "y0": y0, "y1": y1}
+def lf(n):
+    z = F_ZONA[n]
+    return {"metodo": "fiorillo", "titulo": f"Fiorillo n.º {n}", "pdf": F_PDF, "pagina": z["pagina"],
+            "paginaFim": z["paginaFim"], "y0": z["y0"], "y1": z["y1"]}
 
 
 def ls(n, pag, fim, nome):
@@ -394,12 +437,12 @@ COMBINACOES = [
     {"id": "arco_semicolcheias", "titulo": "Arco — semicolcheias com variantes de arcada",
      "licoes": [
          dict(lk(2), porque="Base do dia: as variantes de arco do editor (arco inteiro, talão, ponta, metade, staccato, saltado).", fonte="singer"),
-         dict(lf(1, y0=0.23), porque="Winn manda estudar o Fiorillo 1 junto com o Kreutzer 2 a 4 notas ligadas, na ponta, no meio e no talão.", fonte="winn"),
+         dict(lf(1), porque="Winn manda estudar o Fiorillo 1 junto com o Kreutzer 2 a 4 notas ligadas, na ponta, no meio e no talão.", fonte="winn"),
          dict(ls(17, 15, 19, "semicolcheias em 4/4, 131 arcadas"), porque="Mesma figura (semicolcheias em 4/4) e o mesmo trabalho de variantes de arco; Singer diz que as variantes do Kreutzer 2 são do tipo do Op. 2.", fonte="proposta"),
      ]},
     {"id": "som_lento", "titulo": "Som — arco lento e cantabile",
      "licoes": [
-         dict(lf(8, y0=0.2, y1=0.81), porque="Largo: som e vibrato.", fonte="winn"),
+         dict(lf(8), porque="Largo: som e vibrato.", fonte="winn"),
          dict(lk(2), porque="Winn volta a chamar o Kreutzer 2 ao estudar o Fiorillo 8 (com escalas lentas, crescendo e diminuendo em cada nota).", fonte="winn"),
          dict(ls(20, 24, 24, "notas longas, arco do talão à ponta"), porque="Notas longas e retenção do arco: o mesmo trabalho de som, isolado.", fonte="proposta"),
          dict(ld(11), porque="Exercício de som do Dounis: cantabile (A) e som grande (B).", fonte="proposta"),

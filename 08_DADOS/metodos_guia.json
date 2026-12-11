@@ -1037,240 +1037,402 @@
     {
      "n": 1,
      "pagina": 7,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 7,
+     "y0": 0.12,
+     "y1": 1
     },
     {
      "n": 2,
      "pagina": 8,
      "nota": "Variantes de arco do editor: arco inteiro, talão, ponta, metade; staccato firme; arco saltado no meio.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 9,
+     "y0": 0.68,
+     "y1": 0.46,
+     "variantes": {
+      "pagina": 8,
+      "paginaFim": 8,
+      "y0": 0,
+      "y1": 0.68
+     }
     },
     {
      "n": 3,
      "pagina": 9,
      "nota": "Pode estudar-se com as mesmas arcadas do n.º 2.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 9,
+     "y0": 0.46,
+     "y1": 1
     },
     {
      "n": 4,
      "pagina": 10,
      "nota": "Staccato: muito devagar no início, pulso solto, todas as notas iguais e o arco sem sair da corda.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 10,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 5,
      "pagina": 11,
      "nota": "Arco largo (broad stroke).",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 11,
+     "y0": 0.37,
+     "y1": 1,
+     "variantes": {
+      "pagina": 11,
+      "paginaFim": 11,
+      "y0": 0,
+      "y1": 0.37
+     }
     },
     {
      "n": 6,
      "pagina": 12,
      "nota": "Martelé firme perto da ponta; todas as notas iguais em força (mais pressão nas notas em arco para cima).",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 12,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 7,
      "pagina": 13,
      "nota": "Arcada como no n.º 6.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 13,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 8,
      "pagina": 14,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 15,
+     "y0": 0.24,
+     "y1": 1,
+     "variantes": {
+      "pagina": 14,
+      "paginaFim": 14,
+      "y0": 0,
+      "y1": 0.24
+     }
     },
     {
      "n": 9,
      "pagina": 16,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 17,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 10,
      "pagina": 18,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 19,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 11,
      "pagina": 20,
      "nota": "Mudanças: deslizar leve e rápido, sem se ouvirem as notas intermédias.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 20,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 12,
      "pagina": 21,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 21,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 13,
      "pagina": 22,
      "nota": "Manter os dedos pousados sempre que possível.",
      "fonte": "singer",
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 23,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 14,
      "pagina": 24,
-     "grupo": "Fundamentais (arco e mão esquerda)"
+     "grupo": "Fundamentais (arco e mão esquerda)",
+     "paginaFim": 25,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 15,
      "pagina": 26,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 27,
+     "y0": 0,
+     "y1": 0.1
     },
     {
      "n": 16,
      "pagina": 27,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 27,
+     "y0": 0.1,
+     "y1": 1
     },
     {
      "n": 17,
      "pagina": 28,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 29,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 18,
      "pagina": 30,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 31,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 19,
      "pagina": 32,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 33,
+     "y0": 0.16,
+     "y1": 1,
+     "variantes": {
+      "pagina": 32,
+      "paginaFim": 32,
+      "y0": 0,
+      "y1": 0.16
+     }
     },
     {
      "n": 20,
      "pagina": 34,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 35,
+     "y0": 0,
+     "y1": 0.19
     },
     {
      "n": 21,
      "pagina": 35,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 35,
+     "y0": 0.23,
+     "y1": 1,
+     "variantes": {
+      "pagina": 35,
+      "paginaFim": 35,
+      "y0": 0.19,
+      "y1": 0.23
+     }
     },
     {
      "n": 22,
      "pagina": 36,
-     "grupo": "Trilos"
+     "grupo": "Trilos",
+     "paginaFim": 37,
+     "y0": 0.13,
+     "y1": 1,
+     "variantes": {
+      "pagina": 36,
+      "paginaFim": 36,
+      "y0": 0,
+      "y1": 0.13
+     }
     },
     {
      "n": 23,
      "pagina": 38,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 39,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 24,
      "pagina": 40,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 41,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 25,
      "pagina": 42,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 43,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 26,
      "pagina": 44,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 45,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 27,
      "pagina": 46,
      "nota": "Metade superior do arco.",
      "fonte": "singer",
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 47,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 28,
      "pagina": 48,
      "nota": "Staccato firme na ponta.",
      "fonte": "singer",
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 49,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 29,
      "pagina": 50,
      "nota": "Tranquilo e muito igual.",
      "fonte": "singer",
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 51,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 30,
      "pagina": 52,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 53,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 31,
      "pagina": 54,
-     "grupo": "Elaboração (posições e arcadas)"
+     "grupo": "Elaboração (posições e arcadas)",
+     "paginaFim": 55,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 32,
      "pagina": 56,
      "nota": "Primeiro com 2 arcos por compasso.",
      "fonte": "singer",
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 56,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 33,
      "pagina": 57,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 57,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 34,
      "pagina": 58,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 59,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 35,
      "pagina": 60,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 61,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 36,
      "pagina": 62,
      "nota": "Golpe muito firme na ponta.",
      "fonte": "singer",
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 63,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 37,
      "pagina": 64,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 65,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 38,
      "pagina": 66,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 67,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 39,
      "pagina": 68,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 69,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 40,
      "pagina": 70,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 70,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 41,
      "pagina": 71,
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 71,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 42,
      "pagina": 72,
      "nota": "Staccato leggiero.",
      "fonte": "singer",
-     "grupo": "Polifonia (cordas duplas e acordes)"
+     "grupo": "Polifonia (cordas duplas e acordes)",
+     "paginaFim": 76,
+     "y0": 0,
+     "y1": 1
     }
    ],
    "liga": [
@@ -1327,217 +1489,337 @@
      "n": 1,
      "pagina": 5,
      "nota": "Largo forte, a contar 4 muito devagar; som cheio e igual — bom para quem perde som na ponta.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 6,
+     "y0": 0.28,
+     "y1": 0.31
     },
     {
      "n": 2,
      "pagina": 6,
      "nota": "Maestoso marcial: arco largo e acentos fortes; as duas primeiras notas com o arco todo.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 7,
+     "y0": 0.31,
+     "y1": 0.19,
+     "variantes": {
+      "pagina": 7,
+      "paginaFim": 7,
+      "y0": 0.19,
+      "y1": 0.33
+     }
     },
     {
      "n": 3,
      "pagina": 7,
      "nota": "Staccato em arco para cima (corrido e misto com legato), terço superior; braço livre.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 8,
+     "y0": 0.49,
+     "y1": 0.17
     },
     {
      "n": 4,
      "pagina": 8,
      "nota": "Um dos mais úteis: golpe largo, ligeiramente destacado, metade inferior; cordas duplas e terças.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 9,
+     "y0": 0.17,
+     "y1": 0.18
     },
     {
      "n": 5,
      "pagina": 9,
      "nota": "Estudar com o Ševčík, Escola do Arco (Op. 2): arcadas variadas sistemáticas.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 9,
+     "y0": 0.18,
+     "y1": 1
     },
     {
      "n": 6,
      "pagina": 10,
      "nota": "Andante sciolto: notas leves no meio/metade superior, trilos acentuados; cuidado com a afinação.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 10,
+     "y0": 0,
+     "y1": 1
     },
     {
      "n": 7,
      "pagina": 11,
      "nota": "Adagio: arco cheio, som largo e livre, grande dignidade; graduar crescendo e diminuendo.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 12,
+     "y0": 0,
+     "y1": 0.17
     },
     {
      "n": 8,
      "pagina": 12,
      "nota": "Muito matizado; pode contar-se a 8. Juntar o Kreutzer n.º 2 e escalas lentas com crescendo/diminuendo.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 12,
+     "y0": 0.17,
+     "y1": 0.74
     },
     {
      "n": 9,
      "pagina": 12,
      "nota": "Allegro no terço/metade superior, golpe largo e livre (não martelé).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 13,
+     "y0": 0.74,
+     "y1": 1
     },
     {
      "n": 10,
      "pagina": 14,
      "nota": "Metade superior, forte; na 5.ª posição o 1.º dedo fica pousado — não o soltar nas posições altas.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 15,
+     "y0": 0,
+     "y1": 0.27
     },
     {
      "n": 11,
      "pagina": 15,
      "nota": "Antebraço livre; trilo acentuado sem desigualar as notas; ler o compasso inteiro e pousar os dedos já.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 16,
+     "y0": 0.27,
+     "y1": 0.48
     },
     {
      "n": 12,
      "pagina": 16,
      "nota": "Estudar com tempo de metrónomo (como se faz com o Rode).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 18,
+     "y0": 0.48,
+     "y1": 0.37
     },
     {
      "n": 13,
      "pagina": 18,
      "nota": "Andante legato; portamento com valor nas mudanças de posição; fraseado.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 20,
+     "y0": 0.37,
+     "y1": 0.53
     },
     {
      "n": 14,
      "pagina": 20,
      "nota": "Cantabile: cor e proporção do som (adagio nobre).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 21,
+     "y0": 0.53,
+     "y1": 0.11
     },
     {
      "n": 15,
      "pagina": 21,
      "nota": "Como exercício diário: Ševčík Op. 2, Parte 2, secções III e IV (passagens por 2 e 3 cordas).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 22,
+     "y0": 0.11,
+     "y1": 0.1
     },
     {
      "n": 16,
      "pagina": 22,
      "nota": "Ponta do arco, grupos acentuados, forte; pelas modulações, convém memorizar.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 23,
+     "y0": 0.1,
+     "y1": 0.13
     },
     {
      "n": 17,
      "pagina": 23,
      "nota": "Adagio em cordas duplas; liga-se ao n.º 18 — os dois costumam estudar-se fora de ordem.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 24,
+     "y0": 0.13,
+     "y1": 0.15
     },
     {
      "n": 18,
      "pagina": 24,
      "nota": "Cordas duplas: como o Kreutzer n.º 12, estuda-se anos com proveito. Não começar sem preparação (Kreutzer).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 24,
+     "y0": 0.15,
+     "y1": 1
     },
     {
      "n": 19,
      "pagina": 25,
      "nota": "Spiccato leve no meio; com o crescendo, arco mais largo; corrida em staccato na ponta.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 26,
+     "y0": 0,
+     "y1": 0.15
     },
     {
      "n": 20,
      "pagina": 26,
      "nota": "Passagens de corda nas posições (4 cordas): leve na ponta, braço todo no mesmo plano, ler adiante.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 28,
+     "y0": 0.15,
+     "y1": 0.15
     },
     {
      "n": 21,
      "pagina": 28,
      "nota": "Legato leve na ponta; depois da 3.ª posição o polegar vai para debaixo do braço; afinação nas modulações.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 29,
+     "y0": 0.15,
+     "y1": 0.23
     },
     {
      "n": 22,
      "pagina": 29,
      "nota": "Adagio belíssimo, útil para as Sonatas de Bach; polegar bem por baixo do braço.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 30,
+     "y0": 0.23,
+     "y1": 0.12
     },
     {
      "n": 23,
      "pagina": 30,
      "nota": "Arcada frequente nos concertos: terço superior, pulso ondulante nas passagens de 2 cordas.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 31,
+     "y0": 0.12,
+     "y1": 0.08
     },
     {
      "n": 24,
      "pagina": 31,
      "nota": "Staccato curto; posições com o 4.º dedo à frente, polegar e 1.º dedo soltos; oitavas na metade superior.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 32,
+     "y0": 0.08,
+     "y1": 0.1
     },
     {
      "n": 25,
      "pagina": 32,
      "nota": "Fraseado e estilo; antes, escalas numa só corda (legato e posições); não carregar o arco nas posições altas.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 32,
+     "y0": 0.1,
+     "y1": 0.71
     },
     {
      "n": 26,
      "pagina": 32,
      "nota": "Staccato vivo no terço superior; pulso e antebraço livres.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 33,
+     "y0": 0.71,
+     "y1": 1
     },
     {
      "n": 27,
      "pagina": 34,
      "nota": "Não depressa: staccato leve no terço superior, arco sobre duas cordas; 2.ª posição logo.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 36,
+     "y0": 0,
+     "y1": 0.1
     },
     {
      "n": 28,
      "pagina": 36,
      "nota": "Legato corrido na ponta, arco sobre duas cordas; se não sair, estudar em acordes e no meio do arco.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 37,
+     "y0": 0.1,
+     "y1": 1
     },
     {
      "n": 29,
      "pagina": 38,
      "nota": "Cordas duplas: tema em legato puro, acompanhamento discreto; notas juntas quando escritas juntas.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 40,
+     "y0": 0,
+     "y1": 0.12
     },
     {
      "n": 30,
      "pagina": 40,
      "nota": "Preparar com Schradieck e Ševčík; staccato curto no terço superior ou martelé no meio.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 41,
+     "y0": 0.12,
+     "y1": 0.24
     },
     {
      "n": 31,
      "pagina": 41,
      "nota": "Arcadas variadas (staccato volante, spiccato, legato, grupos de 4, legato na ponta).",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 42,
+     "y0": 0.24,
+     "y1": 0.07
     },
     {
      "n": 32,
      "pagina": 42,
      "nota": "Som cantado com acompanhamento (como Bach e Paganini); baixo sempre a tempo.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 42,
+     "y0": 0.07,
+     "y1": 1
     },
     {
      "n": 33,
      "pagina": 43,
      "nota": "Arco largo na parte superior, som ressonante; não diminuir a subir.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 44,
+     "y0": 0.05,
+     "y1": 0.12
     },
     {
      "n": 34,
      "pagina": 44,
      "nota": "Três arcadas possíveis; estudar à parte a passagem da 6.ª posição; uma mudança de cada vez.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 46,
+     "y0": 0.12,
+     "y1": 0.07
     },
     {
      "n": 35,
      "pagina": 46,
      "nota": "Cordas duplas: ler adiante, som cantado, tema à frente, dedos a cair juntos. Rever Kreutzer e Dont.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 48,
+     "y0": 0.07,
+     "y1": 0.14
     },
     {
      "n": 36,
      "pagina": 48,
      "nota": "Acordes/arpejos: rever os estudos de acordes de Kreutzer; Ševčík Op. 2 para o pulso; Schradieck.",
-     "fonte": "winn"
+     "fonte": "winn",
+     "paginaFim": 48,
+     "y0": 0.14,
+     "y1": 0.34,
+     "variantes": {
+      "pagina": 48,
+      "paginaFim": 48,
+      "y0": 0.34,
+      "y1": 1
+     }
     }
    ],
    "liga": [
@@ -1792,7 +2074,9 @@
      "titulo": "Kreutzer n.º 2",
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 8,
-     "paginaFim": 8,
+     "paginaFim": 9,
+     "y0": 0.68,
+     "y1": 0.46,
      "porque": "Base do dia: as variantes de arco do editor (arco inteiro, talão, ponta, metade, staccato, saltado).",
      "fonte": "singer"
     },
@@ -1801,9 +2085,9 @@
      "titulo": "Fiorillo n.º 1",
      "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
      "pagina": 5,
-     "paginaFim": 5,
-     "y0": 0.23,
-     "y1": 1,
+     "paginaFim": 6,
+     "y0": 0.28,
+     "y1": 0.31,
      "porque": "Winn manda estudar o Fiorillo 1 junto com o Kreutzer 2 a 4 notas ligadas, na ponta, no meio e no talão.",
      "fonte": "winn"
     },
@@ -1829,8 +2113,8 @@
      "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
      "pagina": 12,
      "paginaFim": 12,
-     "y0": 0.2,
-     "y1": 0.81,
+     "y0": 0.17,
+     "y1": 0.74,
      "porque": "Largo: som e vibrato.",
      "fonte": "winn"
     },
@@ -1839,7 +2123,9 @@
      "titulo": "Kreutzer n.º 2",
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 8,
-     "paginaFim": 8,
+     "paginaFim": 9,
+     "y0": 0.68,
+     "y1": 0.46,
      "porque": "Winn volta a chamar o Kreutzer 2 ao estudar o Fiorillo 8 (com escalas lentas, crescendo e diminuendo em cada nota).",
      "fonte": "winn"
     },
@@ -1876,7 +2162,9 @@
      "titulo": "Kreutzer n.º 2",
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 8,
-     "paginaFim": 8,
+     "paginaFim": 9,
+     "y0": 0.68,
+     "y1": 0.46,
      "porque": "O editor manda tocar o n.º 2 com o arco inteiro, no talão, na ponta e na metade.",
      "fonte": "singer"
     },
@@ -1969,9 +2257,9 @@
      "titulo": "Fiorillo n.º 20",
      "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
      "pagina": 26,
-     "paginaFim": 27,
-     "y0": 0,
-     "y1": 1,
+     "paginaFim": 28,
+     "y0": 0.15,
+     "y1": 0.15,
      "porque": "Cordas duplas e legato com o pulso nas mudanças de corda.",
      "fonte": "winn"
     },
@@ -1981,6 +2269,8 @@
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 14,
      "paginaFim": 15,
+     "y0": 0.24,
+     "y1": 1,
      "porque": "Winn: se o legato não sair, rever o Kreutzer 8 em grupos de 2 notas na ponta do arco.",
      "fonte": "winn"
     }
@@ -1996,9 +2286,9 @@
      "titulo": "Fiorillo n.º 33",
      "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
      "pagina": 43,
-     "paginaFim": 43,
-     "y0": 0,
-     "y1": 1,
+     "paginaFim": 44,
+     "y0": 0.05,
+     "y1": 0.12,
      "porque": "Arpejos com arco largo no terço superior.",
      "fonte": "winn"
     },
@@ -2008,6 +2298,8 @@
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 21,
      "paginaFim": 21,
+     "y0": 0,
+     "y1": 1,
      "porque": "Winn: se os arpejos do Fiorillo 33 custarem, rever o Kreutzer 12.",
      "fonte": "winn"
     },
@@ -2035,6 +2327,8 @@
      "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
      "pagina": 20,
      "paginaFim": 20,
+     "y0": 0,
+     "y1": 1,
      "porque": "Estudo de mudanças de posição; o editor pede o deslizar leve e rápido.",
      "fonte": "singer"
     },

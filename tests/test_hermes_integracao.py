@@ -702,7 +702,8 @@ def test_combinacoes_licao_exacta():
             n = fitz.open(ROOT / L["pdf"]).page_count
             assert 1 <= L["pagina"] <= L["paginaFim"] <= n, (c["id"], L["titulo"])
             assert L["fonte"] == "proposta" or L["fonte"] in g["fontes"], L
-            assert 0 <= L.get("y0", 0) < L.get("y1", 1) <= 1
+            assert 0 <= L.get("y0", 0) <= 1 and 0 <= L.get("y1", 1) <= 1
+            assert L["pagina"] < L["paginaFim"] or L.get("y0", 0) < L.get("y1", 1), L
 
 
 def test_sevcik_op1_exercicios_por_zona():

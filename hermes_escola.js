@@ -447,7 +447,10 @@
           var prox = m.licoes[k + 1];
           return cab + '<div class="hes-cartao hes-licao"><div class="hes-tit"><b>N.º ' + l.n + '</b><small> · PDF p. ' + l.pagina + '</small></div>' +
             (l.nota ? '<p class="hes-como">' + esc(l.nota) + fonteTxt(l.fonte) + '</p>' : "") +
-            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.pagina + '" data-f="' + (prox && prox.pagina > l.pagina ? prox.pagina - 1 : l.pagina) + '" data-n="' + l.n + '">📖 Abrir n.º ' + l.n + '</button>' +
+            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.pagina + '" data-f="' + (l.paginaFim || (prox && prox.pagina > l.pagina ? prox.pagina - 1 : l.pagina)) + '"' +
+              (l.y0 != null ? ' data-y0="' + l.y0 + '" data-y1="' + l.y1 + '"' : "") + ' data-n="' + l.n + '">📖 Abrir n.º ' + l.n + '</button>' +
+              (l.variantes ? '<button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.variantes.pagina + '" data-f="' + l.variantes.paginaFim +
+                '" data-y0="' + l.variantes.y0 + '" data-y1="' + l.variantes.y1 + '" data-n="' + l.n + ' — variantes">🎛 Variantes para praticar</button>' : "") +
             (prox ? '<span class="hes-nota">depois: n.º ' + prox.n + '</span>' : "") + '</div></div>';
         }).join("") + '</div>';
       }

@@ -927,7 +927,7 @@ def test_executor_entrega_foto_e_github_transcreve(tmp_path, monkeypatch):
     run = lambda *a, cwd=None: subprocess.run(a, cwd=cwd, check=True, capture_output=True)
     run("git", "init", "-q", "--bare", "-b", "main", str(remoto))
     run("git", "clone", "-q", str(remoto), str(clone))
-    (clone / "08_DADOS/excertos").mkdir(parents=True)
+    (clone / "08_DADOS/excertos").mkdir(parents=True); (clone / "excertos").mkdir(); (clone / "excertos/.keep").write_text("")
     (clone / "08_DADOS/excertos/excertos.json").write_text('{"nota": "", "excertos": []}', encoding="utf-8")
     for k, v in (("user.name", "t"), ("user.email", "t@t")):
         run("git", "config", k, v, cwd=clone)
@@ -935,11 +935,13 @@ def test_executor_entrega_foto_e_github_transcreve(tmp_path, monkeypatch):
     run("git", "add", "-A", cwd=clone); run("git", "commit", "-qm", "i", cwd=clone); run("git", "push", "-q", "origin", "main", cwd=clone)
     foto = tmp_path / "foto.jpg"; foto.write_bytes(b"\xff\xd8jpg")
     monkeypatch.setenv("HERMES_REPO", str(clone))
+    monkeypatch.setattr(X, "RAIZ", clone)                       # o módulo lê HERMES_REPO ao ser importado
+    monkeypatch.setattr(X, "ENTRADA", clone / "08_DADOS/excertos/entrada")
     msg = X.enviar_excerto(foto, "Czardas — Allegro vivo")
-    assert "Recebi o excerto «Czardas — Allegro vivo»" in msg
+    assert "«Czardas — Allegro vivo»" in msg and "GitHub" in msg              # mensagem do bot Executor
     entrada = clone / "08_DADOS/excertos/entrada"
     fotos = list(entrada.glob("*_czardas_allegro_vivo.jpg"))
-    assert len(fotos) == 1 and fotos[0].with_suffix(".txt").read_text(encoding="utf-8") == "Czardas — Allegro vivo"
+    assert len(fotos) == 1 and fotos[0].with_suffix(".txt").read_text(encoding="utf-8").strip() == "Czardas — Allegro vivo"
     log = subprocess.run(["git", "log", "--oneline", "main"], cwd=remoto, capture_output=True, text=True).stdout
     assert "bot Executor" in log                                                   # chegou ao «GitHub»
     # o workflow: transcreve (simulado), junta ao banco, apaga da entrada, publica e avisa

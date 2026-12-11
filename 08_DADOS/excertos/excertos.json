@@ -1,0 +1,37 @@
+{
+ "nota": "Banco de excertos particulares do Bruno. Cada excerto é transcrito pelo Claude a partir da foto que o Bruno envia e conferido nota a nota na foto. Formato de cada compasso: semicolcheia por omissão; «:N» = N semicolcheias; «~X» = apogiatura (nota de graça) antes da nota seguinte; «A+B» = acorde; «r» = pausa; «-» no fim = ligada à nota seguinte (prolonga o som).",
+ "excertos": [
+  {
+   "id": "czardas_allegro_vivo",
+   "titulo": "Czardas — Allegro vivo (1.ª parte, com repetição)",
+   "compositor": "Vittorio Monti",
+   "tonalidade": "Ré menor",
+   "armacao": "F",
+   "tempo": [2, 4],
+   "bpm": 72,
+   "bpmFinal": 144,
+   "repeticao": true,
+   "imagem": "excertos/czardas_monti_allegro_vivo.jpg",
+   "fonte": "transcrição HERMES conferida na foto enviada pelo Bruno (11/12/2026)",
+   "pedalTonica": "D",
+   "compassos": [
+    "~C5 ~D5 C5 B4 C5 E5 G5 Bb5 G5 E5",
+    "~C5 ~D5 C5 B4 C5 E5 G5 Bb5 G5 E5",
+    "Bb4 A4 Bb4 C5 D5 E5 F5 G5",
+    "A5:6 r:2",
+    "~Bb4 A4 G#4 A4 C#5 E5 G5 E5 C#5",
+    "~Bb4 A4 G#4 A4 C#5 E5 G5 E5 C#5",
+    "~Bb4 A4 G#4 A4 B4 C#5 D5 E5 D5",
+    "F5:6 r:2",
+    "A5 G5 F5 G5 A5 G5 F5 G5",
+    "A5 G5 F5 G5 A5 G5 F5 A5",
+    "A5 G5 F5 G5 A5 G5 F5 G5",
+    "A5 G5 F5 G5 A5 G5 F5 A5",
+    "A4 B4 C#5 D5 E5 F5 G5 A5",
+    "Bb5 A5 G5 F5 E5 D5 C#5 E5",
+    "E5:2 D5:4 C#5:2",
+    "D5:4 r:4"
+   ]
+  }
+ ]
+}

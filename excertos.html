@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES — Excertos particulares</title>
+<link rel="stylesheet" href="hermes_escalas.css?v=6">
+<style>
+  .lista-exc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .foto-exc { margin-top: 8px; }
+  .foto-exc img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+  .meta-exc { font-size: 13px; color: #555; margin: 4px 0 0; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script src="hermes_motor.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script src="hermes_excertos.js?v=1"></script>
+<script src="hermes_blocos.js?v=1"></script>
+</head>
+<body>
+<header class="topo nao-imprimir">
+  <a class="voltar" href="hermes.html">← HERMES</a>
+  <h1>Excertos particulares</h1>
+  <span class="nota-topo">Os trechos que o Bruno está a estudar — som de violino real</span>
+</header>
+
+<main class="estudo">
+  <section class="controlos nao-imprimir">
+    <div class="bloco"><span class="rotulo">Excerto</span><div id="excertos" class="lista-exc chips"></div>
+      <p id="meta" class="meta-exc"></p>
+      <details class="foto-exc"><summary>📷 Ver a foto da partitura (original)</summary><img id="foto" alt="Foto do excerto"></details>
+    </div>
+    <div class="bloco"><span class="rotulo">Arcada (mão direita)</span><div id="arcadas" class="chips"></div><p id="info-arco" class="info"></p></div>
+    <div class="bloco"><span class="rotulo">Ritmo</span><div id="ritmos" class="chips"></div><p id="info-ritmo" class="info"></p></div>
+    <div class="bloco"><span class="rotulo">Andamento (semínima)</span>
+      <div class="andamento">
+        <button type="button" id="menos" class="chip">−</button>
+        <input type="range" id="bpm" min="30" max="200" step="1">
+        <button type="button" id="mais" class="chip">+</button>
+        <span class="bpm"><b id="bpm-num">60</b> BPM</span>
+      </div>
+      <p id="info-bpm" class="info"></p>
+    </div>
+    <div class="bloco opcoes">
+      <label><input type="checkbox" id="repetir"> Repetir (loop)</label>
+      <label><input type="checkbox" id="contagem"> Contagem de entrada</label>
+      <label><input type="checkbox" id="metronomo"> Metrónomo</label>
+    </div>
+    <div class="bloco"><span class="rotulo">Pedal / afinação</span><div id="pedais" class="chips"></div>
+      <p class="info">Som contínuo para afinar contra ele enquanto toca. Toque de novo para desligar.</p></div>
+    <div class="bloco"><span class="rotulo">Estudar só um pedaço</span>
+      <div class="chips">
+        <button type="button" class="chip bt-sel">✂ Escolher (1.ª e última nota)</button>
+        <button type="button" class="chip bt-limpar">🧹 Excerto inteiro</button>
+        <span id="sel-n" class="info"></span>
+      </div>
+      <p class="info">Toque em «✂ Escolher», depois na 1.ª nota e na última: só esse pedaço toca, em loop, até Parar.</p>
+    </div>
+    <div class="acoes">
+      <button type="button" id="tocar" class="tocar" disabled>▶ Tocar</button>
+      <button type="button" class="chip bt-parar">■ Parar</button>
+    </div>
+    <p id="estado" class="estado"></p>
+    <details class="bloco"><summary><b>➕ Juntar um excerto novo</b></summary>
+      <p class="info">Tire uma foto nítida do excerto (pauta inteira, de frente) e mande-a ao Claude na conversa, com o nome da
+        música. O Claude transcreve nota a nota, confere na foto e publica aqui, com áudio, andamento e arcadas.
+        Sem a conferência, o excerto não entra (fica <b>PENDENTE</b>).</p></details>
+    <p class="creditos">Som: gravações de violino da Philharmonia Orchestra (tonejs-instruments, CC BY 3.0).
+      Barra de espaço = tocar / parar.</p>
+  </section>
+
+  <section id="palco" class="palco">
+    <div id="folha" class="folha"><div id="partitura"></div></div>
+  </section>
+</main>
+</body>
+</html>

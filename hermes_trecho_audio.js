@@ -314,6 +314,9 @@ function paraPNG(dataUrl){return new Promise(res=>{const im=new Image();im.onloa
 
 async function garantirSom(b){
   await Tone.start();
+  // 11/12: o navegador pode deixar o som suspenso/interrompido (ex.: iPad depois de mudar de app): tentar acordá-lo
+  if(Tone.context.state!=="running"){try{await Tone.context.rawContext.resume();}catch(e){}}
+  if(Tone.context.state!=="running")throw new Error("motor");
   if(b)b.textContent="⏳ a carregar o violino…";
   await prepararSom();
 }
@@ -321,7 +324,7 @@ async function tocar(box){
   if(ativo&&ativo.box===box){parar();return;}
   parar();
   const t=box._t,cfg=t.audio,a=analisar(t);const b=box.querySelector(".au-tocar");
-  try{await garantirSom(b);}catch(e){b.textContent="▶ Tocar";alert("Não consegui carregar as gravações de violino (sem internet?).");return;}
+  try{await garantirSom(b);}catch(e){b.textContent="▶ Tocar";alert(e&&e.message==="motor"?"O som do navegador está desligado. Toque no botão vermelho «Ligar motor» (no topo) e depois em ▶ Tocar. No iPhone/iPad, confirme também que o botão do silêncio não está activo.":"Não consegui carregar as gravações de violino (sem internet?).");return;}
   violino.volume.value=cfg.vol;
   Tone.Transport.bpm.value=cfg.bpm;
   const spb=60/cfg.bpm,pre=cfg.contagem?4:0,ev=tocaveis(t);

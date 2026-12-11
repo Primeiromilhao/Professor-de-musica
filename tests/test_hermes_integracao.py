@@ -823,3 +823,43 @@ def test_capricho16_cada_pauta_da_os_seus_compassos_com_notas_conferidas():
     assert s[8]["nomes"][1] == "Mi♭6" and s[8]["nomes"][24:28] == ["Mi♭4", "Sol4", "Sol4", "Si♭4"]
     # final: acorde Sol3+Ré4+Si♭4 e Sol5
     assert s[-1]["nomes"][-2:] == ["Sol3+Ré4+Si♭4", "Sol5"]
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
+def test_excertos_czardas_toca_com_andamento_arcada_e_ritmo(tmp_path):
+    """11/12 (Bruno): área pessoal de excertos — o excerto toca como as escalas, com andamento, arcada e ritmo."""
+    ex = json.loads((ROOT / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))["excertos"]
+    assert ex[0]["id"] == "czardas_allegro_vivo" and (ROOT / ex[0]["imagem"]).exists()
+    assets = _escalas_assets(tmp_path)
+    if not assets:
+        pytest.skip("sem acesso ao registo npm para Tone.js/VexFlow")
+    static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", str(ROOT / "tests/e2e/excertos.js"), f"http://127.0.0.1:{static.server_port}",
+                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"])],
+                           capture_output=True, text=True, timeout=180)
+    finally:
+        static.shutdown()
+    linhas = [l for l in r.stdout.splitlines() if l.startswith("{")]
+    assert linhas, r.stderr[-2000:]
+    d = json.loads(linhas[0])
+    assert not d["errors"], d["errors"]
+    assert d["desenho"]["gracas"] >= 4 and d["desenho"]["notas"] >= 100 and d["desenho"]["chips"] >= 1
+    # c. 1: apojaturas Dó5 Ré5 e depois Dó5 Si4 Dó5 Mi5 Sol5 Si♭5 Sol5 Mi5
+    assert [n["m"] for n in d["escrito"][:10]] == [72, 74, 72, 71, 72, 76, 79, 82, 79, 76]
+    principais = lambda ns: [n for n in ns if abs(n["d"] - 0.05) > 1e-6]      # sem as apojaturas
+    e, l = principais(d["escrito"]), principais(d["lento"])
+    passo = lambda ns: ns[3]["t"] - ns[2]["t"]
+    assert abs(passo(e) - 60 / 200 / 4) < 0.01 and abs(passo(l) - 60 / 100 / 4) < 0.01      # andamento
+    med = lambda ns: sorted(n["d"] for n in principais(ns)[:8])[4]
+    assert med(d["spic"]) < 0.5 * med(d["escrito"]) < med(d["lig4"])                       # golpes de arco
+    lc = principais(d["lc"])
+    assert abs((lc[1]["t"] - lc[0]["t"]) - 3 * (lc[2]["t"] - lc[1]["t"])) < 0.01             # longa–curta
+    assert d["sinais"] > 0
+    pedaco = [n["m"] for n in principais(d["pedaco"])]
+    assert pedaco[:8] == d["pedacoEsperado"] * 2                                            # só o pedaço, em loop
+    # 11/12 (Bruno): minimizar as áreas que não se usam; fica o título com a escolha
+    assert d["minimizado"] == {"chips": False, "resumo": "· Ligado 2"} and d["depoisRecarregar"]["chips"] is False
+    # 11/12 (Bruno): botão do motor de som, verde quando ligado
+    assert "ligado" in d["motor"][0].split() and d["motor"][1] == "Motor ligado"

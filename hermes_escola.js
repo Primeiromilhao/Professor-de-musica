@@ -437,7 +437,7 @@
         h += '<div class="hes-bloco"><h4>Exercícios — ' + esc(LL.titulo) + '</h4>' + LL.licoes.map(function (l) {
           var cab = l.grupo !== ultg ? '<p class="hes-nota"><b>' + esc(l.grupo) + '</b></p>' : ""; ultg = l.grupo;
           return cab + '<button type="button" class="hes-btn sec hes-ex" data-a="m-pdf" data-m="' + m.id + '" data-i="' + LL.livro + '" data-p="' + l.pagina +
-            '" data-f="' + l.paginaFim + '" data-y0="' + l.y0 + '" data-y1="' + l.y1 + '" data-n="' + l.n + '">n.º ' + l.n + '</button>';
+            '" data-f="' + l.paginaFim + '" data-y0="' + l.y0 + '" data-y1="' + l.y1 + '" data-n="' + l.n + '">n.º ' + l.n + '</button>' + (l.nota ? ' <small class="hes-exnota">' + esc(l.nota) + '</small><br>' : "");
         }).join("") + '</div>';
       });
       if (m.licoes) {

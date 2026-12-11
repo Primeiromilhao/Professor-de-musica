@@ -50,6 +50,10 @@
    "violinist.com — como estudar Dounis (Daily Dozen; parar na tensão; distribuir pela semana)",
    "https://www.violinist.com/discussion/thread.cfm?page=4901"
   ],
+  "dounis_op20": [
+   "D. C. Dounis, «The Violin Players' Daily Dozen» Op. 20 (Harms, 1925): índice, regras e instruções do próprio livro",
+   null
+  ],
   "collins": [
    "A. Collins — Dounis: os exercícios de mudança abrem o estudo, antes das escalas",
    "https://anthonycollinsfilm.com/dounis/"
@@ -802,10 +806,143 @@
    "base": true,
    "autor": "Demetrius Constantine Dounis (1886–1954)",
    "treina": "Mão esquerda pelo «como se faz»: mudanças de posição (ligar as posições), independência dos dedos, extensões; exercícios curtos e diários, para aquecer e para resolver problemas.",
-   "livros": [],
-   "falta": "Op. 12 «The Artist's Technique of Violin Playing» (1921), Op. 20 «Daily Dozen» (1925, 12 exercícios, 30–40 min) e Op. 36 «Change of Position Studies» (1947): estão no IMSLP em domínio público, atrás do aviso do site — o Bruno descarrega-os lá e junta-os ao HERMES. Até lá as lições ficam PENDENTES.",
+   "livros": [
+    {
+     "titulo": "Op. 20 — The Violin Players' Daily Dozen (12 exercícios)",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf"
+    }
+   ],
+   "licoesLivros": [
+    {
+     "livro": 0,
+     "titulo": "Op. 20 — Daily Dozen",
+     "licoes": [
+      {
+       "n": 1,
+       "pagina": 5,
+       "paginaFim": 6,
+       "y0": 0.05,
+       "y1": 1,
+       "grupo": "Mão esquerda",
+       "nota": "Sem arco: posição «fácil» (A), «difícil» (B) e as duas em escalas (C)."
+      },
+      {
+       "n": 2,
+       "pagina": 7,
+       "paginaFim": 7,
+       "y0": 0.05,
+       "y1": 1,
+       "grupo": "Mão esquerda",
+       "nota": "Dedos em forma e independentes; 6 variantes para o ritmo e o trilo (movimento vertical)."
+      },
+      {
+       "n": 3,
+       "pagina": 8,
+       "paginaFim": 8,
+       "y0": 0.04,
+       "y1": 0.57,
+       "grupo": "Mão esquerda",
+       "nota": "Deslizar dos dedos (movimento horizontal): cromatismos e extensões."
+      },
+      {
+       "n": 4,
+       "pagina": 8,
+       "paginaFim": 9,
+       "y0": 0.57,
+       "y1": 0.48,
+       "grupo": "Mão esquerda",
+       "nota": "Terceiras; variante para oitavas dedilhadas."
+      },
+      {
+       "n": 5,
+       "pagina": 9,
+       "paginaFim": 9,
+       "y0": 0.48,
+       "y1": 1,
+       "grupo": "Mão esquerda",
+       "nota": "Afinação."
+      },
+      {
+       "n": 6,
+       "pagina": 10,
+       "paginaFim": 11,
+       "y0": 0.04,
+       "y1": 1,
+       "grupo": "Mão esquerda",
+       "nota": "Mudanças de posição (A) e independência dos dedos nas mudanças (B)."
+      },
+      {
+       "n": 7,
+       "pagina": 12,
+       "paginaFim": 12,
+       "y0": 0.05,
+       "y1": 0.59,
+       "grupo": "Arco (sobre os dois temas da p. 11)",
+       "nota": "Talão do arco — 7 variantes sobre os temas de arco."
+      },
+      {
+       "n": 8,
+       "pagina": 12,
+       "paginaFim": 12,
+       "y0": 0.59,
+       "y1": 1,
+       "grupo": "Arco (sobre os dois temas da p. 11)",
+       "nota": "Meio do arco — 7 variantes."
+      },
+      {
+       "n": 9,
+       "pagina": 13,
+       "paginaFim": 13,
+       "y0": 0.05,
+       "y1": 0.46,
+       "grupo": "Arco (sobre os dois temas da p. 11)",
+       "nota": "Ponta do arco — 7 variantes."
+      },
+      {
+       "n": 10,
+       "pagina": 13,
+       "paginaFim": 13,
+       "y0": 0.46,
+       "y1": 1,
+       "grupo": "Arco (sobre os dois temas da p. 11)",
+       "nota": "Arco inteiro — 7 variantes."
+      },
+      {
+       "n": 11,
+       "pagina": 14,
+       "paginaFim": 15,
+       "y0": 0.05,
+       "y1": 0.51,
+       "grupo": "Som",
+       "nota": "Som: cantabile bonito (A) e som grande e forte (B)."
+      },
+      {
+       "n": 12,
+       "pagina": 15,
+       "paginaFim": 15,
+       "y0": 0.51,
+       "y1": 1,
+       "grupo": "Pizzicato da mão esquerda",
+       "nota": "Pizzicato da mão esquerda."
+      }
+     ]
+    }
+   ],
+   "falta": "Faltam o Op. 12 «The Artist's Technique of Violin Playing» (1921) e o Op. 36 «Change of Position Studies» (1947) (IMSLP, domínio público).",
    "fonteFalta": "imslp_dounis",
    "como": [
+    [
+     "Regras do próprio livro: conforto absoluto; nos exercícios de dedos vigiar o arco e nos de arco a mão esquerda; acentuar as notas fracas; igualdade acima de tudo; ouvir com a máxima atenção.",
+     "dounis_op20"
+    ],
+    [
+     "Mão esquerda: cotovelo bem debaixo do violino; esquecer o polegar; dedos elásticos sem bater, deixando os anteriores na corda; nas mudanças, atenção ao dedo-guia.",
+     "dounis_op20"
+    ],
+    [
+     "Arco: liberdade; todas as articulações elásticas; segurar o arco em equilíbrio; acentuar o arco para cima; arredondar mudanças de corda e de arco.",
+     "dounis_op20"
+    ],
     [
      "Abrir o estudo com os exercícios de mudança de posição, antes das escalas.",
      "collins"
@@ -823,7 +960,7 @@
      "vc_dounis"
     ]
    ],
-   "sequencia": "PENDENTE até haver os PDFs. Proposta inicial: Op. 20 (Daily Dozen) como rotina diária de aquecimento; Op. 36 e o capítulo de mudanças do Op. 12 quando o trecho tiver mudanças difíceis.",
+   "sequencia": "Op. 20: os 12 exercícios pela ordem do livro, uma variante por dia nos exercícios de arco (7–10), repartidos pela semana. Op. 36 e Op. 12 quando chegarem.",
    "seqFonte": "proposta",
    "liga": [
     [
@@ -1715,6 +1852,111 @@
      "paginaFim": 24,
      "porque": "Notas longas e retenção do arco: o mesmo trabalho de som, isolado.",
      "fonte": "proposta"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 11",
+     "sub": "Som: cantabile bonito (A) e som grande e forte (B)",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 14,
+     "paginaFim": 15,
+     "y0": 0.05,
+     "y1": 0.51,
+     "porque": "Exercício de som do Dounis: cantabile (A) e som grande (B).",
+     "fonte": "proposta"
+    }
+   ]
+  },
+  {
+   "id": "arco_zonas",
+   "titulo": "Arco por zonas — talão, meio, ponta e arco inteiro",
+   "licoes": [
+    {
+     "metodo": "kreutzer",
+     "titulo": "Kreutzer n.º 2",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
+     "pagina": 8,
+     "paginaFim": 8,
+     "porque": "O editor manda tocar o n.º 2 com o arco inteiro, no talão, na ponta e na metade.",
+     "fonte": "singer"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 7",
+     "sub": "Talão do arco",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 12,
+     "paginaFim": 12,
+     "y0": 0.05,
+     "y1": 0.59,
+     "porque": "Talão do arco: 7 variantes sobre os temas de arco do Dounis.",
+     "fonte": "proposta"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 8",
+     "sub": "Meio do arco",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 12,
+     "paginaFim": 12,
+     "y0": 0.59,
+     "y1": 1,
+     "porque": "Meio do arco.",
+     "fonte": "proposta"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 9",
+     "sub": "Ponta do arco",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 13,
+     "paginaFim": 13,
+     "y0": 0.05,
+     "y1": 0.46,
+     "porque": "Ponta do arco.",
+     "fonte": "proposta"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 10",
+     "sub": "Arco inteiro",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 13,
+     "paginaFim": 13,
+     "y0": 0.46,
+     "y1": 1,
+     "porque": "Arco inteiro.",
+     "fonte": "proposta"
+    }
+   ]
+  },
+  {
+   "id": "terceiras",
+   "titulo": "Terceiras (cordas duplas)",
+   "licoes": [
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 4",
+     "sub": "Terceiras; variante para oitavas dedilhadas",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 8,
+     "paginaFim": 9,
+     "y0": 0.57,
+     "y1": 0.48,
+     "porque": "Exercício de terceiras do Dounis (e variante de oitavas dedilhadas).",
+     "fonte": "proposta"
+    },
+    {
+     "metodo": "sevcik",
+     "titulo": "Ševčík Op. 1 L.4 n.º 5",
+     "sub": "Terceiras",
+     "pdf": "methods/Sevcik_Op1_Book4.pdf",
+     "pagina": 13,
+     "paginaFim": 14,
+     "y0": 0,
+     "y1": 1,
+     "porque": "Ševčík: o primeiro exercício de terceiras do Livro 4.",
+     "fonte": "proposta"
     }
    ]
   },
@@ -1819,6 +2061,18 @@
      "y1": 0.49,
      "porque": "Escalas numa corda: mudanças pela corda toda, com afinação.",
      "fonte": "proposta"
+    },
+    {
+     "metodo": "dounis",
+     "titulo": "Dounis Op. 20 n.º 6",
+     "sub": "Mudanças de posição (A) e independência dos dedos nas mudanças (B)",
+     "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf",
+     "pagina": 10,
+     "paginaFim": 11,
+     "y0": 0.04,
+     "y1": 1,
+     "porque": "Mudanças do Dounis (A) e independência dos dedos nas mudanças (B); os exercícios de mudança abrem o estudo.",
+     "fonte": "collins"
     }
    ]
   }

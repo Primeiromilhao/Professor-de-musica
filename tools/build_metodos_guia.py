@@ -31,6 +31,7 @@ FONTES = {
     "wiki_dounis": ["Wikipedia — Demetrius Constantine Dounis", "https://en.wikipedia.org/wiki/Demetrius_Constantine_Dounis"],
     "vc_dounis": ["violinist.com — como estudar Dounis (Daily Dozen; parar na tensão; distribuir pela semana)",
                   "https://www.violinist.com/discussion/thread.cfm?page=4901"],
+    "dounis_op20": ["D. C. Dounis, «The Violin Players' Daily Dozen» Op. 20 (Harms, 1925): índice, regras e instruções do próprio livro", None],
     "collins": ["A. Collins — Dounis: os exercícios de mudança abrem o estudo, antes das escalas", "https://anthonycollinsfilm.com/dounis/"],
     "imslp_dounis": ["IMSLP — obras de Dounis (Op. 12, 20, 36 em domínio público; descarregar aceitando o aviso do site)",
                      "https://imslp.org/wiki/Category:Dounis,_Demetrius_Constantine"],
@@ -155,19 +156,34 @@ SV_B4 = {1: (1, .09), 2: (3, .41), 3: (6, .71), 4: (9, .81), 5: (13, 0), 6: (15,
 SV_B4_G = [("Oitavas", 1, 4), ("Terceiras", 5, 9), ("Sextas", 10, 11), ("Décimas e outras cordas duplas", 12, 18),
            ("Pizzicato da mão esquerda", 19, 20), ("Harmónicos", 21, 22), ("Escalas em harmónicos", 23, 23)]
 
+# Dounis Op. 20 (Daily Dozen) — PDF do HERMES (15 pp.); n.º do exercício -> (página, altura)
+DN_20 = {1: (5, .05), 2: (7, .05), 3: (8, .04), 4: (8, .57), 5: (9, .48), 6: (10, .04), 7: (12, .05), 8: (12, .59),
+         9: (13, .05), 10: (13, .46), 11: (14, .05), 12: (15, .51)}
+DN_20_G = [("Mão esquerda", 1, 6), ("Arco (sobre os dois temas da p. 11)", 7, 10), ("Som", 11, 11), ("Pizzicato da mão esquerda", 12, 12)]
+DN_20_NOTA = {1: "Sem arco: posição «fácil» (A), «difícil» (B) e as duas em escalas (C).",
+              2: "Dedos em forma e independentes; 6 variantes para o ritmo e o trilo (movimento vertical).",
+              3: "Deslizar dos dedos (movimento horizontal): cromatismos e extensões.",
+              4: "Terceiras; variante para oitavas dedilhadas.", 5: "Afinação.",
+              6: "Mudanças de posição (A) e independência dos dedos nas mudanças (B).",
+              7: "Talão do arco — 7 variantes sobre os temas de arco.", 8: "Meio do arco — 7 variantes.",
+              9: "Ponta do arco — 7 variantes.", 10: "Arco inteiro — 7 variantes.",
+              11: "Som: cantabile bonito (A) e som grande e forte (B).", 12: "Pizzicato da mão esquerda."}
 
-def licoes_zona(mapa, grupos, n_paginas):
+
+def licoes_zona(mapa, grupos, n_paginas, notas=None):
     """Cada exercício vai do seu início até ao início do seguinte (página e altura)."""
     out, ns = [], sorted(mapa)
     for k, n in enumerate(ns):
         p, y0 = mapa[n]
         if k + 1 < len(ns):
             p2, y2 = mapa[ns[k + 1]]
-            fim, y1 = (p2 - 1, 1) if y2 == 0 else (p2, y2)
+            fim, y1 = (p2 - 1, 1) if y2 <= 0.06 else (p2, y2)
         else:
             fim, y1 = n_paginas, 1
         x = {"n": n, "pagina": p, "paginaFim": fim, "y0": y0, "y1": y1,
              "grupo": next(g[0] for g in grupos if g[1] <= n <= g[2])}
+        if notas and n in notas:
+            x["nota"] = notas[n]
         out.append(x)
     return out
 
@@ -212,19 +228,25 @@ METODOS = [
         "id": "dounis", "nome": "Dounis", "base": True, "autor": "Demetrius Constantine Dounis (1886–1954)",
         "treina": "Mão esquerda pelo «como se faz»: mudanças de posição (ligar as posições), independência dos dedos, "
                   "extensões; exercícios curtos e diários, para aquecer e para resolver problemas.",
-        "livros": [],
-        "falta": "Op. 12 «The Artist's Technique of Violin Playing» (1921), Op. 20 «Daily Dozen» (1925, 12 exercícios, 30–40 min) "
-                 "e Op. 36 «Change of Position Studies» (1947): estão no IMSLP em domínio público, atrás do aviso do site — "
-                 "o Bruno descarrega-os lá e junta-os ao HERMES. Até lá as lições ficam PENDENTES.",
+        "livros": [{"titulo": "Op. 20 — The Violin Players' Daily Dozen (12 exercícios)", "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf"}],
+        "licoesLivros": [{"livro": 0, "titulo": "Op. 20 — Daily Dozen", "licoes": licoes_zona(DN_20, DN_20_G, 15, DN_20_NOTA)}],
+        "falta": "Faltam o Op. 12 «The Artist's Technique of Violin Playing» (1921) e o Op. 36 «Change of Position Studies» (1947) "
+                 "(IMSLP, domínio público).",
         "fonteFalta": "imslp_dounis",
         "como": [
+            ["Regras do próprio livro: conforto absoluto; nos exercícios de dedos vigiar o arco e nos de arco a mão esquerda; "
+             "acentuar as notas fracas; igualdade acima de tudo; ouvir com a máxima atenção.", "dounis_op20"],
+            ["Mão esquerda: cotovelo bem debaixo do violino; esquecer o polegar; dedos elásticos sem bater, deixando os anteriores na corda; "
+             "nas mudanças, atenção ao dedo-guia.", "dounis_op20"],
+            ["Arco: liberdade; todas as articulações elásticas; segurar o arco em equilíbrio; acentuar o arco para cima; "
+             "arredondar mudanças de corda e de arco.", "dounis_op20"],
             ["Abrir o estudo com os exercícios de mudança de posição, antes das escalas.", "collins"],
             ["Ideia central (Op. 12): todo o mecanismo da mudança está em saber ligar as posições.", "wiki_dounis"],
             ["Daily Dozen: exercícios de mudança aos pares (A)/(B), alternados, devagar e com som forte.", "vc_dounis"],
             ["Parar ao primeiro sinal de tensão; repartir os exercícios pela semana em vez de os fazer todos no mesmo dia.", "vc_dounis"],
         ],
-        "sequencia": "PENDENTE até haver os PDFs. Proposta inicial: Op. 20 (Daily Dozen) como rotina diária de aquecimento; "
-                     "Op. 36 e o capítulo de mudanças do Op. 12 quando o trecho tiver mudanças difíceis.",
+        "sequencia": "Op. 20: os 12 exercícios pela ordem do livro, uma variante por dia nos exercícios de arco (7–10), "
+                     "repartidos pela semana. Op. 36 e Op. 12 quando chegarem.",
         "seqFonte": "proposta",
         "liga": [
             ["Paganini (trechos com mudanças)", "Indicar Dounis ao lado do Ševčík em cada trecho com mudanças de posição.", "proposta"],
@@ -360,6 +382,14 @@ def lsv(livro, n):
             "pagina": z["pagina"], "paginaFim": z["paginaFim"], "y0": z["y0"], "y1": z["y1"]}
 
 
+
+def ld(n):
+    z = next(x for x in licoes_zona(DN_20, DN_20_G, 15) if x["n"] == n)
+    return {"metodo": "dounis", "titulo": f"Dounis Op. 20 n.º {n}", "sub": DN_20_NOTA[n].split(" — ")[0].rstrip("."),
+            "pdf": "methods/Dounis_Op20_Daily_Dozen.pdf", "pagina": z["pagina"], "paginaFim": z["paginaFim"],
+            "y0": z["y0"], "y1": z["y1"]}
+
+
 COMBINACOES = [
     {"id": "arco_semicolcheias", "titulo": "Arco — semicolcheias com variantes de arcada",
      "licoes": [
@@ -372,6 +402,20 @@ COMBINACOES = [
          dict(lf(8, y0=0.2, y1=0.81), porque="Largo: som e vibrato.", fonte="winn"),
          dict(lk(2), porque="Winn volta a chamar o Kreutzer 2 ao estudar o Fiorillo 8 (com escalas lentas, crescendo e diminuendo em cada nota).", fonte="winn"),
          dict(ls(20, 24, 24, "notas longas, arco do talão à ponta"), porque="Notas longas e retenção do arco: o mesmo trabalho de som, isolado.", fonte="proposta"),
+         dict(ld(11), porque="Exercício de som do Dounis: cantabile (A) e som grande (B).", fonte="proposta"),
+     ]},
+    {"id": "arco_zonas", "titulo": "Arco por zonas — talão, meio, ponta e arco inteiro",
+     "licoes": [
+         dict(lk(2), porque="O editor manda tocar o n.º 2 com o arco inteiro, no talão, na ponta e na metade.", fonte="singer"),
+         dict(ld(7), porque="Talão do arco: 7 variantes sobre os temas de arco do Dounis.", fonte="proposta"),
+         dict(ld(8), porque="Meio do arco.", fonte="proposta"),
+         dict(ld(9), porque="Ponta do arco.", fonte="proposta"),
+         dict(ld(10), porque="Arco inteiro.", fonte="proposta"),
+     ]},
+    {"id": "terceiras", "titulo": "Terceiras (cordas duplas)",
+     "licoes": [
+         dict(ld(4), porque="Exercício de terceiras do Dounis (e variante de oitavas dedilhadas).", fonte="proposta"),
+         dict(lsv(4, 5), porque="Ševčík: o primeiro exercício de terceiras do Livro 4.", fonte="proposta"),
      ]},
     {"id": "legato_pontas", "titulo": "Legato e mudanças de corda com o pulso",
      "licoes": [
@@ -390,6 +434,7 @@ COMBINACOES = [
          dict(lk(11), porque="Estudo de mudanças de posição; o editor pede o deslizar leve e rápido.", fonte="singer"),
          dict(lsv(3, 9), porque="Exercícios de mudança de posição (título do próprio Ševčík): o mesmo movimento, isolado.", fonte="proposta"),
          dict(lsv(3, 1), porque="Escalas numa corda: mudanças pela corda toda, com afinação.", fonte="proposta"),
+         dict(ld(6), porque="Mudanças do Dounis (A) e independência dos dedos nas mudanças (B); os exercícios de mudança abrem o estudo.", fonte="collins"),
      ]},
 ]
 

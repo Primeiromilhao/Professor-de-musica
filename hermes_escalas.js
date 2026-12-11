@@ -44,7 +44,7 @@
   const MAIOR = [0, 2, 4, 5, 7, 9, 11];
   const CORDAS = { G: { nome: "Sol", midi: 55, sul: "Sul G" }, D: { nome: "Ré", midi: 62, sul: "Sul D" },
                    A: { nome: "Lá", midi: 69, sul: "Sul A" }, E: { nome: "Mi", midi: 76, sul: "Sul E" } };
-  const MIDI_MIN = 55, MIDI_MAX = 105;           // Sol3 (corda solta) a Lá7 — extensão útil do violino
+  const MIDI_MIN = 55, MIDI_MAX = 108;           // Sol3 (corda solta) a Dó8 — topo da corda Mi (escalas de 4 oitavas)
   const ARMACOES_OK = new Set(["C","G","D","A","E","B","F#","C#","F","Bb","Eb","Ab","Db","Gb","Cb",
     "Am","Em","Bm","F#m","C#m","G#m","D#m","A#m","Dm","Gm","Cm","Fm","Bbm","Ebm","Abm"]);
 
@@ -306,7 +306,7 @@
       const a = oitavasPossiveis(cfg.tonica, ""), b = oitavasPossiveis(relativaMenor(cfg.tonica), "");
       return a.filter((k) => b.includes(k));
     }
-    return oitavasPossiveis(cfg.tonica, cfg.corda);
+    return oitavasPossiveis(cfg.tonica, cfg.aba === "corda" ? cfg.corda : "");   // a corda só limita no separador «Numa só corda»
   }
 
   function nomeSecao(s) {

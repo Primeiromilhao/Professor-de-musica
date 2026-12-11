@@ -277,7 +277,10 @@
       st.doc = doc;
       $("#hsv-count").textContent = doc.numPages;
       $("#hsv-page").max = doc.numPages;
-      return layoutPages(doc.numPages).then(function () { goto(st.page || 1, true); });
+      return layoutPages(doc.numPages).then(function () {
+        goto(st.page || 1, true);
+        if (st.pendEstudo) { var pe = st.pendEstudo; st.pendEstudo = null; estudar(pe); }   // 11/12: «Ouvir trecho» da Escola
+      });
     }).catch(function (e) {
       if (tok !== st.token) return;
       body.innerHTML = '<div class="hsv-error"><b>Não foi possível mostrar a partitura.</b><p>' + esc(e.message || e) + "</p>" +
@@ -643,7 +646,8 @@
 
   // 09/12: estudo do trecho na mesma aba (análise, como estudar, áudio, vozes, nota pedal)
   function estudar(sel) {
-    if (!st || !st.doc || !sel) return;
+    if (!st || !sel) return;
+    if (!st.doc) { st.pendEstudo = sel; return; }
     if (!window.HermesEstudo) { alert("O módulo de estudo não carregou."); return; }
     setSelecting(false);
     window.HermesEstudo.abrir({

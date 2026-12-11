@@ -333,7 +333,8 @@
     h += d.trechos.map(function (t, i) {
       var grau = P.trechos[t.id] || 0;
       return '<div class="hes-bloco hes-trecho"><h4>' + esc(t.titulo) + ' <small>· página ' + t.pagina + '</small></h4>' +
-        '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="t-ver" data-t="' + t.id + '">👁 Ver trecho</button>' +
+        '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="t-ouvir" data-t="' + t.id + '">🔊 Ouvir trecho</button>' +
+        '<button type="button" class="hes-btn" data-a="t-ver" data-t="' + t.id + '">👁 Ver trecho</button>' +
         '<button type="button" class="hes-btn" data-a="t-ded" data-t="' + t.id + '">🎻 Dedilhado sugerido</button></div>' +
         '<p class="hes-foco">O que o torna difícil: ' + esc(t.encontrado.slice(0, 4).join(" ")) + '</p>' +
         '<p class="hes-nota"><b>Exercícios para preparar este trecho</b> (só os ' + t.exercicios.length + ' que mais pesam):</p>' +
@@ -466,6 +467,15 @@
         original: { url: T.pdfTrecho, name: T.id + ".pdf", kind: "pdf" },
         variants: [{ id: "dedilhado", label: "Dedilhado sugerido", url: T.pdfDedilhado, name: T.id + "_dedilhado.pdf", kind: "pdf" }],
         show: a === "t-ded" ? "dedilhado" : "original", allowUpload: false, returnLabel: "Voltar aos trechos" });
+      return;
+    }
+    if (a === "t-ouvir") {
+      var TO = trechoPorId(b.dataset.t), pc = PAG[trechosVer]; if (!TO || !pc || !window.HERMES_VIEWER) return;
+      pararMetro();
+      window.HERMES_VIEWER.open({ title: "Capricho " + trechosVer, original: { url: pc.pdf, name: pc.pdf.split("/").pop(), kind: "pdf" },
+        page: TO.pagina, allowUpload: false, returnLabel: "Voltar aos trechos", storeKey: "escola:c" + trechosVer });
+      // o estudo do trecho (áudio, andamento, vozes) abre logo sobre a partitura
+      window.HERMES_VIEWER.estudar({ pagina: TO.pagina, x0: 0, x1: 1, y0: TO.y0, y1: TO.y1 });
       return;
     }
     if (a === "t-ex") {

@@ -61,6 +61,10 @@
       const x = document.createElement("button"); x.type = "button"; x.className = "bt-min"; x.style.marginLeft = "0";
       x.textContent = t; x.onclick = () => todos(f); barra.appendChild(x);
     });
+    const nota = document.createElement("span");
+    nota.className = "resumo-bloco"; nota.style.alignSelf = "center";
+    nota.textContent = "💾 a página guarda-se sozinha (fica assim ao actualizar)";
+    barra.appendChild(nota);
     blocos[0].parentNode.insertBefore(barra, blocos[0]);
     // a escolha mostrada no título acompanha os cliques e as mudanças
     const refrescar = () => setTimeout(() => blocos.forEach(atualizar), 0);
@@ -68,7 +72,28 @@
     document.addEventListener("input", refrescar);
     setTimeout(refrescar, 300);
   }
+  // 12/12 (Bruno): a página fica como ficou — caixas «details» abertas/fechadas e o sítio onde estava (scroll)
+  const CHAVE_EXTRA = CHAVE + "_extra";
+  let extra = {};
+  try { extra = JSON.parse(localStorage.getItem(CHAVE_EXTRA) || "{}"); } catch (e) {}
+  const guardarExtra = () => { try { localStorage.setItem(CHAVE_EXTRA, JSON.stringify(extra)); } catch (e) {} };
+  function lembrarDetalhes() {
+    extra.det = extra.det || {};
+    document.querySelectorAll("details").forEach((d, i) => {
+      const s = d.querySelector("summary"), k = i + "|" + (s ? s.textContent.trim().slice(0, 40) : "");
+      if (k in extra.det) d.open = extra.det[k];
+      if (d._lembrado) return;
+      d._lembrado = true;
+      d.addEventListener("toggle", () => { extra.det[k] = d.open; guardarExtra(); });
+    });
+  }
+  function lembrarScroll() {
+    if (typeof extra.y === "number" && extra.y > 0) setTimeout(() => window.scrollTo(0, extra.y), 600);
+    let t = null;
+    window.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { extra.y = Math.round(window.scrollY); guardarExtra(); }, 250); }, { passive: true });
+  }
+  const ligarTudo = () => { ligar(); lembrarDetalhes(); lembrarScroll(); setTimeout(lembrarDetalhes, 800); };
   // depois de as páginas criarem os seus botões
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(ligar, 0));
-  else setTimeout(ligar, 0);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(ligarTudo, 0));
+  else setTimeout(ligarTudo, 0);
 })();

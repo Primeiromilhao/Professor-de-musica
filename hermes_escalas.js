@@ -217,6 +217,13 @@
     const q = new URLSearchParams(location.search);
     ["aba", "tipo", "tonica"].forEach((k) => { if (q.get(k)) cfg[k] = q.get(k); });
     if (q.get("oitavas")) cfg.oitavas = Math.max(1, Math.min(4, parseInt(q.get("oitavas"), 10) || cfg.oitavas));
+    // o pedido do link aplica-se UMA vez: tira-se do endereço para que, ao actualizar, volte tudo como o Bruno deixou
+    if (["aba", "tipo", "tonica", "oitavas"].some((k) => q.has(k))) {
+      ["aba", "tipo", "tonica", "oitavas"].forEach((k) => q.delete(k));
+      const resto = q.toString();
+      history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash);
+      try { localStorage.setItem("hermes_escalas_cfg", JSON.stringify(cfg)); } catch (e) {}
+    }
   } catch (e) {}
   if (!ABAS[cfg.aba]) cfg.aba = "maior";
   const guardar = () => { try { localStorage.setItem("hermes_escalas_cfg", JSON.stringify(cfg)); } catch (e) {} };

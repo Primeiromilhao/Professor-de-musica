@@ -756,3 +756,38 @@ def test_escalas_notas_soltas_pela_ordem_com_ida_e_volta(tmp_path):
     assert len(set(ida)) == 3 and ida != sorted(ida)                 # pela ordem escolhida, não a da escala
     ciclo = ida + ida[::-1]
     assert len(m) >= 12 and m[:12] == ciclo * 2                     # ida, volta, e recomeça
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="node/playwright indisponível")
+def test_escalas_flesch_arcadas_e_mudancas(tmp_path):
+    """12/12 (Bruno): modelo Flesch (Sol Maior: arpejos sobre a tónica com acidentes a meio, terças quebradas,
+    cromática), golpes de arco com som diferente e mudanças de posição com glissando audível."""
+    assets = _escalas_assets(tmp_path)
+    if not assets:
+        pytest.skip("sem acesso ao registo npm para Tone.js/VexFlow")
+    static = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Static, directory=str(ROOT)))
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", str(ROOT / "tests/e2e/escalas_maos.js"), f"http://127.0.0.1:{static.server_port}",
+                            str(assets["tone"]), str(assets["vexflow"]), str(assets["beep"])],
+                           capture_output=True, text=True, timeout=180)
+    finally:
+        static.shutdown()
+    d = json.loads([l for l in r.stdout.splitlines() if l.startswith("{")][0])
+    assert not d["errors"], d["errors"]
+    escala, arpejos, tercas, crom = d["flesch"]
+    assert escala == "g/3 a/3 b/3 c/4 d/4 e/4 f#/4 g/4 f#/4 e/4 d/4 c/4 b/3 a/3 g/3"
+    # Flesch (Dó Maior transposto): menor, Maior, 6/3, 6/4, 6/4 menor, 7.ª dim., 7.ª dom. → resolve na subdominante
+    assert arpejos.startswith("g/3 bb/3 d/4 g/4 d/4 bb/3 g/3 b/3 d/4 g/4 d/4 b/3 g/3 b/3 e/4 g/4 e/4 b/3")
+    assert "g/3 a#/3 c#/4 e/4 g/4 e/4 c#/4 a#/3" in arpejos and arpejos.endswith("g/3 b/3 d/4 f/4 g/4 f/4 d/4 b/3 c/4")
+    assert tercas.startswith("g/3 b/3 a/3 c/4 b/3 d/4") and tercas.endswith("c/4 a/3 b/3 g/3")
+    assert crom.startswith("g/3 g#/3 a/3 a#/3 b/3 c/4 c#/4 d/4 d#/4 e/4 f/4 f#/4 g/4 gb/4 f/4")
+    # golpes: ligado sem buracos, martelé curto e acentuado, spiccato curtíssimo
+    dur = lambda k: sorted(n["d"] for n in d[k])[len(d[k]) // 2]
+    assert d["ligado4"] and d["spiccato"] and d["martele"]
+    assert dur("spiccato") < dur("martele") < dur("ligado4")
+    assert max(n["v"] for n in d["martele"]) == 1 and min(n["v"] for n in d["ligado4"]) < 0.7
+    # mudanças: dedo antigo I ↔ III na corda Sol, com glissando até à nota-guia
+    m = d["mudanca"]
+    assert [(x["k"], x["dedo"], x["pos"]) for x in m[:3]] == [("a/3", 1, 1), ("d/4", 2, 3), ("a/3", 1, 1)]
+    assert m[0]["gl"] == {"fim": 60} and d["mudancaSom"]["gliss"] >= 2

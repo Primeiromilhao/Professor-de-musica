@@ -33,6 +33,13 @@
     cromatica:  { nome: "Cromática", cromatica: true },
     arp_maior:  { nome: "arpejo maior", curto: "Arpejo maior", arp: [0, 4, 7], arm: "maior" },
     arp_menor:  { nome: "arpejo menor", curto: "Arpejo menor", arp: [0, 3, 7], arm: "menor" },
+    // 12/12 — Sistema de Escalas de Flesch e mudanças de posição (mão esquerda)
+    tercas:     { nome: "Maior em terças quebradas", curto: "Terças quebradas", tercas: true, asc: [0, 2, 4, 5, 7, 9, 11], arm: "maior" },
+    fl_arpejos: { nome: "arpejos sobre a tónica (Flesch)", curto: "Arpejos (Flesch)", flArp: true, arm: "maior" },
+    fl_cromatica: { nome: "cromática (Flesch)", cromatica: true, flesch: true },
+    mud_mesmo:  { nome: "mudança com o mesmo dedo", curto: "Mesmo dedo", mudanca: "mesmo", arm: "maior" },
+    mud_antigo: { nome: "mudança pelo dedo antigo (nota-guia)", curto: "Dedo antigo (nota-guia)", mudanca: "antigo", arm: "maior" },
+    mud_novo:   { nome: "mudança pelo dedo novo", curto: "Dedo novo", mudanca: "novo", arm: "maior" },
   };
   const MAIOR = [0, 2, 4, 5, 7, 9, 11];
   const CORDAS = { G: { nome: "Sol", midi: 55, sul: "Sul G" }, D: { nome: "Ré", midi: 62, sul: "Sul D" },
@@ -81,16 +88,82 @@
     return base + ((pcDe(tonica) - base) % 12 + 12) % 12;      // tónica mais grave ≥ corda solta / Sol3
   }
 
+  // Flesch, «Sistema de Escalas»: arpejos que começam todos na tónica (verificado no exercício «numa corda» de
+  // Dó Maior, ed. Carl Fischer 1942): menor, Maior, 6/3, 6/4, 6/4 menor, 7.ª diminuta, 7.ª da dominante → resolve
+  // na subdominante (mínima). Os acidentes aparecem a meio da escala — é o que o aluno deve ouvir e perceber.
+  const FL_ACORDES = [
+    { nome: "menor", n: [[0, 0], [3, 2], [7, 4]] }, { nome: "Maior", n: [[0, 0], [4, 2], [7, 4]] },
+    { nome: "6/3", n: [[0, 0], [4, 2], [9, 5]] }, { nome: "6/4", n: [[0, 0], [5, 3], [9, 5]] },
+    { nome: "6/4 menor", n: [[0, 0], [5, 3], [8, 5]] }, { nome: "7.ª diminuta", n: [[0, 0], [3, 1], [6, 3], [9, 5]] },
+    { nome: "7.ª da dominante", n: [[0, 0], [4, 2], [7, 4], [10, 6]] },
+  ];
+  function flArpejos(tl, inicio, n) {
+    const out = [];
+    FL_ACORDES.forEach((A) => {
+      const k = A.n.length;
+      const nota = (i) => soletrar(tl + A.n[i % k][1] + 7 * Math.floor(i / k), inicio + 12 * Math.floor(i / k) + A.n[i % k][0]);
+      for (let i = 0; i <= k * n; i++) out.push(nota(i));
+      for (let i = k * n - 1; i >= 1; i--) out.push(nota(i));
+    });
+    out.push(soletrar(tl + 3, inicio + 5));
+    return out;
+  }
+  // terças quebradas (Flesch): Dó Mi Ré Fá Mi Sol … e a descer Mi Dó Ré Si … Mi Dó
+  function tercasQuebradas(tl, inicio, n, asc) {
+    const g = (i) => soletrar(tl + i, inicio + 12 * Math.floor(i / 7) + asc[i % 7]);
+    const out = [];
+    for (let i = 0; i <= 7 * n; i++) out.push(g(i), g(i + 2));
+    for (let i = 7 * n; i >= 0; i--) out.push(g(i + 2), g(i));
+    return out;
+  }
+  // Mudanças de posição numa corda (escala maior da tónica). Dedo k na posição p = (p + k − 1).ª nota acima da corda
+  // solta. A → B → A com os três tipos de mudança (Ševčík Op. 8; Flesch e Galamian: dedo antigo / dedo novo):
+  //   mesmo dedo: o dedo desliza a distância toda;   dedo antigo: desliza até à nota-guia e pousa o novo;
+  //   dedo novo: o novo dedo sai da posição antiga e desliza até à nota. «gl» = o que o som tem de fazer.
+  const ROM = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
+  function mudancas(s) {
+    const T = TIPOS[s.tipo], corda = CORDAS[s.corda || "A"];
+    const [p1, p2] = String(s.pos || "1-3").split("-").map(Number);
+    const tpc = pcDe(s.tonica), tl = LETRAS.indexOf(s.tonica[0]);
+    const esc = [];
+    for (let m = corda.midi + 1; esc.length < 20; m++) {
+      const g = MAIOR.indexOf((m - tpc + 120) % 12);
+      if (g >= 0) esc.push(soletrar(tl + g, m));
+    }
+    const f = (dedo, pos) => Object.assign({}, esc[pos + dedo - 2], { dedo, pos });
+    const out = [];
+    const ultimo = T.mudanca === "mesmo" ? 4 : 3;
+    for (let k = 1; k <= ultimo; k++) {
+      const A = f(k, p1), B = f(T.mudanca === "mesmo" ? k : k + 1, p2);
+      let ida, volta;
+      if (T.mudanca === "mesmo") {
+        ida = [{ gl: { fim: B.midi }, linha: 1 }, {}]; volta = [{ gl: { fim: A.midi }, linha: 1 }, {}];
+      } else if (T.mudanca === "antigo") {
+        const g1 = f(k, p2), g2 = f(k + 1, p1);
+        ida = [{ gl: { fim: g1.midi }, linha: 1 }, { graca: g1.chave }]; volta = [{ gl: { fim: g2.midi }, linha: 1 }, { graca: g2.chave }];
+      } else {
+        const g1 = f(k + 1, p1), g2 = f(k, p2);
+        ida = [{ linha: 1 }, { gl: { ini: g1.midi }, graca: g1.chave }]; volta = [{ linha: 1 }, { gl: { ini: g2.midi }, graca: g2.chave }];
+      }
+      out.push(Object.assign({}, A, ida[0]), Object.assign({}, B, ida[1], volta[0]), Object.assign({}, A, volta[1]));
+    }
+    return out;
+  }
+
   function gerarNotas(s) {                    // s = {tipo, tonica, oitavas, corda}
     const T = TIPOS[s.tipo];
     const tl = LETRAS.indexOf(s.tonica[0]);
     const inicio = inicioDe(s.tonica, s.corda);
     const n = s.oitavas;
+    if (T.flArp) return { notas: flArpejos(tl, inicio, n), inicio };
+    if (T.tercas) return { notas: tercasQuebradas(tl, inicio, n, T.asc), inicio };
+    if (T.mudanca) return { notas: mudancas(s), inicio };
     const sobe = [], desce = [];
     if (T.cromatica) {
       for (let k = 0; k <= 12 * n; k++) {
         const m = inicio + k, pc = m % 12;
         if (k % 12 === 0) { sobe.push(soletrar(tl, m)); continue; }
+        if (T.flesch && k % 12 === 10) { sobe.push(soletrar(tl + 6, m)); continue; }        // Flesch: 7.º grau baixado a subir
         const nat = NAT.indexOf(pc);
         sobe.push(nat >= 0 ? soletrar(nat, m) : soletrar(NAT.indexOf(pc - 1), m));            // sustenidos a subir
       }
@@ -126,17 +199,18 @@
   const FIGURAS = { 0.5: { nome: "Mínimas", dur: "h" }, 1: { nome: "Semínimas", dur: "q" },
                     2: { nome: "Colcheias", dur: "8" }, 3: { nome: "Tercinas", dur: "8" }, 4: { nome: "Semicolcheias", dur: "16" } };
   const ABAS = {
-    maior: { titulo: "Maior", tipos: ["maior"] },
+    maior: { titulo: "Maior", tipos: ["maior", "tercas"] },
     menor: { titulo: "Menor", tipos: ["natural", "harmonica", "melodica"] },
     arpejos: { titulo: "Arpejos", tipos: ["arp_maior", "arp_menor"] },
     modos: { titulo: "Modos", tipos: ["jonio", "dorico", "frigio", "lidio", "mixolidio", "eolio", "locrio"] },
     cromatica: { titulo: "Cromática", tipos: ["cromatica"] },
     corda: { titulo: "Numa só corda", tipos: ["maior", "natural", "harmonica", "melodica", "arp_maior", "arp_menor", "dorico", "frigio", "lidio", "mixolidio", "locrio", "cromatica"] },
+    mudancas: { titulo: "Mudanças de posição", tipos: ["mud_mesmo", "mud_antigo", "mud_novo"] },
     completa: { titulo: "Escala completa", tipos: [] },
   };
   const cfg = { aba: "maior", tipo: "maior", tonica: "G", oitavas: 3, corda: "", figura: 2, bpm: 60,
                 repetir: true, metronomo: false, contagem: true, bordao: false,
-                vaivem: true, pedal: "", pedalOit: 3, pedalVol: -18, ded: 0, trechosGuardados: null };
+                vaivem: true, modelo: "hermes", flParte: "corda", pos: "1-3", arco: "", pedal: "", pedalOit: 3, pedalVol: -18, ded: 0, trechosGuardados: null };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("hermes_escalas_cfg") || "{}")); } catch (e) {}
   // abrir directamente uma escala pedida pelo Plano de estudo: ?aba=…&tipo=…&tonica=…&oitavas=…
   try {
@@ -147,10 +221,74 @@
   if (!ABAS[cfg.aba]) cfg.aba = "maior";
   const guardar = () => { try { localStorage.setItem("hermes_escalas_cfg", JSON.stringify(cfg)); } catch (e) {} };
 
+  // ------------------------------------------------------------------ arcadas (mão direita, 12/12)
+  // Combinações de ligaduras e golpes de arco aplicáveis a QUALQUER escala/arpejo. O som muda com o golpe:
+  // duração real da nota (gate) e força do ataque (vel). Sem arcada escolhida o som é o de sempre.
+  const ARCADAS = {
+    "": { nome: "Sem indicação", txt: "Como antes: sem ligaduras nem golpe marcado." },
+    det: { nome: "Détaché", g: [{ n: 1, golpe: "det" }], txt: "Uma nota por arco, sem acento, som igual de nota para nota; arco no meio." },
+    lig2: { nome: "Ligado 2", g: [{ n: 2, lig: 1 }], txt: "2 notas num só arco; muda de arco sem acento." },
+    lig4: { nome: "Ligado 4", g: [{ n: 4, lig: 1 }], txt: "4 notas num só arco." },
+    lig8: { nome: "Ligado 8", g: [{ n: 8, lig: 1 }], txt: "8 notas num arco: dividir o arco por igual." },
+    lig16: { nome: "Ligado 16", g: [{ n: 16, lig: 1 }], txt: "16 notas num arco: arco lento e ponto de contacto estável." },
+    oitava: { nome: "Uma oitava por arco", esp: "oitava", txt: "Cada oitava num arco (muda de arco na tónica)." },
+    subida: { nome: "Sobe num arco, desce noutro", esp: "subida", txt: "O objectivo: a subida inteira num arco e a descida noutro. Dividir o arco pelo número de notas." },
+    s1l3: { nome: "1 separada + 3 ligadas", g: [{ n: 1 }, { n: 3, lig: 1 }], txt: "Combinação das variantes de arco (Ševčík Op. 2, Kreutzer n.º 2)." },
+    l3s1: { nome: "3 ligadas + 1 separada", g: [{ n: 3, lig: 1 }, { n: 1 }], txt: "Combinação das variantes de arco (Ševčík Op. 2, Kreutzer n.º 2)." },
+    s2l2: { nome: "2 separadas + 2 ligadas", g: [{ n: 1 }, { n: 1 }, { n: 2, lig: 1 }], txt: "Combinação das variantes de arco (Ševčík Op. 2, Kreutzer n.º 2)." },
+    l2s2: { nome: "2 ligadas + 2 separadas", g: [{ n: 2, lig: 1 }, { n: 1 }, { n: 1 }], txt: "Combinação das variantes de arco (Ševčík Op. 2, Kreutzer n.º 2)." },
+    mart: { nome: "Martelé", g: [{ n: 1, golpe: "mart" }], txt: "Morder a corda (pressão) antes de mover, arco rápido, parar entre as notas." },
+    stac4: { nome: "Staccato (4 por arco)", g: [{ n: 4, lig: 1, golpe: "stac" }], txt: "Várias notas curtas no mesmo arco, paradas pela pressão do arco." },
+    spic: { nome: "Spiccato", g: [{ n: 1, golpe: "spic" }], txt: "O arco cai e salta da corda: notas curtas, perto do meio do arco." },
+    port4: { nome: "Portato (4 por arco)", g: [{ n: 4, lig: 1, golpe: "port" }], txt: "Notas no mesmo arco, separadas por um pequeno apoio sem parar o arco (louré)." },
+  };
+  const SOM_GOLPE = { leg: { gate: 1.04, v1: 0.8, v: 0.62 }, det: { gate: 0.9, v1: 0.8, v: 0.8 }, mart: { gate: 0.5, v1: 1, v: 1 },
+                      spic: { gate: 0.28, v1: 0.78, v: 0.78 }, stac: { gate: 0.42, v1: 0.8, v: 0.7 }, port: { gate: 0.86, v1: 0.75, v: 0.66 } };
+  const NOME_GOLPE = { det: "détaché", mart: "martelé", spic: "spicc.", stac: "stacc.", port: "portato" };
+  function aplicarArcada(corpo, tonPc) {
+    const A = ARCADAS[cfg.arco];
+    if (!cfg.arco || !A || !corpo.length) return null;
+    const grupos = [];
+    if (A.esp === "subida") {
+      let iMax = 0;
+      corpo.forEach((n, i) => { if (n.midi > corpo[iMax].midi) iMax = i; });
+      grupos.push({ a: 0, b: iMax, lig: 1 });
+      if (iMax + 1 < corpo.length) grupos.push({ a: iMax + 1, b: corpo.length - 1, lig: 1 });
+    } else if (A.esp === "oitava") {
+      let a = 0;
+      for (let i = 1; i < corpo.length; i++) if (corpo[i].midi % 12 === tonPc) { grupos.push({ a, b: i - 1, lig: 1 }); a = i; }
+      grupos.push({ a, b: corpo.length - 1, lig: 1 });
+    } else {
+      for (let i = 0, k = 0; i < corpo.length; k++) {
+        const g = A.g[k % A.g.length];
+        grupos.push({ a: i, b: Math.min(i + g.n, corpo.length) - 1, lig: g.lig, golpe: g.golpe });
+        i += g.n;
+      }
+    }
+    const info = [];
+    grupos.forEach((g, gi) => {
+      const golpe = g.golpe || (g.lig ? "leg" : "det"), S = SOM_GOLPE[golpe];
+      for (let i = g.a; i <= g.b; i++) {
+        info[i] = { gi, ini: i === g.a, lig: !!g.lig && g.b > g.a, golpe, arco: gi % 2 ? "V" : "⊓",
+                    gate: golpe === "leg" && i === g.b ? 1 : S.gate, vel: i === g.a ? S.v1 : S.v };
+      }
+    });
+    return { grupos, info, golpeFinal: grupos.length % 2 ? "V" : "⊓" };
+  }
+
   // o que está a ser estudado: uma secção, ou a sequência da «Escala completa»
   function secoes() {
+    if (cfg.modelo === "flesch") {
+      const umaCorda = cfg.flParte !== "oitavas";
+      const corda = umaCorda ? (cfg.corda || "G") : "";
+      const o = umaCorda ? 1 : cfg.oitavas;
+      return ["maior", "fl_arpejos", "tercas", "fl_cromatica"].map((tipo) => ({ tipo, tonica: cfg.tonica, oitavas: o, corda }));
+    }
+    if (cfg.aba === "mudancas") {
+      return [{ tipo: cfg.tipo, tonica: cfg.tonica, oitavas: 1, corda: cfg.corda || "A", pos: cfg.pos || "1-3" }];
+    }
     if (cfg.aba !== "completa") {
-      return [{ tipo: cfg.tipo, tonica: cfg.tonica, oitavas: cfg.oitavas, corda: cfg.corda }];
+      return [{ tipo: cfg.tipo, tonica: cfg.tonica, oitavas: cfg.oitavas, corda: cfg.aba === "corda" ? cfg.corda : "" }];
     }
     const rel = relativaMenor(cfg.tonica);
     const o = cfg.oitavas;
@@ -159,6 +297,11 @@
       .map(([tipo, tonica]) => ({ tipo, tonica, oitavas: o, corda: "" }));
   }
   function oitavasValidas() {
+    if (cfg.modelo === "flesch") {
+      if (cfg.flParte !== "oitavas") return [1];
+      return oitavasPossiveis(cfg.tonica, "").filter((k) => inicioDe(cfg.tonica, "") + 12 * k + 4 <= MIDI_MAX);
+    }
+    if (cfg.aba === "mudancas") return [1];
     if (cfg.aba === "completa") {
       const a = oitavasPossiveis(cfg.tonica, ""), b = oitavasPossiveis(relativaMenor(cfg.tonica), "");
       return a.filter((k) => b.includes(k));
@@ -168,6 +311,10 @@
 
   function nomeSecao(s) {
     const T = TIPOS[s.tipo];
+    if (T.flArp) return `Arpejos sobre ${nomePT(s.tonica)}: menor · Maior · 6/3 · 6/4 · 6/4 menor · 7.ª dim. · 7.ª dom.`;
+    if (T.tercas) return `${nomePT(s.tonica)} Maior em terças quebradas`;
+    if (T.mudanca) return `${nomePT(s.tonica)} Maior — ${T.nome}`;
+    if (T.cromatica && T.flesch) return `Escala cromática a partir de ${nomePT(s.tonica)} (Flesch)`;
     if (T.cromatica) return `Escala cromática — ${nomePT(s.tonica)}`;
     if (T.modo !== undefined) return `${nomePT(s.tonica)} — modo ${T.nome}`;
     if (T.arp) return `Arpejo de ${nomePT(s.tonica)} ${T.arm === "menor" ? "menor" : "Maior"}`;
@@ -175,11 +322,21 @@
   }
   function tituloAtual() {
     const extra = [`${cfg.oitavas} oitava${cfg.oitavas > 1 ? "s" : ""}`, FIGURAS[cfg.figura].nome.toLowerCase(), `♩ = ${cfg.bpm}`];
+    if (cfg.arco && ARCADAS[cfg.arco]) extra.push(`arcada: ${ARCADAS[cfg.arco].nome}`);
+    if (cfg.modelo === "flesch") {
+      const parte = cfg.flParte !== "oitavas" ? `1–4 · numa só corda (${CORDAS[cfg.corda || "G"].nome})` : `5–8 · ${cfg.oitavas} oitavas`;
+      return { titulo: `${nomePT(cfg.tonica)} Maior — Sistema de Escalas de Flesch`, sub: [parte].concat(extra.slice(1)).join(" · ") };
+    }
+    if (cfg.aba === "mudancas") {
+      const [p1, p2] = String(cfg.pos || "1-3").split("-").map(Number);
+      return { titulo: `Mudanças de posição — ${TIPOS[cfg.tipo].curto}`,
+               sub: [`${nomePT(cfg.tonica)} Maior`, `corda ${CORDAS[cfg.corda || "A"].nome}`, `${ROM[p1]} ↔ ${ROM[p2]} posição`].concat(extra.slice(1)).join(" · ") };
+    }
     if (cfg.aba === "completa") {
       return { titulo: `${nomePT(cfg.tonica)} Maior — escala completa`,
                sub: [`com a relativa ${nomePT(relativaMenor(cfg.tonica))} menor`].concat(extra).join(" · ") };
     }
-    if (cfg.corda) extra.unshift(`só na corda ${CORDAS[cfg.corda].nome} (${CORDAS[cfg.corda].sul})`);
+    if (cfg.corda && cfg.aba === "corda") extra.unshift(`só na corda ${CORDAS[cfg.corda].nome} (${CORDAS[cfg.corda].sul})`);
     if (cfg.tipo === "melodica") extra.push("sobe melódica, desce natural");
     return { titulo: nomeSecao(secoes()[0]), sub: extra.join(" · ") };
   }
@@ -197,23 +354,51 @@
     });
   }
 
+  const POSICOES = ["1-2", "1-3", "1-4", "1-5", "2-4", "3-5"];
   function desenharControlos() {
+    const fl = cfg.modelo === "flesch";
+    botoes($("#modelos"), [["hermes", "HERMES (como antes)"], ["flesch", "Flesch — Sistema de Escalas"]], fl ? "flesch" : "hermes", (k) => {
+      cfg.modelo = k;
+      if (k === "flesch" && cfg.flParte !== "oitavas") cfg.corda = cfg.corda || "G";
+      mudou();
+    });
+    $("#info-modelo").textContent = fl
+      ? "Cada tonalidade como no Flesch: escala, arpejos sobre a tónica (com os acidentes a meio), terças quebradas e cromática. Tonalidades maiores, verificadas no Sistema de Escalas (ed. 1942); menores: pendente de verificação."
+      : "Escalas, arpejos, modos e mudanças como no HERMES.";
+    $("#linha-abas").style.display = fl ? "none" : "";
+    $("#linha-flesch").style.display = fl ? "" : "none";
+    botoes($("#flpartes"), [["corda", "1–4 · Numa só corda"], ["oitavas", "5–8 · Várias oitavas"]], cfg.flParte === "oitavas" ? "oitavas" : "corda", (k) => {
+      cfg.flParte = k; if (k === "corda") cfg.corda = cfg.corda || "G";
+      if (k === "oitavas") { const v = oitavasValidas(); cfg.oitavas = v.includes(3) ? 3 : v[v.length - 1]; }      // Flesch: 3 oitavas
+      mudou();
+    });
+    $("#linha-pos").style.display = !fl && cfg.aba === "mudancas" ? "" : "none";
+    botoes($("#posicoes"), POSICOES.map((k) => { const [a, b] = k.split("-").map(Number); return [k, `${ROM[a]} ↔ ${ROM[b]}`]; }), cfg.pos || "1-3", (k) => { cfg.pos = k; mudou(); });
+    $("#info-mud").textContent = ({
+      mud_mesmo: "O mesmo dedo desliza a distância toda — ouça o glissando e acerte a chegada.",
+      mud_antigo: "Dedo antigo: desliza até à nota-guia (nota pequena) e só então pousa o dedo novo (mudança clássica).",
+      mud_novo: "Dedo novo: o dedo novo sai da posição antiga e desliza até à nota (mudança expressiva).",
+    })[cfg.tipo] || "";
+    $("#linha-oitavas").style.display = cfg.aba === "mudancas" && !fl || fl && cfg.flParte !== "oitavas" ? "none" : "";
+    botoes($("#arcadas"), Object.entries(ARCADAS).map(([k, a]) => [k, a.nome]), cfg.arco || "", (k) => { cfg.arco = k; mudou(); });
+    $("#info-arco").textContent = (ARCADAS[cfg.arco || ""] || ARCADAS[""]).txt;
     botoes($("#abas"), Object.entries(ABAS).map(([k, a]) => [k, a.titulo]), cfg.aba, (k) => {
       cfg.aba = k;
       if (ABAS[k].tipos.length && !ABAS[k].tipos.includes(cfg.tipo)) cfg.tipo = ABAS[k].tipos[0];
-      cfg.corda = k === "corda" ? (cfg.corda || "G") : "";
+      cfg.corda = k === "corda" ? (cfg.corda || "G") : k === "mudancas" ? (cfg.corda || "A") : "";
       mudou();
     });
     const tipos = ABAS[cfg.aba].tipos;
-    $("#linha-tipo").style.display = tipos.length > 1 ? "" : "none";
+    $("#linha-tipo").style.display = tipos.length > 1 && !fl ? "" : "none";
     const rot = (t) => TIPOS[t].curto && cfg.aba !== "corda" ? TIPOS[t].curto : TIPOS[t].nome[0].toUpperCase() + TIPOS[t].nome.slice(1);
     botoes($("#tipos"), tipos.map((t) => [t, rot(t)]), cfg.tipo, (t) => { cfg.tipo = t; mudou(); });
-    $("#linha-corda").style.display = cfg.aba === "corda" ? "" : "none";
+    $("#linha-corda").style.display = fl ? (cfg.flParte !== "oitavas" ? "" : "none") : (cfg.aba === "corda" || cfg.aba === "mudancas" ? "" : "none");
     botoes($("#cordas"), Object.entries(CORDAS).map(([k, c]) => [k, `Corda ${c.nome}`]), cfg.corda, (k) => { cfg.corda = k; mudou(); });
-    $("#info-completa").style.display = cfg.aba === "completa" ? "" : "none";
+    $("#info-completa").style.display = cfg.aba === "completa" && !fl ? "" : "none";
     botoes($("#tonicas"), TONICAS.map((t) => [t, nomePT(t)]), cfg.tonica, (t) => { cfg.tonica = t; mudou(); });
     const poss = oitavasValidas();
-    if (!poss.includes(cfg.oitavas)) cfg.oitavas = poss[poss.length - 1];
+    const fixo = fl ? cfg.flParte !== "oitavas" : cfg.aba === "mudancas";     // 1 oitava fixa: não mexer na escolha do aluno
+    if (!fixo && !poss.includes(cfg.oitavas)) cfg.oitavas = poss[poss.length - 1];
     botoes($("#oitavas"), [1, 2, 3, 4].map((k) => [k, `${k} oitava${k > 1 ? "s" : ""}`]), cfg.oitavas,
       (k) => { cfg.oitavas = k; mudou(); }, (k) => !poss.includes(k));
     botoes($("#figuras"), [0.5, 1, 2, 3, 4].map((k) => [k, FIGURAS[k].nome]), cfg.figura, (k) => { cfg.figura = Number(k); mudou(); });
@@ -269,7 +454,7 @@
       return { cima: Math.max(0, passo(Math.max(...ms))) * 5 + 28,
                baixo: Math.max(0, Math.round((64 - Math.min(...ms)) * 7 / 12)) * 5 + 22 };
     });
-    return { s, ultima, linhas, alt, arm, larg, extraLinha, util };
+    return { s, ultima, linhas, alt, arm, larg, extraLinha, util, corpo, arco: aplicarArcada(corpo, pcDe(s.tonica)) };
   }
 
   function desenharPartitura() {
@@ -320,7 +505,9 @@
     planos.forEach((p, pi) => {
       if (completa) { texto(`${pi + 1}. ${nomeSecao(p.s)}`, LW / 2, y + 20, 17, "bold", "#7a3e12"); y += TIT; }
       const anotacao = p.s.corda ? CORDAS[p.s.corda].sul : "";
-      let primeira = true;
+      let primeira = true, ic = 0, posAnt = 0;
+      const vfDe = [], linhaDe = [];
+      const golpe0 = p.arco && p.arco.info[0] && NOME_GOLPE[p.arco.info[0].golpe];
       p.linhas.forEach((linha, li) => {
         y += p.alt[li].cima;
         const ws = linha.map(p.larg);
@@ -335,23 +522,46 @@
           if (c === "FIM") st.setEndBarType(pi === planos.length - 1 ? VF.Barline.type.END : VF.Barline.type.DOUBLE);
           st.setContext(ctx).draw();
           const vfNotas = [], grupos = [];
-          const fazer = (n, dur) => {
+          const fazer = (n, dur, fim) => {
             const sn = new VF.StaveNote({ clef: "treble", keys: [n.chave], duration: dur, auto_stem: true });
-            if (primeira && anotacao) {
-              sn.addModifier(new VF.Annotation(anotacao).setFont("Georgia", 12, "italic")
+            const topo = [primeira && anotacao, primeira && golpe0].filter(Boolean).join("  ");
+            if (topo) {
+              sn.addModifier(new VF.Annotation(topo).setFont("Georgia", 12, "italic")
                 .setVerticalJustification(VF.Annotation.VerticalJustify.TOP), 0);
             }
             primeira = false;
+            const i = fim ? p.corpo.length : ic++;
+            sn._ic = i; vfDe[i] = sn; linhaDe[i] = li;
+            const a = !fim && p.arco && p.arco.info[i];
+            if (a && a.ini) sn.addModifier(new VF.Articulation(a.arco === "V" ? "a|" : "am").setPosition(VF.Modifier.Position.ABOVE), 0);
+            if (fim && p.arco) sn.addModifier(new VF.Articulation(p.arco.golpeFinal === "V" ? "a|" : "am").setPosition(VF.Modifier.Position.ABOVE), 0);
+            const lado = sn.getStemDirection() === 1 ? VF.Modifier.Position.BELOW : VF.Modifier.Position.ABOVE;   // junto à cabeça
+            const marca = (c) => sn.addModifier(new VF.Articulation(c).setPosition(lado), 0);
+            if (a && (a.golpe === "spic" || a.golpe === "stac" || a.golpe === "port")) marca("a.");
+            if (a && a.golpe === "port") marca("a-");
+            if (a && a.golpe === "mart") marca("a>");
+            if (n.dedo) {
+              sn.addModifier(new VF.Annotation(String(n.dedo)).setFont("Arial", 11, "bold")
+                .setVerticalJustification(VF.Annotation.VerticalJustify.TOP), 0);
+              if (n.pos !== posAnt) sn.addModifier(new VF.Annotation(ROM[n.pos]).setFont("Georgia", 11, "italic")
+                .setVerticalJustification(VF.Annotation.VerticalJustify.BOTTOM), 0);
+              posAnt = n.pos;
+            }
+            if (n.graca) {
+              const gn = new VF.GraceNote({ keys: [n.graca], duration: "16", slash: false });
+              sn.addModifier(new VF.GraceNoteGroup([gn], false), 0);
+            }
             return sn;
           };
           if (c === "FIM") {
-            const sn = fazer(p.ultima, k === 0.5 ? "w" : "h");
+            const sn = fazer(p.ultima, k === 0.5 ? "w" : "h", true);
             vfNotas.push(sn);
-            eventos.push({ midi: p.ultima.midi, nota: sn, dur: beat * (k === 0.5 ? 4 : 2), fim: true, tonica: p.s, corda: p.s.corda });
+            eventos.push({ midi: p.ultima.midi, nota: sn, dur: beat * (k === 0.5 ? 4 : 2), fim: true, tonica: p.s, corda: p.s.corda, gl: p.ultima.gl });
           } else {
             c.forEach((tempo) => {
               const g = tempo.map((n) => fazer(n, fig.dur));
-              g.forEach((sn, j) => { vfNotas.push(sn); eventos.push({ midi: tempo[j].midi, nota: sn, dur: durNota, corda: p.s.corda }); });
+              g.forEach((sn, j) => { vfNotas.push(sn); eventos.push({ midi: tempo[j].midi, nota: sn, dur: durNota, corda: p.s.corda, gl: tempo[j].gl,
+                                                                     arco: p.arco ? p.arco.info[sn._ic] : undefined }); });
               grupos.push(g);
             });
           }
@@ -368,6 +578,29 @@
         });
         y += 40 + p.alt[li].baixo;
       });
+      // ligaduras de arco (por linha) e linhas de glissando das mudanças
+      if (p.arco) p.arco.grupos.forEach((g) => {
+        if (g.b <= g.a || !g.lig) return;
+        let a = g.a;
+        for (let i = g.a + 1; i <= g.b + 1; i++) {
+          if (i > g.b || linhaDe[i] !== linhaDe[a]) {
+            if (i - 1 > a && vfDe[a] && vfDe[i - 1]) {
+              try { new VF.Curve(vfDe[a], vfDe[i - 1], { cps: [{ x: 0, y: 14 }, { x: 0, y: 14 }] }).setContext(ctx).draw(); } catch (e) {}
+            }
+            a = i;
+          }
+        }
+      });
+      p.corpo.concat([p.ultima]).forEach((n, i) => {
+        const A = vfDe[i], B = vfDe[i + 1];
+        if (!n.linha || !A || !B || linhaDe[i] !== linhaDe[i + 1]) return;
+        try {
+          const ya = A.getYs()[0], yb = B.getYs()[0];
+          ctx.save(); ctx.setLineWidth(1.3); ctx.beginPath();
+          ctx.moveTo(A.getAbsoluteX() + 14, ya); ctx.lineTo(B.getAbsoluteX() - (B.modifiers.some((m) => m instanceof VF.GraceNoteGroup) ? 22 : 4), yb);
+          ctx.stroke(); ctx.restore();
+        } catch (e) {}
+      });
       y += 10;
     });
     eventos.forEach((ev, i) => {
@@ -380,7 +613,12 @@
     primeiraSel = null; pintarTrechos();
     if (dedOpcao) desenharDedilhado();
   }
-  function assinatura() { return [cfg.aba, cfg.tipo, cfg.tonica, cfg.oitavas, cfg.corda, cfg.figura].join("|"); }
+  function assinatura() {
+    const base = [cfg.aba, cfg.tipo, cfg.tonica, cfg.oitavas, cfg.corda, cfg.figura];
+    if (cfg.modelo === "flesch") base.push("flesch", cfg.flParte);
+    if (cfg.aba === "mudancas") base.push(cfg.pos);
+    return base.join("|");
+  }
   function guardarTrechos() { cfg.trechosGuardados = trechos.length ? { sig: assinatura(), lista: trechos.slice() } : null; guardar(); }
 
   function elementoDe(nota) {
@@ -438,6 +676,29 @@
     trechos.forEach((t) => { for (let i = Math.min(t.a, t.b); i <= Math.max(t.a, t.b); i++) out.push(eventos[i]); });
     return cfg.vaivem ? out.concat(out.slice().reverse()) : out;
   }
+  // Uma nota do violino. Com «gl» (mudança de posição) a própria gravação desliza: a velocidade de leitura da amostra
+  // sobe/desce até à nota de chegada (fim) ou parte da posição antiga até à nota (ini) — o glissando ouve-se.
+  function tocarNota(midi, dur, tm, vel, gl, durPlena) {
+    const f = Tone.Frequency(midi, "midi").toFrequency();
+    if (!gl) { violino.triggerAttackRelease(f, dur, tm, vel); return; }
+    violino.triggerAttack(f, tm, vel);
+    const lista = violino._activeSources && violino._activeSources.get(midi);
+    const src = lista && lista[lista.length - 1];
+    if (src && src.playbackRate) {
+      const r = src.playbackRate.getValueAtTime(tm), desliza = Math.min(0.3, durPlena * 0.4);
+      if (gl.fim !== undefined) {
+        src.playbackRate.setValueAtTime(r, tm + durPlena - desliza);
+        src.playbackRate.exponentialRampToValueAtTime(r * Math.pow(2, (gl.fim - midi) / 12), tm + durPlena * 0.98);
+      }
+      if (gl.ini !== undefined) {
+        src.playbackRate.setValueAtTime(r * Math.pow(2, (gl.ini - midi) / 12), tm);
+        src.playbackRate.exponentialRampToValueAtTime(r, tm + desliza);
+      }
+      window.__glissandos = (window.__glissandos || 0) + 1;
+    }
+    violino.triggerRelease(f, tm + Math.max(dur, gl.fim !== undefined ? durPlena * 0.98 : dur));
+  }
+
   async function tocar() {
     if (!pronto) return;
     await Tone.start();
@@ -465,7 +726,8 @@
     const agendar = (quando, fn) => (repetir ? T.scheduleRepeat(fn, duracao, quando) : T.schedule(fn, quando));
     plano.forEach((x) => {
       agendar(inicio + x.off, (tm) => {
-        violino.triggerAttackRelease(Tone.Frequency(x.ev.midi, "midi").toFrequency(), x.dur * (x.ev.fim ? 1 : 1.04), tm, x.ev.fim ? 0.75 : 0.8);
+        const a = x.ev.arco;
+        tocarNota(x.ev.midi, x.dur * (a ? a.gate : x.ev.fim ? 1 : 1.04), tm, a ? a.vel : x.ev.fim ? 0.75 : 0.8, x.ev.gl, x.dur);
         Tone.Draw.schedule(() => marcar(x.ev), tm);
         if (x.bordao) bordao.triggerAttack(Tone.Frequency(x.ev.midi, "midi").toFrequency(), tm);
       });

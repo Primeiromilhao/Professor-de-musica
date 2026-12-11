@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HERMES — Estudo de Escalas</title>
-<link rel="stylesheet" href="hermes_escalas.css?v=5">
+<link rel="stylesheet" href="hermes_escalas.css?v=6">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
-<script src="hermes_escalas.js?v=9"></script>
+<script src="hermes_escalas.js?v=10"></script>
 </head>
 <body>
 <header class="topo nao-imprimir">
@@ -18,14 +18,19 @@
 
 <main class="estudo">
   <section class="controlos nao-imprimir">
-    <div class="bloco"><span class="rotulo">O que estudar</span><div id="abas" class="chips abas"></div></div>
+    <div class="bloco"><span class="rotulo">Modelo</span><div id="modelos" class="chips"></div><p id="info-modelo" class="info"></p></div>
+    <div class="bloco" id="linha-abas"><span class="rotulo">O que estudar</span><div id="abas" class="chips abas"></div></div>
+    <div class="bloco" id="linha-flesch"><span class="rotulo">Flesch — parte</span><div id="flpartes" class="chips"></div></div>
     <div class="bloco" id="info-completa"><p class="info">Toca em sequência: escala Maior → arpejo Maior → relativa menor
       natural → arpejo menor → harmónica → arpejo → melódica → arpejo. Repete tudo até carregar em Parar.</p></div>
     <div class="bloco" id="linha-tipo"><span class="rotulo">Tipo</span><div id="tipos" class="chips"></div></div>
     <div class="bloco" id="linha-corda"><span class="rotulo">Corda</span><div id="cordas" class="chips"></div></div>
     <div class="bloco"><span class="rotulo">Tonalidade</span><div id="tonicas" class="chips tonicas"></div></div>
-    <div class="bloco"><span class="rotulo">Oitavas</span><div id="oitavas" class="chips"></div></div>
+    <div class="bloco" id="linha-pos"><span class="rotulo">Posições (mão esquerda)</span><div id="posicoes" class="chips"></div>
+      <p id="info-mud" class="info"></p></div>
+    <div class="bloco" id="linha-oitavas"><span class="rotulo">Oitavas</span><div id="oitavas" class="chips"></div></div>
     <div class="bloco"><span class="rotulo">Figura</span><div id="figuras" class="chips"></div></div>
+    <div class="bloco"><span class="rotulo">Arcada (mão direita)</span><div id="arcadas" class="chips"></div><p id="info-arco" class="info"></p></div>
     <div class="bloco"><span class="rotulo">Andamento</span>
       <div class="andamento">
         <button type="button" id="menos" class="chip">−</button>

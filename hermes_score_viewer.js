@@ -161,6 +161,23 @@
       hw.innerHTML = "<b>Como estudar" + (st.zone ? " o n.º " + esc(st.zone.n) : "") + ":</b> " + esc(opts.how);
       $(".hsv-bar").insertAdjacentElement("afterend", hw);
     }
+    var ib = $("#hsv-irmas");                 // 11/12: lições combinadas (Kreutzer + Fiorillo + Ševčík…)
+    if (ib) ib.remove();
+    if ((opts.irmas && opts.irmas.length) || st.zone) {
+      var ativa = opts.irmaAtiva || 0;
+      ib = document.createElement("div");
+      ib.id = "hsv-irmas"; ib.className = "hsv-irmas";
+      ib.innerHTML = (opts.irmas && opts.irmas.length ? "<b>Estudar junto:</b> " + opts.irmas.map(function (x, k) {
+        return '<button type="button" data-k="' + k + '"' + (k === ativa ? ' class="on" aria-pressed="true"' : "") + ">" + esc(x.label) + "</button>";
+      }).join("") : "") + ' <button type="button" class="hsv-ouvir" title="Ouvir a lição na página que está a ver (com metrónomo, andamento e recorte)">🔊 Ouvir esta página</button>';
+      ib.onclick = function (ev) {
+        var b = ev.target.closest("button"); if (!b) return;
+        if (b.classList.contains("hsv-ouvir")) return ouvirPagina();
+        var k = +b.dataset.k; if (k === ativa) return;
+        open(Object.assign({}, opts.irmas[k].opts, { irmas: opts.irmas, irmaAtiva: k }));
+      };
+      $(".hsv-bar").insertAdjacentElement("afterend", ib);
+    }
     var rb = $("#hsv-range");
     if (st.page) {
       rb.hidden = false;
@@ -645,6 +662,13 @@
   }
 
   // 09/12: estudo do trecho na mesma aba (análise, como estudar, áudio, vozes, nota pedal)
+  function ouvirPagina() {                      // a página visível da lição, só a faixa da lição
+    if (!st) return;
+    var z = st.zone && !st.full ? st.zone : null, p = st.cur || st.page || 1;
+    if (z && (p < z.page || p > (z.pageEnd || z.page))) p = z.page;
+    estudar({ pagina: p, x0: 0, x1: 1, y0: z && p === z.page ? z.y0 : 0, y1: z && p === (z.pageEnd || z.page) ? z.y1 : 1 });
+  }
+
   function estudar(sel) {
     if (!st || !sel) return;
     if (!st.doc) { st.pendEstudo = sel; return; }

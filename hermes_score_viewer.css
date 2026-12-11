@@ -62,3 +62,7 @@ body.hsv-lock{overflow:hidden}
 .hsv-how{margin:0;padding:8px 16px;background:#fff8e1;border-bottom:1px solid #f0d98a;font-size:.92rem;line-height:1.4}
 .hsv-selnota{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #c0392b;background:rgba(255,209,102,.35)}
 .hsv-selnota span{left:14px;top:-16px}
+.hsv-irmas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 16px;background:#eef6f4;border-bottom:1px solid #cfe3de;font-size:.9rem}
+.hsv-irmas button{border:1px solid #9cc5bc;background:#fff;border-radius:16px;padding:4px 10px;cursor:pointer;font:inherit}
+.hsv-irmas button.on{background:#176b61;color:#fff;border-color:#176b61}
+.hsv-irmas .hsv-ouvir{margin-left:auto;font-weight:600}

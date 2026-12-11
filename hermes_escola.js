@@ -391,6 +391,29 @@
       '<p class="hes-como">Antes do trecho: exercícios de mudança do Dounis (Daily Dozen (A)/(B), devagar, som forte; parar na tensão). PDF por juntar.</p>' +
       '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="metodo" data-m="dounis" data-de="trechos">📚 Como estudar Dounis</button></div></div>';
   }
+  /* 11/12: combinações lição a lição — abre só a lição (zona do PDF), com as outras lições ao lado */
+  function optsLicao(L) {
+    var n = (L.titulo.split("n.º ")[1] || L.titulo);
+    return { title: L.titulo + (L.sub ? " — " + L.sub : ""), original: { url: L.pdf, name: L.pdf.split("/").pop(), kind: "pdf" },
+      page: L.pagina, pageEnd: L.paginaFim || L.pagina, rangeLabel: L.titulo,
+      zone: { n: n, page: L.pagina, pageEnd: L.paginaFim || L.pagina, y0: L.y0 || 0, y1: L.y1 == null ? 1 : L.y1 },
+      how: L.porque || "", allowUpload: false, returnLabel: "Voltar aos métodos", storeKey: "metodo:" + L.metodo };
+  }
+  function cartaoCombo(c, i) {
+    return '<div class="hes-cartao hes-combo"><div class="hes-tit"><b>🔗 ' + esc(c.titulo) + '</b></div><ol class="hes-passos">' +
+      c.licoes.map(function (L, k) {
+        return '<li><button type="button" class="hes-btn sec" data-a="combo" data-c="' + i + '" data-k="' + k + '">📖 ' + esc(L.titulo) + '</button>' +
+          (L.sub ? ' <small>' + esc(L.sub) + '</small>' : "") + ' — ' + esc(L.porque) + fonteTxt(L.fonte) + '</li>';
+      }).join("") + '</ol>' + (c.pendente ? '<p class="hes-falta">' + esc(c.pendente) + '</p>' : "") +
+      '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="combo" data-c="' + i + '" data-k="0">▶ Abrir as ' + c.licoes.length + ' lições juntas</button></div></div>';
+  }
+  function blocoCombos(filtro) {
+    var cs = (GUIA.combinacoes || []).map(function (c, i) { return [c, i]; }).filter(function (x) {
+      return !filtro || x[0].licoes.some(function (L) { return L.metodo === filtro; }); });
+    return '<div class="hes-bloco"><h4>Estudar junto — lição exacta</h4>' + (cs.length ? '<p class="hes-nota">Cada botão abre só essa lição; no topo do leitor passa para as outras lições da combinação e pode ouvi-las.</p>' +
+      cs.map(function (x) { return cartaoCombo(x[0], x[1]); }).join("") : '<p class="hes-falta">Ainda não há combinação lição a lição com fonte para este método — PENDENTE.</p>') + '</div>';
+  }
+
   function desenharMetodos() {
     var G = GUIA; if (!G) { el.innerHTML = '<div class="hes-painel"><p>Guia dos métodos indisponível.</p></div>'; return; }
     var m = metodoVer && G.metodos.filter(function (x) { return x.id === metodoVer; })[0];
@@ -402,7 +425,7 @@
         return '<div class="hes-cartao"><div class="hes-tit"><b>' + esc(x.nome) + '</b>' + (x.base ? '<span class="hes-selo ok">base da escola</span>' : "") +
           (x.livros.length ? '<span class="hes-selo">PDF no HERMES</span>' : '<span class="hes-selo">PDF por juntar</span>') + '</div>' +
           '<p class="hes-como">' + esc(x.treina) + '</p><div class="hes-botoes"><button type="button" class="hes-btn" data-a="metodo" data-m="' + x.id + '">Como estudar</button></div></div>';
-      }).join("");
+      }).join("") + blocoCombos(null);
     } else {
       h += '<div class="hes-bloco"><h4>Livros</h4>' + m.livros.map(function (l, i) {
         return '<div class="hes-botoes"><button type="button" class="hes-btn" data-a="m-pdf" data-m="' + m.id + '" data-i="' + i + '" data-p="1">📖 ' + esc(l.titulo) + '</button></div>';
@@ -416,13 +439,11 @@
           var prox = m.licoes[k + 1];
           return cab + '<div class="hes-cartao hes-licao"><div class="hes-tit"><b>N.º ' + l.n + '</b><small> · PDF p. ' + l.pagina + '</small></div>' +
             (l.nota ? '<p class="hes-como">' + esc(l.nota) + fonteTxt(l.fonte) + '</p>' : "") +
-            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.pagina + '" data-n="' + l.n + '">📖 Abrir n.º ' + l.n + '</button>' +
+            '<div class="hes-botoes"><button type="button" class="hes-btn sec" data-a="m-pdf" data-m="' + m.id + '" data-i="0" data-p="' + l.pagina + '" data-f="' + (prox && prox.pagina > l.pagina ? prox.pagina - 1 : l.pagina) + '" data-n="' + l.n + '">📖 Abrir n.º ' + l.n + '</button>' +
             (prox ? '<span class="hes-nota">depois: n.º ' + prox.n + '</span>' : "") + '</div></div>';
         }).join("") + '</div>';
       }
-      if (m.liga && m.liga.length) h += '<div class="hes-bloco"><h4>Estudar junto com</h4><ul class="hes-passos">' + m.liga.map(function (x) {
-        return "<li><b>" + esc(x[0]) + "</b> — " + esc(x[1]) + fonteTxt(x[2]) + "</li>";
-      }).join("") + '</ul></div>';
+      h += blocoCombos(m.id);
     }
     h += '</section></div>';
     el.innerHTML = h; el.querySelector(".hes-corpo").scrollTop = 0;
@@ -455,8 +476,16 @@
     if (a === "m-pdf") {
       var M = GUIA.metodos.filter(function (x) { return x.id === b.dataset.m; })[0], Lv = M && M.livros[+b.dataset.i];
       if (!Lv || !window.HERMES_VIEWER) return;
+      var pz = +b.dataset.p || 1, fz = +b.dataset.f || pz;
       window.HERMES_VIEWER.open({ title: M.nome + (b.dataset.n ? " · n.º " + b.dataset.n : " · " + Lv.titulo), original: { url: Lv.pdf, name: Lv.pdf.split("/").pop(), kind: "pdf" },
-        page: +b.dataset.p || 1, allowUpload: false, returnLabel: "Voltar aos métodos", storeKey: "metodo:" + M.id });
+        page: pz, pageEnd: b.dataset.n ? fz : null, zone: b.dataset.n ? { n: b.dataset.n, page: pz, pageEnd: fz, y0: 0, y1: 1 } : null,
+        allowUpload: false, returnLabel: "Voltar aos métodos", storeKey: "metodo:" + M.id });
+      return;
+    }
+    if (a === "combo") {
+      var C = (GUIA.combinacoes || [])[+b.dataset.c], kk = +b.dataset.k || 0; if (!C || !window.HERMES_VIEWER) return;
+      var irmas = C.licoes.map(function (L) { return { label: L.titulo, opts: optsLicao(L) }; });
+      window.HERMES_VIEWER.open(Object.assign({}, irmas[kk].opts, { irmas: irmas, irmaAtiva: kk, subtitle: C.titulo }));
       return;
     }
     if (a === "trechos") { trechosVer = +b.dataset.c; desenharTrechos(); return; }

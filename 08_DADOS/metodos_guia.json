@@ -1000,5 +1000,133 @@
    "seqFonte": null,
    "liga": []
   }
+ ],
+ "combinacoes": [
+  {
+   "id": "arco_semicolcheias",
+   "titulo": "Arco — semicolcheias com variantes de arcada",
+   "licoes": [
+    {
+     "metodo": "kreutzer",
+     "titulo": "Kreutzer n.º 2",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
+     "pagina": 8,
+     "paginaFim": 8,
+     "porque": "Base do dia: as variantes de arco do editor (arco inteiro, talão, ponta, metade, staccato, saltado).",
+     "fonte": "singer"
+    },
+    {
+     "metodo": "fiorillo",
+     "titulo": "Fiorillo n.º 1",
+     "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
+     "pagina": 5,
+     "paginaFim": 5,
+     "y0": 0.23,
+     "y1": 1,
+     "porque": "Winn manda estudar o Fiorillo 1 junto com o Kreutzer 2 a 4 notas ligadas, na ponta, no meio e no talão.",
+     "fonte": "winn"
+    },
+    {
+     "metodo": "sevcik",
+     "titulo": "Ševčík Op. 2 n.º 17",
+     "sub": "semicolcheias em 4/4, 131 arcadas",
+     "pdf": "methods/Sevcik_Op2_Part2.pdf",
+     "pagina": 15,
+     "paginaFim": 19,
+     "porque": "Mesma figura (semicolcheias em 4/4) e o mesmo trabalho de variantes de arco; Singer diz que as variantes do Kreutzer 2 são do tipo do Op. 2.",
+     "fonte": "proposta"
+    }
+   ]
+  },
+  {
+   "id": "som_lento",
+   "titulo": "Som — arco lento e cantabile",
+   "licoes": [
+    {
+     "metodo": "fiorillo",
+     "titulo": "Fiorillo n.º 8",
+     "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
+     "pagina": 12,
+     "paginaFim": 12,
+     "y0": 0.2,
+     "y1": 0.81,
+     "porque": "Largo: som e vibrato.",
+     "fonte": "winn"
+    },
+    {
+     "metodo": "kreutzer",
+     "titulo": "Kreutzer n.º 2",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
+     "pagina": 8,
+     "paginaFim": 8,
+     "porque": "Winn volta a chamar o Kreutzer 2 ao estudar o Fiorillo 8 (com escalas lentas, crescendo e diminuendo em cada nota).",
+     "fonte": "winn"
+    },
+    {
+     "metodo": "sevcik",
+     "titulo": "Ševčík Op. 2 n.º 20",
+     "sub": "notas longas, arco do talão à ponta",
+     "pdf": "methods/Sevcik_Op2_Part2.pdf",
+     "pagina": 24,
+     "paginaFim": 24,
+     "porque": "Notas longas e retenção do arco: o mesmo trabalho de som, isolado.",
+     "fonte": "proposta"
+    }
+   ]
+  },
+  {
+   "id": "legato_pontas",
+   "titulo": "Legato e mudanças de corda com o pulso",
+   "licoes": [
+    {
+     "metodo": "fiorillo",
+     "titulo": "Fiorillo n.º 20",
+     "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
+     "pagina": 26,
+     "paginaFim": 27,
+     "y0": 0,
+     "y1": 1,
+     "porque": "Cordas duplas e legato com o pulso nas mudanças de corda.",
+     "fonte": "winn"
+    },
+    {
+     "metodo": "kreutzer",
+     "titulo": "Kreutzer n.º 8",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
+     "pagina": 14,
+     "paginaFim": 15,
+     "porque": "Winn: se o legato não sair, rever o Kreutzer 8 em grupos de 2 notas na ponta do arco.",
+     "fonte": "winn"
+    }
+   ],
+   "pendente": "Ševčík: Winn indica o «4000 Bowings», secções IV e V, numa edição antiga cuja numeração não bate com o Op. 2 que temos — PENDENTE até confirmar o exercício exacto."
+  },
+  {
+   "id": "arpejos",
+   "titulo": "Arpejos — mão esquerda e posições",
+   "licoes": [
+    {
+     "metodo": "fiorillo",
+     "titulo": "Fiorillo n.º 33",
+     "pdf": "methods/Fiorillo_36_Estudos_Kross.pdf",
+     "pagina": 43,
+     "paginaFim": 43,
+     "y0": 0,
+     "y1": 1,
+     "porque": "Arpejos com arco largo no terço superior.",
+     "fonte": "winn"
+    },
+    {
+     "metodo": "kreutzer",
+     "titulo": "Kreutzer n.º 12",
+     "pdf": "methods/Kreutzer_42_Estudos_Singer.pdf",
+     "pagina": 21,
+     "paginaFim": 21,
+     "porque": "Winn: se os arpejos do Fiorillo 33 custarem, rever o Kreutzer 12.",
+     "fonte": "winn"
+    }
+   ],
+   "pendente": "Ševčík: sem exercício exacto com fonte — PENDENTE (os mapas de páginas do Op. 1 ainda não estão feitos)."
+  }
  ]
 }

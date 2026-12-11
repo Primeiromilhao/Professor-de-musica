@@ -280,9 +280,62 @@ METODOS = [
 ]
 
 
+# Combinações lição a lição: só entram pares com fonte (Winn cita os números exactos do Kreutzer
+# para cada estudo do Fiorillo). O Ševčík só entra quando há um exercício exacto que faz o mesmo
+# trabalho — isso é «proposta» do HERMES; quando não há, fica PENDENTE (não se inventa).
+# zona: página inicial/final no PDF e, quando a lição partilha a página, a faixa vertical (fracções).
+K_PDF = "methods/Kreutzer_42_Estudos_Singer.pdf"
+F_PDF = "methods/Fiorillo_36_Estudos_Kross.pdf"
+S2_PDF = "methods/Sevcik_Op2_Part2.pdf"
+
+
+def lk(n, ate=None):
+    fim = ate or (K_PAG[n + 1] - 1 if n + 1 in K_PAG and K_PAG[n + 1] > K_PAG[n] else K_PAG[n])
+    return {"metodo": "kreutzer", "titulo": f"Kreutzer n.º {n}", "pdf": K_PDF, "pagina": K_PAG[n], "paginaFim": fim}
+
+
+def lf(n, y0=0, y1=1, ate=None):
+    fim = ate or (F_PAG[n + 1] - 1 if n + 1 in F_PAG and F_PAG[n + 1] > F_PAG[n] else F_PAG[n])
+    return {"metodo": "fiorillo", "titulo": f"Fiorillo n.º {n}", "pdf": F_PDF, "pagina": F_PAG[n], "paginaFim": fim,
+            "y0": y0, "y1": y1}
+
+
+def ls(n, pag, fim, nome):
+    return {"metodo": "sevcik", "titulo": f"Ševčík Op. 2 n.º {n}", "sub": nome, "pdf": S2_PDF, "pagina": pag, "paginaFim": fim}
+
+
+COMBINACOES = [
+    {"id": "arco_semicolcheias", "titulo": "Arco — semicolcheias com variantes de arcada",
+     "licoes": [
+         dict(lk(2), porque="Base do dia: as variantes de arco do editor (arco inteiro, talão, ponta, metade, staccato, saltado).", fonte="singer"),
+         dict(lf(1, y0=0.23), porque="Winn manda estudar o Fiorillo 1 junto com o Kreutzer 2 a 4 notas ligadas, na ponta, no meio e no talão.", fonte="winn"),
+         dict(ls(17, 15, 19, "semicolcheias em 4/4, 131 arcadas"), porque="Mesma figura (semicolcheias em 4/4) e o mesmo trabalho de variantes de arco; Singer diz que as variantes do Kreutzer 2 são do tipo do Op. 2.", fonte="proposta"),
+     ]},
+    {"id": "som_lento", "titulo": "Som — arco lento e cantabile",
+     "licoes": [
+         dict(lf(8, y0=0.2, y1=0.81), porque="Largo: som e vibrato.", fonte="winn"),
+         dict(lk(2), porque="Winn volta a chamar o Kreutzer 2 ao estudar o Fiorillo 8 (com escalas lentas, crescendo e diminuendo em cada nota).", fonte="winn"),
+         dict(ls(20, 24, 24, "notas longas, arco do talão à ponta"), porque="Notas longas e retenção do arco: o mesmo trabalho de som, isolado.", fonte="proposta"),
+     ]},
+    {"id": "legato_pontas", "titulo": "Legato e mudanças de corda com o pulso",
+     "licoes": [
+         dict(lf(20), porque="Cordas duplas e legato com o pulso nas mudanças de corda.", fonte="winn"),
+         dict(lk(8), porque="Winn: se o legato não sair, rever o Kreutzer 8 em grupos de 2 notas na ponta do arco.", fonte="winn"),
+     ],
+     "pendente": "Ševčík: Winn indica o «4000 Bowings», secções IV e V, numa edição antiga cuja numeração não bate com o Op. 2 que temos — PENDENTE até confirmar o exercício exacto."},
+    {"id": "arpejos", "titulo": "Arpejos — mão esquerda e posições",
+     "licoes": [
+         dict(lf(33), porque="Arpejos com arco largo no terço superior.", fonte="winn"),
+         dict(lk(12), porque="Winn: se os arpejos do Fiorillo 33 custarem, rever o Kreutzer 12.", fonte="winn"),
+     ],
+     "pendente": "Ševčík: sem exercício exacto com fonte — PENDENTE (os mapas de páginas do Op. 1 ainda não estão feitos)."},
+]
+
+
 def main():
     data = {"versao": "2026-12-11", "principio": "A base da escola é Ševčík + Dounis. Cada indicação traz a fonte; "
-            "«proposta» = plano do HERMES, a validar com o professor.", "fontes": FONTES, "metodos": METODOS}
+            "«proposta» = plano do HERMES, a validar com o professor.", "fontes": FONTES, "metodos": METODOS,
+            "combinacoes": COMBINACOES}
     out = ROOT / "08_DADOS" / "metodos_guia.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(out, sum(len(m.get("licoes", [])) for m in METODOS), "lições")

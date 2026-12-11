@@ -67,3 +67,5 @@
 .hes-cab-bt { display: flex; gap: .5rem; align-items: flex-start; flex-wrap: wrap; }
 .hes-fonte { font-size: .8em; opacity: .75; }
 .hes-licao .hes-botoes { align-items: center; }
+.hes-combo ol{margin:.4em 0 .4em 1.2em;padding:0}
+.hes-combo li{margin:.35em 0}

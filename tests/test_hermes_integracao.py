@@ -689,3 +689,17 @@ def test_livros_lidos_caixas_batem_com_compassos():
             exactas += 1
             assert "Mutopia" in j["fonte"] and j["acerto"] >= 0.75, f
     assert exactas >= 3
+
+
+def test_combinacoes_licao_exacta():
+    """Cada combinação abre só lições exactas: PDF existente, páginas dentro do PDF, fonte válida."""
+    import fitz
+    g = json.loads((ROOT / "08_DADOS" / "metodos_guia.json").read_text(encoding="utf-8"))
+    assert g["combinacoes"]
+    for c in g["combinacoes"]:
+        assert len(c["licoes"]) >= 2
+        for L in c["licoes"]:
+            n = fitz.open(ROOT / L["pdf"]).page_count
+            assert 1 <= L["pagina"] <= L["paginaFim"] <= n, (c["id"], L["titulo"])
+            assert L["fonte"] == "proposta" or L["fonte"] in g["fontes"], L
+            assert 0 <= L.get("y0", 0) < L.get("y1", 1) <= 1

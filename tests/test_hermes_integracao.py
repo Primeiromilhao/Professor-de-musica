@@ -672,3 +672,20 @@ def test_metodos_guia_coerente():
             n = len(fitz.open(ROOT / m["livros"][0]["pdf"]))
             pags = [l["pagina"] for l in m["licoes"]]
             assert pags == sorted(pags) and pags[-1] <= n and [l["n"] for l in m["licoes"]] == list(range(1, len(pags) + 1))
+
+
+def test_livros_lidos_caixas_batem_com_compassos():
+    """Cada página lida de antemão tem uma caixa por compasso; as de edição exacta dizem a fonte."""
+    import xml.etree.ElementTree as ET
+    raiz = ROOT / "08_DADOS" / "livros_lidos"
+    exactas = 0
+    for f in raiz.rglob("p*.json"):
+        if f.name.endswith(".cor.json"):
+            continue
+        j = json.loads(f.read_text(encoding="utf-8"))
+        n = len(ET.fromstring(j["xml"]).find("part").findall("measure"))
+        assert n == len(j["compassos"]), f
+        if "fonte" in j:
+            exactas += 1
+            assert "Mutopia" in j["fonte"] and j["acerto"] >= 0.75, f
+    assert exactas >= 3

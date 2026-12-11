@@ -22,8 +22,25 @@ function lerMusicXML(xml){
   const parte=doc.querySelector("part");const ev=[];
   if(!parte){ev.tom=null;return ev;}
   let div=1,t0=0;const ligadas={};let fifths=null,modo="",ligaduras=0;
+  let esp=0;const VAL=[4,3,2,1.5,1,0.75,2/3,0.5,1/3,0.25,1/6,0.125];
   parte.querySelectorAll(":scope > measure").forEach((med,mi)=>{
-    let t=0,ultimoInicio=0,maxT=0;
+    /* 1.ª passagem: o compasso lido soma o que a fórmula de compasso pede? (a leitura automática de
+       digitalizações antigas perde barras/notas; sem isto o tempo "anda e pára") */
+    let tA=0,s1=null,mx=0,nOn=0;
+    for(const el of med.children){
+      if(el.tagName==="attributes"){const d=el.querySelector("divisions");if(d)div=+d.textContent||div;
+        const b=el.querySelector("time beats"),bt=el.querySelector("time beat-type");if(b&&bt)esp=(+b.textContent)*4/(+bt.textContent);}
+      else if(el.tagName==="backup"){if(s1===null)s1=tA;tA-=+((el.querySelector("duration")||{}).textContent||0);}
+      else if(el.tagName==="forward"){tA+=+((el.querySelector("duration")||{}).textContent||0);}
+      else if(el.tagName==="note"&&!el.querySelector("chord")&&!el.querySelector("grace")){if(s1===null)nOn++;tA+=+((el.querySelector("duration")||{}).textContent||0);mx=Math.max(mx,tA);}
+    }
+    const soma=(s1===null?mx:s1)/div;let aj=null,u=0,f=1;
+    if(esp&&soma>0&&Math.abs(soma-esp)>1e-6&&med.getAttribute("implicit")!=="yes"){
+      u=esp/nOn;
+      if(s1===null&&VAL.some(v=>Math.abs(v-u)<1e-6))aj="u";else{aj="e";f=esp/soma;}
+    }
+    const num=med.getAttribute("number")||String(mi+1);
+    let t=0,ultimoInicio=0,maxT=0,k=-1,kUlt=0;
     for(const el of med.children){
       if(el.tagName==="attributes"){const d=el.querySelector("divisions");if(d)div=+d.textContent||div;
         const k=el.querySelector("key fifths");if(k&&fifths===null)fifths=+k.textContent;const md=el.querySelector("key mode");if(md&&!modo)modo=md.textContent.trim();}
@@ -32,21 +49,22 @@ function lerMusicXML(xml){
       else if(el.tagName==="note"){
         const dur=+((el.querySelector("duration")||{}).textContent||0);
         const acorde=!!el.querySelector("chord"),graca=!!el.querySelector("grace");
+        if(!acorde&&!graca){k++;kUlt=k;}
         const ini=acorde?ultimoInicio:t;const p=el.querySelector("pitch");
         ligaduras+=[...el.querySelectorAll("slur")].filter(s=>s.getAttribute("type")==="start").length;
         if(p&&!graca){
           const midi=12*(+p.querySelector("octave").textContent+1)+STEP[p.querySelector("step").textContent]+(+((p.querySelector("alter")||{}).textContent||0));
-          const start=t0+ini/div,len=Math.max(dur/div,0.125);
+          const lq=aj==="u"?kUlt*u:ini/div*f,start=t0+lq,len=Math.max(aj==="u"?u:dur/div*f,0.125);
           const ties=[...el.querySelectorAll("tie")];
           if(ties.some(x=>x.getAttribute("type")==="stop")&&ligadas[midi]){ligadas[midi].d+=len;}
-          else{let e=ev.find(x=>Math.abs(x.t-start)<1e-6&&x.m===mi);if(!e){e={m:mi,t:start,d:len,midi:[]};ev.push(e);}if(!e.midi.includes(midi))e.midi.push(midi);e.d=Math.max(e.d,len);ligadas[midi]=e;}
+          else{let e=ev.find(x=>Math.abs(x.t-start)<1e-6&&x.m===mi);if(!e){e={m:mi,t:start,d:len,midi:[],n:num,lt:Math.round(lq*1000)/1000};if(aj)e.aj=aj;ev.push(e);}if(!e.midi.includes(midi))e.midi.push(midi);e.d=Math.max(e.d,len);ligadas[midi]=e;}
           if(!ties.some(x=>x.getAttribute("type")==="start"))delete ligadas[midi];
         }
         if(!acorde&&!graca){ultimoInicio=t;t+=dur;}
         maxT=Math.max(maxT,t);
       }
     }
-    t0+=maxT/div;
+    t0+=aj||(esp&&s1!==null)?esp:maxT/div;
   });
   ev.sort((a,b)=>a.t-b.t);ev.forEach(e=>e.midi.sort((a,b)=>a-b));
   ev.tom={fifths:fifths===null?0:fifths,modo,ligaduras};
@@ -137,6 +155,17 @@ function prepararSom(){
 /* ---------- 10/12: variações de estudo (isolar compassos, ritmos, arcadas) ---------- */
 const RITMOS={escrito:"como está escrito",lc:"pontuado: longa–curta",cl:"pontuado: curta–longa",tres:"grupos de 3 (acento a cada 3)",lento:"notas longas (tudo em semínimas)"};
 const ARCOS={escrito:"como está escrito",separado:"tudo separado (détaché)",l2:"2 notas por arco",l4:"4 notas por arco",l8:"8 notas por arco",stacc:"martelé / staccato"};
+/* correcções do professor: guardadas por página e compasso (n.º do compasso + tempo dentro dele),
+   para que a mesma nota saia certa em qualquer trecho que a inclua. As publicadas vêm de p<N>.cor.json. */
+const COR_KEY="hermes:correcoes";
+function corLer(){try{return JSON.parse(localStorage.getItem(COR_KEY)||"{}")||{};}catch(e){return {};}}
+function corAplicar(ev,id,pub){const tab=Object.assign({},pub||{},corLer()[id]||{});let n=0;
+  for(let i=ev.length-1;i>=0;i--){const c=tab[ev[i].n+"|"+ev[i].lt];if(c===undefined)continue;n++;
+    if(c==="x")ev.splice(i,1);else{ev[i].midi=c.slice();ev[i].cor=1;}}
+  return n;}
+function corGuardar(id,e,val){if(!id||!/^pub:/.test(id)||!e||e.n==null)return;const all=corLer();
+  (all[id]=all[id]||{})[e.n+"|"+e.lt]=val;try{localStorage.setItem(COR_KEY,JSON.stringify(all));}catch(x){}}
+function corConta(){return Object.values(corLer()).reduce((a,o)=>a+Object.keys(o).length,0);}
 function compassosDe(ev){return [...new Set(ev.map(e=>e.m))];}
 function tocaveis(t){
   const cfg=t.audio||{},todos=t.notas||[];const ms=compassosDe(todos);
@@ -174,6 +203,7 @@ function montar(box,t,salvar){
   const porComp={};ev.forEach((e,i)=>{(porComp[e.m]=porComp[e.m]||[]).push(i);});
   const cfg=t.audio=Object.assign({bpm:+t.bpm||a.bpmIni,metro:true,loop:true,contagem:true,vol:-6,vozes:"ambas",pedal:false},t.audio||{});
   const temDuplas=ev.some(e=>e.midi.length>1);
+  const nAj=new Set(ev.filter(e=>e.aj).map(e=>e.m)).size,nSusp=ev.filter(e=>e.midi.some(x=>x<55)).length;
   const nComp=compassosDe(ev).length,play=tocaveis(t),marca={};
   if(cfg.arco&&cfg.arco!=="escrito")play.forEach(p=>{if(p.inicio||cfg.arco==="separado"||cfg.arco==="stacc")marca[p.i]=(p.grupo%2===0)?"⊓":"∨";});
   const dentro=new Set(play.map(p=>p.i));
@@ -194,8 +224,10 @@ function montar(box,t,salvar){
     '</div><div class="au-barra">'+
     '<button class="au-ref" title="Tocar a tónica para afinar">🎯 nota de referência</button>'+
     '<span class="au-info">lá = 440 Hz · '+esc(a.tom.nome)+' · '+ev.length+' notas</span><button class="au-reler" title="Ler outra vez">↻ reler</button></div>'+
-    '<div class="au-notas">'+Object.keys(porComp).map((m,k)=>'<span class="comp"><b>'+(k+1)+'</b>'+porComp[m].map(i=>'<span class="na'+(dentro.has(i)?"":" fora")+'" data-i="'+i+'">'+(marca[i]?'<i class="arco">'+marca[i]+'</i>':"")+ev[i].midi.map(nomeMidi).join("+")+"</span>").join("")+"</span>").join("")+'</div>'+
-    '<div class="au-edit"><small>Confira as notas com a partitura. Para corrigir: toque numa nota e use</small> <button data-a="up">▲ meio-tom</button><button data-a="down">▼ meio-tom</button><button data-a="oct+">▲ 8.ª</button><button data-a="oct-">▼ 8.ª</button><button data-a="del">✕ apagar</button></div>';
+    (t.fonte?'<div class="selo ok au-fonte">✔ Notas e ritmo exactos de uma edição digital ('+esc(t.fonte)+') nos compassos que o Hermes encaixou com segurança; os outros vêm da leitura automática.</div>':"")+'<div class="au-notas">'+Object.keys(porComp).map((m,k)=>{const aj=ev[porComp[m][0]].aj;return '<span class="comp'+(aj?" aj":"")+'"'+(aj?' title="'+(aj==="u"?"Ritmo ajustado: o compasso lido não somava a fórmula de compasso; as notas foram tocadas iguais.":"Compasso duvidoso: a leitura não soma a fórmula de compasso (faltam ou sobram notas); foi esticado para manter o pulso.")+'"':"")+'><b>'+(k+1)+(aj?"⚠":"")+'</b>'+porComp[m].map(i=>'<span class="na'+(dentro.has(i)?"":" fora")+(ev[i].midi.some(x=>x<55)?" susp":"")+(ev[i].cor?" corr":"")+'" data-i="'+i+'">'+(marca[i]?'<i class="arco">'+marca[i]+'</i>':"")+ev[i].midi.map(nomeMidi).join("+")+"</span>").join("")+"</span>";}).join("")+'</div>'+
+    (nAj||nSusp?'<div class="selo aviso au-aviso">Leitura automática de uma digitalização antiga: '+(nAj?nAj+' compasso(s) com ⚠ não somavam o compasso e foram acertados para o pulso não variar. ':"")+(nSusp?'Notas a vermelho estão abaixo do Sol grave do violino (erro de leitura). ':"")+'Compare com a partitura e corrija: o Hermes guarda a correcção para essa página.</div>':"")+
+    '<div class="au-edit"><small>Confira as notas com a partitura. Para corrigir: toque numa nota e use</small> <button data-a="up">▲ meio-tom</button><button data-a="down">▼ meio-tom</button><button data-a="oct+">▲ 8.ª</button><button data-a="oct-">▼ 8.ª</button><button data-a="del">✕ apagar</button>'+
+    (/^pub:/.test(t.omr||"")?' <button class="au-cor" title="Copia as correcções deste aparelho para enviar ao Claude, que as publica para todos">📤 Enviar correcções ('+corConta()+')</button>':"")+'</div>';
   const sv=box.querySelector(".au-vozes");if(sv)sv.value=cfg.vozes;
 }
 
@@ -243,14 +275,15 @@ async function lerPublicado(L){
     if(cam.indexOf(raiz)!==0)return null;const base=cam.slice(raiz.length).replace(/\.pdf$/i,"");
     const r=await fetch("08_DADOS/livros_lidos/"+base+"/p"+L.pagina+".json");if(!r.ok)return null;
     const j=await r.json();const c=cortarPagina(j.xml,j.compassos,L.sel);
-    return c?{xml:c.xml,id:"pub:"+base+":"+L.pagina}:"vazio";}catch(e){return null;}
+    let cor=null;try{const rc=await fetch("08_DADOS/livros_lidos/"+base+"/p"+L.pagina+".cor.json");if(rc.ok)cor=await rc.json();}catch(e){}
+    return c?{xml:c.xml,id:"pub:"+base+":"+L.pagina,cor,fonte:j.fonte||""}:"vazio";}catch(e){return null;}
 }
 async function lerNotas(box){
   const t=box._t;
   if(t.livro){
     const r=await lerPublicado(t.livro);
     if(r==="vazio"){box.innerHTML='<div class="selo aviso">Não encontrei compassos dentro da selecção. Marque a pauta inteira, de lado a lado.</div> <button class="au-ler">Tentar outra vez</button>';return false;}
-    if(r){const ev=lerMusicXML(r.xml);t.tom=ev.tom;t.notas=ev.slice();t.omr=r.id;box._salvar();
+    if(r){const ev=lerMusicXML(r.xml);corAplicar(ev,r.id,r.cor);t.fonte=r.fonte;t.tom=ev.tom;t.notas=ev.slice();t.omr=r.id;box._salvar();
       if(ev.length){montar(box,t,box._salvar);return true;}}
   }
   if(t.livro&&await temServidor()){
@@ -313,9 +346,12 @@ document.addEventListener("click",async e=>{
   if(e.target.closest(".au-ref")){try{await garantirSom();}catch(x){return;}const a=analisar(t);violino.volume.value=t.audio.vol;violino.triggerAttackRelease(Tone.Frequency(a.tom.pedal,"midi").toFrequency(),2.5);return;}
   const na=e.target.closest(".na");if(na){if(sel)sel.classList.remove("sel");sel=na;na.classList.add("sel");
     if(!ativo){try{await garantirSom();}catch(x){return;}t.notas[+na.dataset.i].midi.forEach(m=>violino.triggerAttackRelease(Tone.Frequency(m,"midi").toFrequency(),0.6));}return;}
+  if(e.target.closest(".au-cor")){const txt=JSON.stringify(corLer());
+    const ok=()=>alert("Correcções copiadas ("+corConta()+"). Cole-as na conversa com o Claude para ficarem publicadas para todos.");
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,()=>prompt("Copie este texto:",txt));else prompt("Copie este texto:",txt);return;}
   const a=e.target.closest(".au-edit button");if(a&&sel&&box.contains(sel)){
     const i=+sel.dataset.i,ev=t.notas[i],k=a.dataset.a;
-    if(k==="del")t.notas.splice(i,1);else{const dlt={up:1,down:-1,"oct+":12,"oct-":-12}[k];ev.midi=ev.midi.map(m=>m+dlt).sort((x,y)=>x-y);}
+    if(k==="del"){t.notas.splice(i,1);corGuardar(t.omr,ev,"x");}else{const dlt={up:1,down:-1,"oct+":12,"oct-":-12}[k];ev.midi=ev.midi.map(m=>m+dlt).sort((x,y)=>x-y);ev.cor=1;corGuardar(t.omr,ev,ev.midi);}
     parar();box._salvar();montar(box,t,box._salvar);sel=null;
     const novo=box.querySelector('.na[data-i="'+Math.min(i,t.notas.length-1)+'"]');if(novo&&k!=="del"){sel=novo;novo.classList.add("sel");}}
 });

@@ -16,6 +16,24 @@
   var VER_DADOS = "2026-12-11";
   function guardar(k, t) { try { localStorage.setItem(k, JSON.stringify({ notas: t.notas, tom: t.tom, audio: t.audio, ver: VER_DADOS })); } catch (e) {} }
 
+  // 11/12 (Bruno): o trecho seleccionado vai para os Excertos particulares pelo bot do Telegram, que o transcreve
+  // nota a nota e o publica com o mesmo som das Escalas. O site não guarda chaves: a imagem segue pela partilha do aparelho.
+  function enviarExcerto(t, o) {
+    if (!t.img) { alert("Espere o trecho aparecer e tente outra vez."); return; }
+    var nome = (o.titulo || "Trecho") + " — p. " + o.sel.pagina;
+    if (!confirm("Adicionar este trecho aos Excertos (modelo escala)?\n\n" + nome + "\n\nVai abrir a partilha: escolha o Telegram e o bot " +
+                 "HERMES. O bot lê as notas e o excerto aparece na página «Excertos particulares» (por conferir).")) return;
+    fetch(t.img).then(function (r) { return r.blob(); }).then(function (b) {
+      var ficheiro = new File([b], nome.replace(/[^\w\-]+/g, "_").slice(0, 60) + ".jpg", { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [ficheiro] })) {
+        return navigator.share({ files: [ficheiro], title: nome, text: nome }).catch(function () {});
+      }
+      var a = document.createElement("a");          // PC sem partilha: guarda a imagem (só porque o Bruno pediu, no clique)
+      a.href = URL.createObjectURL(b); a.download = ficheiro.name; document.body.appendChild(a); a.click(); a.remove();
+      alert("Este aparelho não partilha ficheiros. A imagem do trecho foi guardada: envie-a ao bot HERMES no Telegram, " +
+            "com o nome na legenda: «" + nome + "».");
+    });
+  }
   function recortar(doc, s) {
     return doc.getPage(s.pagina).then(function (pg) {
       var vp = pg.getViewport({ scale: 300 / 72 });
@@ -54,12 +72,14 @@
       '<div class="he-acoes">' +
       (o.onDedilhado ? '<button type="button" class="he-ded">🎻 Dedilhado e arcadas deste trecho</button>' : "") +
       (o.onPlano ? '<button type="button" class="he-plano">📋 Plano com exercícios (Ševčík e métodos)</button>' : "") +
+      '<button type="button" class="he-exc">🎻 Enviar para os Excertos (áudio como nas Escalas)</button>' +
       "</div>" +
       '<div class="he-audio" data-analise="1"></div>' + blocoProva(o) + '</div>';
     (o.dentro || document.body).appendChild(painel);
     painel.querySelector(".he-voltar").onclick = fechar;
     var bd = painel.querySelector(".he-ded"); if (bd) bd.onclick = function () { fechar(); o.onDedilhado(); };
     var bp = painel.querySelector(".he-plano"); if (bp) bp.onclick = function () { fechar(); o.onPlano(); };
+    painel.querySelector(".he-exc").onclick = function () { enviarExcerto(t, o); };
     var box = painel.querySelector(".he-audio"), meu = painel;
     ligarProva(painel, t, o);
     recortar(o.doc, o.sel).then(function (img) {

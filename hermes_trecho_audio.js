@@ -236,8 +236,23 @@ async function lerDoLivro(box){
   }
 }
 
+/* 11/12: páginas lidas de antemão na nuvem (Audiveris) e publicadas com o site: áudio sem o PC.
+   08_DADOS/livros_lidos/<pdf sem .pdf>/p<N>.json = {xml, compassos:[[x0,y0,x1,y1]…]} (fracções da página). */
+async function lerPublicado(L){
+  try{const raiz=location.pathname.replace(/[^/]*$/,""),cam=decodeURIComponent(new URL(L.url,location.href).pathname);
+    if(cam.indexOf(raiz)!==0)return null;const base=cam.slice(raiz.length).replace(/\.pdf$/i,"");
+    const r=await fetch("08_DADOS/livros_lidos/"+base+"/p"+L.pagina+".json");if(!r.ok)return null;
+    const j=await r.json();const c=cortarPagina(j.xml,j.compassos,L.sel);
+    return c?{xml:c.xml,id:"pub:"+base+":"+L.pagina}:"vazio";}catch(e){return null;}
+}
 async function lerNotas(box){
   const t=box._t;
+  if(t.livro){
+    const r=await lerPublicado(t.livro);
+    if(r==="vazio"){box.innerHTML='<div class="selo aviso">Não encontrei compassos dentro da selecção. Marque a pauta inteira, de lado a lado.</div> <button class="au-ler">Tentar outra vez</button>';return false;}
+    if(r){const ev=lerMusicXML(r.xml);t.tom=ev.tom;t.notas=ev.slice();t.omr=r.id;box._salvar();
+      if(ev.length){montar(box,t,box._salvar);return true;}}
+  }
   if(t.livro&&await temServidor()){
     const r=await lerDoLivro(box);
     if(r==="fechado")return false;

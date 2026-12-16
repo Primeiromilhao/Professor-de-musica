@@ -15,6 +15,7 @@ O clone é HERMES_REPO ou a pasta acima de integracoes/. Só toca em 08_DADOS/ex
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -92,6 +93,47 @@ def enviar_excerto(caminho: str | Path, legenda: str = "") -> str:
             "Vou ler as notas agora (1–5 min por foto) e aviso aqui quando estiver nos Excertos, por conferir.")
 
 
+def enviar_juntos(caminhos: list[Path], nome: str = "") -> str:
+    """Várias fotos/PDF, pela ordem dada → uma folha e um excerto só."""
+    import fitz
+
+    nome, imagens = (nome or "").strip(), []
+    for c in map(Path, caminhos):
+        if c.suffix.lower() == ".pdf":
+            with fitz.open(c) as doc:
+                imagens += [p.get_pixmap(dpi=200).tobytes("png") for p in doc]
+        else:
+            imagens.append(c.read_bytes())
+    if len(imagens) > 20:
+        return "❌ São mais de 20 páginas. Faça dois excertos."
+    folha, cortes = _tx().juntar_folha(imagens)
+    with _TRANCA:
+        _puxar()
+        ENTRADA.mkdir(parents=True, exist_ok=True)
+        destino = ENTRADA / _nome_ficheiro(nome, ".jpg")
+        destino.with_suffix(".json").write_text(json.dumps({"nome": nome, "cortes": cortes}, ensure_ascii=False), encoding="utf-8")
+        if nome:
+            destino.with_suffix(".txt").write_text(nome + "\n", encoding="utf-8")
+        destino.write_bytes(folha)
+        _gravar(f"Excertos: entrada «{nome or destino.name}» ({len(imagens)} fotos juntas, bot Executor)")
+    return (f"🧩 Juntei {len(imagens)} fotos numa folha só{f': «{nome}»' if nome else ''}. Já está no GitHub.\n"
+            "O Hermes vai ler tudo seguido (pode levar 5–15 min) e aviso aqui quando estiver pronto.")
+
+
+def renomear_excerto(id_: str, nome: str) -> str:
+    tx, nome = _tx(), " ".join(nome.split())[:90]
+    with _TRANCA:
+        _puxar()
+        banco = tx.ler_banco()
+        e = next((x for x in banco["excertos"] if x["id"] == id_), None)
+        if not e or not nome:
+            return "Esse excerto já não existe." if nome else "O nome ficou vazio; não mudei nada."
+        e["titulo"] = nome
+        tx.gravar_banco(banco)
+        _gravar(f"Excertos: nome «{nome}»")
+    return f"✏️ O excerto chama-se agora «{nome}». No site aparece em 1–2 minutos."
+
+
 def pendentes() -> list[Path]:
     return sorted(f for f in ENTRADA.glob("*") if f.suffix.lower() in TIPOS) if ENTRADA.is_dir() else []
 
@@ -101,12 +143,15 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
     tx, feitos = _tx(), 0
     with _LER:
         for f in pendentes():
-            txt = f.with_suffix(".txt")
+            txt, jun = f.with_suffix(".txt"), f.with_suffix(".json")
             legenda = txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
             nome = legenda or f.name
             dados, tipo = f.read_bytes(), tx.TIPOS[f.suffix.lower()]
             try:
-                ex = tx.transcrever(dados, tipo, legenda)
+                j = json.loads(jun.read_text(encoding="utf-8")) if jun.exists() else {}
+                ex = tx.transcrever(dados, tipo, legenda, j.get("cortes"))
+                if j.get("nome"):
+                    ex["titulo"] = j["nome"]             # o nome que o Bruno deu fica tal e qual
                 if not legenda and ex["titulo"].startswith("Excerto sem nome"):      # distinguir várias fotos sem nome
                     h = re.match(r"\d{4}(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)", f.name)
                     if h:
@@ -123,7 +168,7 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
                     _puxar()
                     fora = ENTRADA.parent / "nao_lidos"
                     fora.mkdir(exist_ok=True)
-                    for g in (f, txt):
+                    for g in (f, txt, jun):
                         if g.exists():
                             g.replace(fora / g.name)
                     _gravar(f"Excertos: não foi possível ler «{nome}»")
@@ -139,6 +184,7 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
                 tx.gravar_banco(banco)
                 f.unlink()
                 txt.unlink(missing_ok=True)
+                jun.unlink(missing_ok=True)
                 _gravar(f"Excertos: novo «{e['titulo']}» (lido no PC)")
             feitos += 1
             _AVISADOS.discard(f.name)

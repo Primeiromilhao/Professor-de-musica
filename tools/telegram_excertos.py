@@ -293,15 +293,52 @@ REGUA = (" A imagem tem uma régua acrescentada por mim, que não faz parte da m
          "linhas é a nota do meio. Depois aplica a armação e os acidentes.")
 
 
-def transcrever(conteudo: bytes, tipo: str, legenda: str = "") -> dict:
-    """Com ANTHROPIC_API_KEY usa a API; sem ela, o Claude Code instalado no PC."""
+def juntar_folha(imagens: list[bytes]) -> tuple[bytes, list[list[int]]]:
+    """Várias fotos, pela ordem dada, numa folha só (de cima para baixo). Devolve (jpg, [[y0, y1, largura], …])."""
+    import io
+
+    from PIL import Image, ImageOps
+
+    ims = [ImageOps.exif_transpose(Image.open(io.BytesIO(b))).convert("RGB") for b in imagens]
+    larg = min(2000, max(i.width for i in ims))
+    ims = [i.resize((round(i.width * k), round(i.height * k)), Image.LANCZOS)
+           for i in ims for k in (min(larg / i.width, 1.8),)]
+    folga = round(larg * 0.02)
+    folha = Image.new("RGB", (larg, sum(i.height for i in ims) + folga * (len(ims) - 1)), "white")
+    y, cortes = 0, []
+    for i in ims:
+        folha.paste(i, (0, y))
+        cortes.append([y, y + i.height, i.width])
+        y += i.height + folga
+    out = io.BytesIO()
+    folha.save(out, "JPEG", quality=90)
+    return out.getvalue(), cortes
+
+
+def _partes(folha: bytes, cortes: list[list[int]]) -> list[tuple[bytes, str, bool]]:
+    """Cada foto da folha, separada e ampliada: a folha inteira chegava ao leitor pequena de mais."""
+    import io
+
+    from PIL import Image
+
+    im, r = Image.open(io.BytesIO(folha)), []
+    for y0, y1, larg in cortes:
+        b = io.BytesIO()
+        im.crop((0, y0, larg, y1)).save(b, "PNG")
+        r.append(preparar_imagem(b.getvalue()))
+    return r
+
+
+def transcrever(conteudo: bytes, tipo: str, legenda: str = "", cortes: list | None = None) -> dict:
+    """cortes: a imagem é uma folha feita de várias fotos (juntar_folha) e lê-se como uma música só.
+    Com ANTHROPIC_API_KEY usa a API; sem ela, o Claude Code instalado no PC."""
     cliente = None
     if os.environ.get("ANTHROPIC_API_KEY"):
         import anthropic
 
         cliente = anthropic.Anthropic()
-    regua = False
-    if tipo != "application/pdf":
+    regua, partes = False, _partes(conteudo, cortes) if cortes else []
+    if tipo != "application/pdf" and not partes:
         try:
             conteudo, tipo, regua = preparar_imagem(conteudo)
         except Exception as e:             # sem Pillow/numpy: segue com a imagem original
@@ -313,7 +350,19 @@ def transcrever(conteudo: bytes, tipo: str, legenda: str = "") -> dict:
         bloco = {"type": "image", "source": {"type": "base64", "media_type": tipo,
                                               "data": base64.standard_b64encode(conteudo).decode()}}
     pedido = "Transcreve este excerto." + (f" Legenda do Bruno: «{legenda}»." if legenda else "") + (REGUA if regua else "")
-    mensagens = [{"role": "user", "content": [bloco, {"type": "text", "text": pedido}]}]
+    blocos = [bloco]
+    if partes:
+        blocos = []
+        for n, (b, t, _) in enumerate(partes, 1):
+            blocos += [{"type": "text", "text": f"Foto {n} de {len(partes)}:"},
+                       {"type": "image", "source": {"type": "base64", "media_type": t,
+                                                    "data": base64.standard_b64encode(b).decode()}}]
+        pedido = (f"Estas {len(partes)} fotos são UM SÓ excerto, por esta ordem: a música continua de uma para a outra. "
+                  "Devolve um único JSON com todos os compassos seguidos. Clave, armação e compasso que não se repitam numa "
+                  "foto são os da anterior. Se um compasso ficar cortado entre duas fotos, junta as duas metades; se a mesma "
+                  "pauta aparecer em duas fotos, escreve-a só uma vez (e diz em \"duvidas\")."
+                  + (f" Nome dado pelo Bruno: «{legenda}»." if legenda else "") + (REGUA if any(p[2] for p in partes) else ""))
+    mensagens = [{"role": "user", "content": [*blocos, {"type": "text", "text": pedido}]}]
     ultimo = None
     for _ in range(3):
         if cliente:

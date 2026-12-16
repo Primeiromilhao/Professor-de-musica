@@ -394,6 +394,71 @@
     "F#4 A4 C5 Eb5 F#5 G5 Eb5 C5 A4 Bb4 A4 G4",
     "C5 Bb4 C5 A4 G4 Bb4 D5 G5 B5 D6 C6 B5"
    ]
+  },
+  {
+   "id": "capricho_n_o_16_presto_2_a_pagina",
+   "titulo": "Capricho n.º 16 — Presto (2.ª página)",
+   "compositor": "Niccolò Paganini",
+   "tonalidade": "Sol menor",
+   "armacao": "Bb",
+   "tempo": [
+    3,
+    4
+   ],
+   "bpm": 72,
+   "bpmFinal": 144,
+   "repeticao": false,
+   "imagem": "excertos/capricho_n_o_16_presto_2_a_pagina.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (16/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Aviso geral: a imagem é uma fotografia de ecrã com pouca resolução e a régua só cobre as linhas 4 a 6. As alturas dos c. 1–12 e 25–29 foram estimadas a partir do tamanho da clave. A transcrição toda tem fiabilidade BAIXA e deve ser conferida com a partitura.",
+    "Armação: na imagem só se distingue claramente um bemol. Assumi Sol menor (Si♭ e Mi♭), que é a tonalidade do Capricho n.º 16.",
+    "c. 1–2: as notas agudas sobre o pedal grave (bordaduras cromáticas) são incertas, sobretudo os sustenidos do 3.º tempo do c. 1.",
+    "c. 3–5 (smorz., escalas ascendentes): a nota inicial e os acidentes são incertos.",
+    "c. 7–10: a descida cromática com ♭ e ♮ está reconstruída. A ordem exacta dos acidentes não é legível.",
+    "c. 11: há oito «f» por baixo; a alternância entre notas graves e agudas é incerta.",
+    "c. 13–16: os acordes e arpejos estão lidos pela régua, mas a figuração exacta é incerta.",
+    "c. 17–20 (corda II, grupos ligados de 3): as alturas são aproximadas.",
+    "c. 21: o grupetto (∾) no fim do compasso foi omitido.",
+    "c. 24: a nota/acorde agudo final (C#6+E6) é duvidoso.",
+    "c. 25: a escala cromática descendente na corda IV pode ter mais notas do que as 12 indicadas.",
+    "c. 26–27: os acordes graves com ff estão aproximados como colcheia grave seguida de duas semicolcheias.",
+    "c. 29: o acorde final e a pausa com fermata estão reconstruídos. A duração exacta não é legível.",
+    "bpmFinal: não está escrito na imagem. 144 é um valor habitual de execução (Presto)."
+   ],
+   "pedalTonica": "G",
+   "compassos": [
+    "G4 Eb6 D6 Eb6 G4 D6 C#6 D6 F#4 D6 C#6 D6",
+    "A4 D6 C#6 D6 A4 C6 B5 C6 D5 Bb5 A5 Bb5",
+    "G4 A4 Bb4 C5 D5 Eb5 F5 G5 A5 Bb5 C6 D6",
+    "F#4 A4 G4 A4 Bb4 C5 Bb4 C5 Bb5 A5 Bb5 C6",
+    "D4 F#4 G4 A4 Bb4 C5 D5 Eb5 F#5 G5 A5 B5",
+    "D6 C6 Bb5 C6 A5 Bb5 F#5 G5 A5 Bb5 A5 G5",
+    "F5 E5 F5 Eb5 D5 Eb5 Db5 C5 B4 C5 Bb4 A4",
+    "Bb5 A5 G5 F#5 Eb5 D5 C5 Bb4 A4 G4 F#4 G4",
+    "G3 A5 Ab5 G5 Gb5 F5 E5 Eb5 D5 Db5 C5 B4",
+    "Bb5 A5 Ab5 G5 F#5 F5 E5 Eb5 D5 C#5 C5 B4",
+    "G4 Bb5 F#4 D6 G4 Bb5 F#4 A5 G4 G5 F#4 A5",
+    "D4 F#4 A4 C5 D5 F#5 A5 C6 D6 Eb6 D6 F#6",
+    "D4 C6 G4 Bb5 D4 F#5 C4 A5 Bb3 G5 A3 F#5",
+    "G3 D5 G5 Bb4 D5 G4 Bb4 D5 G5 Bb5 D6 G6",
+    "Eb6 D6 C6 Bb5 A5 G5 F#5 Eb5 D5 C5 Bb4 A4",
+    "D4 E4 F#4 G4 A4 Bb4 C5 C#5 D5 Eb5 D5 F#5",
+    "Bb4 C5 Bb4 C5 C#5 D5 E5 F#5 G5 A5 Bb5 C6",
+    "Bb5 C6 Bb5 C6 D6 C6 Bb5 A5 Bb5 A5 G5 F#5",
+    "G5 A5 G5 F5 G5 F5 Eb5 F5 Eb5 D5 Eb5 D5",
+    "C5 D5 C5 Bb4 C5 Bb4 A4 B4 C5 C#5 D5 E5",
+    "G4 Bb5 G5 G4 A5 F#5 D4 C5 D4 C4 Bb3 A3",
+    "G3 D6 C6 Bb5 A5 Bb5 Ab5 G5 F#5 G5 D5 F#5",
+    "G3 C6 Bb5 A5 Ab5 G5 F#5 F5 E5 Eb5 D5 F#5",
+    "G3 Bb5 Ab5 G5 F#5 F5 E5 Eb5 D5 Db5 C5 C#6+E6",
+    "G3 D5 C#5 C5 B4 Bb4 A4 G#4 G4 F#4 F4 E4",
+    "G3:2 Eb6 D6 G3:2 C6 Bb5 G3:2 A5 G5",
+    "G3:2 G5 F#5 G3:2 Bb5 A5 G3:2 D5 C5",
+    "G3 G#3 A3 Bb3 B3 C4 C#4 D4 Eb4 E4 F4 F#4",
+    "G3+D4+Bb4+G5:4 r:8"
+   ]
   }
  ]
 }

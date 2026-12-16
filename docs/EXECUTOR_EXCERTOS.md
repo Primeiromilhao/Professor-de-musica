@@ -18,13 +18,14 @@ Executor. Basta mandar-lhe a ordem abaixo (modo «🧠 Executor (dar ordens)»).
 
 ## O que acontece depois
 1. A função põe a foto em `08_DADOS/excertos/entrada/` e faz push para o `main`.
-2. O GitHub (workflow «Excertos — entrada») transcreve as notas com o Claude, junta o excerto ao banco com a
-   imagem, apaga-a da entrada e publica o site.
-3. Se os segredos `TELEGRAM_AVISO_TOKEN` (o token do **Executor**) e `TELEGRAM_DONO` (o seu número) estiverem no
+2. O **PC** (bot Executor, `processar_pendentes`) transcreve as notas com o Claude Code na sessão da Editora,
+   junta o excerto ao banco com a imagem, apaga-a da entrada, publica o site e avisa no Telegram. Se o Claude não
+   responder, a foto fica na entrada e o bot volta a tentar; se for ilegível, vai para `nao_lidos/`.
+3. Só no workflow manual «Excertos — entrada» (alternativa): se os segredos `TELEGRAM_AVISO_TOKEN` (o token do **Executor**) e `TELEGRAM_DONO` (o seu número) estiverem no
    GitHub, o Bruno recebe no Telegram «🎻 … já está nos Excertos» com o botão **▶ Estudar agora**.
 
 ## Segredos no GitHub (Settings → Secrets and variables → Actions)
-- `ANTHROPIC_API_KEY` — obrigatório (é quem lê as notas da foto).
+- `ANTHROPIC_API_KEY` — só para o workflow manual; no PC não é preciso.
 - `TELEGRAM_AVISO_TOKEN` — opcional: o token do Executor, só para **enviar** o aviso (não lê mensagens).
 - `TELEGRAM_DONO` — opcional: o seu número no Telegram.
 - **Não** pôr o token do Executor em `TELEGRAM_TOKEN`: esse é só para um bot separado (docs/TELEGRAM_EXCERTOS.md);

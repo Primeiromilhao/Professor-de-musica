@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Dependências
         if: env.TELEGRAM_TOKEN != ''
-        run: pip install -q anthropic pymupdf
+        run: pip install -q anthropic pymupdf pillow numpy
       - name: Bot
         if: env.TELEGRAM_TOKEN != ''
         run: python tools/telegram_excertos.py

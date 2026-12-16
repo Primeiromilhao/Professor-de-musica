@@ -1,10 +1,8 @@
 name: Excertos — entrada (fotos do bot Executor)
-# O bot Executor do PC (modo «🎻 Excertos Hermes») deixa a foto em 08_DADOS/excertos/entrada e faz push.
+# 16/12/2026: quem lê as fotos é o PC (integracoes/executor_excertos.py, processar_pendentes). Este workflow é só
+# uma alternativa manual (precisa do segredo ANTHROPIC_API_KEY); já não corre a cada push, para não ler duas vezes.
 # Aqui: transcrição automática (Claude), banco de excertos, imagem, commit no main e publicação do site.
 on:
-  push:
-    branches: ["main"]
-    paths: ["08_DADOS/excertos/entrada/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,10 +27,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dependências
-        run: pip install -q anthropic pymupdf
+        run: pip install -q anthropic pymupdf pillow numpy
       - name: Falta a chave do Claude
         if: env.ANTHROPIC_API_KEY == ''
-        run: echo "Falta o segredo ANTHROPIC_API_KEY (ver docs/EXECUTOR_EXCERTOS.md) — as fotos ficam na entrada."
+        run: echo "Falta o segredo ANTHROPIC_API_KEY (ver docs/EXECUTOR_EXCERTOS.md) — as fotos ficam na entrada." && exit 1
       - name: Transcrever e publicar
         if: env.ANTHROPIC_API_KEY != ''
         run: python tools/telegram_excertos.py --entrada

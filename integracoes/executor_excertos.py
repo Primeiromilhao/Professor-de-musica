@@ -4,7 +4,10 @@
     from executor_excertos import enviar_excerto, listar, conferir_excerto, excluir_excerto
 
 · enviar_excerto(caminho, legenda): copia a foto/PDF para 08_DADOS/excertos/entrada/ (+ .txt com o nome) e faz
-  push para o main; o workflow «Excertos — entrada» transcreve, junta ao banco, publica e avisa no Telegram.
+  push para o main (cópia de segurança).
+· processar_pendentes(avisar): lê NESTE PC (Claude Code) tudo o que está na entrada, junta ao banco e publica.
+  16/12: antes era o GitHub a ler, mas sem a chave ANTHROPIC_API_KEY saltava o passo e ninguém era avisado.
+  avisar(texto, id ou None) é chamado por cada foto. Se o Claude não responder, a foto fica na entrada.
 · listar(): excertos do banco (depois de git pull).
 · conferir_excerto(id) / excluir_excerto(id): mudam o banco (funções de tools/telegram_excertos.py), commit e push.
 
@@ -19,13 +22,16 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from pathlib import Path
 
 RAIZ = Path(os.environ.get("HERMES_REPO") or Path(__file__).resolve().parent.parent)
 ENTRADA = RAIZ / "08_DADOS" / "excertos" / "entrada"
 CAMINHOS = ["08_DADOS/excertos", "excertos"]
 TIPOS = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
-_TRANCA = threading.Lock()
+_TRANCA = threading.Lock()            # git e banco
+_LER = threading.Lock()               # uma leitura de cada vez (demora minutos: não prende a _TRANCA)
+_AVISADOS: set[str] = set()           # fotos à espera do Claude já comunicadas ao Bruno
 
 
 def _tx():
@@ -66,7 +72,7 @@ def _gravar(msg: str) -> bool:
 
 def _nome_ficheiro(legenda: str, ext: str) -> str:
     base = re.sub(r"[^a-z0-9]+", "_", (legenda or "excerto").lower().encode("ascii", "ignore").decode()).strip("_")
-    return f"{time.strftime('%Y%m%d_%H%M%S')}_{(base or 'excerto')[:30]}{ext}"
+    return f"{time.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:4]}_{(base or 'excerto')[:30]}{ext}"
 
 
 def enviar_excerto(caminho: str | Path, legenda: str = "") -> str:
@@ -83,7 +89,63 @@ def enviar_excerto(caminho: str | Path, legenda: str = "") -> str:
             destino.with_suffix(".txt").write_text(legenda + "\n", encoding="utf-8")
         _gravar(f"Excertos: entrada «{legenda or destino.name}» (bot Executor)")
     return (f"📤 Recebido{f' «{legenda}»' if legenda else ''} — já está no GitHub.\n"
-            "O Hermes vai ler as notas (1–3 min) e aviso aqui quando estiver nos Excertos, por conferir.")
+            "Vou ler as notas agora (1–5 min por foto) e aviso aqui quando estiver nos Excertos, por conferir.")
+
+
+def pendentes() -> list[Path]:
+    return sorted(f for f in ENTRADA.glob("*") if f.suffix.lower() in TIPOS) if ENTRADA.is_dir() else []
+
+
+def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
+    """Lê as fotos da entrada, uma a uma. Devolve quantos excertos entraram no banco."""
+    tx, feitos = _tx(), 0
+    with _LER:
+        for f in pendentes():
+            txt = f.with_suffix(".txt")
+            legenda = txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
+            nome = legenda or f.name
+            dados, tipo = f.read_bytes(), tx.TIPOS[f.suffix.lower()]
+            try:
+                ex = tx.transcrever(dados, tipo, legenda)
+                if not legenda and ex["titulo"].startswith("Excerto sem nome"):      # distinguir várias fotos sem nome
+                    h = re.match(r"\d{4}(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)", f.name)
+                    if h:
+                        ex["titulo"] += " ({1}/{0} {2}:{3}:{4})".format(*h.groups())
+                imagem = tx.pdf_para_jpg(dados) if tipo == "application/pdf" else dados
+            except tx.ClaudeIndisponivel as erro:
+                if f.name not in _AVISADOS:
+                    _AVISADOS.add(f.name)
+                    avisar(f"⏳ «{nome}»: o Claude não respondeu ({str(erro)[:150]}). A foto está guardada e volto a "
+                           "tentar sozinho.", None)
+                continue
+            except Exception as erro:             # leitura impossível: sai da fila, mas a foto não se apaga
+                with _TRANCA:
+                    _puxar()
+                    fora = ENTRADA.parent / "nao_lidos"
+                    fora.mkdir(exist_ok=True)
+                    for g in (f, txt):
+                        if g.exists():
+                            g.replace(fora / g.name)
+                    _gravar(f"Excertos: não foi possível ler «{nome}»")
+                avisar(f"❌ Não consegui ler «{nome}»: {str(erro)[:250]}\nMande uma foto mais nítida, com a pauta inteira.",
+                       None)
+                continue
+            with _TRANCA:
+                _puxar()
+                if not f.exists():                # já tratada noutro lado
+                    continue
+                banco = tx.ler_banco()
+                e = tx.adicionar(banco, ex, imagem, time.strftime("%d/%m/%Y"))
+                tx.gravar_banco(banco)
+                f.unlink()
+                txt.unlink(missing_ok=True)
+                _gravar(f"Excertos: novo «{e['titulo']}» (lido no PC)")
+            feitos += 1
+            _AVISADOS.discard(f.name)
+            duv = "".join(f"\n• {d}" for d in e["duvidas"][:8])
+            avisar(f"🎻 «{e['titulo']}» já está nos Excertos ({len(e['compassos'])} compassos, por conferir). "
+                   "Aparece no site em 1–2 minutos." + (f"\n\nLeituras incertas:{duv}" if duv else ""), e["id"])
+    return feitos
 
 
 def listar() -> list[dict]:

@@ -16,6 +16,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -164,6 +165,7 @@ def conferir(banco: dict, id_: str, hoje: str) -> dict | None:
 INSTRUCOES = """És um copista de música. Transcreve o excerto para violino da imagem, compasso a compasso, sem inventar nada.
 Responde só com um objecto JSON (sem texto à volta), com estes campos:
  "titulo": nome da obra e da secção (ex.: "Czardas — Allegro vivo"); usa a legenda do Bruno se houver;
+   sem legenda nem nome escrito na imagem, NÃO adivinhes a obra: "Excerto sem nome — <tonalidade>" e compositor "Por identificar";
  "compositor"; "tonalidade" em português (ex.: "Ré menor");
  "armacao": a tonalidade MAIOR com a mesma armação de clave (Ré menor → "F"; Sol menor → "Bb"; sem acidentes → "C");
  "tempo": [numerador, denominador]; "bpm": andamento inicial de estudo por semínima (lento, ~metade do final);
@@ -183,28 +185,149 @@ Responde só com um objecto JSON (sem texto à volta), com estes campos:
 Exemplo de compasso em 2/4: "~C5 ~D5 C5 B4 C5 E5 G5 Bb5 G5 E5" (duas apogiaturas e oito semicolcheias)."""
 
 
-def transcrever(conteudo: bytes, tipo: str, legenda: str = "") -> dict:
-    import anthropic
+class ClaudeIndisponivel(RuntimeError):
+    """O Claude não respondeu (sem sessão, sem rede, limite): a foto está boa e deve ser tentada outra vez."""
 
-    cliente = anthropic.Anthropic()
+
+def _perguntar_cli(mensagens: list[dict]) -> str:
+    """Claude Code do PC («claude -p»), sem chave da API e sem nenhuma ferramenta: só vê a imagem e responde.
+    HERMES_CLAUDE_CONFIG = pasta da sessão a usar (o bot Executor indica a da Editora)."""
+    exe = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude.exe")
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("ANTHROPIC", "CLAUDE"))}
+    if os.environ.get("HERMES_CLAUDE_CONFIG"):
+        env["CLAUDE_CONFIG_DIR"] = os.environ["HERMES_CLAUDE_CONFIG"]
+    # uma só mensagem: a imagem e, nas correcções, a resposta anterior com os erros
+    blocos = []
+    for m in mensagens:
+        c = m["content"]
+        if m["role"] == "assistant":
+            blocos.append({"type": "text", "text": "A tua resposta anterior foi:\n" + str(c)})
+        else:
+            blocos += c if isinstance(c, list) else [{"type": "text", "text": c}]
+    entrada = json.dumps({"type": "user", "message": {"role": "user", "content": blocos}}) + "\n"
+    try:
+        r = subprocess.run([exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+                            "--model", MODELO, "--strict-mcp-config", "--tools", "", "--system-prompt", INSTRUCOES],
+                           input=entrada, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=900, env=env, cwd=env.get("CLAUDE_CONFIG_DIR") or None,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise ClaudeIndisponivel(str(e)[:200]) from e
+    for linha in reversed(r.stdout.splitlines()):
+        try:
+            d = json.loads(linha)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("type") == "result":
+            if d.get("is_error") or not d.get("result"):
+                raise ClaudeIndisponivel(str(d.get("result") or d.get("subtype"))[:200])
+            return d["result"].strip()
+    raise ClaudeIndisponivel((r.stderr or r.stdout or "sem resposta").strip()[:200])
+
+
+def achar_pautas(a) -> list[tuple[float, float, float]]:
+    """(y da linha de cima, y da de baixo, espaço) de cada pauta DIREITA da imagem (cinzentos). Procura 5 filas
+    escuras igualmente separadas e mais claras no meio. Foto torta ou de 2 pautas coladas: lista vazia."""
+    import numpy as np
+
+    d = 255 - np.quantile(a, 0.68, axis=1)           # só conta a fila escura em ~70 % da largura: as linhas da pauta
+    n, cand = len(d), []
+    for e in np.arange(8, min(90, n / 4.2), 0.25):
+        ys = np.arange(0, n - 4 * e - 1)
+        linhas = np.stack([d[np.rint(ys + m * e).astype(int)] for m in range(5)])
+        meios = np.stack([d[np.rint(ys + (m + 0.5) * e).astype(int)] for m in range(4)])
+        nota = linhas.min(axis=0) - meios.max(axis=0)
+        for k in np.flatnonzero(nota > 25):
+            cand.append((float(nota[k] + 0.2 * linhas[:, k].mean()), float(ys[k]), float(e)))
+    pautas = []
+    for _, y, e in sorted(cand, reverse=True):
+        if all(y > b + e or y + 4 * e < c - e for c, b, _ in pautas):
+            pautas.append((y, y + 4 * e, e))
+    return sorted(pautas)
+
+
+def preparar_imagem(conteudo: bytes) -> tuple[bytes, str, bool]:
+    """Amplia as fotos pequenas (recortes de ecrã) e, quando as pautas estão direitas, desenha uma régua: linhas
+    vermelhas finas nas linhas suplementares e o nome de cada linha (clave de sol) à esquerda. Sem a régua, as
+    notas agudas saíam uma terceira ao lado (16/12). Devolve (imagem, tipo, tem_régua)."""
+    import io
+
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+
+    im = Image.open(io.BytesIO(conteudo)).convert("RGB")
+    k = max(1, min(4, round(2400 / im.width)))
+    if k > 1:
+        im = im.resize((im.width * k, im.height * k), Image.LANCZOS)
+    pautas = achar_pautas(np.asarray(im.convert("L")))
+    if pautas:
+        e = pautas[0][2]
+        margem, topo = round(e * 4), round(e * 4)
+        novo = Image.new("RGB", (im.width + margem, im.height + topo), "white")
+        novo.paste(im, (margem, topo))
+        des, letra = ImageDraw.Draw(novo), ImageFont.load_default(size=max(10, round(e * 0.85)))
+        for cima, baixo, e in pautas:
+            for m, nome in enumerate(("F5", "D5", "B4", "G4", "E4")):
+                des.text((4, topo + cima + m * e), nome, fill=(0, 0, 200), font=letra, anchor="lm")
+            for m, nome in enumerate(("A5", "C6", "E6", "G6"), 1):
+                y = topo + cima - m * e
+                des.line([(margem, y), (novo.width, y)], fill=(255, 120, 120), width=1)
+                des.text((4, y), nome, fill=(200, 0, 0), font=letra, anchor="lm")
+            for m, nome in enumerate(("C4", "A3"), 1):
+                y = topo + baixo + m * e
+                des.line([(margem, y), (novo.width, y)], fill=(255, 120, 120), width=1)
+                des.text((4, y), nome, fill=(200, 0, 0), font=letra, anchor="lm")
+        im = novo
+    out = io.BytesIO()
+    im.save(out, "PNG")
+    if out.tell() > 4_500_000:                     # limite do Claude por imagem: 5 MB
+        out = io.BytesIO()
+        im.save(out, "JPEG", quality=88)
+        return out.getvalue(), "image/jpeg", bool(pautas)
+    return out.getvalue(), "image/png", bool(pautas)
+
+
+REGUA = (" A imagem tem uma régua acrescentada por mim, que não faz parte da música: o nome de cada LINHA está escrito à "
+         "esquerda (azul = linhas da pauta, vermelho = linhas suplementares, prolongadas a vermelho; nomes sem acidentes, "
+         "em clave de sol). Lê a altura de cada cabeça por essa régua: em cima de uma linha é o nome dela, entre duas "
+         "linhas é a nota do meio. Depois aplica a armação e os acidentes.")
+
+
+def transcrever(conteudo: bytes, tipo: str, legenda: str = "") -> dict:
+    """Com ANTHROPIC_API_KEY usa a API; sem ela, o Claude Code instalado no PC."""
+    cliente = None
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        import anthropic
+
+        cliente = anthropic.Anthropic()
+    regua = False
+    if tipo != "application/pdf":
+        try:
+            conteudo, tipo, regua = preparar_imagem(conteudo)
+        except Exception as e:             # sem Pillow/numpy: segue com a imagem original
+            print("aviso: não preparei a imagem:", e)
     if tipo == "application/pdf":
         bloco = {"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
                                                  "data": base64.standard_b64encode(conteudo).decode()}}
     else:
         bloco = {"type": "image", "source": {"type": "base64", "media_type": tipo,
                                               "data": base64.standard_b64encode(conteudo).decode()}}
-    pedido = "Transcreve este excerto." + (f" Legenda do Bruno: «{legenda}»." if legenda else "")
+    pedido = "Transcreve este excerto." + (f" Legenda do Bruno: «{legenda}»." if legenda else "") + (REGUA if regua else "")
     mensagens = [{"role": "user", "content": [bloco, {"type": "text", "text": pedido}]}]
     ultimo = None
     for _ in range(3):
-        r = cliente.beta.messages.create(
-            model=MODELO, max_tokens=16000, system=INSTRUCOES, messages=mensagens,
-            output_config={"effort": "high"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-        )
-        if r.stop_reason == "refusal":
-            raise RuntimeError("o modelo recusou transcrever esta imagem")
-        texto = "".join(b.text for b in r.content if b.type == "text").strip()
+        if cliente:
+            r = cliente.beta.messages.create(
+                model=MODELO, max_tokens=16000, system=INSTRUCOES, messages=mensagens,
+                output_config={"effort": "high"},
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            )
+            if r.stop_reason == "refusal":
+                raise RuntimeError("o modelo recusou transcrever esta imagem")
+            resposta = r.content
+            texto = "".join(b.text for b in r.content if b.type == "text").strip()
+        else:
+            resposta = texto = _perguntar_cli(mensagens)
         m = re.search(r"\{.*\}", texto, re.S)
         try:
             ex = json.loads(m.group(0)) if m else None
@@ -214,7 +337,7 @@ def transcrever(conteudo: bytes, tipo: str, legenda: str = "") -> dict:
         if not erros:
             return ex
         ultimo = erros
-        mensagens += [{"role": "assistant", "content": r.content},
+        mensagens += [{"role": "assistant", "content": resposta},
                       {"role": "user", "content": "Há erros, corrige e devolve o JSON completo:\n- " + "\n- ".join(erros[:20])}]
     raise RuntimeError("a transcrição não ficou válida: " + "; ".join(ultimo[:5]))
 

@@ -944,6 +944,8 @@ def test_executor_entrega_foto_e_github_transcreve(tmp_path, monkeypatch):
     assert len(fotos) == 1 and fotos[0].with_suffix(".txt").read_text(encoding="utf-8").strip() == "Czardas — Allegro vivo"
     log = subprocess.run(["git", "log", "--oneline", "main"], cwd=remoto, capture_output=True, text=True).stdout
     assert "bot Executor" in log                                                   # chegou ao «GitHub»
+    # 16/12: duas fotos no mesmo segundo não se apagam uma à outra
+    assert X._nome_ficheiro("", ".jpg") != X._nome_ficheiro("", ".jpg")
     # o workflow: transcreve (simulado), junta ao banco, apaga da entrada, publica e avisa
     real = json.loads((ROOT / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))["excertos"][0]
     legendas, avisos, publicados = [], [], []
@@ -958,6 +960,26 @@ def test_executor_entrega_foto_e_github_transcreve(tmp_path, monkeypatch):
     feitos = T.processar_entrada()
     assert legendas == ["Czardas — Allegro vivo"] and len(feitos) == 1 and publicados
     assert not list(entrada.glob("*.jpg")) and not list(entrada.glob("*.txt"))
+    # 16/12 (Bruno: «já faz mais de 24 horas»): o PC lê a entrada; sem Claude a foto espera; ilegível não se apaga
+    monkeypatch.setattr(X, "_AVISADOS", set())
+    X.enviar_excerto(foto, "Sem Claude")
+    def sem_claude(*a): raise T.ClaudeIndisponivel("sem sessão")
+    monkeypatch.setattr(T, "transcrever", sem_claude)
+    ditos = []
+    diz = lambda t, i=None: ditos.append((t, i))
+    assert X.processar_pendentes(diz) == 0 and X.processar_pendentes(diz) == 0
+    assert len(X.pendentes()) == 1 and len(ditos) == 1                             # espera, avisa só uma vez
+    monkeypatch.setattr(T, "transcrever", falso)
+    assert X.processar_pendentes(diz) == 1 and not X.pendentes()
+    banco = json.loads((clone / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))["excertos"]
+    assert ditos[-1][1] == banco[-1]["id"] and (clone / banco[-1]["imagem"]).exists()
+    def ilegivel(*a): raise RuntimeError("não ficou válida")
+    X.enviar_excerto(foto, "Borrada")
+    monkeypatch.setattr(T, "transcrever", ilegivel)
+    assert X.processar_pendentes(diz) == 0 and not X.pendentes() and "❌" in ditos[-1][0]
+    assert list((clone / "08_DADOS/excertos/nao_lidos").glob("*_borrada.jpg"))
+    log = subprocess.run(["git", "log", "--oneline", "main"], cwd=remoto, capture_output=True, text=True).stdout
+    assert "lido no PC" in log
     banco = json.loads((clone / "08_DADOS/excertos/excertos.json").read_text(encoding="utf-8"))
     assert banco["excertos"][0]["estado"] == "PENDING_CONFERENCIA"
     assert (clone / banco["excertos"][0]["imagem"]).read_bytes() == b"\xff\xd8jpg"

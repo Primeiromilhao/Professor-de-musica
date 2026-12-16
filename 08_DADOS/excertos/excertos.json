@@ -185,6 +185,32 @@
     "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4",
     "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4"
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_15_12_11_2_2",
+   "titulo": "Excerto sem nome — Lá maior (15/12 11:25:16)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": true,
+   "imagem": "excertos/excerto_sem_nome_la_maior_15_12_11_2_2.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (16/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Compassos 1–2: a fórmula de compasso não aparece na imagem. Assumi 4/4 porque cada compasso tem 16 semicolcheias.",
+    "Compasso 1: o arpejo dó#–lá–fá# sugere Fá# menor, que tem a mesma armação. Escolhi Lá maior por causa do compasso 2 (lá–dó#–mi).",
+    "Compasso 2: o excerto está cortado à direita. Não se vê a barra de repetição final nem os compassos seguintes."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "C#6 A5 F#5 A5 C#6 A5 F#5 A5 D6 A5 F#5 A5 C#6 A5 F#5 A5",
+    "C#6 A5 E5 A5 C#6 A5 E5 A5 D6 A5 E5 A5 C#6 A5 E5 A5"
+   ]
   }
  ]
 }

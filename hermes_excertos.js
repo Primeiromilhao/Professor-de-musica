@@ -104,7 +104,12 @@
     sons.forEach((n, i) => { n.arco = info[i]; n.i = i; });
     const denso = comps.some((c) => c.length > 14);      // ex.: tercinas (24 notas por compasso) → menos compassos por linha
     const POR_LINHA = window.innerWidth < 700 ? (denso ? 1 : 2) : (denso ? 2 : 3), LW = 860, LH = 140;
-    const linhas = Math.ceil(comps.length / POR_LINHA);
+    // 16/12: «linhas» = compassos em cada pauta da foto; no computador e tablet o desenho fica com as mesmas linhas
+    const daFoto = window.innerWidth >= 700 && Array.isArray(EX.linhas) && EX.linhas.reduce((a, x) => a + x, 0) === comps.length ? EX.linhas : null;
+    const lugar = [];                                    // [linha, coluna, compassos nessa linha] de cada compasso
+    if (daFoto) daFoto.forEach((n, l) => { for (let k = 0; k < n; k++) lugar.push([l, k, n]); });
+    else comps.forEach((c, i) => lugar.push([Math.floor(i / POR_LINHA), i % POR_LINHA, POR_LINHA]));
+    const linhas = lugar.length ? lugar[lugar.length - 1][0] + 1 : 0;
     const H = 110 + linhas * LH;
     const r = new VF.Renderer(caixa, VF.Renderer.Backends.SVG);
     r.resize(LW, H);
@@ -122,8 +127,8 @@
     const vfDe = [], linhaDe = [];
     eventos = [];
     comps.forEach((c, ci) => {
-      const li = Math.floor(ci / POR_LINHA), col = ci % POR_LINHA;
-      const extra = col === 0 ? 70 : 0, w = (LW - 40 - 70) / POR_LINHA;
+      const [li, col, nl] = lugar[ci];
+      const extra = col === 0 ? 70 : 0, w = (LW - 40 - 70) / nl;
       const x = 20 + (col === 0 ? 0 : 70 + col * w), y = 90 + li * LH;
       const st = new VF.Stave(x, y, w + extra);
       if (col === 0) { st.addClef("treble"); if (EX.armacao && EX.armacao !== "C") st.addKeySignature(EX.armacao); }

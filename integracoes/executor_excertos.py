@@ -141,6 +141,15 @@ def pendentes() -> list[Path]:
 def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
     """Lê as fotos da entrada, uma a uma. Devolve quantos excertos entraram no banco."""
     tx, feitos = _tx(), 0
+    try:                                  # 16/12 (Bruno): nada se publica sem o corretor conferir com a foto
+        import corretor_notas
+    except ImportError:
+        for f in pendentes():
+            if f.name not in _AVISADOS:
+                _AVISADOS.add(f.name)
+                avisar("🔎 A foto está guardada. Ainda não a publico: o corretor de notas está a ser montado e só depois de "
+                       "conferida com a foto é que vai para o Hermes.", None)
+        return 0
     with _LER:
         for f in pendentes():
             txt, jun = f.with_suffix(".txt"), f.with_suffix(".json")

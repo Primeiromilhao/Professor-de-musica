@@ -363,6 +363,37 @@
     4,
     5
    ]
+  },
+  {
+   "id": "paganini_capricho_n_o_16_presto_2",
+   "titulo": "Paganini — Capricho n.º 16 (Presto)",
+   "compositor": "Niccolò Paganini",
+   "tonalidade": "Sol menor",
+   "armacao": "Bb",
+   "tempo": [
+    3,
+    4
+   ],
+   "bpm": 66,
+   "bpmFinal": 132,
+   "repeticao": false,
+   "imagem": "excertos/paganini_capricho_n_o_16_presto_2.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (16/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Transcrevi só a primeira pauta (c. 1–4). O resto da página não tem resolução suficiente na captura para ler com segurança e não quis inventar notas.",
+    "c. 1: a última nota do terceiro grupo pode ser A4 em vez de G4.",
+    "c. 2: o primeiro grupo (F#4 A4 G4 A4) e a nota grave D4 antes do salto agudo estão pouco nítidos.",
+    "c. 3: o segundo e o terceiro grupo (F#5 G5 Eb5 C5 / A4 Bb4 A4 G4) são leitura aproximada.",
+    "c. 4: no primeiro grupo há notas graves em acorde (marcadas com f) que não consegui identificar. O si do último grupo tem bequadro (B5)."
+   ],
+   "pedalTonica": "G",
+   "compassos": [
+    "G4 Bb4 D5 G5 Bb5 A5 F#5 A5 G5 D5 Bb4 G4",
+    "F#4 A4 G4 A4 D4 D6 C6 A5 F#5 D5 C5 A4",
+    "F#4 A4 C5 Eb5 F#5 G5 Eb5 C5 A4 Bb4 A4 G4",
+    "C5 Bb4 C5 A4 G4 Bb4 D5 G5 B5 D6 C6 B5"
+   ]
   }
  ]
 }

@@ -211,6 +211,34 @@
     "C#6 A5 F#5 A5 C#6 A5 F#5 A5 D6 A5 F#5 A5 C#6 A5 F#5 A5",
     "C#6 A5 E5 A5 C#6 A5 E5 A5 D6 A5 E5 A5 C#6 A5 E5 A5"
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_15_12_11_2_3",
+   "titulo": "Excerto sem nome — Lá maior (15/12 11:25:27)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": true,
+   "imagem": "excertos/excerto_sem_nome_la_maior_15_12_11_2_3.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (16/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Compasso 3: a altura das duas semibreves do acorde é incerta. As cabeças parecem estar sobre linhas suplementares, por isso li C#6+G#6. Pela posição, também podem ser B5+F#6.",
+    "Tonalidade: a armação tem 3 sustenidos, o que dá Lá maior ou Fá# menor. O arpejo de dó# menor não permite decidir; escolhi Lá maior.",
+    "Compasso de 4/4 deduzido pela soma das durações (não há indicação de compasso visível).",
+    "Compasso 3: tem a dinâmica mp, que não é representada neste formato."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "C#6 G#5 E5 G#5 C#6 G#5 E5 G#5 D6 G#5 E5 G#5 C#6 G#5 E5 G#5",
+    "C#6:4 B5:4 C#6:4 D6:4",
+    "C#6+G#6:16"
+   ]
   }
  ]
 }

@@ -157,6 +157,34 @@
     "F5:2 D4:2 D4:2 B4:2 D5:2 F5:2",
     "Eb5 Eb4 F4 G4 Ab4 B4 C5 D5 Eb5:2 r:2"
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_15_12_11_2",
+   "titulo": "Excerto sem nome — Lá maior (15/12 11:25:06)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": false,
+   "imagem": "excertos/excerto_sem_nome_la_maior_15_12_11_2.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (16/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Compassos 1-2: a fórmula de compasso não aparece no excerto. Deduzi 4/4 porque cada compasso tem quatro grupos de colcheia e duas semicolcheias.",
+    "Compassos 1-2: a tonalidade foi deduzida da armação de três sustenidos e da figura dó#-si-lá. Pode ser Fá# menor se o contexto o indicar.",
+    "Compassos 1-2: as barras de semicolcheias cortadas no topo da imagem parecem ser da pauta de cima, de outro instrumento, e não as transcrevi.",
+    "Compassos 1-2: pela numeração do sistema seguinte (20), estes devem ser os compassos 18-19 da obra.",
+    "Compassos 1-2: há um cresc. sob os dois compassos, mas o formato não o regista."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4",
+    "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4"
+   ]
   }
  ]
 }

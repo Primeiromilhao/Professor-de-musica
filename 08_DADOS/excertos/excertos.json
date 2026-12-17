@@ -517,6 +517,37 @@
    "linhas": [
     2
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_17_12_11_3_2",
+   "titulo": "Excerto sem nome — Lá maior (17/12 11:34:19)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": false,
+   "imagem": "excertos/excerto_sem_nome_la_maior_17_12_11_3_2.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (17/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Compassos 1–2: por cima da pauta há barras duplas de semicolcheias sem cabeças visíveis, cortadas no topo da imagem. Podem ser uma segunda voz ou parte de outra pauta. Não as transcrevi.",
+    "Compassos 1–2: as cabeças entre B4 e D5 foram lidas como C#5 (pela armação), as seguintes como B4 e A4. Cada grupo é uma colcheia e duas semicolcheias, com ligadura de expressão.",
+    "Compasso: assumi 4/4 porque cada compasso soma 16 semicolcheias. Não há indicação de compasso visível.",
+    "A armação de três sustenidos também serve para Fá# menor. Escolhi Lá maior pelo desenho dó#–si–lá.",
+    "A pauta seguinte começa no compasso 20, por isso estes devem ser os compassos 18–19 da obra. Há um «cresc.» ao longo de ambos."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4",
+    "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4"
+   ],
+   "linhas": [
+    2
+   ]
   }
  ]
 }

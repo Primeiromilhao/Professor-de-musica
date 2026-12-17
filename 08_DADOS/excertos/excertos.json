@@ -487,6 +487,36 @@
     "G3 G#3 A3 Bb3 B3 C4 C#4 D4 Eb4 E4 F4 F#4",
     "G3+D4+Bb4+G5:4 r:8"
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_17_12_11_3",
+   "titulo": "Excerto sem nome — Lá maior (17/12 11:34:11)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": true,
+   "imagem": "excertos/excerto_sem_nome_la_maior_17_12_11_3.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (17/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Compassos 1–2: a armação tem três sustenidos, que tanto pode ser Lá maior como Fá# menor. Escolhi Lá maior por causa do acompanhamento, mas a leitura é incerta.",
+    "Compassos 1–2: as alturas foram lidas pela régua. A primeira nota de cada grupo está na linha de Mi4, a segunda na linha de Sol4 (Sol#4) e a terceira no espaço de Fá4 (Fá#4). Convém confirmar.",
+    "Compassos 1–2: cada grupo de três notas tem uma ligadura de expressão, que este formato não representa.",
+    "Compasso 2: a barra final de repetição não aparece no excerto. Só se vê a barra inicial."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4",
+    "A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4"
+   ],
+   "linhas": [
+    2
+   ]
   }
  ]
 }

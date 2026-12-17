@@ -135,6 +135,8 @@ def adicionar(banco: dict, ex: dict, imagem: bytes, hoje: str) -> dict:
         "pedalTonica": (ex.get("pedalTonica") or "D")[:1].upper(),
         "compassos": list(ex["compassos"]),
     }
+    if ex.get("linhas") and sum(ex["linhas"]) == len(ex["compassos"]):
+        guardado["linhas"] = list(ex["linhas"])            # compassos em cada pauta da foto
     if guardado["bpmFinal"] is None:
         del guardado["bpmFinal"]
     banco["excertos"].append(guardado)
@@ -189,7 +191,7 @@ class ClaudeIndisponivel(RuntimeError):
     """O Claude não respondeu (sem sessão, sem rede, limite): a foto está boa e deve ser tentada outra vez."""
 
 
-def _perguntar_cli(mensagens: list[dict]) -> str:
+def _perguntar_cli(mensagens: list[dict], sistema: str = "") -> str:
     """Claude Code do PC («claude -p»), sem chave da API e sem nenhuma ferramenta: só vê a imagem e responde.
     HERMES_CLAUDE_CONFIG = pasta da sessão a usar (o bot Executor indica a da Editora)."""
     exe = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude.exe")
@@ -207,7 +209,7 @@ def _perguntar_cli(mensagens: list[dict]) -> str:
     entrada = json.dumps({"type": "user", "message": {"role": "user", "content": blocos}}) + "\n"
     try:
         r = subprocess.run([exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-                            "--model", MODELO, "--strict-mcp-config", "--tools", "", "--system-prompt", INSTRUCOES],
+                            "--model", MODELO, "--strict-mcp-config", "--tools", "", "--system-prompt", sistema or INSTRUCOES],
                            input=entrada, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            timeout=900, env=env, cwd=env.get("CLAUDE_CONFIG_DIR") or None,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

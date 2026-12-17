@@ -7,7 +7,9 @@
   push para o main (cópia de segurança).
 · processar_pendentes(avisar): lê NESTE PC (Claude Code) tudo o que está na entrada, junta ao banco e publica.
   16/12: antes era o GitHub a ler, mas sem a chave ANTHROPIC_API_KEY saltava o passo e ninguém era avisado.
-  avisar(texto, id ou None) é chamado por cada foto. Se o Claude não responder, a foto fica na entrada.
+  Nada entra no banco sem o corretor (tools/corretor_notas.py) conferir a montagem com a foto; o que ficar em dúvida vai
+  para a_confirmar e o Bruno decide no Telegram (resolver_duvida).
+  avisar(texto, id ou None, foto=None) é chamado por cada foto; id começado por «?» = dúvida por decidir. Se o Claude não responder, a foto fica na entrada.
 · listar(): excertos do banco (depois de git pull).
 · conferir_excerto(id) / excluir_excerto(id): mudam o banco (funções de tools/telegram_excertos.py), commit e push.
 
@@ -28,6 +30,7 @@ from pathlib import Path
 
 RAIZ = Path(os.environ.get("HERMES_REPO") or Path(__file__).resolve().parent.parent)
 ENTRADA = RAIZ / "08_DADOS" / "excertos" / "entrada"
+CONFIRMAR = ENTRADA.parent / "a_confirmar"
 CAMINHOS = ["08_DADOS/excertos", "excertos"]
 TIPOS = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
 _TRANCA = threading.Lock()            # git e banco
@@ -138,18 +141,86 @@ def pendentes() -> list[Path]:
     return sorted(f for f in ENTRADA.glob("*") if f.suffix.lower() in TIPOS) if ENTRADA.is_dir() else []
 
 
-def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
+def _fotos(dados: bytes, tipo: str, cortes: list | None) -> list[bytes]:
+    """As fotos/páginas, uma a uma e no tamanho original, para o corretor medir."""
+    import io
+
+    from PIL import Image
+    if tipo == "application/pdf":
+        import fitz
+        with fitz.open(stream=dados, filetype="pdf") as doc:
+            return [p.get_pixmap(dpi=300).tobytes("png") for p in doc]
+    if not cortes:
+        return [dados]
+    im, out = Image.open(io.BytesIO(dados)), []
+    for y0, y1, larg in cortes:
+        b = io.BytesIO()
+        im.crop((0, y0, larg, y1)).save(b, "PNG")
+        out.append(b.getvalue())
+    return out
+
+
+def _guardar_duvida(f: Path, ex: dict, imagem: bytes, rel: dict, erros: list) -> None:
+    """A foto sai da fila e fica em a_confirmar, com a montagem, até o Bruno decidir."""
+    with _TRANCA:
+        _puxar()
+        CONFIRMAR.mkdir(parents=True, exist_ok=True)
+        (CONFIRMAR / f"{f.stem}.json").write_text(json.dumps(
+            {"excerto": ex, "erros": erros, "motivo": rel["motivo"], "conferidos": rel["conferidos"],
+             "duvidas": [{k: d[k] for k in ("compasso", "motivo", "montado", "lido")} for d in rel["duvidas"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        (CONFIRMAR / f"{f.stem}.jpg").write_bytes(imagem)
+        for g in (f, f.with_suffix(".txt"), f.with_suffix(".json")):
+            g.unlink(missing_ok=True)
+        _gravar(f"Excertos: «{ex['titulo']}» à espera de confirmação")
+
+
+def _mostrar_duvida(chave: str, ex: dict, rel: dict, avisar) -> None:
+    import corretor_notas
+
+    pasta = RAIZ / "10_LOGS" / "excertos_duvidas"
+    pasta.mkdir(parents=True, exist_ok=True)
+    for k, d in enumerate(rel["duvidas"][:6]):
+        if d["foto"] or d["montado"]:
+            g = pasta / f"{chave}_{k}.png"
+            g.write_bytes(corretor_notas.lado_a_lado(d))
+            avisar(f"Compasso {d['compasso'] or 'a mais na foto'}: {d['motivo']}", None, foto=g)
+    n, falta = len(ex["compassos"]), len(rel["duvidas"])
+    if not falta:                                          # a foto não dá para conferir
+        avisar(f"✋ «{ex['titulo']}» não foi para o Hermes. {rel['motivo']}", "?" + chave)
+        return
+    avisar(f"✋ «{ex['titulo']}»: {len(rel['conferidos'])} de {n} compassos conferem com a foto. Não consegui confirmar {falta}"
+           + (" (mostrei os primeiros 6)" if falta > 6 else "") + ", por isso ainda não foi para o Hermes.\n\nVeja as imagens acima: em cima está a "
+           "foto, em baixo o que montei. Se estiver tudo igual, carregue em publicar.", "?" + chave)
+
+
+def resolver_duvida(chave: str, publicar: bool) -> tuple[str, str | None]:
+    """Decisão do Bruno sobre um excerto em a_confirmar → (mensagem, id se foi publicado)."""
+    tx = _tx()
+    with _TRANCA:
+        _puxar()
+        f = next((x for x in CONFIRMAR.glob("*.json") if x.stem == chave), None)
+        if not f:
+            return "Esse excerto já foi tratado.", None
+        d = json.loads(f.read_text(encoding="utf-8"))
+        ex, img = d["excerto"], f.with_suffix(".jpg")
+        if publicar and d.get("erros"):
+            return "❌ Não dá para publicar: " + "; ".join(d["erros"][:4]) + ".\nMande uma foto mais nítida desse trecho.", None
+        id_ = None
+        if publicar:
+            banco = tx.ler_banco()
+            ex["duvidas"] = [f"compasso {x['compasso']}: {x['motivo']}" for x in d["duvidas"]]
+            id_ = tx.adicionar(banco, ex, img.read_bytes(), time.strftime("%d/%m/%Y"))["id"]
+            tx.gravar_banco(banco)
+        f.unlink()
+        img.unlink(missing_ok=True)
+        _gravar(f"Excertos: «{ex['titulo']}» " + ("publicado com a confirmação do Bruno" if publicar else "recusado pelo Bruno"))
+    return (f"🎻 «{ex['titulo']}» publicado. Aparece no site em 1–2 minutos." if publicar else f"🗑 «{ex['titulo']}» não foi publicado."), id_
+
+
+def processar_pendentes(avisar=lambda texto, id_=None, foto=None: None) -> int:
     """Lê as fotos da entrada, uma a uma. Devolve quantos excertos entraram no banco."""
     tx, feitos = _tx(), 0
-    try:                                  # 16/12 (Bruno): nada se publica sem o corretor conferir com a foto
-        import corretor_notas
-    except ImportError:
-        for f in pendentes():
-            if f.name not in _AVISADOS:
-                _AVISADOS.add(f.name)
-                avisar("🔎 A foto está guardada. Ainda não a publico: o corretor de notas está a ser montado e só depois de "
-                       "conferida com a foto é que vai para o Hermes.", None)
-        return 0
+    import corretor_notas                 # 16/12 (Bruno): nada se publica sem o corretor conferir com a foto
     with _LER:
         for f in pendentes():
             txt, jun = f.with_suffix(".txt"), f.with_suffix(".json")
@@ -166,6 +237,10 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
                     if h:
                         ex["titulo"] += " ({1}/{0} {2}:{3}:{4})".format(*h.groups())
                 imagem = tx.pdf_para_jpg(dados) if tipo == "application/pdf" else dados
+                avisar(f"🔎 «{ex['titulo']}»: montei {len(ex['compassos'])} compassos. Agora vou conferi-los com a foto, nota por nota.", None)
+                rel = corretor_notas.conferir(ex, _fotos(dados, tipo, j.get("cortes")), tx._perguntar_cli, tx.duracao_compasso)
+                ex = rel["excerto"]
+                erros = [] if rel["ok"] else tx.validar(ex)
             except tx.ClaudeIndisponivel as erro:
                 if f.name not in _AVISADOS:
                     _AVISADOS.add(f.name)
@@ -184,6 +259,11 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
                 avisar(f"❌ Não consegui ler «{nome}»: {str(erro)[:250]}\nMande uma foto mais nítida, com a pauta inteira.",
                        None)
                 continue
+            if not rel["ok"]:                     # não ficou provado: espera pela decisão do Bruno, fora do Hermes
+                _guardar_duvida(f, ex, imagem, rel, erros)
+                _AVISADOS.discard(f.name)
+                _mostrar_duvida(f.stem, ex, rel, avisar)
+                continue
             with _TRANCA:
                 _puxar()
                 if not f.exists():                # já tratada noutro lado
@@ -197,9 +277,9 @@ def processar_pendentes(avisar=lambda texto, id_=None: None) -> int:
                 _gravar(f"Excertos: novo «{e['titulo']}» (lido no PC)")
             feitos += 1
             _AVISADOS.discard(f.name)
-            duv = "".join(f"\n• {d}" for d in e["duvidas"][:8])
-            avisar(f"🎻 «{e['titulo']}» já está nos Excertos ({len(e['compassos'])} compassos, por conferir). "
-                   "Aparece no site em 1–2 minutos." + (f"\n\nLeituras incertas:{duv}" if duv else ""), e["id"])
+            cor = "".join(f"\n• compasso {n}" for n, _, _ in rel["corrigidos"][:12])
+            avisar(f"🎻 «{e['titulo']}» já está nos Excertos. Conferi os {len(e['compassos'])} compassos com a foto, nota por nota. "
+                   "Aparece no site em 1–2 minutos." + (f"\n\nAo conferir, corrigi pela foto:{cor}" if cor else ""), e["id"])
     return feitos
 
 

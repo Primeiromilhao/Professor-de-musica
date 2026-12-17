@@ -1,0 +1,59 @@
+{
+ "excerto": {
+  "titulo": "Excerto sem nome — Lá maior (17/12 13:08:28)",
+  "compositor": "Por identificar",
+  "tonalidade": "Lá maior",
+  "armacao": "A",
+  "tempo": [
+   4,
+   4
+  ],
+  "bpm": 50,
+  "repeticao": true,
+  "pedalTonica": "A",
+  "compassos": [
+   "A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4",
+   "A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4 A4:2 G#4 F#4",
+   "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4",
+   "C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4 C#5:2 B4 A4",
+   "C#6 A5 F#5 A5 C#6 A5 F#5 A5 D6 A5 F#5 A5 C#6 A5 F#5 A5",
+   "C#6 A5 E5 A5 C#6 A5 E5 A5 D6 A5 E5 A5 C#6 A5 E5 A5",
+   "C#6 G#5 E5 G#5 C#6 G#5 E5 G#5 D6 G#5 E5 G#5 C#6 G#5 E5 G#5",
+   "C#6:4 B5:4 C#6:4 D6:4",
+   "C#6+G#6:16"
+  ],
+  "duvidas": [
+   "Compasso não está escrito nas fotos: assumi 4/4 (quatro grupos de colcheia + duas semicolcheias por compasso).",
+   "Compassos 1–2: as cabeças estão pouco nítidas; li o grupo como A4 G#4 F#4 descendente (paralelo aos compassos 3–4), mas a primeira nota pode ser E4.",
+   "Há uma barra de repetição inicial no compasso 1 e outra no compasso 5; a barra final de repetição está no fim do compasso 8. Não é claro para onde volta a repetição (assumi o compasso 5).",
+   "As fotos 2 e 3 parecem não ser seguidas (há um sistema com o compasso 20 entre elas); pode faltar música entre os compassos 4 e 5.",
+   "Compasso 9: acorde final C#6+E6 em semibreve (mp), depois da repetição."
+  ],
+  "linhas": [
+   2,
+   2,
+   2,
+   3
+  ]
+ },
+ "erros": [],
+ "motivo": "1 compasso(s) por confirmar em 9.",
+ "conferidos": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "duvidas": [
+  {
+   "compasso": 9,
+   "motivo": "Não consegui confirmar este compasso com a foto.",
+   "montado": "C#6+G#6:16",
+   "lido": "C#6+G#6:16"
+  }
+ ]
+}

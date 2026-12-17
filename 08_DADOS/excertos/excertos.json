@@ -548,6 +548,35 @@
    "linhas": [
     2
    ]
+  },
+  {
+   "id": "excerto_sem_nome_la_maior_17_12_11_3_3",
+   "titulo": "Excerto sem nome — Lá maior (17/12 11:34:25)",
+   "compositor": "Por identificar",
+   "tonalidade": "Lá maior",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": true,
+   "imagem": "excertos/excerto_sem_nome_la_maior_17_12_11_3_3.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (17/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Tonalidade: com três sustenidos pode ser Lá maior ou Fá# menor. O compasso 1 desenha Fá# menor e o compasso 2 desenha Lá maior. Escolhi Lá maior por causa do pedal em lá (corda solta).",
+    "Compasso 1: a terceira semicolcheia de cada grupo está na linha de F5 e foi lida como Fá#5.",
+    "O excerto parece incompleto: só se vê a barra de repetição inicial e não aparece a barra final. Não indiquei bpmFinal porque o andamento não está escrito."
+   ],
+   "pedalTonica": "A",
+   "compassos": [
+    "C#6 A5 F#5 A5 C#6 A5 F#5 A5 D6 A5 F#5 A5 C#6 A5 F#5 A5",
+    "C#6 A5 E5 A5 C#6 A5 E5 A5 D6 A5 E5 A5 C#6 A5 E5 A5"
+   ],
+   "linhas": [
+    2
+   ]
   }
  ]
 }

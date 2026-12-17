@@ -24,4 +24,4 @@ O bot corre no GitHub (não precisa do PC). Fica pronto depois destes 3 passos:
 - O bot acorda de 5 em 5 minutos (o GitHub às vezes atrasa): a resposta pode levar alguns minutos.
 - A transcrição automática pode errar (sobretudo em fotos tortas ou escuras). Por isso entra «por conferir»
   e as leituras incertas vêm listadas na mensagem e na página.
-- Tercinas e várias vozes ainda não são suportadas pelo formato; o bot avisa nas dúvidas.
+- Tercinas (de semicolcheia, colcheia e semínima) e mudanças de armação a meio são suportadas; várias vozes ainda não.

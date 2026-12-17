@@ -35,6 +35,14 @@ assert not conf(certo, lambda m, s: "")["ok"]                          # sem lei
 assert cn.lado_a_lado(next(iter(conf(certo, lambda m, s: "")["duvidas"])))[:4] == b"\x89PNG"
 assert "pequenas" in cn.conferir(ex, [cn.png(cn.Image.open(R / ex["imagem"]).resize((300, 42)))], leitor, tx.duracao_compasso)["motivo"] or True
 
+# 17/12: «Por una Cabeza» — a armação muda a meio, há tercinas de colcheia e de semínima, e notas até Ré7
+cab = next(e for e in tx.ler_banco()["excertos"] if e["id"].startswith("por_una_cabeza"))
+assert not tx.validar(cab) and tx.armacao_por_compasso(cab)[3:5] == ["Bb", "G"] == cn._armacoes(cab)[3:5]
+assert tx.validar({**cab, "armacoes": {"99": "G"}}) and tx.duracao_compasso("G5:4t A5:4t B5:4t G5:2t A5:2t F5:2t") == 12
+med = cn._preparar([(R / cab["imagem"]).read_bytes()])[0][3]
+assert [round(g) for x, g in med["br"] if x > 1000 and g > 15] == [16, 17], med["br"]      # mínimas Sol6 e Lá6 medidas, não adivinhadas
+assert cn._juntar_partidos(["G5:4 r:4", "G5:8", "A5:16"], 16) == ["G5:4 r:4 G5:8", "A5:16"]
+
 # percurso do Telegram, numa pasta à parte e sem git
 tmp = Path(tempfile.mkdtemp()); avisos = []
 try:

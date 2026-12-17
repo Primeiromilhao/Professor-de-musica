@@ -5,7 +5,7 @@ import pautas_foto as pf
 VER=False
 LIMIAR_HASTE=.2
 S=20                      # pixeis por espaco na tira direita
-ACIMA,ABAIXO=7,7          # espacos de folga
+ACIMA,ABAIXO=9,7          # espacos de folga
 def recortar_folha(im):
     """Captura de ecra: fica so com a folha de musica (a maior zona clara), sem barras nem botoes."""
     g=np.asarray(im.convert("L")); k=max(1,g.shape[1]//400); p=cv2.resize(g,(g.shape[1]//k,g.shape[0]//k),interpolation=cv2.INTER_AREA)
@@ -115,5 +115,27 @@ def altura_de(t,x,y):
     else: return float("nan")                                  # falta ver uma linha: nao adivinha
     n=8+2*k+u if g>8 else -2*k-u; reta=g-.35 if g>8 else g+.1                # duas contas diferentes tem de dar o mesmo
     return float(n) if abs(reta-n)<=.55 else float("nan")
+def brancas(t,x0,x1):
+    """Cabeças brancas: buraco claro, pequeno e fechado, com tinta à volta. [(x, degrau medido)]"""
+    out=[]
+    for lim in (.3,.4,.5):
+        n,_,e,c=cv2.connectedComponentsWithStats((t<lim).astype(np.uint8),connectivity=4)
+        for k in range(1,n):
+            x,y,w,h,a=e[k]; cx,cy=c[k]
+            if not(x0<cx<x1 and .15*S<=w<=1.15*S and .12*S<=h<=.8*S and a>.03*S*S): continue
+            out.append([cx,cy,a])
+    g=[]
+    for cx,cy,a in sorted(out,key=lambda q:-q[2]):
+        for q in g:
+            if abs(q[0]-cx)<.7*S and abs(q[1]-cy)<.6*S: q[3].append((cx,cy)); break
+        else: g.append([cx,cy,a,[(cx,cy)]])
+    r=[]
+    for _,_,_,L in g:
+        x=(min(p[0] for p in L)+max(p[0] for p in L))/2;y=(min(p[1] for p in L)+max(p[1] for p in L))/2
+        # anel escuro em quase toda a volta
+        an=[max(t[min(t.shape[0]-1,max(0,int(y+ry*S*np.sin(f)))),min(t.shape[1]-1,max(0,int(x+rx*S*np.cos(f))))] for rx,ry in((.45,.3),(.55,.38),(.65,.45),(.75,.5))) for f in np.arange(0,6.28,.4)]
+        v=[altura_de(t,x,y+f*S) for f in (0,-.08,.08,-.14,.14)]; v=[q for q in v if q==q]; g=v[0] if v and max(v)-min(v)<.5 else float("nan")   # entre duas leituras possiveis: nao adivinha
+        r.append((int(x),round(float(g),2),round(float(np.mean(np.array(an)>.42)),2)))
+    return sorted((x,g) for x,g,anel in r if anel>.72 and g==g)
 LET="CDEFGAB"
 def degrau(n): return LET.index(n[0])+7*int(n[-1])-(LET.index("E")+28)

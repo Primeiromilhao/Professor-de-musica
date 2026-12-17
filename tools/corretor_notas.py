@@ -16,6 +16,7 @@ import difflib
 import io
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 
 import cv2
@@ -27,7 +28,7 @@ from medir_notas import ABAIXO, ACIMA, S, degrau
 
 ESP_MINIMO = 4.6                          # píxeis entre linhas na foto: abaixo disto não se vê, inventa-se
 ORD = "FCGDAEB"
-DURS = ("1", "2", "3", "4", "6", "8", "12", "16", "t")
+DURS = ("1", "2", "3", "4", "6", "8", "12", "16", "t", "2t", "4t")
 ARM = {"C": 0, "G": 1, "D": 2, "A": 3, "E": 4, "B": 5, "F#": 6, "C#": 7, "F": -1, "Bb": -2, "Eb": -3, "Ab": -4, "Db": -5,
        "Gb": -6, "Cb": -7}
 SISTEMA = """És um copista de música. Recebes trechos ampliados de UMA pauta de violino (clave de sol) e dizes só o que está IMPRESSO. Não corrijas, não completes, não adivinhes a obra.
@@ -36,9 +37,10 @@ Responde só com JSON: {"1": ["compasso", "compasso"], "2": [...]} — a chave �
  nota = letra inglesa + oitava da POSIÇÃO na pauta, SEM aplicar armação nem acidentes anteriores: "F5";
  se houver um sinal impresso mesmo à esquerda dessa cabeça, junta-o a seguir: "F5#", "B4b", "E5n" (bequadro), "F5x" (dobrado sustenido). Só se o vires impresso nessa nota;
  se a nota está debaixo de um sinal 8va, acrescenta "^": "A5^";
- duração em semicolcheias depois de ":" (omitida = 1): colcheia ":2", colcheia com ponto ":3", semínima ":4", com ponto ":6", mínima ":8", ":12", semibreve ":16"; semicolcheia de tercina ":t";
+ duração em semicolcheias depois de ":" (omitida = 1): colcheia ":2", colcheia com ponto ":3", semínima ":4", com ponto ":6", mínima ":8", ":12", semibreve ":16"; tercina (grupo com um 3 impresso): de semicolcheias ":t", de colcheias ":2t", de semínimas ":4t" em cada nota do grupo;
  pausa "r:N"; acorde "G3+D4:4" (de baixo para cima); apogiatura (nota pequena) "~X" antes da principal; "-" no fim = ligada por ligadura de prolongação à mesma nota seguinte;
- cabeça que não consegues ver bem: "?".
+ cabeça que não consegues ver bem: "?";
+ só se houver uma ARMAÇÃO de clave impressa antes das notas do compasso (no início da pauta ou depois de uma barra dupla), começa a string desse compasso por ela: "[1#]", "[3#]", "[2b]"; armação vazia depois da clave: "[0]". Uma armação no fim da pauta, sem notas a seguir, não conta.
 Se a pauta do trecho NÃO for de clave de sol (viola, piano…), responde para esse trecho só ["OUTRA CLAVE"].
 Um compasso cortado pela margem do trecho também conta: escreve as notas que lá estão. Ignora dedilhados, arcadas, letras e números."""
 
@@ -78,9 +80,9 @@ def fundir(compasso: str) -> str:
     out = []
     for tok in compasso.split():
         g, notas, d, lig = _partes(tok)
-        if out and not g and d != "t" and notas and out[-1].endswith("-"):
+        if out and not g and not d.endswith("t") and notas and out[-1].endswith("-"):
             _, n0, d0, _ = _partes(out[-1])
-            if n0 == notas and d0 != "t":
+            if n0 == notas and not d0.endswith("t"):
                 out[-1] = "+".join(notas) + f":{int(d0) + int(d)}" + ("-" if lig else ""); continue
         out.append(tok)
     return " ".join(out)
@@ -91,7 +93,7 @@ def canonico(compasso: str) -> list[str]:
     out = []
     for tok in compasso.split():
         g, notas, d, lig = _partes(tok)
-        if not notas and out and out[-1].startswith("r:") and d != "t":
+        if not notas and out and out[-1].startswith("r:") and not (d + out[-1]).endswith("t") and not d.endswith("t"):
             out[-1] = f"r:{int(out[-1][2:]) + int(d)}"
             continue
         corpo = "+".join(sorted(notas, key=degrau)) if notas else "r"
@@ -105,7 +107,7 @@ def alturas(compasso: str, escrito: str | None = None) -> list[tuple[int, bool]]
     for tok in (escrito or compasso).split():
         g, notas, d, _ = _partes(tok)
         for q in sorted(notas, key=lambda q: degrau(re.sub(r"[^A-G0-9]", "", q))):
-            out.append((degrau(re.sub(r"[^A-G0-9]", "", q)), not g and d != "t" and int(d) < 8 or d == "t"))
+            out.append((degrau(re.sub(r"[^A-G0-9]", "", q)), d.endswith("t") or not g and int(d) < 8))
     return out
 
 
@@ -184,7 +186,7 @@ def trecho(t, x0: float, x1: float, escala: float = 1.0) -> Image.Image:
     im = im.resize((int(im.width * escala), int(im.height * escala)), Image.LANCZOS)
     marg = int(3 * e); o = Image.new("RGB", (im.width + marg, im.height), "white"); o.paste(im, (marg, 0))
     d, f = ImageDraw.Draw(o), ImageFont.load_default(size=int(.85 * e))
-    for k, nome in enumerate(("E4", "G4", "B4", "D5", "F5", "A5", "C6", "E6", "G6", "B6")):
+    for k, nome in enumerate(("E4", "G4", "B4", "D5", "F5", "A5", "C6", "E6", "G6", "B6", "D7")):
         y, sup = (ACIMA + 4 - k) * e, k > 4
         d.text((4, y), nome, fill=(200, 0, 0) if sup else (0, 0, 200), font=f, anchor="lm")
         if sup:
@@ -192,20 +194,54 @@ def trecho(t, x0: float, x1: float, escala: float = 1.0) -> Image.Image:
     for k, nome in ((1, "C4"), (2, "A3")):
         y = (ACIMA + 4 + k) * e; d.text((4, y), nome, fill=(200, 0, 0), font=f, anchor="lm")
         for x in range(marg, o.width, 14): d.line([(x, y), (x + 4, y)], fill=(255, 150, 150))
-    return o.crop((0, int(1.2 * e), o.width, int((ACIMA + 4 + ABAIXO - 2.5) * e)))
+    return o.crop((0, int(1.5 * e), o.width, int((ACIMA + 4 + ABAIXO - 2.5) * e)))
 
 
 def png(im: Image.Image) -> bytes:
     b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
 
 
-def ler_as_cegas(trechos: list[Image.Image], perguntar) -> list[list[str]]:
-    """O que está impresso em cada trecho. Falha de leitura = lista vazia (fica em dúvida, nunca conferido)."""
+def _sem_armacao(txt: str) -> str:
+    return re.sub(r"\[[^\]]*\]\s*", "", txt)
+
+
+def _ligar(c: str, leituras: list[str], arm: str) -> str:
+    """As ligaduras de prolongação que a leitura viu na foto, postas na montagem (as notas já estão conferidas)."""
+    T = c.split()
+    for s in (soa(_sem_armacao(x), arm) for x in leituras):
+        if not s or canonico(s) != canonico(c) or len(s.split()) != len(T): continue
+        T = [t + "-" if u.endswith("-") and not t.endswith("-") else t for t, u in zip(T, s.split())]
+    return " ".join(T)
+
+
+def _nome(g: int) -> str:
+    """Degrau medido → nome da linha ou espaço (0 = E4)."""
+    n = g + 2 + 28
+    return "CDEFGAB"[n % 7] + str(n // 7)
+
+
+def _juntar_partidos(L: list[str], cheio) -> list[str]:
+    """O leitor às vezes parte um compasso em dois: metades seguidas que somam um compasso certo voltam a ser um."""
+    def dur(c):
+        t = Fraction(0)
+        for tok in _sem_armacao(c).split():
+            g, _, d, _ = _partes(tok)
+            if d not in DURS: return Fraction(99)
+            if not g: t += Fraction(2 * int(d[:-1] or 1), 3) if d.endswith("t") else int(d)
+        return t
     out = []
-    for a in range(0, len(trechos), 4):
-        blocos, grupo = [], trechos[a:a + 4]
+    for c in L:
+        if out and dur(c) < cheio and dur(out[-1]) < cheio and dur(out[-1]) + dur(c) == cheio and not c.startswith("["): out[-1] += " " + c
+        else: out.append(c)
+    return out
+
+
+def ler_as_cegas(trechos: list[Image.Image], perguntar, dicas: list[str] | None = None) -> list[list[str]]:
+    """O que está impresso em cada trecho. Falha de leitura = lista vazia (fica em dúvida, nunca conferido)."""
+    def ler(a):
+        blocos, grupo, out = [], trechos[a:a + 4], []
         for k, im in enumerate(grupo, 1):
-            blocos += [{"type": "text", "text": f"Trecho {k}:"},
+            blocos += [{"type": "text", "text": f"Trecho {k}: " + (dicas[a + k - 1] if dicas else "")},
                        {"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                                     "data": base64.standard_b64encode(png(im)).decode()}}]
         blocos.append({"type": "text", "text": f"Escreve o que está impresso em cada um dos {len(grupo)} trechos."})
@@ -220,7 +256,10 @@ def ler_as_cegas(trechos: list[Image.Image], perguntar) -> list[list[str]]:
         for k in range(1, len(grupo) + 1):
             L = j.get(str(k)) if isinstance(j, dict) else None
             out.append([" ".join(x.split()) for x in L if isinstance(x, str)] if isinstance(L, list) else [])
-    return out
+        return out
+
+    with ThreadPoolExecutor(3) as ex:                          # três grupos ao mesmo tempo: a conferência demora um terço
+        return [x for g in ex.map(ler, range(0, len(trechos), 4)) for x in g]
 
 
 # ------------------------------------------------------------------ o excerto inteiro
@@ -235,7 +274,8 @@ def _preparar(imagens: list[bytes]):
             ini = x0 + 2.2 * S
             lim = [ini] + [x for x in barras if x > ini + 3 * S]
             if not barras or x1 - barras[-1] > 2.6 * S: lim.append(x1 + .5 * S)
-            L.append({"t": t, "lim": lim, "x1": x1, "certa": p["certa"], "cab": _por_acorde(mn.cabecas(t, ini + S, x1 + S))})
+            L.append({"t": t, "lim": lim, "x1": x1, "certa": p["certa"], "cab": _por_acorde(mn.cabecas(t, ini + S, x1 + S)),
+                      "br": [h for h in mn.brancas(t, ini + S, x1 + S) if h[1] > 8.6 or h[1] < -.6]})
     return L, menor
 
 
@@ -265,7 +305,7 @@ def conferir(ex: dict, imagens: list[bytes], perguntar, duracao, registo=lambda 
     if menor < ESP_MINIMO:
         return {**res, "motivo": "As notas estão pequenas de mais na foto para eu as conferir. Mande-a em partes (2 ou 3 pautas por "
                                  "foto) ou como ficheiro, sem o Telegram a encolher."}
-    num, den = ex["tempo"]; cheio = Fraction(num * 16, den); arm = ex["armacao"]; C = ex["compassos"]
+    num, den = ex["tempo"]; cheio = Fraction(num * 16, den); C = ex["compassos"]; A = _armacoes(ex)
     # --- prova 2: cada pauta, ampliada, em trechos que acabam em barras
     T, onde = [], []
     for n, p in enumerate(P):
@@ -278,7 +318,7 @@ def conferir(ex: dict, imagens: list[bytes], perguntar, duracao, registo=lambda 
     registo(f"{len(P)} pautas, {len(T)} trechos para ler às cegas")
     lido = []                                 # (pauta, x0, x1, escrito)
     for g, ((n, a, b), L) in enumerate(zip(onde, ler_as_cegas(T, perguntar))):
-        lim = P[n]["lim"][a:b + 1]
+        lim = P[n]["lim"][a:b + 1]; L = _juntar_partidos(L, cheio)
         com = {"p": n, "g": g, "gx": (lim[0], lim[-1])}
         certo = len(L) == len(lim) - 1
         for k, txt in enumerate(L):
@@ -289,25 +329,57 @@ def conferir(ex: dict, imagens: list[bytes], perguntar, duracao, registo=lambda 
     lido = [l for l in lido if "CLAVE" not in l["txt"].upper()]
     if not lido:
         return {**res, "motivo": "Não encontrei nenhuma pauta de violino (clave de sol) nesta foto."}
-    K = [canonico(c) for c in C]; R = [canonico(soa(l["txt"], arm) or "r") for l in lido]
+    for l in lido:                            # «[2b] G5 …»: a armação impressa, lida às cegas
+        m = re.match(r"\[(\d)([#b]?)\]\s*", l["txt"]); l["txt"] = re.sub(r"\[[^\]]*\]\s*", "", l["txt"])
+        l["lida"] = None if not m or (m[1] != "0" and not m[2]) else int(m[1]) * (-1 if m[2] == "b" else 1)
+    # a armação pode mudar a meio: primeiro casam-se os compassos só pela posição das notas, depois é que se aplicam os sinais
+    nu = lambda c: [re.sub("[#b]", "", x) for x in canonico(c)]
+    K = [nu(c) for c in C]; R = [nu(soa(l["txt"], "C") or "r") for l in lido]
     pares = _alinhar(K, R, lambda a, b: 1 - difflib.SequenceMatcher(None, a, b, False).ratio())
     de = {j: i for i, j in pares if j is not None}
+    a = A[0]
+    for j, l in enumerate(lido): a = l["arm"] = A[de[j]] if de.get(j) is not None else a
     # --- prova 1: as cabeças de cada trecho contra tudo o que lá devia estar (assim não importa se falhou uma barra)
     for g in sorted({l["g"] for l in lido}):
         js = [j for j, l in enumerate(lido) if l["g"] == g]; p, (x0, x1) = P[lido[js[0]]["p"]], lido[js[0]]["gx"]
-        partes = [alturas(C[de[j]] if de.get(j) is not None else soa(lido[j]["txt"], arm) or "") for j in js]
+        if any(not lido[j]["casa"] for j in js):              # barras por achar: onde está cada compasso, pelas notas lidas
+            q = [alturas(soa(lido[j]["txt"], "C") or "") for j in js]; r = cotejar([(h[0], h[3]) for h in p["cab"] if x0 < h[0] < x1], [z for y in q for z in y]); k = 0
+            meio = []
+            for y in q:
+                xs = [x for x, e in zip(r["x"][k:k + len(y)], r["est"][k:k + len(y)]) if x is not None]; meio.append(xs); k += len(y)
+            for y, j in enumerate(js):
+                if not meio[y]: continue
+                ant = max(meio[y - 1]) if y and meio[y - 1] else None; seg = min(meio[y + 1]) if y + 1 < len(js) and meio[y + 1] else None
+                # até perto da nota vizinha: cabem as pausas e as mínimas, que não se medem
+                lido[j]["xl"] = (x0 if not y else max(min(meio[y]) - 3 * S, ant + .7 * S) if ant else min(meio[y]) - 1.8 * S,
+                                 x1 if y == len(js) - 1 else seg - 1.2 * S if seg else max(meio[y]) + 1.5 * S)
+        partes = [alturas(C[de[j]] if de.get(j) is not None else soa(lido[j]["txt"], lido[j]["arm"]) or "") for j in js]
         r = cotejar([(h[0], h[3]) for h in p["cab"] if x0 < h[0] < x1], [q for q in partes for q in q])
         k = 0
         for j, q in zip(js, partes):
             xs = [x for x in r["x"][k:k + len(q)] if x is not None]
             lido[j].update(est=r["est"][k:k + len(q)], mais=sum(k <= i < k + len(q) or (i == k + len(q) and j == js[-1]) for _, i in r["mais"]))
-            if not lido[j]["casa"] and xs: lido[j]["x"] = (min(xs) - 1.8 * S, max(xs) + 1.5 * S)
+            if not lido[j]["casa"] and lido[j].get("xl"): lido[j]["x"] = lido[j]["xl"]
+            elif not lido[j]["casa"] and xs: lido[j]["x"] = (min(xs) - 1.8 * S, max(xs) + 1.5 * S)
             k += len(q)
 
-    def medir(l, compasso):
+    def medir(l, compasso, pausas=False):
         """(estado das notas, tudo bem?) de um compasso só, contra as cabeças que lhe pertencem."""
         r = cotejar([(h[0], h[3]) for h in P[l["p"]]["cab"] if l["x"][0] < h[0] < l["x"][1]], alturas(compasso))
-        return r["est"], not r["mais"] and "trocada" not in r["est"] and P[l["p"]]["certa"]
+        # uma pausa às vezes mede-se como cabeça: só se desculpa nas leituras guiadas, que viram a medição e dizem que é pausa
+        desculpa = sum(not _partes(t)[1] for t in compasso.split()) if pausas else 0
+        return r["est"], len(r["mais"]) <= desculpa and "trocada" not in r["est"] and P[l["p"]]["certa"]
+
+    def brancas(l, c):
+        """Mínimas e semibreves fora da pauta, medidas pelo buraco da cabeça: 'sim' (todas certas), '?' (não se viu), 'nao'."""
+        quer = [g for tok in c.split() for _, n, d, _ in (_partes(tok),) if d in ("8", "12", "16") for g in map(degrau, n) if g > 8.6 or g < -.6]
+        ha = [g for x, g in P[l["p"]]["br"] if l["x"][0] < x < l["x"][1]]; r = "sim"
+        livres = [h for h in ha if all(abs(h - g) > .42 for g in quer)]          # as que já têm a sua nota não contradizem as outras
+        for g in quer:
+            if any(abs(g - h) <= .42 for h in ha): continue
+            if any((h > 8) == (g > 8) for h in livres if abs(h - g) < 4): return "nao"
+            r = "?"
+        return r
 
     def duvida(i, l, motivo, outro=""):
         foto = None
@@ -318,41 +390,105 @@ def conferir(ex: dict, imagens: list[bytes], perguntar, duracao, registo=lambda 
     def muitas(est, c):                                       # notas por medir a mais: a medição não provou nada
         return sum(e in ("falta", "nan") and o for e, (_, o) in zip(est, alturas(c))) > max(1, .55 * len(est))
 
+    def soma(i, c):
+        return _dur(duracao, c) == cheio or i in (0, len(C) - 1) and 0 < _dur(duracao, c) <= cheio
+
+    falta = []
     usados = [j for i, j in pares if i is not None and j is not None]
     for i, j in pares:
         if i is None:
             if usados and min(usados) < j < max(usados):
-                duvida(None, lido[j], "Há um compasso na foto que não está na montagem.", soa(lido[j]["txt"], arm) or lido[j]["txt"])
+                duvida(None, lido[j], "Há um compasso na foto que não está na montagem.", soa(lido[j]["txt"], lido[j]["arm"]) or lido[j]["txt"])
             continue                                           # música antes ou depois do excerto: não faz mal
         if j is None:
             duvida(i, None, "Este compasso está na montagem, mas não o encontrei na foto."); continue
-        l = lido[j]; E, L = C[i], [l["txt"]]
+        l = lido[j]; E, L, arm = C[i], [l["txt"]], l["arm"]
         for s in [x for x in (soa(l["txt"], arm),) if x and "-" in x]:          # igual de som, mas a foto tem a nota escrita em duas ligadas
             if canonico(fundir(s)) == canonico(fundir(E)) and canonico(s) != canonico(E):
                 E = C[i] = s; l["est"], bem = medir(l, E); l["mais"] = not bem
-        soma = lambda c: _dur(duracao, c) == cheio or i in (0, len(C) - 1) and 0 < _dur(duracao, c) <= cheio
         est, bem = l["est"], not l["mais"] and "trocada" not in l["est"] and P[l["p"]]["certa"]
-        if bem and soma(E) and not muitas(est, E) and not por_provar(E, est, L, arm):
-            res["conferidos"].append(i + 1); continue
-        # --- não ficou provado: só este compasso, maior
-        registo(f"compasso {i + 1}: a reler ampliado")
-        z = ler_as_cegas([trecho(P[l["p"]]["t"], l["x"][0] - .3 * S, l["x"][1] + .5 * S, 1.6)], perguntar)[0]
-        L += z if len(z) == 1 else []
-        vistas = [s for s in (soa(x, arm) for x in L) if s]; boa = None
+        if bem and brancas(l, E) == "sim" and soma(i, E) and not muitas(est, E) and not por_provar(E, est, L, arm):
+            C[i] = _ligar(E, L, arm); res["conferidos"].append(i + 1); continue
+        falta.append((i, l, L))
+
+    def recorte(l, folga, escala):
+        return trecho(P[l["p"]]["t"], l["x"][0] - .3 * S, l["x"][1] + folga * S, escala)
+
+    def fechar(i, boa, L, arm):
+        boa = _ligar(boa, L, arm)
+        if canonico(boa) != canonico(C[i]): res["corrigidos"].append((i + 1, C[i], boa))
+        C[i] = boa; res["conferidos"].append(i + 1)
+
+    # --- não ficou provado: cada um desses compassos sozinho, maior
+    registo(f"{len(falta)} compassos a reler ampliados")
+    resto = []
+    for (i, l, L), z in zip(falta, ler_as_cegas([recorte(l, .5, 1.6) for _, l, _ in falta], perguntar)):
+        z = _juntar_partidos(z, cheio)
+        L += [_sem_armacao(z[0])] if len(z) == 1 else []
+        E, arm = C[i], l["arm"]; vistas = [x for x in (soa(x, arm) for x in L) if x]; boa = None
         for c in [E, *vistas[::-1]]:
             est, bem = medir(l, c)
-            if not soma(c) or not bem or muitas(est, c) or por_provar(c, est, L, arm): continue
+            if not soma(i, c) or not bem or brancas(l, c) != "sim" or muitas(est, c) or por_provar(c, est, L, arm): continue
             # para corrigir a montagem é preciso mais: todas as notas medidas e, se forem duas leituras, o mesmo ritmo nas duas
             if c is E or (all(e == "certa" or not o for e, (_, o) in zip(est, alturas(c))) and len(vistas) == 2
                           and _ritmo(vistas[0]) == _ritmo(vistas[1])):
                 boa = c; break
-        if boa is None:
-            est, _ = medir(l, E)
-            duvida(i, l, "A foto mostra uma nota diferente da montada." if "trocada" in est else
-                   "O tempo do compasso não bate certo." if not soma(E) else "Não consegui confirmar este compasso com a foto.",
-                   vistas[-1] if vistas else ""); continue
-        if canonico(boa) != canonico(E): res["corrigidos"].append((i + 1, E, boa)); C[i] = boa
-        res["conferidos"].append(i + 1)
+        if boa is None: resto.append((i, l, L))
+        else: fechar(i, boa, L, arm)
+    # --- 17/12: o que sobra lê-se com as alturas MEDIDAS à vista (o leitor só decide ritmo e sinais), duas vezes e a tamanhos
+    # diferentes. Só serve se duas leituras derem o mesmo, a soma bater certo e a medição não disser o contrário.
+    if resto: registo(f"{len(resto)} compassos a ler com a medição")
+    dicas = []
+    for i, l, _ in resto:
+        M = [h[3] for h in P[l["p"]]["cab"] if l["x"][0] < h[0] < l["x"][1]]
+        dicas.append("um só compasso" + ("" if i in (0, len(C) - 1) else f", que soma exactamente {cheio} semicolcheias") + ". Medi com régua a posição das "
+                     "cabeças pretas, da esquerda para a direita: " + " ".join("?" if m != m else _nome(round(m)) for m in M)
+                     + "; cabeças brancas fora da pauta: " + (" ".join(_nome(round(g)) for x, g in P[l["p"]]["br"] if l["x"][0] < x < l["x"][1]) or "nenhuma medida")
+                     + ". Podem faltar cabeças brancas e notas muito agudas, e um sinal pode ter sido medido como cabeça. Diz o compasso inteiro, com o "
+                       "ritmo (vê bem as barras, os pontos e os 3 das tercinas) e os sinais impressos.")
+    Z = ler_as_cegas([recorte(l, .5, e) for e in (1.6, 2.2) for _, l, _ in resto], perguntar, dicas * 2)
+    # quando as duas não coincidem, uma terceira desempata
+    chave = lambda z: [canonico(soa(_sem_armacao(x), "C") or "r") for x in _juntar_partidos(z, cheio)]
+    N = len(resto); dif = [k for k in range(N) if chave(Z[k]) != chave(Z[k + N])]
+    Z3 = dict(zip(dif, ler_as_cegas([recorte(resto[k][1], .5, 1.9) for k in dif], perguntar, [dicas[k] for k in dif])))
+    for k, (i, l, L) in enumerate(resto):
+        arm, guiadas = l["arm"], []
+        for z in (Z[k], Z[k + N], *([Z3[k]] if k in Z3 else [])):
+            z = _juntar_partidos(z, cheio)
+            if len(z) == 1 and soa(_sem_armacao(z[0]), arm): guiadas.append(soa(_sem_armacao(z[0]), arm))
+        vistas = [x for x in (soa(x, arm) for x in L) if x]; boa = None
+        votos = {}                                             # leituras possíveis (soma certa e sem contrariar a medição)
+        for x in guiadas + vistas:
+            if soma(i, x) and medir(l, x, True)[1] and brancas(l, x) != "nao": votos[str(canonico(x))] = votos.get(str(canonico(x)), 0) + 1
+        for q, c in enumerate(guiadas):
+            outra = max([v for x, v in votos.items() if x != str(canonico(c))] or [0])
+            if outra and not (outra == 1 and votos.get(str(canonico(c)), 0) >= 3): continue      # há outra leitura igualmente possível: pergunta-se
+            est, bem = medir(l, c, True); igual = [canonico(x) for x in guiadas[:q] + guiadas[q + 1:] + vistas]
+            if soma(i, c) and bem and not muitas(est, c) and canonico(c) in igual and (
+                    brancas(l, c) == "sim" or brancas(l, c) == "?" and all(canonico(c) == x for x in igual)): boa = c; break
+        if boa: fechar(i, boa, L, arm); continue
+        for q, c in enumerate(guiadas):                        # em dúvida, mas é melhor do que a montagem: é esta que se mostra
+            est, bem = medir(l, c)
+            if soma(i, c) and bem and brancas(l, c) != "nao" and not muitas(est, c) and (canonico(c) in [canonico(x) for x in guiadas[q + 1:]] or len(guiadas) == 1): C[i] = _ligar(c, L, arm); break
+        est, _ = medir(l, C[i])
+        duvida(i, l, "A foto mostra uma nota diferente da montada." if "trocada" in est else
+               "O tempo do compasso não bate certo." if not soma(i, C[i]) else "Não consegui confirmar este compasso com a foto.",
+               (guiadas or vistas or [""])[-1])
+    for k, c in enumerate(C):                 # "-" só entre duas notas iguais seguidas: o resto são arcadas, não prolongações
+        T = c.split(); prox = C[k + 1].split()[:1] if k + 1 < len(C) else []
+        C[k] = " ".join(t[:-1] if t.endswith("-") and (_partes(t)[1] != _partes((T[n + 1:n + 2] or prox or ["r"])[0])[1]) else t for n, t in enumerate(T))
+    res["conferidos"].sort(); res["corrigidos"].sort(); res["duvidas"].sort(key=lambda d: d["compasso"] or 999)
+    # --- a armação de cada parte tem de ser a que está impressa (senão todos os sinais dessa parte saem errados)
+    votos = {}
+    for j, l in enumerate(lido):
+        if l["lida"] is not None and de.get(j) is not None:
+            ini = next(k for k in range(de[j], -1, -1) if k == 0 or A[k] != A[k - 1])
+            votos.setdefault(ini, []).append((l["lida"], j))
+    for ini, v in sorted(votos.items()):
+        if sum(x == ARM[A[ini]] for x, _ in v) * 2 < len(v):
+            x, j = next((x, j) for x, j in v if x != ARM[A[ini]])
+            duvida(de[j], lido[j], f"A armação da foto parece ter {abs(x)} {'bemóis' if x < 0 else 'sustenidos'} e a montagem tem outra.")
+            if de[j] + 1 in res["conferidos"]: res["conferidos"].remove(de[j] + 1)
     # --- mesmas linhas da foto
     cont = {}
     for i, j in pares:
@@ -366,6 +502,13 @@ def conferir(ex: dict, imagens: list[bytes], perguntar, duracao, registo=lambda 
     return res
 
 
+def _armacoes(ex: dict) -> list[str]:
+    muda, a, out = {int(k): v for k, v in (ex.get("armacoes") or {}).items()}, ex["armacao"], []
+    for n in range(1, len(ex["compassos"]) + 1):
+        a = muda.get(n, a); out.append(a)
+    return out
+
+
 def _dur(duracao, c):
     try:
         return duracao(c)
@@ -375,7 +518,7 @@ def _dur(duracao, c):
 
 # ------------------------------------------------------------------ lado a lado para o Bruno
 NOMES = {"C": "Dó", "D": "Ré", "E": "Mi", "F": "Fá", "G": "Sol", "A": "Lá", "B": "Si"}
-TEMPO = {"1": "♬", "2": "♪", "3": "♪.", "4": "♩", "6": "♩.", "8": "mín.", "12": "mín.", "16": "sem.", "t": "♬3"}
+TEMPO = {"1": "♬", "2": "♪", "3": "♪.", "4": "♩", "6": "♩.", "8": "mín.", "12": "mín.", "16": "sem.", "t": "♬3", "2t": "♪3", "4t": "♩3"}
 
 
 def _fonte(tam: int):

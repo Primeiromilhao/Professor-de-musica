@@ -36,6 +36,8 @@ MODELO = "claude-opus-5-5"
 NOTA = re.compile(r"^[A-G](#|b)?[0-9]$")
 DURACOES = {1, 2, 3, 4, 6, 8, 12, 16}            # semicolcheias que o site sabe desenhar
 TERCINA = Fraction(2, 3)                         # ":t" = semicolcheia de tercina (3 no lugar de 2)
+# 17/12: ":2t" = colcheia de tercina (3 numa semínima), ":4t" = semínima de tercina (3 numa mínima)
+TERCINAS = {"t": TERCINA, "2t": 2 * TERCINA, "4t": 4 * TERCINA}
 ARMACOES = {"C", "G", "D", "A", "E", "B", "F#", "C#", "F", "Bb", "Eb", "Ab", "Db", "Gb", "Cb"}
 
 
@@ -50,14 +52,14 @@ def duracao_compasso(txt: str) -> Fraction:
             continue
         tok = tok[:-1] if tok.endswith("-") else tok
         corpo, _, d = tok.partition(":")
-        if d == "t":
-            dur = TERCINA
+        if d in TERCINAS:
+            dur = TERCINAS[d]
         else:
             try:
                 dur = int(d) if d else 1
             except ValueError:
                 raise ValueError(f"duração «{d}» inválida em «{tok}»") from None
-        if dur not in DURACOES and dur != TERCINA:
+        if dur not in DURACOES and dur not in TERCINAS.values():
             raise ValueError(f"duração {dur} não suportada em «{tok}»")
         if corpo != "r":
             for n in corpo.split("+"):
@@ -80,6 +82,9 @@ def validar(ex: dict) -> list[str]:
         return erros
     if ex["armacao"] not in ARMACOES:
         erros.append(f"armação «{ex['armacao']}» desconhecida (use a tonalidade MAIOR com a mesma armação: F, Bb, D…)")
+    for n, a in (ex.get("armacoes") or {}).items():
+        if a not in ARMACOES or not str(n).isdigit() or not 1 < int(n) <= len(ex["compassos"]):
+            erros.append(f"mudança de armação inválida em «armacoes»: {n} → {a}")
     try:
         num, den = (int(x) for x in ex["tempo"])
         cheio = num * 16 // den
@@ -96,6 +101,15 @@ def validar(ex: dict) -> list[str]:
         if d > cheio or (d < cheio and not incompleto_ok):
             erros.append(f"compasso {i}: soma {d} semicolcheias, devia somar {cheio}")
     return erros
+
+
+def armacao_por_compasso(ex: dict) -> list[str]:
+    """A armação que vale em cada compasso (a música pode mudar de tonalidade a meio)."""
+    muda, a, out = {int(k): v for k, v in (ex.get("armacoes") or {}).items()}, ex["armacao"], []
+    for n in range(1, len(ex["compassos"]) + 1):
+        a = muda.get(n, a)
+        out.append(a)
+    return out
 
 
 def slug(txt: str) -> str:
@@ -137,6 +151,8 @@ def adicionar(banco: dict, ex: dict, imagem: bytes, hoje: str) -> dict:
     }
     if ex.get("linhas") and sum(ex["linhas"]) == len(ex["compassos"]):
         guardado["linhas"] = list(ex["linhas"])            # compassos em cada pauta da foto
+    if ex.get("armacoes"):
+        guardado["armacoes"] = {str(k): v for k, v in ex["armacoes"].items()}      # mudanças de armação a meio
     if guardado["bpmFinal"] is None:
         del guardado["bpmFinal"]
     banco["excertos"].append(guardado)
@@ -170,6 +186,8 @@ Responde só com um objecto JSON (sem texto à volta), com estes campos:
    sem legenda nem nome escrito na imagem, NÃO adivinhes a obra: "Excerto sem nome — <tonalidade>" e compositor "Por identificar";
  "compositor"; "tonalidade" em português (ex.: "Ré menor");
  "armacao": a tonalidade MAIOR com a mesma armação de clave (Ré menor → "F"; Sol menor → "Bb"; sem acidentes → "C");
+ "armacoes": só se a armação MUDAR a meio (barra dupla e armação nova): {"5": "G"} = a partir do 5.º compasso DESTA lista
+   vale a armação de Sol maior; usa as mesmas letras de "armacao". Vê o início de cada pauta: se a armação for outra, mudou;
  "tempo": [numerador, denominador]; "bpm": andamento inicial de estudo por semínima (lento, ~metade do final);
  "bpmFinal": andamento da obra por semínima (se estiver escrito ou for conhecido; senão omite);
  "repeticao": true se o trecho tem barras de repetição; "pedalTonica": letra da tónica (ex.: "D");
@@ -181,8 +199,9 @@ Responde só com um objecto JSON (sem texto à volta), com estes campos:
    pausa = "r:N"; acorde = "G3+D4"; apogiatura (nota pequena) = "~X" imediatamente antes da nota principal;
    "-" no fim de uma nota = ligada (prolongação) à seguinte;
    cada compasso tem de somar exactamente o tamanho do compasso (2/4 = 8 semicolcheias), excepto anacruse ou fim;
-   se houver 8va, escreve as notas uma oitava acima; tercina de semicolcheias = ":t" (sempre em grupos de 3; seis = uma semínima);
-   outras tercinas não existem neste formato: aproxima e diz em "duvidas";
+   se houver 8va, escreve as notas uma oitava acima; tercinas (um 3 por cima ou por baixo do grupo): de semicolcheias = ":t" (seis = uma semínima),
+   de colcheias = ":2t" (três = uma semínima), de semínimas = ":4t" (três = uma mínima); a tercina pode começar numa nota ligada;
+   outras quiálteras não existem neste formato: aproxima e diz em "duvidas";
  "duvidas": lista curta (português europeu) de leituras incertas, com o número do compasso.
 Exemplo de compasso em 2/4: "~C5 ~D5 C5 B4 C5 E5 G5 Bb5 G5 E5" (duas apogiaturas e oito semicolcheias)."""
 

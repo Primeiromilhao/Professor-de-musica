@@ -56,11 +56,12 @@
       let liga = false;
       if (tok.endsWith("-")) { liga = true; tok = tok.slice(0, -1); }
       const [corpo, d] = tok.split(":");
-      const tri = d === "t";                      // semicolcheia de tercina: 3 no tempo de 2
-      const dur = tri ? 2 / 3 : +(d || 1);
-      if (corpo === "r") { out.push({ pausa: true, dur, tri, c: num }); return; }
+      // tercinas (3 no tempo de 2): ":t" semicolcheias, ":2t" colcheias, ":4t" semínimas
+      const tri = !!d && d.endsWith("t"), escrita = tri ? +(d.slice(0, -1) || 1) : +(d || 1);
+      const dur = tri ? escrita * 2 / 3 : escrita;
+      if (corpo === "r") { out.push({ pausa: true, dur, tri, escrita, c: num }); return; }
       const ns = corpo.split("+").map(lerNota);
-      out.push({ ns, midi: ns.map((n) => n.midi), dur, tri, gracas, liga, c: num });
+      out.push({ ns, midi: ns.map((n) => n.midi), dur, tri, escrita, gracas, liga, c: num });
       gracas = [];
     });
     return out;
@@ -93,6 +94,10 @@
     try { const e = n.getSVGElement && n.getSVGElement(); if (e) return e; } catch (e) {}
     return null;
   }
+  const prolonga = (n) => {                                // a nota está mesmo ligada à seguinte, com a mesma altura
+    const m = n && n.liga ? notas[notas.indexOf(n) + 1] : null;
+    return !!(m && !m.pausa && m.midi.join() === n.midi.join());
+  };
   function desenhar() {
     const VF = Vex.Flow, caixa = $("#partitura");
     caixa.innerHTML = "";
@@ -128,6 +133,9 @@
     };
     texto(EX.titulo, LW / 2, 40, 24, 700);
     texto(EX.compositor + " · " + EX.tonalidade + (cfg.arco ? " · " + ARCADAS[cfg.arco].nome : ""), LW / 2, 66, 15);
+    // 17/12: a armação pode mudar a meio («armacoes»: {"5": "G"} = a partir do 5.º compasso)
+    let armAgora = EX.armacao || "C";
+    const arms = comps.map((c, i) => (armAgora = (EX.armacoes || {})[i + 1] || armAgora));
     const vfDe = [], linhaDe = [];
     eventos = [];
     comps.forEach((c, ci) => {
@@ -135,13 +143,15 @@
       const extra = col === 0 ? 70 : 0, w = daFoto ? util * peso[ci] / soma[li] : util / nl;
       const x = 20 + (col === 0 ? 0 : 70 + (daFoto ? util * antes[ci] / soma[li] : col * w)), y = 90 + li * LH;
       const st = new VF.Stave(x, y, w + extra);
-      if (col === 0) { st.addClef("treble"); if (EX.armacao && EX.armacao !== "C") st.addKeySignature(EX.armacao); }
+      if (col === 0) { st.addClef("treble"); if (arms[ci] !== "C") st.addKeySignature(arms[ci]); }
+      else if (arms[ci] !== arms[ci - 1]) st.addKeySignature(arms[ci], arms[ci - 1]);
       if (ci === 0) st.addTimeSignature(EX.tempo.join("/"));
       if (EX.repeticao && ci === 0) st.setBegBarType(VF.Barline.type.REPEAT_BEGIN);
       if (ci === comps.length - 1) st.setEndBarType(EX.repeticao ? VF.Barline.type.REPEAT_END : VF.Barline.type.END);
+      if (arms[ci + 1] && arms[ci + 1] !== arms[ci]) st.setEndBarType(VF.Barline.type.DOUBLE);
       st.setContext(ctx).draw();
       const vn = c.map((n) => {
-        const [d, dots] = n.tri ? ["16", 0] : DUR[n.dur] || ["16", 0];
+        const [d, dots] = DUR[n.escrita] || ["16", 0];
         const sn = n.pausa ? new VF.StaveNote({ keys: ["b/4"], duration: d + "r", dots })
                            : new VF.StaveNote({ keys: n.ns.map((k) => k.chave), duration: d, dots, auto_stem: true });
         if (dots) VF.Dot.buildAndAttach([sn], { all: true });
@@ -165,18 +175,28 @@
       // tercinas: cada 3 notas ":t" seguidas formam um grupo (antes de as pôr na voz, para contar o tempo certo)
       const tercinas = [];
       for (let k = 0; k < c.length; ) {
-        if (c[k].tri && c[k + 1] && c[k + 1].tri && c[k + 2] && c[k + 2].tri) {
-          tercinas.push(new VF.Tuplet(vn.slice(k, k + 3), { num_notes: 3, notes_occupied: 2 })); k += 3;
-        } else k++;
+        // fecha o grupo quando a soma dá um valor inteiro (também com figuras misturadas: semínima + colcheia)
+        let f = k, soma3 = 0;
+        while (c[f] && c[f].tri) { soma3 += c[f++].dur; if (Math.abs(soma3 - Math.round(soma3)) < 1e-6) break; }
+        if (f > k + 1) { tercinas.push(new VF.Tuplet(vn.slice(k, f), { num_notes: 3, notes_occupied: 2 })); k = f; } else k++;
       }
       const voz = new VF.Voice({ num_beats: EX.tempo[0], beat_value: EX.tempo[1] }).setMode(VF.Voice.Mode.SOFT);
       voz.addTickables(vn);
-      VF.Accidental.applyAccidentals([voz], EX.armacao || "C");
+      VF.Accidental.applyAccidentals([voz], arms[ci]);
       const beams = VF.Beam.generateBeams(vn.filter((s, k) => !c[k].pausa), { groups: [new VF.Fraction(1, 4)] });
       new VF.Formatter().joinVoices([voz]).formatToStave([voz], st);
       voz.draw(ctx, st);
       beams.forEach((b) => b.setContext(ctx).draw());
       tercinas.forEach((t) => t.setContext(ctx).draw());
+    });
+    // 17/12: ligaduras de prolongação (duas notas iguais que soam como uma)
+    sons.forEach((n, i) => {
+      if (!prolonga(n)) return;
+      const idx = n.ns.map((_, k) => k), t = (a, b) => new VF.StaveTie({ first_note: a, last_note: b, first_indices: idx, last_indices: idx }).setContext(ctx).draw();
+      try {
+        if (linhaDe[i] === linhaDe[i + 1]) t(vfDe[i], vfDe[i + 1]);
+        else { t(vfDe[i], null); t(null, vfDe[i + 1]); }
+      } catch (e) {}
     });
     // ligaduras de arco (por linha)
     let a0 = null;
@@ -272,7 +292,9 @@
       if (x.n.pausa) return;
       // nota ligada à seguinte: soa até ao fim da seguinte
       let len = x.dur * sc;
-      if (x.n.liga && lista[k + 1]) len += lista[k + 1].dur * sc;
+      const segue = (j) => lista[j + 1] && prolonga(lista[j].n) && notas.indexOf(lista[j + 1].n) === notas.indexOf(lista[j].n) + 1;
+      if (k && segue(k - 1)) return;                       // já está a soar desde a anterior
+      for (let j = k; segue(j); j++) len += lista[j + 1].dur * sc;
       agendar(t + x.off * sc, (tm) => {
         if (ger !== geracao || tm < inicio - 0.001) return;
         const a = x.n.arco, g = x.n.gracas.length;

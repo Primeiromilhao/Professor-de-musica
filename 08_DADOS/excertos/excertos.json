@@ -577,6 +577,37 @@
    "linhas": [
     2
    ]
+  },
+  {
+   "id": "excerto_sem_nome_fa_menor_17_12_11_3",
+   "titulo": "Excerto sem nome — Fá# menor (17/12 11:34:32)",
+   "compositor": "Por identificar",
+   "tonalidade": "Fá# menor",
+   "armacao": "A",
+   "tempo": [
+    4,
+    4
+   ],
+   "bpm": 60,
+   "repeticao": true,
+   "imagem": "excertos/excerto_sem_nome_fa_menor_17_12_11_3.jpg",
+   "fonte": "transcrição automática (Claude) da imagem enviada pelo Bruno no Telegram (17/12/2026) — POR CONFERIR",
+   "estado": "PENDING_CONFERENCIA",
+   "duvidas": [
+    "Geral: não há indicação de compasso nem de andamento visível. Assumi 4/4 porque cada compasso soma uma semibreve. O bpm de estudo (60) é uma estimativa.",
+    "Geral: a armação tem três sustenidos, o que serve tanto para Lá maior como para Fá# menor. Escolhi Fá# menor por causa do acorde final (Fá#–Dó#), mas pode ser Lá maior.",
+    "Compasso 3: o acorde final em semibreves fica depois da barra de repetição. A cabeça de cima está entre as linhas G6 e E6, por isso li F#6, mas está perto de G6 e pode ser G#6 ou E6. A cabeça de baixo li como C#6.",
+    "Compasso 3: tem a dinâmica mp."
+   ],
+   "pedalTonica": "F",
+   "compassos": [
+    "C#6 G#5 E5 G#5 C#6 G#5 E5 G#5 D6 G#5 E5 G#5 C#6 G#5 E5 G#5",
+    "C#6:4 B5:4 C#6:4 D6:4",
+    "C#6+G#6:16"
+   ],
+   "linhas": [
+    3
+   ]
   }
  ]
 }
